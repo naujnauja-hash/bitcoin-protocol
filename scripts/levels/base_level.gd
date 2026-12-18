@@ -20,7 +20,8 @@ extends Node3D
 ## _on_node_completed_level(node_id), _on_node_exploded_level(node_id),
 ## _on_exit_opened_level(), _extra_objective_lines(),
 ## _extra_prompts(), _extra_status(), _handle_level_input(event),
-## _on_emp_level(pos), _on_hunter_flush(drone) y
+## _on_emp_level(pos), _on_hunter_flush(drone),
+## _can_open_final(), _on_exit_blocked_level() y
 ## _on_auditor_report(...) — todos vacíos o neutros por defecto, así
 ## que un nivel sin sistema propio se comporta como el 001 original.
 ##
@@ -749,6 +750,9 @@ func _on_node_exploded(n: Node3D) -> void:
 
 
 func _open_exit() -> void:
+	if not _can_exit():
+		_on_exit_blocked_level()
+		return
 	_exit_open = true
 	_emit_noise("door", _exit_position(), 0.4)
 	if _door_glow:
@@ -1003,7 +1007,7 @@ func _on_puzzle_option(idx: int) -> void:
 ## --- Código final: reconstrucción manual en la puerta (GDD §3H) -----------
 
 func _open_final() -> void:
-	if not _can_exit():
+	if not _can_open_final():
 		return
 	_final_puzzle = FinalCodePuzzle.create_with_fragments(_get_final_code_seed(), _ordered_fragments())
 	if _panels:
@@ -1128,6 +1132,25 @@ func _can_hack(_node_id: String) -> String:
 ## bloques con killer: que el jefe esté sellado/derrotado).
 func _can_exit() -> bool:
 	return true
+
+
+## Si el panel del código final se puede abrir ya. Por defecto es
+## la misma condición que la salida (_can_exit): en los bloques
+## 003/006 el panel no se abre con el jefe libre. Un bloque cuyo
+## original sí abría el panel con el jefe libre y sellaba solo la
+## salida (el código queda resuelto a la espera de la caída) lo
+## sobrescribe devolviendo true; en ese caso el bloqueo actúa en
+## _open_exit() vía _on_exit_blocked_level().
+func _can_open_final() -> bool:
+	return _can_exit()
+
+
+## Efecto propio cuando el código final se reconstruye (o un
+## control llama a _open_exit) pero _can_exit() aún bloquea la
+## salida: la base no abre nada y el nivel registra su estado
+## (p. ej. «código resuelto, salida sellada») y avisa al jugador.
+func _on_exit_blocked_level() -> void:
+	pass
 
 
 ## Efecto propio tras completar un nodo (el registro común ya se hizo).
