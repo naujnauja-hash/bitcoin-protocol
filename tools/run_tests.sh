@@ -75,6 +75,26 @@ else
 	printf "%-16s %10s %7s %7ss %s\n" "test_golden" "18" "0" "$((GOLD_END - GOLD_START))" "OK"
 fi
 rm -f "$GOLD_LOG"
+# Prueba de prioridad en ejecución (Tarea 4, decisión A+ paso c):
+# en 002/003/006 la estación del Arsenal gana a su control propio
+# cuando ambos están en radio, y el control se usa cuando está solo.
+PRI_LOG="$(mktemp)"
+PRI_START=$(date +%s)
+timeout 120 "$GODOT" --headless --path . "res://tools/test_priority.tscn" > "$PRI_LOG" 2>&1
+PRI_CODE=$?
+PRI_END=$(date +%s)
+PRI_PASSES=$(grep -c "^PASS " "$PRI_LOG" || true)
+PRI_FAILS=$(grep -c "^FAIL " "$PRI_LOG" || true)
+PRI_SCRIPTERR=$(grep -c "SCRIPT ERROR" "$PRI_LOG" || true)
+if [ "$PRI_CODE" -ne 0 ] || [ "$PRI_FAILS" -ne 0 ] || [ "$PRI_SCRIPTERR" -ne 0 ]; then
+	printf "%-16s %10s %7s %7ss %s\n" "test_priority" "$((PRI_PASSES + PRI_FAILS))" "$PRI_FAILS" "$((PRI_END - PRI_START))" "FALLA (exit=$PRI_CODE fail=$PRI_FAILS script_error=$PRI_SCRIPTERR)"
+	cp "$PRI_LOG" "/tmp/run_tests-priority.log"
+	echo "  registro de la falla: /tmp/run_tests-priority.log"
+	TOTAL_FAIL=1
+else
+	printf "%-16s %10s %7s %7ss %s\n" "test_priority" "$PRI_PASSES" "0" "$((PRI_END - PRI_START))" "OK"
+fi
+rm -f "$PRI_LOG"
 if [ "$TOTAL_FAIL" -ne 0 ]; then
 	echo "SUITE: FALLO"
 	exit 1
