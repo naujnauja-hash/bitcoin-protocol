@@ -1130,6 +1130,38 @@ poder ser eliminado.
 
 ### Registro de construcción
 
+- **2026-12-18 19:30 AST (sesión continua, Fase 1.5 — Tarea 4,
+  paso previo al lote final ordenado por Sr. Stone):** ✅
+  **PRUEBA DE PRIORIDAD AMPLIADA A 007–012 Y VALIDADA CONTRA EL
+  ORIGINAL** (commit propio `b0b09b4`, rama `fase1-5/base-level`).
+  Línea base al abrir: suite VERDE (135 aserciones + huella 18/18
+  + prioridad 12/12). `tools/test_priority.gd` crece de 12 a
+  **53 aserciones**: mid de 007 (señal falsa), 008 (GHOST), 009
+  (controles de la cámara + orden interno GHOST→controles), 010
+  (señuelos de bóveda) y 011/012 completos (PEACEMAKER en
+  after_pickups: pierde contra un pickup del Arsenal, gana a la
+  estación, sola se recoge; y su control mid con el patrón
+  estación/control). Cada escenario usa instancia nueva y aísla
+  a los demás interactuables. **Validación contra el ORIGINAL:**
+  worktree en el tag `v0.30` con solo los archivos de la prueba
+  copiados → **53/53 PASS, exit 0**; después, en la rama actual →
+  **53/53 PASS, exit 0**. Ningún caso pasa en el original y falla
+  en el migrado: no hay error de migración que reportar y el lote
+  final queda desbloqueado. **Hallazgo registrado:** la escena
+  del 009 no trae nodo GhostPickup (la GHOST se trae del 008;
+  el constructor del 009 define `_build_ghost_pickup` pero nunca
+  lo llama), así que ese orden interno es código inerte en
+  original y migrado por igual; la prueba lo comprueba inyectando
+  un pickup y asignándolo a `_ghost_pickup`, la variable que la
+  cadena consulta en ambas versiones. Suite completa tras el
+  cambio: **135 + huella 18/18 + prioridad 53/53, VERDE**.
+  Siguiente paso del lote final (orden de Sr. Stone):
+  **013 → 016 → 017 → 015 → 014 → 018**, cada nivel con su caso
+  de prioridad validado contra el original antes de migrarlo si
+  tiene interacción propia en la cadena, y el 018 con su freno
+  de 3 ganchos. Sin merge a main (la Tarea 4 no ha cerrado) y
+  sin sincronizar a GitHub en esta sesión (HEAD no es main).
+
 - **2026-12-18 19:24 AST (Sr. Stone, chat principal):** ✅ **LOTE
   007–012 Y ETAPA A+ APROBADOS; LOTE FINAL 013–018 AUTORIZADO con
   orden propio** — texto íntegro en
