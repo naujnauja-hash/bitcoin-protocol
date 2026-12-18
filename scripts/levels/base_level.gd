@@ -364,6 +364,11 @@ func _try_interact() -> void:
 	if pickup != null:
 		_collect_pickup(pickup)
 		return
+	# Interacción propia entre los pickups del Arsenal y las
+	# estaciones (p. ej. el arma en el suelo del 011, que el
+	# original recogía en ese punto exacto de la cadena).
+	if _try_level_interact_after_pickups():
+		return
 	var station := _nearest_station()
 	if station != null:
 		_use_station(station)
@@ -635,7 +640,8 @@ func _physics_process(delta: float) -> void:
 	if _noise_timer <= 0.0:
 		_noise_timer = 0.3
 		if _player:
-			var noise: float = _player.get("current_noise_level")
+			var noise: float = _effective_player_noise(
+				float(_player.get("current_noise_level")))
 			if _sound and _sound.has_method("emit_player_noise"):
 				_sound.emit_player_noise(noise, _player.global_position,
 					bool(_player.get("is_crouching")))
@@ -1074,6 +1080,23 @@ func _try_level_interact_first() -> bool:
 ## Devolver true si la tecla quedó consumida. (Condición 3.)
 func _try_level_interact_last() -> bool:
 	return false
+
+
+## Interacción propia entre los pickups del Arsenal y las
+## estaciones de _try_interact: la posición exacta donde algunos
+## bloques evalúan una recogida propia (p. ej. el arma en el
+## suelo del 011). Devolver true si la tecla quedó consumida.
+## (Condición 3.)
+func _try_level_interact_after_pickups() -> bool:
+	return false
+
+
+## Ruido de pasos efectivo del jugador antes de emitirlo por el
+## Sound Manager: un sistema de bloque puede taparlo (p. ej. el
+## caos sonoro del 011 tapa los pasos en el sector que suena).
+## Por defecto, el ruido pasa sin cambio.
+func _effective_player_noise(noise: float) -> float:
+	return noise
 
 
 ## Interacción propia en la posición intermedia documentada de la
