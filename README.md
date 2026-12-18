@@ -1130,6 +1130,28 @@ poder ser eliminado.
 
 ### Registro de construcción
 
+- **2026-12-18 19:24 AST (Sr. Stone, chat principal):** ✅ **LOTE
+  007–012 Y ETAPA A+ APROBADOS; LOTE FINAL 013–018 AUTORIZADO con
+  orden propio** — texto íntegro en
+  **`APROBACION-LOTE-007-012-Y-ORDEN-LOTE-FINAL-2026-12-18.md`**.
+  Antes del lote final: **ampliar la prueba de prioridad** con
+  casos para 007–012 (mid y after_pickups; orden interno del 009),
+  validada contra el código ORIGINAL con git worktree en el tag
+  v0.30 y después en la rama actual; si un caso pasa en el original
+  y falla en la rama, reportar y NO seguir. Orden del lote final:
+  **013 → 016 → 017 → 015 → 014 → 018**; caso de prioridad validado
+  contra el original antes de migrar cada nivel con interacción
+  propia; gancho nuevo en commit propio con suite verde antes de
+  su nivel; 014 con la etapa de puzzle como parámetro de
+  PuzzlePanel; **018 con freno: más de 3 ganchos nuevos = detenerse
+  antes de migrarlo y entregar la lista con llamador común**.
+  Cierre de la Tarea 4: sacar `_on_auditor_report` de la base,
+  suite completa, búsqueda de las 28 funciones (a), tabla final de
+  líneas, lista final de ganchos, merge a main solo en verde, sin
+  tag, y reporte. La limpieza de textos del HUD y la fusión de
+  pares de ganchos queda ANOTADA como **«Deuda para la Tarea 4.5»**
+  en el reporte final — no se ejecuta todavía.
+
 - **2026-12-18 (sesión continua de las 19:00 AST, Fase 1.5 — Tarea 4 FASE B, verificación en la puerta del lote 007–012):**
   Sesión de control en la rama `fase1-5/base-level`, sin cambios de
   código. Se verificó de nuevo que NO existe en el proyecto ninguna
