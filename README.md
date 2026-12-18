@@ -1130,6 +1130,36 @@ poder ser eliminado.
 
 ### Registro de construcción
 
+- **2026-12-18 (sesión continua de las 17:00 AST, Fase 1.5 — Tarea 4 FASE B, lote 007–012 EN CURSO):**
+  Línea base de la sesión: suite **135 aserciones + huella 18/18 +
+  prioridad 12/12, VERDE**. Primero, ganchos genéricos nuevos en
+  la base (commit `6b195b5`, suite verde con ese commit solo):
+  `_try_level_interact_after_pickups()` — entre los pickups del
+  Arsenal y las estaciones — y `_effective_player_noise()` — el
+  ruido de pasos efectivo antes de emitirlo, por defecto sin
+  cambio —. Migrado, un nivel por commit: **011 THE TRADING
+  FLOOR** 1.290 → 342 líneas (commit `3740d5b`;
+  TradingFloorSystem por `_try_level_interact_after_pickups`
+  en su posición original — recoger la PEACEMAKER en línea,
+  entre pickups y estaciones —, `_try_level_interact_mid`
+  para las consolas de distracción, `_extra_prompts_early` en
+  el mismo orden (PEACEMAKER, luego control),
+  `_effective_player_noise` para el tapado de pasos del caos
+  sonoro, `_handle_level_input` para el disparo con V,
+  `_on_node_completed_level` para el registro en el piso y el
+  refuerzo de los Hunters con 2 nodos, `_extra_status` de
+  caos; el segmento PEACEMAKER del objetivo va en
+  `_extra_objective_lines_early` seguido de un segmento vacío
+  que preserva el separador literal « - » que el original
+  ponía antes del sufijo, y el segmento PISO en
+  `_extra_objective_lines`). Revertidos: ninguno. Suite al
+  cierre: **135 + huella 18/18 + prioridad 12/12, VERDE**. Sin
+  merge a main ni sincronización a GitHub (HEAD es la rama
+  `fase1-5/base-level`). **Siguiente: 012, el último del
+  lote**; al cerrar el 012, DETENERSE y entregar el reporte
+  combinado (`ENTREGABLE-TAREA4-A-PLUS-Y-LOTE-007-012.md`, ya
+  actualizado con el 011 y la lista viva de ganchos).
+
 - **2026-12-18 (sesión continua de las 16:30 AST, Fase 1.5 — Tarea 4 FASE B, lote 007–012 EN CURSO):**
   Línea base de la sesión: suite **135 aserciones + huella 18/18 +
   prioridad 12/12, VERDE**. Migrado, un nivel por commit:
