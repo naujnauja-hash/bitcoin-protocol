@@ -47,6 +47,9 @@ func refresh_puzzle(puzzle: NodePuzzle, feedback: String) -> void:
 		return
 	_puzzle_title.text = puzzle.title()
 	_puzzle_info.text = puzzle.instructions()
+	if puzzle.puzzle_type == "nonce":
+		_puzzle_info.text += "\nNONCE ACTUAL: %d  →  %s…" % [
+			puzzle.nonce_current, puzzle.current_hash().substr(0, 20)]
 	_puzzle_feedback.text = feedback
 	for i in _puzzle_buttons.size():
 		var b := _puzzle_buttons[i]
@@ -58,6 +61,9 @@ func refresh_puzzle(puzzle: NodePuzzle, feedback: String) -> void:
 		match puzzle.puzzle_type:
 			"hash":
 				b.text = "nonce %d  →  %s…" % [int(opt["nonce"]), String(opt["hash"]).substr(0, 16)]
+			"nonce":
+				b.text = "%s  →  probar nonce %d" % [
+					String(opt["id"]), puzzle.nonce_current + int(opt["delta"])]
 			_:
 				b.text = String(opt["label"])
 		b.disabled = puzzle.is_placed(i)

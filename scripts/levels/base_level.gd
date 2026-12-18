@@ -205,7 +205,8 @@ func _ready() -> void:
 		_final_panel = _panels.final_panel
 	_register_level_systems()
 	_update_objective()
-	_show_message("Infiltra los %d nodos. Evita al Banco Central y a los drones." % _total_fragments(), 6.0)
+	if not _show_welcome():
+		_show_message("Infiltra los %d nodos. Evita al Banco Central y a los drones." % _total_fragments(), 6.0)
 
 
 func _input(event: InputEvent) -> void:
@@ -366,6 +367,13 @@ func _try_interact() -> void:
 	if station != null:
 		_use_station(station)
 		return
+	# Interacción propia en ESTA posición de la cadena (tras las
+	# estaciones del Arsenal y antes de las puertas de persecución):
+	# es donde los bloques 002/003/006 evalúan sus controles propios
+	# (compuertas, archivo, paquetes). Ver la tabla de migración de
+	# la Condición 3 en el registro de la Tarea 4.
+	if _try_level_interact_mid():
+		return
 	# Protocol Loop (GDD §3I): puerta de persecución y ventana saltable
 	# tienen prioridad en su radio (son herramientas de huida).
 	var door := _nearest_chase_door()
@@ -404,6 +412,7 @@ func _try_interact() -> void:
 			if _player.global_position.distance_to(n.global_position) <= INTERACT_RANGE:
 				var denied := _can_hack(String(n.name))
 				if denied != "":
+					_on_hack_denied(n)
 					_show_message(denied, 2.5)
 					return
 				_active_node = n
@@ -838,8 +847,13 @@ func _update_objective() -> void:
 			frank_txt = "PIEZAS %d/5 - BASURA %d" % [_frank.components_collected(), int(_frank.get("scrap_carried"))]
 	var extra := _extra_objective_lines()
 	var extra_txt := "" if extra.is_empty() else " - " + " - ".join(extra)
-	_hud.set_objective("BITCOIN PROTOCOL %s - NODOS %d/%d - FRAGMENTOS%s - EMP: %d (F) - FLIPPER: %s - FRANKENSTEIN: %s%s%s%s" % [
-		LevelHud.version_string(), fragments_collected, _total_fragments(), frags, charges, flip, frank_txt, suffix, adapt, extra_txt])
+	# Segmento de bloque: el 001 original no lo llevaba; los bloques
+	# 002+ sí ("- BLOQUE 002 -"). Sale del número de bloque del nivel.
+	var block_seg := ""
+	if _get_campaign_block() > 1:
+		block_seg = " - BLOQUE %03d" % _get_campaign_block()
+	_hud.set_objective("BITCOIN PROTOCOL %s%s - NODOS %d/%d - FRAGMENTOS%s - EMP: %d (F) - FLIPPER: %s - FRANKENSTEIN: %s%s%s%s" % [
+		LevelHud.version_string(), block_seg, fragments_collected, _total_fragments(), frags, charges, flip, frank_txt, suffix, adapt, extra_txt])
 
 
 func _update_prompt() -> void:
@@ -906,6 +920,9 @@ func _update_status() -> void:
 		zone_txt = "  -  ZONA %s [%s]" % [
 			_sound.zone_label(_player.global_position),
 			ChaseRooms.style_for_zone(_current_zone).to_upper()]
+	var early_status := _extra_status_early()
+	if early_status != "":
+		zone_txt += "  -  " + early_status
 	var stam_txt := ""
 	if _player:
 		stam_txt = "  -  RESISTENCIA %d%%%s" % [
@@ -958,7 +975,12 @@ func _on_puzzle_option(idx: int) -> void:
 		return
 	if bool(result["ok"]):
 		n.set_progress(float(result["progress"]))
-		_refresh_puzzle_ui("Correcto. %d de 4 pasos." % _puzzle.placed_count())
+		if _puzzle.puzzle_type == "nonce":
+			_emit_noise("hack", n.global_position, 0.35)
+			_refresh_puzzle_ui("Intento %d: nonce %d sin prefijo valido. Sigue minando." % [
+				_puzzle.nonce_attempts, _puzzle.nonce_current])
+		else:
+			_refresh_puzzle_ui("Correcto. %d de 4 pasos." % _puzzle.placed_count())
 	else:
 		if _puzzle.puzzle_type == "hash":
 			n.remaining_time = maxf(n.remaining_time - 5.0, 0.1)
@@ -974,7 +996,7 @@ func _on_puzzle_option(idx: int) -> void:
 func _open_final() -> void:
 	if not _can_exit():
 		return
-	_final_puzzle = FinalCodePuzzle.create(_get_final_code_seed())
+	_final_puzzle = FinalCodePuzzle.create_with_fragments(_get_final_code_seed(), _ordered_fragments())
 	if _panels:
 		_panels.refresh_final(_final_puzzle, "Coloca los %d fragmentos en orden." % _total_fragments())
 		_panels.set_final_visible(true)
@@ -1041,6 +1063,32 @@ func _try_level_interact_last() -> bool:
 	return false
 
 
+## Interacción propia en la posición intermedia documentada de la
+## cadena (tras estaciones, antes de puertas de persecución), donde
+## los bloques 002/003/006 evalúan sus controles propios.
+## Devolver true si la tecla quedó consumida. (Condición 3.)
+func _try_level_interact_mid() -> bool:
+	return false
+
+
+## Mensaje de bienvenida propio del bloque: si el nivel lo muestra
+## (y devuelve true), la base no muestra su mensaje genérico.
+func _show_welcome() -> bool:
+	return false
+
+
+## Efecto propio cuando _can_hack() deniega un nodo (p. ej. el ruido
+## de denegación de la red del 005), antes de mostrar el motivo.
+func _on_hack_denied(_node: Node3D) -> void:
+	pass
+
+
+## Línea de estado propia que va ANTES de la resistencia (p. ej. la
+## altitud del 004: "PLANTA BAJA" / "PASARELA SUPERIOR").
+func _extra_status_early() -> String:
+	return ""
+
+
 ## Veto de hackeo del sistema propio: "" si el nodo se puede hackear,
 ## o el motivo (se muestra al jugador) si no.
 func _can_hack(_node_id: String) -> String:
@@ -1093,8 +1141,10 @@ func _on_emp_level(_pos: Vector3) -> void:
 	pass
 
 
-## Reacción propia al pulso de expulsión de un Hunter.
-func _on_hunter_flush(_drone: Node3D) -> void:
+## Reacción propia al pulso de expulsión de un Hunter. La señal
+## flush_player del Hunter no lleva argumentos: la firma es sin
+## parámetros, como en los niveles que la conectan (004/005/006).
+func _on_hunter_flush() -> void:
 	pass
 
 
