@@ -1130,6 +1130,43 @@ poder ser eliminado.
 
 ### Registro de construcción
 
+- **2026-12-18 (sesión continua de las 15:00 AST, Fase 1.5 — Tarea 4 FASE B, decisión A+ pasos a–d EJECUTADOS; sigue el lote 007–012 sin OK nuevo):**
+  Línea base de la sesión: suite **135 aserciones + huella 18/18,
+  VERDE**. **(a)** El extractor de `tools/test_golden.gd` ahora
+  EXPANDE los ganchos first/mid/last con los candidatos reales de
+  la sobrescritura de cada nivel (sin sobrescritura el marcador
+  desaparece) y se eliminó la normalización de first/last: la
+  única diferencia permitida que queda es la versión del HUD
+  (commit `458aa00`; suite 135 + 18/18 en verde; las huellas
+  guardadas NO se regeneraron). **(c)** Prueba de prioridad en
+  ejecución NUEVA (`tools/test_priority.gd`, 12 aserciones,
+  integrada a `run_tests.sh`): en 002/003/006 la estación del
+  Arsenal gana al control propio con ambos en radio y el control
+  se usa cuando está solo — pasó con el código original, antes
+  de migrar (commit `16fe806`). **(d)** Migrados con el gancho
+  mid, un nivel por commit, suite completa tras cada uno:
+  **002** 1.196 → 195 (commit `c8920c3`), **003** 1.273 → 263
+  (commit `f431c52`; `_can_exit` con el BANK BOSS libre) y
+  **006** 1.324 → 320 (commit `72dee0b`; gancho genérico nuevo
+  en la base `_on_chase_route_used` para que las rutas de loop
+  sigan alimentando al Broadcaster, y su visor por
+  `_on_emp_level`). **(b) SABOTAJE DEMOSTRADO**: en la rama
+  temporal `sabotaje-a-plus-002` (descartada tras la prueba) el
+  002 con `_nearest_flood_control` en el gancho FIRST en vez de
+  MID hizo FALLAR la huella — salida: `GOLDEN FAIL level_02`,
+  orden actual `is_hiding>_nearest_flood_control>_nearest_pickup>…`
+  contra el guardado `…>_nearest_station>_nearest_flood_control>_nearest_chase_door>…`,
+  exit 1; los otros 17 PASS. Con esto el **Bloqueo de Orden
+  queda CERRADO**. Suite al cierre de esta sesión: **135
+  aserciones en 18 escenas + huella 18/18 + prioridad 12/12,
+  VERDE** (la suite ahora suma 147 comprobaciones con la prueba
+  de prioridad). Sin merge a main ni sincronización a GitHub
+  (HEAD es la rama `fase1-5/base-level`). **Siguiente (orden e
+  de la decisión A+, sin detenerse ni pedir OK): lote 007–012**,
+  un nivel por commit con suite + huella + prioridad tras cada
+  uno; al cerrar el 012, DETENERSE y entregar el reporte
+  combinado 002/003/006 + 007–012 con la lista viva de ganchos.
+
 - **2026-12-18 14:51 AST (Sr. Stone, chat principal):** ✅ **LOTE
   002–006 APROBADO y BLOQUEO DE ORDEN resuelto con la opción (A+)**.
   Sr. Stone aprobó lo hecho (004 y 005 migrados, ampliaciones
