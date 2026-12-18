@@ -55,6 +55,26 @@ for s in $SCENES; do
 done
 echo "TOTAL: $TOTAL_ASSERT aserciones en 18 escenas"
 rm -rf "$OUT_DIR"
+# Huella dorada (Fase 1.5, Tarea 4 Fase B, paso 0 — Condición 2):
+# tras migrar un nivel, su huella debe salir IDÉNTICA a la guardada
+# en tools/golden/ (única diferencia permitida: la cadena de versión
+# del HUD, que la comparación de test_golden.gd normaliza).
+GOLD_LOG="$(mktemp)"
+GOLD_START=$(date +%s)
+timeout 300 "$GODOT" --headless --path . "res://tools/test_golden.tscn" -- --golden=check > "$GOLD_LOG" 2>&1
+GOLD_CODE=$?
+GOLD_END=$(date +%s)
+GOLD_FAILS=$(grep -c "^GOLDEN FAIL" "$GOLD_LOG" || true)
+GOLD_SCRIPTERR=$(grep -c "SCRIPT ERROR" "$GOLD_LOG" || true)
+if [ "$GOLD_CODE" -ne 0 ] || [ "$GOLD_FAILS" -ne 0 ] || [ "$GOLD_SCRIPTERR" -ne 0 ]; then
+	printf "%-16s %10s %7s %7ss %s\n" "test_golden" "-" "$GOLD_FAILS" "$((GOLD_END - GOLD_START))" "FALLA (exit=$GOLD_CODE fail=$GOLD_FAILS script_error=$GOLD_SCRIPTERR)"
+	cp "$GOLD_LOG" "/tmp/run_tests-golden.log"
+	echo "  registro de la falla: /tmp/run_tests-golden.log"
+	TOTAL_FAIL=1
+else
+	printf "%-16s %10s %7s %7ss %s\n" "test_golden" "18" "0" "$((GOLD_END - GOLD_START))" "OK"
+fi
+rm -f "$GOLD_LOG"
 if [ "$TOTAL_FAIL" -ne 0 ]; then
 	echo "SUITE: FALLO"
 	exit 1
