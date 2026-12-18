@@ -17,6 +17,17 @@
 set -u
 cd "$(dirname "$0")/.."
 GODOT="./tools/godot-4.3/Godot_v4.3-stable_linux.x86_64"
+# Importar primero: registra las clases globales (class_name, p. ej.
+# TestAssert) en .godot/; sin esto, en un clon limpio las escenas de
+# prueba no parsean. Si la importación falla, la suite falla.
+IMPORT_LOG="$(mktemp)"
+if ! timeout 120 "$GODOT" --headless --path . --import > "$IMPORT_LOG" 2>&1 || grep -q "SCRIPT ERROR" "$IMPORT_LOG"; then
+	echo "SUITE: FALLO en la importación del proyecto"
+	cat "$IMPORT_LOG"
+	rm -f "$IMPORT_LOG"
+	exit 1
+fi
+rm -f "$IMPORT_LOG"
 SCENES="test_scene test_scene_02 test_scene_03 test_scene_04 test_scene_05 test_scene_06 test_scene_07 test_scene_08 test_scene_09 test_scene_10 test_scene_11 test_scene_12 test_scene_13 test_scene_14 test_scene_15 test_scene_16 test_scene_17 test_scene_18"
 OUT_DIR="$(mktemp -d)"
 TOTAL_FAIL=0
