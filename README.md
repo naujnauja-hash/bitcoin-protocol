@@ -1130,6 +1130,32 @@ poder ser eliminado.
 
 ### Registro de construcción
 
+- **2026-12-18 13:00 AST (sesión continua, Fase 1.5 — Tarea 4 FASE B, paso 0 + SOLO el 001):**
+  Con la aprobación registrada abajo, en la rama `fase1-5/base-level`:
+  **paso 0 (commit 655abbb)** — huella dorada de los 18 niveles
+  (`tools/test_golden.gd` + `tools/golden/level_XX.txt`, integrada a
+  `run_tests.sh`): estados E1–E5 por la ruta de las pruebas, textos
+  exactos de HUD, fragmentos, salida y orden de `_try_interact` por
+  nivel; determinismo entre corridas verificado y sabotaje de una
+  huella demostrado (FAIL con la línea distinta, PASS al restaurar).
+  **Migración del 001 (commit 0037729)** — nuevos
+  `scripts/levels/base_level.gd` (1.103 líneas, 16 ganchos virtuales),
+  `scripts/ui/level_hud.gd` y `scripts/ui/puzzle_panel.gd`;
+  `level_01.gd` pasa de **1.073 a 49 líneas** (solo datos y los 6
+  métodos virtuales `_get_*()` de la Condición 1, opción (a));
+  versión única del HUD desde `application/config/version = "0.31"`
+  (fuera el literal «v0.12»). Sin tocar `*_system.gd`, builders ni
+  escenas. Suite antes: 135 aserciones, 18/18, huella 18/18. Suite
+  después: **135 aserciones, 18/18 OK y huella 18/18 idénticas**,
+  exit 0. Segunda diferencia permitida en la huella, documentada en
+  `test_golden.gd`: los marcadores de gancho de la Condición 3 en
+  sus posiciones exactas de la línea de orden. Entregable completo
+  para Sr. Stone en **`ENTREGABLE-TAREA4-001.md`**. **⛔ DETENIDO
+  tras el 001 (Condición 4): los lotes 002–006 / 007–012 / 013–018
+  esperan su OK al patrón.** Push a GitHub: no intentado (el remoto
+  HTTPS pide credenciales interactivas en este entorno, como en las
+  Tareas 2–3); commits en local en la rama.
+
 - **2026-12-18 13:00 AST (Sr. Stone, chat principal):** ✅ **APROBADA
   la Tarea 4 Fase B (BaseLevel) CON 6 CONDICIONES OBLIGATORIAS**,
   registradas íntegras en **`APROBACION-TAREA4-FASE-B-2026-12-18.md`**
