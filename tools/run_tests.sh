@@ -75,9 +75,16 @@ else
 	printf "%-16s %10s %7s %7ss %s\n" "test_golden" "18" "0" "$((GOLD_END - GOLD_START))" "OK"
 fi
 rm -f "$GOLD_LOG"
-# Prueba de prioridad en ejecución (Tarea 4, decisión A+ paso c):
-# en 002/003/006 la estación del Arsenal gana a su control propio
-# cuando ambos están en radio, y el control se usa cuando está solo.
+# Prueba de prioridad en ejecución (Tarea 4, decisión A+ paso c
+# y ampliación ordenada el 2026-12-18 al aprobar el lote 007–012):
+# en 002/003/006/007/008/009/010 la estación del Arsenal gana a
+# su control propio cuando ambos están en radio, y el control se
+# usa cuando está solo; en 009 la GHOST gana al control de la
+# cámara (orden interno); en 011/012 la PEACEMAKER (after_pickups)
+# pierde contra un pickup del Arsenal y gana a la estación, y sus
+# controles mid siguen el mismo patrón que el resto. La prueba se
+# validó contra el código original (worktree en el tag v0.30:
+# 53/53) antes de correr en la rama de migración (53/53).
 PRI_LOG="$(mktemp)"
 PRI_START=$(date +%s)
 timeout 120 "$GODOT" --headless --path . "res://tools/test_priority.tscn" > "$PRI_LOG" 2>&1
