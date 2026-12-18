@@ -136,3 +136,15 @@ func _run_checks() -> void:
 	_assert.check(bool(_level.get("_exit_open")), "014 salida abierta")
 	_assert.check(lc != null, "014 campaña cargada")
 	_assert.check_eq(int(_level.get("CAMPAIGN_BLOCK")), 14, "014 bloque de campaña")
+	# Tarea 3 (Fase 1.5): el Director usa el orden DEL BLOQUE 014
+	# (B->D->F->H->K): con B/D/F/H completados vigila el NÚCLEO K.
+	var d14 = _level.get_node_or_null("ThreatDirector")
+	d14.reset_stats()
+	d14.register_puzzle_completed("NodeB", 5.0)
+	var m14: Dictionary = d14.evaluate_adaptations()
+	_assert.check_eq(String(m14.get("guard_node_id", "")), "NodeD", "014 Director siguiente nodo tras B")
+	d14.register_puzzle_completed("NodeD", 5.0)
+	d14.register_puzzle_completed("NodeF", 5.0)
+	d14.register_puzzle_completed("NodeH", 5.0)
+	var m14b: Dictionary = d14.evaluate_adaptations()
+	_assert.check_eq(String(m14b.get("guard_node_id", "")), "NodeK", "014 Director siguiente nodo es K")

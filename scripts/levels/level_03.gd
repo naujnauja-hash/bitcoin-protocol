@@ -179,9 +179,13 @@ func _ready() -> void:
 			_director.register_spot_position(String(s.get("spot_id")), s.global_position)
 		for n in _nodes:
 			_director.register_node_position(String(n.name), n.global_position)
+			if _director.has_method("register_node_order"):
+				_director.register_node_order(["NodeB", "NodeD", "NodeF"])
 		if _director.has_method("register_window_position"):
 			for w in _vault_windows:
 				_director.register_window_position(String(w.get("window_id")), w.global_position)
+				if _director.has_method("register_window_wait_position"):
+					_director.register_window_wait_position(String(w.get("window_id")), w.global_position + Vector3(0, 0, -3.4))
 		if _director.has_method("register_door_position"):
 			for d in _chase_doors:
 				_director.register_door_position(String(d.get("door_id")), d.global_position)

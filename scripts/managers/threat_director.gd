@@ -59,6 +59,17 @@ var window_positions: Dictionary = {}  # window_id -> Vector3
 var door_positions: Dictionary = {}  # door_id -> Vector3
 var node_positions: Dictionary = {}  # node_id -> Vector3
 var node_completed: Dictionary = {}  # node_id -> bool
+## Orden de nodos DEL NIVEL (Fase 1.5, Tarea 3): lo registra cada
+## nivel con register_node_order(). Sin orden registrado, el Director
+## NO inventa uno (antes usaba el del Bloque 001): no aplica la
+## adaptación guard_next_station y avisa una sola vez.
+var node_order: Array[String] = []
+## Posición de espera (salida) de cada ventana, registrada por el
+## nivel con register_window_wait_position(). Sin ella, la
+## intercepción de ventana no se aplica.
+var window_wait_positions: Dictionary = {}  # window_id -> Vector3
+var _warned_no_node_order := false
+var _warned_no_window_wait := false
 
 # --- Adaptaciones activas -----------------------------------------------------
 ## id -> { "remaining": float, "score": float }
@@ -83,6 +94,21 @@ func register_node_position(node_id: String, pos: Vector3) -> void:
 	node_positions[node_id] = pos
 	if not node_completed.has(node_id):
 		node_completed[node_id] = false
+
+
+## Registra el orden canónico de nodos DE ESTE NIVEL (p. ej.
+## ["NodeB", "NodeD", "NodeF", "NodeH"]). Lo llama cada nivel al
+## arrancar; el Director no trae ningún orden de fábrica.
+func register_node_order(ids: Array) -> void:
+	node_order.clear()
+	for id in ids:
+		node_order.append(String(id))
+
+
+## Registra dónde debe esperar el Banco al otro lado de una ventana
+## (su salida). Cada nivel da la suya según su geometría.
+func register_window_wait_position(window_id: String, pos: Vector3) -> void:
+	window_wait_positions[window_id] = pos
 
 
 # --- API de registro (la llaman los demás sistemas) --------------------------
@@ -268,13 +294,16 @@ func _build_modifiers() -> Dictionary:
 	if active_adaptations.has("intercept_favorite_window"):
 		var wid := _favorite_window()
 		if wid != "" and window_positions.has(wid):
-			var wpos: Vector3 = window_positions[wid]
-			m["has_intercept"] = true
-			m["intercept_window_position"] = wpos
-			# Salida norte de la columnata (lado opuesto al corredor sur):
-			# ahí espera el Banco en vez de seguir al jugador por la ventana.
-			m["intercept_position"] = wpos + Vector3(0, 0, -3.4)
-			m["intercept_window_id"] = wid
+			if window_wait_positions.has(wid):
+				m["has_intercept"] = true
+				m["intercept_window_position"] = window_positions[wid]
+				# Salida registrada por el nivel: ahí espera el Banco
+				# en vez de seguir al jugador por la ventana.
+				m["intercept_position"] = window_wait_positions[wid]
+				m["intercept_window_id"] = wid
+			elif not _warned_no_window_wait:
+				_warned_no_window_wait = true
+				print("ThreatDirector: AVISO — el nivel no registró posición de espera para la ventana ", wid, "; intercepción no aplicada.")
 	if active_adaptations.has("lock_favorite_door"):
 		var did := _favorite_door()
 		if did != "":
@@ -291,20 +320,26 @@ func _build_modifiers() -> Dictionary:
 
 
 ## Siguiente nodo probable: el primero no completado en el orden
-## canónico B -> D -> F tras el último hackeado (o el primero libre).
+## registrado POR EL NIVEL tras el último hackeado (o el primero
+## libre). Sin orden registrado no hay predicción: se avisa una vez
+## y no se aplica la adaptación (nada de datos de otro bloque).
 func _next_node_id() -> String:
-	var canonical := ["NodeB", "NodeD", "NodeF"]
+	if node_order.is_empty():
+		if not _warned_no_node_order:
+			_warned_no_node_order = true
+			print("ThreatDirector: AVISO — el nivel no registró orden de nodos (register_node_order); guard_next_station no se aplica.")
+		return ""
 	var start := 0
 	if not hack_order.is_empty():
-		var idx := canonical.find(hack_order[hack_order.size() - 1])
+		var idx := node_order.find(hack_order[hack_order.size() - 1])
 		if idx >= 0:
 			start = idx + 1
-	for i in range(start, canonical.size()):
-		if not bool(node_completed.get(canonical[i], false)):
-			return canonical[i]
+	for i in range(start, node_order.size()):
+		if not bool(node_completed.get(node_order[i], false)):
+			return node_order[i]
 	for i in range(0, start):
-		if not bool(node_completed.get(canonical[i], false)):
-			return canonical[i]
+		if not bool(node_completed.get(node_order[i], false)):
+			return node_order[i]
 	return ""
 
 
