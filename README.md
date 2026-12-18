@@ -1130,6 +1130,29 @@ poder ser eliminado.
 
 ### Registro de construcción
 
+- **2026-12-18 13:00 AST (Sr. Stone, chat principal):** ✅ **APROBADA
+  la Tarea 4 Fase B (BaseLevel) CON 6 CONDICIONES OBLIGATORIAS**,
+  registradas íntegras en **`APROBACION-TAREA4-FASE-B-2026-12-18.md`**
+  (ese archivo manda sobre cualquier resumen). En síntesis: (1) los
+  datos del nivel llegan a BaseLevel por métodos virtuales
+  recomendados (`_get_fragments()` etc.) o variables asignadas en
+  `_init()` — la base NUNCA referencia constantes de la hija, y toda
+  variable que suba se borra del nivel; (2) **paso 0 obligatorio:
+  huella dorada** (`tools/test_golden.gd` + `tools/golden/level_XX.txt`
+  en 4–5 estados por nivel, integrada a `run_tests.sh`) ANTES de
+  migrar nada; (3) el orden de la cadena de `_try_interact` se
+  documenta por nivel y se preserva con dos ganchos
+  (`_try_level_interact_first/last`) si la posición varía; (4)
+  puntos de detención: paso 0 → migrar SOLO el 001 → **DETENERSE y
+  entregar a Sr. Stone el diff del 001, `base_level.gd`,
+  `level_hud.gd`, `puzzle_panel.gd` y la decisión de la Condición
+  1**; con su OK, lotes 002–006, 007–012, 013–018 con entrega al
+  cerrar cada lote; (5) no se tocan `*_system.gd`, builders ni
+  escenas — si la herencia lo exigiera, detenerse y preguntar; (6)
+  cierre con suite + 18 huellas idénticas + prueba de que las 28
+  funciones (a) salieron de los niveles; el tag v0.31 NO se crea
+  hasta cerrar la Tarea 7. **Empieza por el paso 0 (huella dorada).**
+
 - **2026-12-18 12:30 AST (sesión continua, Fase 1.5 — Tarea 4 FASE A):**
   Análisis y propuesta de BaseLevel, en la rama `fase1-5/base-level`
   (sin merge a main: la fase termina en puerta de detención). Línea
