@@ -1130,6 +1130,24 @@ poder ser eliminado.
 
 ### Registro de construcción
 
+- **2026-12-18 (sesión continua de las 19:00 AST, Fase 1.5 — Tarea 4 FASE B, verificación en la puerta del lote 007–012):**
+  Sesión de control en la rama `fase1-5/base-level`, sin cambios de
+  código. Se verificó de nuevo que NO existe en el proyecto ninguna
+  aprobación posterior de Sr. Stone a la entrega combinada
+  A+ + 007–012 (`ENTREGABLE-TAREA4-A-PLUS-Y-LOTE-007-012.md`), así
+  que la **DETENCIÓN de la Condición 4 sigue vigente**: no se migró
+  ningún nivel del lote 013–018 y no se pasó a ninguna tarea
+  siguiente. Verificación ejecutada: `./tools/run_tests.sh` →
+  **exit 0, 135 aserciones en 18 escenas, 18/18 OK, huella dorada
+  18/18 OK, prioridad 12/12 OK, SUITE: VERDE** (la importación del
+  proyecto va incluida en la propia suite y pasó). Sin merge a
+  main y sin sincronización a GitHub (HEAD no es main; la rama
+  sigue sin mergear, como manda la regla de respaldo).
+  Siguiente: esperar el OK expreso de Sr. Stone a la entrega
+  combinada; con su OK, lote 013–018, un nivel por commit, con
+  entrega al cerrar el lote y cierre de la Tarea 4 según la
+  Condición 6.
+
 - **2026-12-18 (sesión continua de las 18:30 AST, Fase 1.5 — Tarea 4 FASE B, verificación en la puerta del lote 007–012):**
   Sesión de control en la rama `fase1-5/base-level`, sin cambios de
   código. Se verificó de nuevo que NO existe en el proyecto ninguna
