@@ -525,6 +525,7 @@ func _on_frankenstein_charge_started() -> void:
 
 func _on_frankenstein_discharged(targets: Array) -> void:
 	_emit_noise("frankenstein_discharge", _player.global_position, 0.85)
+	_on_frankenstein_discharged_level(targets)
 	if _director and _director.has_method("register_weapon_use"):
 		_director.register_weapon_use("frankenstein")
 	_show_message("BLOCKCHAIN DISCHARGE: %d objetivo(s) incapacitado(s) en cadena. SCRAP FUEL restante: %d." % [
@@ -1241,4 +1242,13 @@ func _on_chase_route_used(_route_id: String) -> void:
 
 ## Reacción propia a un reporte de Auditor.
 func _on_auditor_report(_auditor: Node3D, _pos: Vector3) -> void:
+	pass
+
+
+## Efecto propio tras una descarga de FRANKENSTEIN (el registro
+## común en el Director lo hace la base): algunos sistemas de
+## bloque cuentan cada disparo de arma en su propio registro
+## (p. ej. el expediente del Arms Broker del 012 crece con cada
+## arma disparada).
+func _on_frankenstein_discharged_level(_targets: Array) -> void:
 	pass
