@@ -847,6 +847,8 @@ func _update_objective() -> void:
 			frank_txt = "LISTA - FUEL %d - BASURA %d" % [int(_frank.get("scrap_fuel")), int(_frank.get("scrap_carried"))]
 		else:
 			frank_txt = "PIEZAS %d/5 - BASURA %d" % [_frank.components_collected(), int(_frank.get("scrap_carried"))]
+	var extra_early := _extra_objective_lines_early()
+	var early_txt := "" if extra_early.is_empty() else " - " + " - ".join(extra_early)
 	var extra := _extra_objective_lines()
 	var extra_txt := "" if extra.is_empty() else " - " + " - ".join(extra)
 	# Segmento de bloque: el 001 original no lo llevaba; los bloques
@@ -854,8 +856,8 @@ func _update_objective() -> void:
 	var block_seg := ""
 	if _get_campaign_block() > 1:
 		block_seg = " - BLOQUE %03d" % _get_campaign_block()
-	_hud.set_objective("BITCOIN PROTOCOL %s%s - NODOS %d/%d - FRAGMENTOS%s - EMP: %d (F) - FLIPPER: %s - FRANKENSTEIN: %s%s%s%s" % [
-		LevelHud.version_string(), block_seg, fragments_collected, _total_fragments(), frags, charges, flip, frank_txt, suffix, adapt, extra_txt])
+	_hud.set_objective("BITCOIN PROTOCOL %s%s - NODOS %d/%d - FRAGMENTOS%s - EMP: %d (F) - FLIPPER: %s - FRANKENSTEIN: %s%s%s%s%s" % [
+		LevelHud.version_string(), block_seg, fragments_collected, _total_fragments(), frags, charges, flip, frank_txt, early_txt, suffix, adapt, extra_txt])
 
 
 func _update_prompt() -> void:
@@ -1145,6 +1147,14 @@ func _on_exit_opened_level() -> void:
 
 ## Líneas extra del objetivo propias del bloque (sin el separador).
 func _extra_objective_lines() -> Array:
+	return []
+
+
+## Líneas extra del objetivo que van ANTES del sufijo de código/
+## salida y de las adaptaciones (p. ej. el segmento de un arma
+## encontrada del bloque, que en el original iba tras FRANKENSTEIN
+## y antes del sufijo). Vacío = sin cambio.
+func _extra_objective_lines_early() -> Array:
 	return []
 
 
