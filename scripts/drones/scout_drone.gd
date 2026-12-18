@@ -1,0 +1,279 @@
+extends Node3D
+## Dron Scout (GDD §3E): patrulla, detecta por visión real (distancia +
+## línea de vista) y transmite la posición del jugador al Banco Central.
+## El EMP lo desactiva temporalmente vía disable_for() (grupo
+## "electronic_enemies"). Nunca conoce la posición del jugador sin verlo.
+
+@export var patrol_points: Array[Node3D] = []
+@export var patrol_speed := 2.2
+@export var chase_speed := 3.4
+@export var view_distance := 11.0
+@export var hover_height := 2.3
+
+var disabled := false
+## Multiplicador de visión del Threat Director activo (neutro 1.0).
+var director_view_multiplier := 1.0
+
+## Flipper (GDD §3E): si flipped, este dron es aliado del jugador hasta
+## que lo destruyan (sin temporizador). destroyed es su estado final.
+var flipped := false
+var destroyed := false
+var ally_health := 3
+var _jam_cooldown := 0.0
+var _bank_damage_accum := 0.0
+
+## Investigación por sonido (Sound Manager, GDD §3F): último ruido
+## fuerte oído y tiempo que seguirá investigándolo.
+var _noise_target := Vector3.ZERO
+var _noise_timer := 0.0
+
+var _player: Node3D
+var _bank: Node3D
+var _patrol_index := 0
+var _disable_timer := 0.0
+var _detect_timer := 0.0
+var _alert_cooldown := 0.0
+var detection := 0.0
+var _bob := 0.0
+var _eye_light: OmniLight3D
+var _eye_mesh: MeshInstance3D
+
+
+func _ready() -> void:
+	add_to_group("electronic_enemies")
+	_player = get_tree().get_first_node_in_group("player") as Node3D
+	_bank = get_tree().get_first_node_in_group("central_bank") as Node3D
+	_eye_light = get_node_or_null("EyeLight") as OmniLight3D
+	_eye_mesh = get_node_or_null("Eye") as MeshInstance3D
+
+
+## Flipper: el jugador domina este dron. Pasa a ser aliado hasta que lo
+## destruyan: deja de pertenecer a "electronic_enemies" (el EMP del
+## jugador ya no lo apaga) y su ojo cambia al naranja Bitcoin.
+## Devuelve false si ya no puede ser dominado.
+func flip_to_ally() -> bool:
+	if flipped or destroyed:
+		return false
+	flipped = true
+	disabled = false
+	detection = 0.0
+	ally_health = 3
+	remove_from_group("electronic_enemies")
+	add_to_group("ally_drones")
+	_set_eye(Color(1.0, 0.55, 0.1), Color(1.0, 0.5, 0.15))
+	return true
+
+
+## Daño al dron aliado (intercepciones contra drones hostiles o el
+## Banco Central alcanzándolo). A 0 de salud queda destruido: cae,
+## se apaga y ya no puede volver a dominarse ni a patrullar.
+func damage_ally(amount: int) -> void:
+	if not flipped or destroyed:
+		return
+	ally_health -= amount
+	if ally_health <= 0:
+		destroyed = true
+		flipped = false
+		detection = 0.0
+		remove_from_group("ally_drones")
+		if _eye_light:
+			_eye_light.visible = false
+		_set_eye(Color(0.05, 0.05, 0.05), Color(0, 0, 0))
+
+
+func _set_eye(albedo: Color, light_color: Color) -> void:
+	if _eye_mesh:
+		var mat := StandardMaterial3D.new()
+		mat.albedo_color = albedo * 0.3
+		mat.emission_enabled = true
+		mat.emission = albedo
+		mat.emission_energy_multiplier = 4.0
+		_eye_mesh.material_override = mat
+	if _eye_light:
+		_eye_light.light_color = light_color
+		_eye_light.visible = true
+
+
+## Intercepción aliada: si un dron hostil activo está a menos de 5.5 m,
+## lo desactiva 6 s a costa de 1 punto de salud propio. Lo llama el
+## bucle físico con enfriamiento y también las pruebas headless.
+func ally_try_jam() -> bool:
+	if not flipped or destroyed:
+		return false
+	for other in get_tree().get_nodes_in_group("electronic_enemies"):
+		if other == self or not (other is Node3D):
+			continue
+		if bool(other.get("disabled")) or bool(other.get("destroyed")):
+			continue
+		if global_position.distance_to(other.global_position) <= 5.5:
+			if other.has_method("disable_for"):
+				other.disable_for(6.0)
+			damage_ally(1)
+			_jam_cooldown = 3.0
+			return true
+	return false
+
+
+## Arsenal (GDD §3J): incapacitado por FRANKENSTEIN o un arma de fuego.
+## Es un secuace, no el Banco Central: puede quedar fuera de combate de
+## forma permanente dentro del nivel. Cae, se apaga y sale del grupo
+## electrónico (ni EMP ni Flipper lo tocan ya).
+var incapacitated := false
+
+
+func incapacitate() -> void:
+	if incapacitated or destroyed:
+		return
+	incapacitated = true
+	disabled = true
+	detection = 0.0
+	remove_from_group("electronic_enemies")
+	if _eye_light:
+		_eye_light.visible = false
+	_set_eye(Color(0.05, 0.05, 0.05), Color(0, 0, 0))
+
+
+## EMP: apaga el dron durante `seconds` (cae y queda oscuro).
+## Un dron aliado o destruido no responde al EMP del jugador.
+func disable_for(seconds: float) -> void:
+	if flipped or destroyed:
+		return
+	disabled = true
+	detection = 0.0
+	_disable_timer = maxf(seconds, 0.5)
+	if _eye_light:
+		_eye_light.visible = false
+
+
+## El Sound Manager le entrega un ruido ya propagado por zonas: si le
+## llega con fuerza, va a investigar la posición DEL EVENTO (nunca la
+## del jugador si no coincide) y su sospecha sube un escalón.
+func hear_sound(sound_position: Vector3, intensity: float) -> void:
+	if disabled or flipped or destroyed:
+		return
+	if intensity >= 0.45:
+		_noise_target = sound_position
+		_noise_timer = 4.0
+		detection = maxf(detection, 0.3)
+
+
+func get_noise_target() -> Vector3:
+	return _noise_target
+
+
+func _physics_process(delta: float) -> void:
+	_bob += delta
+	_noise_timer = maxf(_noise_timer - delta, 0.0)
+	if destroyed or incapacitated:
+		global_position.y = move_toward(global_position.y, 0.45, delta * 1.5)
+		return
+	if flipped:
+		_ally_process(delta)
+		return
+	if disabled:
+		_disable_timer -= delta
+		global_position.y = move_toward(global_position.y, 0.45, delta * 1.5)
+		if _disable_timer <= 0.0:
+			disabled = false
+			if _eye_light:
+				_eye_light.visible = true
+		return
+
+	_alert_cooldown = maxf(_alert_cooldown - delta, 0.0)
+	var sees := _update_detection(delta)
+
+	var target := Vector3.ZERO
+	var speed := patrol_speed
+	if sees or detection > 0.4:
+		# Se acerca al jugador manteniendo ~3 m: presión sin tocarlo.
+		if _player:
+			var to_p := _player.global_position - global_position
+			to_p.y = 0.0
+			if to_p.length() > 3.0:
+				target = global_position + to_p
+			else:
+				target = global_position
+			speed = chase_speed
+	elif _noise_timer > 0.0:
+		# Investigar el último ruido oído hasta llegar a su origen.
+		target = _noise_target
+		if Vector2(global_position.x - target.x, global_position.z - target.z).length() < 1.2:
+			_noise_timer = 0.0
+	elif not patrol_points.is_empty():
+		var p := patrol_points[_patrol_index]
+		if p:
+			target = p.global_position
+			if Vector2(global_position.x - target.x, global_position.z - target.z).length() < 1.0:
+				_patrol_index = (_patrol_index + 1) % patrol_points.size()
+				target = patrol_points[_patrol_index].global_position
+
+	if target != Vector3.ZERO:
+		var dest := Vector3(target.x, hover_height + sin(_bob * 2.0) * 0.15, target.z)
+		var dir := dest - global_position
+		if dir.length() > 0.05:
+			global_position += dir.normalized() * minf(speed * delta, dir.length())
+			var flat := Vector3(dir.x, 0, dir.z)
+			if flat.length() > 0.1:
+				look_at(global_position + flat, Vector3.UP)
+
+
+## Comportamiento aliado: sigue al jugador manteniendo ~2.4 m, intercepta
+## drones hostiles cercanos (ally_try_jam) y el Banco Central puede
+## destruirlo si lo alcanza (daño acumulado a menos de 3.2 m).
+func _ally_process(delta: float) -> void:
+	_jam_cooldown = maxf(_jam_cooldown - delta, 0.0)
+	if _player:
+		var anchor := _player.global_position + Vector3(1.6, 0, -1.6)
+		var dest := Vector3(anchor.x, hover_height + sin(_bob * 2.0) * 0.15, anchor.z)
+		var dir := dest - global_position
+		if dir.length() > 0.15:
+			global_position += dir.normalized() * minf(chase_speed * delta, dir.length())
+			var flat := Vector3(dir.x, 0, dir.z)
+			if flat.length() > 0.1:
+				look_at(global_position + flat, Vector3.UP)
+	if _jam_cooldown <= 0.0:
+		ally_try_jam()
+	if _bank and global_position.distance_to(_bank.global_position) <= 3.2:
+		_bank_damage_accum += delta
+		if _bank_damage_accum >= 1.0:
+			_bank_damage_accum = 0.0
+			damage_ally(1)
+	else:
+		_bank_damage_accum = 0.0
+
+
+func _update_detection(delta: float) -> bool:
+	if _player == null:
+		return false
+	_detect_timer -= delta
+	if _detect_timer > 0.0:
+		return detection > 0.5
+	_detect_timer = 0.2
+	var seen := false
+	# Escondites (GDD §3G): ocultación total = invisible para el dron;
+	# parcial acorta su distancia efectiva de visión.
+	var concealment := 0.0
+	if _player.get("is_hiding"):
+		concealment = float(_player.get("hiding_concealment"))
+		if concealment >= 0.99:
+			detection = maxf(detection - 0.15, 0.0)
+			return false
+	var effective_view := view_distance * director_view_multiplier * (1.0 - concealment * 0.7)
+	var dist := global_position.distance_to(_player.global_position)
+	if dist <= effective_view:
+		var query := PhysicsRayQueryParameters3D.create(
+			global_position + Vector3(0, 0.1, 0),
+			_player.global_position + Vector3(0, 1.0, 0)
+		)
+		var hit := get_world_3d().direct_space_state.intersect_ray(query)
+		seen = hit.is_empty() or hit.get("collider") == _player
+	if seen:
+		detection = minf(detection + 0.35, 1.0)
+		if detection >= 1.0 and _alert_cooldown <= 0.0 and _bank and _bank.has_method("player_spotted"):
+			_bank.player_spotted(_player.global_position)
+			_alert_cooldown = 1.5
+	else:
+		detection = maxf(detection - 0.15, 0.0)
+	if _eye_light:
+		_eye_light.light_energy = 0.6 + detection * 2.2
+	return seen

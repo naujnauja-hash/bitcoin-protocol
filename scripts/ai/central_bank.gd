@@ -1,0 +1,363 @@
+extends CharacterBody3D
+## CENTRAL BANK — antagonista híbrido (GDD §3D y §13).
+##
+## Una sola entidad con dos dimensiones: la digital (controla cámaras,
+## puertas, drones y alarmas — se conecta vía señales y grupos) y la física
+## (este cuerpo, que patrulla, investiga, busca y persigue).
+##
+## REGLA INNEGOCIABLE: nunca conoce mágicamente la posición del jugador.
+## Solo actúa sobre `last_known_position`, que se actualiza únicamente por
+## percepción propia (visión con línea de vista) o por eventos de sonido
+## que le llegan a través de receive_sound().
+##
+## Máquina de estados finitos: PATROL / INVESTIGATE / SEARCH / CHASE /
+## CONTAINMENT.
+
+signal state_changed(new_state: State)
+signal player_caught
+signal security_protocol_requested
+
+enum State {
+	PATROL,
+	INVESTIGATE,
+	SEARCH,
+	CHASE,
+	CONTAINMENT,
+}
+
+@export var patrol_speed := 2.0
+@export var chase_speed := 4.5
+@export var search_speed := 2.8
+## Distancia máxima a la que un sonido puede llegarle (antes de intensidad).
+@export var hearing_range := 30.0
+## Visión: distancia y semiángulo del cono visual, en grados.
+@export var view_distance := 18.0
+@export var view_angle_degrees := 55.0
+## Segundos sin ver al jugador en CHASE antes de pasar a SEARCH.
+@export var lose_sight_time := 3.0
+## Segundos de búsqueda en SEARCH antes de volver a PATROL.
+@export var search_duration := 8.0
+## Distancia a la que captura al jugador.
+@export var catch_distance := 1.6
+## Puntos de patrulla (nodos del escenario, en orden cíclico).
+@export var patrol_points: Array[Node3D] = []
+
+var current_state: State = State.PATROL
+var last_known_position := Vector3.ZERO
+var suspicion := 0.0
+
+## Modificadores del Threat Director activo (GDD §5): los fija el nivel
+## con apply_director_modifiers(); por defecto son neutros (1.0 / 0).
+var hearing_multiplier := 1.0
+var view_multiplier := 1.0
+var patrol_speed_multiplier := 1.0
+var search_duration_bonus := 0.0
+var _inspect_position := Vector3.ZERO
+var _has_inspect_target := false
+var _inspect_done := false
+var _guard_position := Vector3.ZERO
+var _has_guard_target := false
+var _guard_cooldown := 0.0
+## Habitaciones diferenciadas (Protocol Loop fase 4, GDD §3I): la
+## sala en la que está el Banco condiciona su velocidad y su visión
+## (racks que frenan giros, pasillos oscuros, agua). Los fija el nivel.
+var room_speed_multiplier := 1.0
+var room_view_multiplier := 1.0
+# Protocol Loop fase 3: intercepción de la ventana favorita (GDD §3I).
+var _intercept_position := Vector3.ZERO
+var _intercept_window_position := Vector3.ZERO
+var _has_intercept_target := false
+var _intercept_cooldown := 0.0
+
+
+## Aplica los modificadores calculados por el Threat Director.
+func apply_director_modifiers(m: Dictionary) -> void:
+	hearing_multiplier = float(m.get("hearing_mult", 1.0))
+	view_multiplier = float(m.get("view_mult", 1.0))
+	patrol_speed_multiplier = float(m.get("patrol_speed_mult", 1.0))
+	search_duration_bonus = float(m.get("search_duration_bonus", 0.0))
+	if bool(m.get("has_inspect", false)):
+		var pos: Vector3 = m.get("inspect_position", Vector3.ZERO)
+		if not _has_inspect_target or pos.distance_to(_inspect_position) > 0.5:
+			_inspect_done = false
+		_inspect_position = pos
+		_has_inspect_target = true
+	else:
+		_has_inspect_target = false
+	if bool(m.get("has_guard", false)):
+		_guard_position = m.get("guard_position", Vector3.ZERO)
+		_has_guard_target = true
+	else:
+		_has_guard_target = false
+	if bool(m.get("has_intercept", false)):
+		_intercept_position = m.get("intercept_position", Vector3.ZERO)
+		_intercept_window_position = m.get("intercept_window_position", Vector3.ZERO)
+		_has_intercept_target = true
+	else:
+		_has_intercept_target = false
+
+
+func has_intercept_target() -> bool:
+	return _has_intercept_target
+
+
+func get_intercept_target() -> Vector3:
+	return _intercept_position
+
+
+## Objetivo de persecución: si el Director aprendió la ventana
+## favorita y el jugador está cerca de ella, el Banco corre a su
+## salida (intercepción) en vez de seguirlo a ciegas; en cualquier
+## otro caso persigue la última posición conocida, como siempre.
+## Nunca usa la posición real fuera de ese radio aprendido.
+func get_chase_target() -> Vector3:
+	if _has_intercept_target and _player != null:
+		if _player.global_position.distance_to(_intercept_window_position) <= 10.0:
+			return _intercept_position
+	return last_known_position
+
+
+func get_search_target() -> Vector3:
+	return _search_target
+
+
+func has_inspect_target() -> bool:
+	return _has_inspect_target and not _inspect_done
+
+@onready var nav_agent: NavigationAgent3D = $NavigationAgent3D
+
+var _player: Node3D
+var _patrol_index := 0
+var _state_time := 0.0
+var _time_since_seen := 0.0
+var _perception_timer := 0.0
+var _search_target := Vector3.ZERO
+var _has_search_target := false
+
+
+func _ready() -> void:
+	_player = get_tree().get_first_node_in_group("player") as Node3D
+	# La velocidad la aplicamos nosotros en _physics_process.
+	nav_agent.velocity_computed.connect(_on_velocity_computed)
+
+
+# --- Entradas de percepción (las llaman el Sound Manager y la visión) -------
+
+## Evento de ruido. Solo reacciona si el sonido le llega (distancia e
+## intensidad) — nunca por conocimiento mágico de la posición real.
+func receive_sound(sound_position: Vector3, intensity: float) -> void:
+	if global_position.distance_to(sound_position) > hearing_range * hearing_multiplier:
+		return
+	_hear(sound_position, intensity)
+
+
+## Evento de ruido ya propagado por el Sound Manager (GDD §3F): la
+## atenuación por distancia y zonas ya está aplicada a la intensidad,
+## así que aquí no se repite el chequeo de alcance — el oído reforzado
+## del Threat Director sí amplifica lo que finalmente le llega.
+func receive_sound_event(sound_position: Vector3, intensity: float, _noise_type := "") -> void:
+	_hear(sound_position, intensity * hearing_multiplier)
+
+
+func _hear(sound_position: Vector3, intensity: float) -> void:
+	if intensity > 0.3:
+		last_known_position = sound_position
+		suspicion = minf(suspicion + intensity, 1.0)
+		if current_state != State.CHASE:
+			_set_state(State.INVESTIGATE)
+
+
+## El jugador fue visto (lo decide _perception_tick con línea de vista real).
+func player_spotted(spotted_position: Vector3) -> void:
+	last_known_position = spotted_position
+	_time_since_seen = 0.0
+	suspicion = 1.0
+	_set_state(State.CHASE)
+
+
+## Se perdió el rastro tras la persecución: a buscar en la última zona.
+func player_lost() -> void:
+	_has_search_target = false
+	_set_state(State.SEARCH)
+
+
+# --- Bucle principal ---------------------------------------------------------
+
+func _physics_process(delta: float) -> void:
+	_state_time += delta
+	_guard_cooldown = maxf(_guard_cooldown - delta, 0.0)
+	_intercept_cooldown = maxf(_intercept_cooldown - delta, 0.0)
+	_perception_tick(delta)
+
+	match current_state:
+		State.PATROL:
+			_patrol()
+		State.INVESTIGATE:
+			if _move_to(last_known_position, patrol_speed * patrol_speed_multiplier * room_speed_multiplier):
+				_set_state(State.SEARCH)
+		State.SEARCH:
+			_search(delta)
+		State.CHASE:
+			_chase(delta)
+		State.CONTAINMENT:
+			_activate_security_protocols()
+
+
+## Percepción visual: comprueba periódicamente si el jugador está dentro del
+## cono de visión y sin obstáculos entre ambos (raycast físico).
+func _perception_tick(delta: float) -> void:
+	if _player == null:
+		return
+	_perception_timer -= delta
+	if current_state == State.CHASE:
+		_time_since_seen += delta
+
+	if _perception_timer <= 0.0:
+		_perception_timer = 0.15
+		if _can_see_player():
+			player_spotted(_player.global_position)
+		elif current_state == State.CHASE and _time_since_seen > lose_sight_time:
+			player_lost()
+
+	# Captura: solo si está persiguiendo y realmente alcanza al jugador
+	# (nunca dentro de un escondite de ocultación total: no lo ha visto).
+	if current_state == State.CHASE:
+		var fully_hidden: bool = _player.get("is_hiding") and float(_player.get("hiding_concealment")) >= 0.99
+		if not fully_hidden and global_position.distance_to(_player.global_position) <= catch_distance:
+			player_caught.emit()
+
+
+func _can_see_player() -> bool:
+	# Escondites (GDD §3G): ocultación total = invisible; parcial reduce la
+	# distancia efectiva de visión. El Banco nunca "sabe" que está ahí:
+	# simplemente no lo ve.
+	var concealment := 0.0
+	if _player.has_method("effective_concealment"):
+		concealment = float(_player.effective_concealment())
+	elif _player.get("is_hiding"):
+		concealment = float(_player.get("hiding_concealment"))
+	elif _player.get("is_crouching"):
+		concealment = 0.3
+	if _player.get("is_hiding") and concealment >= 0.99:
+		return false
+	var effective_view := view_distance * view_multiplier * room_view_multiplier * (1.0 - concealment * 0.7)
+	var to_player := _player.global_position - global_position
+	if to_player.length() > effective_view:
+		return false
+	var forward := -global_transform.basis.z
+	forward.y = 0.0
+	var flat := Vector3(to_player.x, 0.0, to_player.z)
+	if flat.length() < 0.01:
+		return true
+	if rad_to_deg(forward.normalized().angle_to(flat.normalized())) > view_angle_degrees:
+		return false
+	# Línea de vista: raycast desde "los ojos" hasta el jugador.
+	var query := PhysicsRayQueryParameters3D.create(
+		global_position + Vector3.UP * 1.6,
+		_player.global_position + Vector3.UP * 1.2
+	)
+	query.exclude = [get_rid()]
+	var hit := get_world_3d().direct_space_state.intersect_ray(query)
+	return hit.is_empty() or hit.get("collider") == _player
+
+
+# --- Comportamientos por estado (implementaciones mínimas funcionales) ------
+
+func _patrol() -> void:
+	# Protocol Loop fase 3: vigilar la salida de la ventana favorita
+	# es una variación temporal de patrulla, con su propio enfriamiento.
+	if _has_intercept_target and _intercept_cooldown <= 0.0:
+		if _move_to(_intercept_position, patrol_speed * patrol_speed_multiplier * room_speed_multiplier):
+			_intercept_cooldown = 20.0
+		return
+	# Threat Director: vigilar la siguiente estación probable tiene
+	# prioridad temporal; al llegar, enfriamiento de 20 s y se reanuda
+	# la patrulla normal (variación, nunca bloqueo permanente).
+	if _has_guard_target and _guard_cooldown <= 0.0:
+		if _move_to(_guard_position, patrol_speed * patrol_speed_multiplier * room_speed_multiplier):
+			_guard_cooldown = 20.0
+		return
+	if patrol_points.is_empty():
+		return
+	var target_node := patrol_points[_patrol_index]
+	if target_node == null:
+		return
+	if _move_to(target_node.global_position, patrol_speed * patrol_speed_multiplier * room_speed_multiplier):
+		_patrol_index = (_patrol_index + 1) % patrol_points.size()
+
+
+func _search(delta: float) -> void:
+	if _state_time >= search_duration + search_duration_bonus:
+		suspicion = 0.0
+		_set_state(State.PATROL)
+		return
+	if not _has_search_target:
+		# Threat Director: la primera búsqueda tras perder el rastro
+		# inspecciona el escondite favorito aprendido, si lo hay.
+		if _has_inspect_target and not _inspect_done:
+			_search_target = _inspect_position
+			_inspect_done = true
+		else:
+			var offset := Vector3(randf_range(-6.0, 6.0), 0.0, randf_range(-6.0, 6.0))
+			_search_target = last_known_position + offset
+		_has_search_target = true
+	elif _move_to(_search_target, search_speed * room_speed_multiplier):
+		var offset2 := Vector3(randf_range(-6.0, 6.0), 0.0, randf_range(-6.0, 6.0))
+		_search_target = last_known_position + offset2
+
+
+func _chase(delta: float) -> void:
+	# Persigue hacia la ÚLTIMA posición conocida/ vista, no hacia una
+	# posición mágica: si pierde el rastro, _perception_tick lo pasa a SEARCH.
+	# Con intercepción aprendida (fase 3), el objetivo puede ser la
+	# salida de la ventana favorita cuando el jugador está cerca de ella.
+	_move_to(get_chase_target(), chase_speed * room_speed_multiplier)
+
+
+## TODO (Fase 3): activar bloqueos, sensores y unidades de seguridad reales
+## vía el Level Manager / grupo "security_systems". Por ahora solo emite la
+## petición y vuelve a SEARCH tras unos segundos.
+func _activate_security_protocols() -> void:
+	security_protocol_requested.emit()
+	if _state_time > 4.0:
+		_set_state(State.SEARCH)
+
+
+# --- Navegación ---------------------------------------------------------------
+
+## Mueve el cuerpo hacia `target` usando el NavigationAgent3D.
+## Devuelve true cuando ya se alcanzó el destino (o no hay ruta).
+func _move_to(target: Vector3, speed: float) -> bool:
+	nav_agent.target_position = target
+	if nav_agent.is_navigation_finished():
+		velocity = Vector3.ZERO
+		return true
+	var next_position := nav_agent.get_next_path_position()
+	var direction := next_position - global_position
+	direction.y = 0.0
+	if direction.length() < 0.05:
+		return false
+	direction = direction.normalized()
+	# Orientación hacia el movimiento.
+	var target_basis := Basis.looking_at(direction, Vector3.UP)
+	global_transform.basis = global_transform.basis.slerp(target_basis, 0.15)
+	if nav_agent.avoidance_enabled:
+		nav_agent.velocity = direction * speed
+	else:
+		velocity = direction * speed
+		velocity.y = 0.0
+		move_and_slide()
+	return false
+
+
+func _on_velocity_computed(safe_velocity: Vector3) -> void:
+	velocity = safe_velocity
+	move_and_slide()
+
+
+func _set_state(new_state: State) -> void:
+	if new_state == current_state:
+		return
+	current_state = new_state
+	_state_time = 0.0
+	state_changed.emit(new_state)

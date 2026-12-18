@@ -1,0 +1,410 @@
+extends Node
+## Threat Director — sistema de dificultad adaptativa ACTIVO (GDD §5).
+##
+## Registra los hábitos del jugador y, a partir de ellos, decide
+## adaptaciones concretas que el nivel aplica al Banco Central y a los
+## drones. Las estadísticas viven aquí, separadas de las decisiones,
+## para poder ajustar la dificultad sin reescribir la IA.
+##
+## Reglas innegociables (GDD §3D y §3I):
+## - La adaptación crea variaciones, no un castigo automático.
+## - NUNCA se contrarresta todo a la vez: el número de adaptaciones
+##   activas simultáneas está limitado por el tope del nivel
+##   (adaptation_caps: nivel 1 = 1, nivel 5 = 5), eligiendo siempre
+##   las de mayor señal primero.
+## - No crece indefinidamente: cada adaptación dura
+##   adaptation_duration segundos y expira (periodo de recuperación);
+##   solo se renueva si el hábito que la provocó continúa.
+## - El Director nunca revela la posición del jugador: sus decisiones
+##   son posiciones de interés aprendidas (escondite favorito, siguiente
+##   estación probable), no la posición real en cada momento.
+
+signal adaptation_activated(adaptation_id: String)
+signal adaptation_expired(adaptation_id: String)
+
+# --- Registro de hábitos (contadores) ---------------------------------------
+
+var hiding_total := 0
+var hiding_by_spot: Dictionary = {}
+var hiding_time_total := 0.0
+var running_time_total := 0.0
+var emp_uses := 0
+var weapon_uses := 0
+var weapon_by_kind: Dictionary = {}
+var flipper_uses := 0
+var flipper_last_drone := ""
+var computer_explosions := 0
+var puzzle_times: Array[float] = []
+var hack_order: Array[String] = []
+# Protocol Loop fase 3 (GDD §3I): patrones de persecución.
+var vault_total := 0
+var vault_by_window: Dictionary = {}
+var door_uses_total := 0
+var door_by_id: Dictionary = {}
+var chases_ended := 0
+var hides_after_chase := 0
+
+# --- Límites por nivel -------------------------------------------------------
+
+var adaptation_caps := {1: 1, 2: 2, 3: 3, 4: 4, 5: 5}
+var current_level := 1
+## Segundos que dura una adaptación activa antes de expirar si el
+## hábito no se refuerza (periodo de recuperación del GDD §5).
+var adaptation_duration := 45.0
+
+# --- Conocimiento del escenario (lo registra el nivel) -----------------------
+
+var spot_positions: Dictionary = {}  # spot_id -> Vector3
+var window_positions: Dictionary = {}  # window_id -> Vector3
+var door_positions: Dictionary = {}  # door_id -> Vector3
+var node_positions: Dictionary = {}  # node_id -> Vector3
+var node_completed: Dictionary = {}  # node_id -> bool
+
+# --- Adaptaciones activas -----------------------------------------------------
+## id -> { "remaining": float, "score": float }
+var active_adaptations: Dictionary = {}
+## Último conjunto de modificadores calculado por evaluate_adaptations().
+var last_modifiers: Dictionary = {}
+
+
+func register_spot_position(spot_id: String, pos: Vector3) -> void:
+	spot_positions[spot_id] = pos
+
+
+func register_window_position(window_id: String, pos: Vector3) -> void:
+	window_positions[window_id] = pos
+
+
+func register_door_position(door_id: String, pos: Vector3) -> void:
+	door_positions[door_id] = pos
+
+
+func register_node_position(node_id: String, pos: Vector3) -> void:
+	node_positions[node_id] = pos
+	if not node_completed.has(node_id):
+		node_completed[node_id] = false
+
+
+# --- API de registro (la llaman los demás sistemas) --------------------------
+
+func register_hiding(spot_id: String, duration: float) -> void:
+	hiding_total += 1
+	hiding_time_total += duration
+	hiding_by_spot[spot_id] = int(hiding_by_spot.get(spot_id, 0)) + 1
+
+
+func register_running(duration: float) -> void:
+	running_time_total += duration
+
+
+func register_emp_use() -> void:
+	emp_uses += 1
+
+
+## Arsenal (GDD §3J): el ruido de cada arma alimenta al Director; los
+## usos de armas cuentan junto al EMP para las contramedidas.
+func register_weapon_use(kind: String) -> void:
+	weapon_uses += 1
+	weapon_by_kind[kind] = int(weapon_by_kind.get(kind, 0)) + 1
+
+
+func register_flipper_use(drone_name: String) -> void:
+	flipper_uses += 1
+	flipper_last_drone = drone_name
+
+
+func register_vault(window_id: String) -> void:
+	vault_total += 1
+	vault_by_window[window_id] = int(vault_by_window.get(window_id, 0)) + 1
+
+
+func register_door_use(door_id: String) -> void:
+	door_uses_total += 1
+	door_by_id[door_id] = int(door_by_id.get(door_id, 0)) + 1
+
+
+func register_chase_ended() -> void:
+	chases_ended += 1
+
+
+## Esconderse poco después de que termina una persecución (patrón
+## Stealth Escape repetido, GDD §3I). spot_id alimenta el favorito.
+func register_hide_after_chase(spot_id: String) -> void:
+	hides_after_chase += 1
+	if spot_id != "":
+		register_hiding(spot_id, 0.0)
+
+
+func register_computer_explosion() -> void:
+	computer_explosions += 1
+
+
+func register_puzzle_completed(node_id: String, time_taken: float) -> void:
+	puzzle_times.append(time_taken)
+	hack_order.append(node_id)
+	node_completed[node_id] = true
+
+
+# --- Evaluación activa ---------------------------------------------------------
+
+## Avanza los temporizadores de recuperación. Las adaptaciones cuyo
+## tiempo se agota expiran y dejan de aplicarse.
+func tick(delta: float) -> void:
+	var expired: Array[String] = []
+	for aid in active_adaptations:
+		var entry: Dictionary = active_adaptations[aid]
+		entry["remaining"] = float(entry["remaining"]) - delta
+		active_adaptations[aid] = entry
+		if float(entry["remaining"]) <= 0.0:
+			expired.append(aid)
+	for aid in expired:
+		active_adaptations.erase(aid)
+		adaptation_expired.emit(aid)
+	if not expired.is_empty():
+		last_modifiers = _build_modifiers()
+
+
+## Evalúa los hábitos, activa las adaptaciones que correspondan
+## (respetando el tope del nivel, mayor señal primero) y devuelve los
+## modificadores que el nivel debe aplicar. Llamarla periódicamente.
+func evaluate_adaptations() -> Dictionary:
+	var candidates: Array = []  # [score, id]
+	if hiding_total >= 3 or int(hiding_by_spot.get(_favorite_spot(), 0)) >= 2:
+		if spot_positions.has(_favorite_spot()):
+			candidates.append([float(hiding_total) + float(int(hiding_by_spot.get(_favorite_spot(), 0))), "inspect_favorite_spot"])
+	if running_time_total >= 20.0:
+		candidates.append([running_time_total / 10.0, "acoustic_vigilance"])
+	if emp_uses + weapon_uses >= 2:
+		candidates.append([float(emp_uses + weapon_uses) * 2.0, "electronic_countermeasures"])
+	if computer_explosions >= 1:
+		candidates.append([float(computer_explosions) * 4.0, "heightened_alert"])
+	if _next_node_id() != "":
+		# Orden aprendido: tras al menos 1 nodo, vigilar el siguiente
+		# probable según el orden canónico observado en este nivel.
+		if hack_order.size() >= 1:
+			candidates.append([float(hack_order.size()) * 1.5, "guard_next_station"])
+	# Protocol Loop fase 3 (GDD §3I): aprender los loops del jugador.
+	# Ventana repetida (>=2 en la misma) -> intercepción en su salida.
+	var fav_win := _favorite_window()
+	if fav_win != "" and int(vault_by_window.get(fav_win, 0)) >= 2 and window_positions.has(fav_win):
+		candidates.append([float(int(vault_by_window[fav_win])) * 2.0 + float(vault_total) * 0.5, "intercept_favorite_window"])
+	# Puerta repetida (>=3 en la misma) -> bloqueo electrónico.
+	var fav_door := _favorite_door()
+	if fav_door != "" and int(door_by_id.get(fav_door, 0)) >= 3:
+		candidates.append([float(int(door_by_id[fav_door])) * 1.8, "lock_favorite_door"])
+	# Esconderse tras cada persecución (>=2) -> inspección post-persecución.
+	if hides_after_chase >= 2 and spot_positions.has(_favorite_spot()) and _favorite_spot() != "":
+		candidates.append([float(hides_after_chase) * 3.5, "post_chase_inspection"])
+	candidates.sort_custom(func(a, b): return float(a[0]) > float(b[0]))
+	var cap: int = int(adaptation_caps.get(current_level, 1))
+	var chosen := candidates.slice(0, mini(cap, candidates.size()))
+	for pair in chosen:
+		var aid := String(pair[1])
+		if not active_adaptations.has(aid):
+			adaptation_activated.emit(aid)
+		active_adaptations[aid] = {"remaining": adaptation_duration, "score": float(pair[0])}
+	# Una adaptación ya no candidata y no activa en esta pasada no se
+	# fuerza fuera: expira por su temporizador (recuperación gradual).
+	last_modifiers = _build_modifiers()
+	return last_modifiers
+
+
+func get_modifiers() -> Dictionary:
+	if last_modifiers.is_empty():
+		return _build_modifiers()
+	return last_modifiers
+
+
+func active_list() -> Array:
+	var out: Array = []
+	for aid in active_adaptations:
+		out.append(aid)
+	out.sort()
+	return out
+
+
+func _build_modifiers() -> Dictionary:
+	var m := {
+		"hearing_mult": 1.0,
+		"view_mult": 1.0,
+		"drone_view_mult": 1.0,
+		"patrol_speed_mult": 1.0,
+		"search_duration_bonus": 0.0,
+		"has_inspect": false,
+		"inspect_position": Vector3.ZERO,
+		"inspect_spot_id": "",
+		"has_guard": false,
+		"guard_position": Vector3.ZERO,
+		"guard_node_id": "",
+		"has_intercept": false,
+		"intercept_position": Vector3.ZERO,
+		"intercept_window_position": Vector3.ZERO,
+		"intercept_window_id": "",
+		"has_lock": false,
+		"lock_door_id": "",
+		"lock_duration": 8.0,
+		"active": active_list(),
+	}
+	if active_adaptations.has("acoustic_vigilance"):
+		m["hearing_mult"] = 1.5 if running_time_total >= 60.0 else 1.3
+	if active_adaptations.has("electronic_countermeasures"):
+		m["drone_view_mult"] = 1.25
+		m["view_mult"] = 1.1
+	if active_adaptations.has("heightened_alert"):
+		m["search_duration_bonus"] = 4.0
+		m["patrol_speed_mult"] = 1.15
+	if active_adaptations.has("inspect_favorite_spot"):
+		var fav := _favorite_spot()
+		if spot_positions.has(fav):
+			m["has_inspect"] = true
+			m["inspect_position"] = spot_positions[fav]
+			m["inspect_spot_id"] = fav
+	if active_adaptations.has("guard_next_station"):
+		var nid := _next_node_id()
+		if nid != "" and node_positions.has(nid):
+			m["has_guard"] = true
+			m["guard_position"] = node_positions[nid]
+			m["guard_node_id"] = nid
+	if active_adaptations.has("intercept_favorite_window"):
+		var wid := _favorite_window()
+		if wid != "" and window_positions.has(wid):
+			var wpos: Vector3 = window_positions[wid]
+			m["has_intercept"] = true
+			m["intercept_window_position"] = wpos
+			# Salida norte de la columnata (lado opuesto al corredor sur):
+			# ahí espera el Banco en vez de seguir al jugador por la ventana.
+			m["intercept_position"] = wpos + Vector3(0, 0, -3.4)
+			m["intercept_window_id"] = wid
+	if active_adaptations.has("lock_favorite_door"):
+		var did := _favorite_door()
+		if did != "":
+			m["has_lock"] = true
+			m["lock_door_id"] = did
+			m["lock_duration"] = 8.0
+	if active_adaptations.has("post_chase_inspection"):
+		var fav2 := _favorite_spot()
+		if spot_positions.has(fav2):
+			m["has_inspect"] = true
+			m["inspect_position"] = spot_positions[fav2]
+			m["inspect_spot_id"] = fav2
+	return m
+
+
+## Siguiente nodo probable: el primero no completado en el orden
+## canónico B -> D -> F tras el último hackeado (o el primero libre).
+func _next_node_id() -> String:
+	var canonical := ["NodeB", "NodeD", "NodeF"]
+	var start := 0
+	if not hack_order.is_empty():
+		var idx := canonical.find(hack_order[hack_order.size() - 1])
+		if idx >= 0:
+			start = idx + 1
+	for i in range(start, canonical.size()):
+		if not bool(node_completed.get(canonical[i], false)):
+			return canonical[i]
+	for i in range(0, start):
+		if not bool(node_completed.get(canonical[i], false)):
+			return canonical[i]
+	return ""
+
+
+# --- Perfil ------------------------------------------------------------------
+
+func get_profile() -> Dictionary:
+	return {
+		"uso_escondites": _classify(float(hiding_total), 3.0, 8.0),
+		"uso_emp": _classify(float(emp_uses), 1.0, 3.0),
+		"uso_flipper": _classify(float(flipper_uses), 1.0, 2.0),
+		"ruido_generado": _classify(running_time_total, 20.0, 60.0),
+		"escondite_favorito": _favorite_spot(),
+		"ventana_favorita": _favorite_window(),
+		"puerta_favorita": _favorite_door(),
+		"saltos_ventana": vault_total,
+		"usos_puerta": door_uses_total,
+		"escondites_tras_persecucion": hides_after_chase,
+		"orden_predecible": _hack_order_is_predictable(),
+		"tiempo_medio_puzzle": _average_puzzle_time(),
+		"adaptacion_maxima": int(adaptation_caps.get(current_level, 1)),
+		"adaptaciones_activas": active_list(),
+	}
+
+
+func reset_stats() -> void:
+	hiding_total = 0
+	hiding_by_spot.clear()
+	hiding_time_total = 0.0
+	running_time_total = 0.0
+	emp_uses = 0
+	weapon_uses = 0
+	weapon_by_kind.clear()
+	flipper_uses = 0
+	flipper_last_drone = ""
+	computer_explosions = 0
+	vault_total = 0
+	vault_by_window.clear()
+	door_uses_total = 0
+	door_by_id.clear()
+	chases_ended = 0
+	hides_after_chase = 0
+	puzzle_times.clear()
+	hack_order.clear()
+	active_adaptations.clear()
+	last_modifiers = {}
+	for nid in node_completed:
+		node_completed[nid] = false
+
+
+# --- Internos -----------------------------------------------------------------
+
+func _classify(value: float, medium_threshold: float, high_threshold: float) -> String:
+	if value >= high_threshold:
+		return "alto"
+	if value >= medium_threshold:
+		return "medio"
+	return "bajo"
+
+
+func _favorite_window() -> String:
+	var best_id := ""
+	var best_count := 0
+	for wid in vault_by_window:
+		var count := int(vault_by_window[wid])
+		if count > best_count:
+			best_count = count
+			best_id = wid
+	return best_id
+
+
+func _favorite_door() -> String:
+	var best_id := ""
+	var best_count := 0
+	for did in door_by_id:
+		var count := int(door_by_id[did])
+		if count > best_count:
+			best_count = count
+			best_id = did
+	return best_id
+
+
+func _favorite_spot() -> String:
+	var best_id := ""
+	var best_count := 0
+	for spot_id in hiding_by_spot:
+		var count := int(hiding_by_spot[spot_id])
+		if count > best_count:
+			best_count = count
+			best_id = spot_id
+	return best_id
+
+
+func _hack_order_is_predictable() -> bool:
+	return hack_order.size() >= 3 and computer_explosions == 0 and puzzle_times.size() >= 3 and _average_puzzle_time() < 10.0
+
+
+func _average_puzzle_time() -> float:
+	if puzzle_times.is_empty():
+		return 0.0
+	var total := 0.0
+	for t in puzzle_times:
+		total += t
+	return total / puzzle_times.size()

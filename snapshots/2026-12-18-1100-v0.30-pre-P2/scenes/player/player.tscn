@@ -1,0 +1,179 @@
+[gd_scene load_steps=21 format=3]
+
+[ext_resource type="Script" path="res://scripts/player/player_controller.gd" id="1_l2qyo"]
+[ext_resource type="Script" path="res://scripts/player/infiltrator_visual.gd" id="2_e3hyu"]
+[ext_resource type="Script" path="res://scripts/items/emp_device.gd" id="3_fngar"]
+[ext_resource type="Script" path="res://scripts/items/flipper_device.gd" id="4_3yv1p"]
+[ext_resource type="Script" path="res://scripts/items/frankenstein.gd" id="5_mkwyn"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_a4gqf"]
+radius = 0.35
+height = 1.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_b5h7x"]
+albedo_color = Color(0.09, 0.09, 0.11, 1)
+metallic = 0.2
+roughness = 0.4
+
+[sub_resource type="BoxMesh" id="BoxMesh_mov27"]
+material = SubResource("StandardMaterial3D_b5h7x")
+size = Vector3(0.4, 0.18, 0.26)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3xrth"]
+albedo_color = Color(0.05, 0.05, 0.07, 1)
+metallic = 0.2
+roughness = 0.4
+
+[sub_resource type="BoxMesh" id="BoxMesh_2rf7f"]
+material = SubResource("StandardMaterial3D_3xrth")
+size = Vector3(0.52, 0.62, 0.3)
+
+[sub_resource type="SphereMesh" id="SphereMesh_n600j"]
+material = SubResource("StandardMaterial3D_b5h7x")
+radius = 0.17
+height = 0.36
+
+[sub_resource type="BoxMesh" id="BoxMesh_3n6xw"]
+material = SubResource("StandardMaterial3D_b5h7x")
+size = Vector3(0.4, 0.5, 0.16)
+
+[sub_resource type="BoxMesh" id="BoxMesh_cqw5w"]
+material = SubResource("StandardMaterial3D_b5h7x")
+size = Vector3(0.16, 0.1, 0.32)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ljsrv"]
+material = SubResource("StandardMaterial3D_b5h7x")
+size = Vector3(0.16, 0.1, 0.32)
+
+[sub_resource type="BoxMesh" id="BoxMesh_jjip8"]
+material = SubResource("StandardMaterial3D_3xrth")
+size = Vector3(0.13, 0.58, 0.13)
+
+[sub_resource type="BoxMesh" id="BoxMesh_q3fuf"]
+material = SubResource("StandardMaterial3D_3xrth")
+size = Vector3(0.13, 0.58, 0.13)
+
+[sub_resource type="BoxMesh" id="BoxMesh_bxp60"]
+material = SubResource("StandardMaterial3D_b5h7x")
+size = Vector3(0.16, 0.82, 0.16)
+
+[sub_resource type="BoxMesh" id="BoxMesh_cjcre"]
+material = SubResource("StandardMaterial3D_3xrth")
+size = Vector3(0.17, 0.1, 0.3)
+
+[sub_resource type="BoxMesh" id="BoxMesh_pumdk"]
+material = SubResource("StandardMaterial3D_b5h7x")
+size = Vector3(0.16, 0.82, 0.16)
+
+[sub_resource type="BoxMesh" id="BoxMesh_m5gdk"]
+material = SubResource("StandardMaterial3D_3xrth")
+size = Vector3(0.17, 0.1, 0.3)
+
+[node name="Player" type="CharacterBody3D" groups=["player"]]
+script = ExtResource("1_l2qyo")
+walk_speed = 3.5
+run_speed = 6.0
+crouch_speed = 1.6
+mouse_sensitivity = 0.002
+camera_distance = 3.4
+camera_hiding_distance = 0.0
+
+[node name="@CollisionShape3D@2" type="CollisionShape3D" parent="."]
+shape = SubResource("CapsuleShape3D_a4gqf")
+
+[node name="CameraRig" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72, 0)
+
+[node name="SpringArm3D" type="SpringArm3D" parent="CameraRig"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.55, 0, 0)
+spring_length = 3.4
+
+[node name="Camera3D" type="Camera3D" parent="CameraRig/SpringArm3D"]
+
+[node name="Visual" type="Node3D" parent="."]
+script = ExtResource("2_e3hyu")
+
+[node name="Body" type="Node3D" parent="Visual"]
+
+[node name="@MeshInstance3D@3" type="MeshInstance3D" parent="Visual/Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
+mesh = SubResource("BoxMesh_mov27")
+
+[node name="Torso" type="Node3D" parent="Visual/Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.02, 0)
+
+[node name="@MeshInstance3D@4" type="MeshInstance3D" parent="Visual/Body/Torso"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.33, 0)
+mesh = SubResource("BoxMesh_2rf7f")
+
+[node name="@MeshInstance3D@5" type="MeshInstance3D" parent="Visual/Body/Torso"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.82, 0)
+mesh = SubResource("SphereMesh_n600j")
+
+[node name="@MeshInstance3D@6" type="MeshInstance3D" parent="Visual/Body/Torso"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.33, 0.24)
+mesh = SubResource("BoxMesh_3n6xw")
+
+[node name="@Label3D@7" type="Label3D" parent="Visual/Body/Torso"]
+transform = Transform3D(0.0035, 0, 0, 0, 0.0035, 0, 0, 0, 0.0035, 0, 0.36, 0.34)
+modulate = Color(1, 0.5, 0.08, 1)
+text = "₿"
+font_size = 96
+
+[node name="@MeshInstance3D@8" type="MeshInstance3D" parent="Visual/Body/Torso"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.34, 0.58, 0)
+mesh = SubResource("BoxMesh_cqw5w")
+
+[node name="@MeshInstance3D@9" type="MeshInstance3D" parent="Visual/Body/Torso"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.34, 0.58, 0)
+mesh = SubResource("BoxMesh_ljsrv")
+
+[node name="ArmL" type="Node3D" parent="Visual/Body/Torso"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.34, 0.55, 0)
+
+[node name="@MeshInstance3D@10" type="MeshInstance3D" parent="Visual/Body/Torso/ArmL"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.27, 0)
+mesh = SubResource("BoxMesh_jjip8")
+
+[node name="ArmR" type="Node3D" parent="Visual/Body/Torso"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.34, 0.55, 0)
+
+[node name="@MeshInstance3D@13" type="MeshInstance3D" parent="Visual/Body/Torso/ArmR"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.27, 0)
+mesh = SubResource("BoxMesh_q3fuf")
+
+[node name="LegL" type="Node3D" parent="Visual/Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.13, -0.02, 0)
+
+[node name="@MeshInstance3D@11" type="MeshInstance3D" parent="Visual/Body/LegL"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.43, 0)
+mesh = SubResource("BoxMesh_bxp60")
+
+[node name="@MeshInstance3D@12" type="MeshInstance3D" parent="Visual/Body/LegL"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.86, -0.04)
+mesh = SubResource("BoxMesh_cjcre")
+
+[node name="LegR" type="Node3D" parent="Visual/Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.13, -0.02, 0)
+
+[node name="@MeshInstance3D@14" type="MeshInstance3D" parent="Visual/Body/LegR"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.43, 0)
+mesh = SubResource("BoxMesh_pumdk")
+
+[node name="@MeshInstance3D@15" type="MeshInstance3D" parent="Visual/Body/LegR"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.86, -0.04)
+mesh = SubResource("BoxMesh_m5gdk")
+
+[node name="EMPDevice" type="Node3D" parent="."]
+script = ExtResource("3_fngar")
+emp_radius = 8.0
+disable_duration = 12.0
+charges = 2
+
+[node name="FlipperDevice" type="Node3D" parent="."]
+script = ExtResource("4_3yv1p")
+flip_range = 6.0
+current_level = 1
+
+[node name="Frankenstein" type="Node3D" parent="."]
+script = ExtResource("5_mkwyn")

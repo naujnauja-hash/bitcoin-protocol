@@ -1,0 +1,59 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/ai/central_bank.gd" id="1_x2ria"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_0fgxp"]
+radius = 0.4
+height = 2.3
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lcagf"]
+albedo_color = Color(0.03, 0.03, 0.045, 1)
+metallic = 0.6
+roughness = 0.4
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_w7dlb"]
+material = SubResource("StandardMaterial3D_lcagf")
+radius = 0.4
+height = 2.3
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wib8u"]
+albedo_color = Color(0.2, 0, 0, 1)
+roughness = 0.85
+emission_enabled = true
+emission = Color(1, 0.08, 0.08, 1)
+emission_energy_multiplier = 4.0
+
+[sub_resource type="SphereMesh" id="SphereMesh_mr1w3"]
+material = SubResource("StandardMaterial3D_wib8u")
+radius = 0.09
+height = 0.18
+
+[node name="CentralBank" type="CharacterBody3D" node_paths=PackedStringArray("patrol_points") groups=["central_bank"]]
+script = ExtResource("1_x2ria")
+patrol_speed = 2.0
+chase_speed = 4.5
+search_speed = 2.8
+hearing_range = 30.0
+view_distance = 18.0
+view_angle_degrees = 55.0
+lose_sight_time = 3.0
+search_duration = 8.0
+catch_distance = 1.6
+patrol_points = []
+
+[node name="@CollisionShape3D@16" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, 0)
+shape = SubResource("CapsuleShape3D_0fgxp")
+
+[node name="@MeshInstance3D@17" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, 0)
+mesh = SubResource("CapsuleMesh_w7dlb")
+
+[node name="@MeshInstance3D@18" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.85, -0.37)
+mesh = SubResource("SphereMesh_mr1w3")
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="."]
+path_desired_distance = 0.6
+target_desired_distance = 0.8
+max_speed = 6.0

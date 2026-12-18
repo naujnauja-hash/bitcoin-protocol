@@ -1,0 +1,1780 @@
+# BITCOIN PROTOCOL — Game Design Document
+
+**Versión:** 1.1 · **Estado:** Diseño confirmado por Sr. Stone
+**Actualización 2026-12-17:** la campaña pasa a **21 niveles en 5 actos**, se
+especifica la cinemática de apertura «BLOQUE CERO» y el **cooperativo 1–4
+jugadores** pasa a ser requisito de diseño (decisión de Sr. Stone).
+**Actualización 2026-12-17 (killers):** se añaden los **7 killers** — ejecutores
+de élite del Banco Central, uno cerrando cada capítulo de 3 bloques
+(003/006/009/012/015/018/021), §3K (decisión de Sr. Stone).
+**Corrección 2026-12-17 (18:41 AST):** el killer del Bloque 021 **no es THE
+EXECUTOR**: es **WHO KNOWS WHO, el dueño del mundo** — una persona por
+**encima** del Banco Central, no un ejecutor suyo; el Banco responde ante él
+(§3K). THE EXECUTOR queda retirado como jefe del 021 (decisión de Sr. Stone).
+**Reestructuración 2026-12-17 (18:44–18:45 AST):** los killers se redefinen —
+**THE FAMILY** (cinco casas: banca, señal, energía, armas y cosecha; Bloques
+003–015), el **capítulo doble del poder visible** en el Bloque 018
+(**THE TECHNOCRAT** → **THE PRESIDENT**) y **WHO KNOWS WHO** en el 021. Los
+seis ejecutores del Banco quedan retirados como jefes y se conservan como
+clases de secuaces de élite (§3K) (decisión de Sr. Stone).
+**Actualización 2026-12-17 (18:51 AST):** se escribe la **premisa central
+del mundo — LA GRAN PROHIBICIÓN** (§1B): los líderes mundiales declararon
+Bitcoin ilegal y es el símbolo de la resistencia; la élite lo prohíbe en
+público y lo acumula todo en secreto; a la población se la mantiene en la
+**economía del gambling** sobre la stablecoin del dólar altamente
+centralizada del Banco (nombre diegético propuesto: **ONE**, pendiente de
+aprobación de Sr. Stone), bajo inteligencia artificial y vigilancia extrema
+(decisión de Sr. Stone).
+**Corrección 2026-12-17 (18:54 AST):** la **economía del gambling** como
+espectáculo (la sala-casino estatal, la gente en las terminales de apuestas,
+los tickers de meme coins como escenario) pertenece a la **capa animada** —
+la cinemática de apertura «BLOQUE CERO» (§1) y las cinemáticas de la
+historia —, **no** a los espacios de juego. En el juego, el gambling aparece
+solo como **rastros ligeros** (propaganda, documentos, una pantalla de
+fondo); lo que sí vive en los niveles es lo de Bitcoin y la acumulación
+(§1B) (decisión de Sr. Stone).
+**Género:** Survival horror / Stealth · **Perspectiva:** Tercera persona (cámara al hombro; al esconderse, la cámara se cierra a casi primera persona) — **decisión oficial de Sr. Stone, 2026-12-18**: el prototipo de tercera persona queda como la cámara definitiva del juego.
+**Plataforma inicial:** PC · **Motor:** Godot 4.x (GDScript)
+
+---
+
+## Identidad del proyecto
+
+| Característica | Decisión |
+|---|---|
+| Género | Survival horror / Stealth |
+| Perspectiva | Tercera persona (oficial desde 2026-12-18) |
+| Antagonista | Híbrido físico-digital (CENTRAL BANK) |
+| Dificultad | Progresiva y adaptativa (Threat Director) |
+| Ambientación | Distopía financiera |
+| Mecánica principal | Hackeo bajo presión |
+| Objetivo | Sobrevivir y escapar |
+| Campaña | 21 niveles (Bloques 001–021) en 5 actos |
+| Jefes | 7 **killers** en 7 capítulos, 8 figuras: **THE FAMILY** — cinco casas (003 THE BANK BOSS, 006 THE BROADCASTER, 009 THE OIL KING, 012 THE ARMS BROKER, 015 THE HARVEST LORD) —; el capítulo doble del poder visible en el 018 (**THE TECHNOCRAT** → **THE PRESIDENT**); y en el 021, **WHO KNOWS WHO**, el dueño del mundo, por encima del Banco (§3K) |
+| Multijugador | Cooperativo **online** 1–4 jugadores: requisito de diseño (se construye tras el núcleo en solitario, §7). La campaña en solitario es **offline** |
+| Plataforma inicial | PC |
+| Motor | Godot 4.x |
+
+**Fantasy:** Estás infiltrado en el sistema financiero más poderoso del mundo. No puedes
+derrotarlo por la fuerza. Tienes que entenderlo, sabotearlo y escapar antes de que te encuentre.
+
+**Dirección artística:** Horror industrial, arquitectura financiera monumental, iluminación
+fría, negro y gris, con el naranja Bitcoin como identidad visual.
+
+---
+
+## 1. Visión y concepto
+
+En un futuro donde las instituciones financieras han consolidado el control de la
+infraestructura monetaria mundial, una organización clandestina descubre que el Banco
+Central ha desarrollado un sistema capaz de monitorear, restringir y manipular todas las
+transacciones digitales.
+
+El jugador se infiltra en una de sus instalaciones para intervenir una serie de nodos
+informáticos y recuperar información necesaria para liberar una red monetaria
+descentralizada. La instalación está protegida por una inteligencia artificial denominada
+**CENTRAL BANK**. Su objetivo es impedir la infiltración.
+
+El jugador no dispone de armas convencionales. Debe utilizar el sigilo, la tecnología y
+sus conocimientos criptográficos para completar su misión.
+
+### Los tres pilares
+
+1. **Supervivencia** — El jugador es vulnerable. La exploración, los escondites y la
+   administración de recursos determinan sus posibilidades de sobrevivir.
+2. **Criptografía** — Las computadoras no son simples interruptores. Son desafíos
+   interactivos que requieren lógica y rapidez.
+3. **Persecución inteligente** — El enemigo aprende, investiga, predice y adapta sus
+   estrategias.
+
+### El protagonista
+
+No es un soldado profesional ni un superhéroe: es un infiltrado especializado en sistemas
+informáticos.
+
+- No es un combatiente: su primera opción es siempre el sigilo. Aun así, puede
+  defenderse con el arsenal de la §3J (FRANKENSTEIN, PEACEMAKER, GHOST) contra los
+  secuaces del Banco Central — nunca como un soldado, y ninguna arma puede eliminar
+  permanentemente al Banco Central.
+- Puede correr, esconderse y utilizar herramientas.
+- Puede hackear estaciones y dispositivos.
+- Tiene capacidad limitada para soportar daño.
+- Depende del entorno para sobrevivir.
+- Su identidad real puede mantenerse desconocida durante los primeros niveles.
+
+---
+
+### La cinemática de apertura — «BLOQUE CERO» (diseño de Juan, 2026-12-17)
+
+El juego abre con una cinemática de nivel cinematográfico que presenta el mundo
+antes de entregar el control. Especificación de guion (todavía no producida):
+
+- **Duración objetivo:** 90–150 segundos.
+- **Cuándo se ve:** al iniciar una campaña nueva (NEW PROTOCOL). Se puede
+  saltar tras la primera visualización completa.
+- **Sin spoilers:** presenta la fortaleza, al antagonista y la infiltración.
+  Nada del final de la campaña ni de sus secretos.
+
+**Guion por beats:**
+
+- **Beat 0 — El mundo de arriba** *(añadido por la corrección de Sr. Stone,
+  2026-12-17, 18:54 AST)*. Antes de la fortaleza, el mundo que la fortaleza
+  gobierna — un plano breve de establecimiento: la sala de ciudadanos
+  convertida en **casino estatal**, filas de terminales de apuestas
+  brillando en verde y dorado, la gente jugando hipnotizada, los tickers de
+  meme coins corriendo sobre las pantallas, la stablecoin ONE en todas las
+  manos y, enorme en la pared, el cartel **«BITCOIN IS ILLEGAL»** con el ₿
+  tachado. Así se presenta la economía del gambling (§1B): como espectáculo
+  del mundo oficial, en la capa animada — no como espacio de juego.
+  Referencia visual: el keyframe de la sala-casino en
+  `assets/concepto-final/media-generation-photorealistic-cinematic-scene-0-2bc6ecc6-bc34-4c7f-9ce5-62ca71f9ed13.webp`
+  — referencia de **esta cinemática**, no de ningún nivel. El orden de la
+  apertura queda: **el mundo de arriba → la fortaleza → la infiltración**.
+- **Beat 1 — Negro y sonido.** Pantalla negra. Primero se oye la instalación:
+  un zumbido de servidores, agua lejana, una alarma que nace y muere. El
+  sistema existe antes de verse.
+- **Beat 2 — La fortaleza.** Exterior nocturno: la fortaleza del Banco Central,
+  brutalismo financiero monumental a escala imposible, luz fría sobre el
+  hormigón. Un solo punto cálido en todo el encuadre: el **₿ encendido** en lo
+  alto — la única luz cálida del mundo físico, como en todo el juego (el
+  neón del Beat 0 es luz de pantalla del régimen, §12f).
+- **Beat 3 — El sistema despierta.** Interior: cámaras que se encienden en
+  cadena, compuertas que se sellan, drones que salen de sus bahías. La
+  instalación despierta como un organismo.
+- **Beat 4 — El sin rostro.** El atrio: la figura física del Banco Central
+  inmóvil bajo la luz cenital, el rostro liso, sin rasgos. Un dron desciende
+  ante él como quien reporta. La figura gira la cabeza hacia cámara: no busca
+  a nadie todavía — sabe que algo viene.
+- **Beat 5 — La infiltración.** Abajo, en el vientre inundado de THE
+  UNDERGROUND, una rejilla se abre y el infiltrado emerge del agua: capucha,
+  parche ₿; revisa su EMP y su terminal. Al fondo, el primer resplandor naranja
+  de un nodo.
+- **Beat 6 — La célula (versión cooperativa).** La misma rejilla se abre más:
+  hasta cuatro siluetas emergen y se separan en cuatro direcciones sin decir
+  una palabra. En solitario, el beat es el infiltrado solo: **la cinemática es
+  la misma y el beat refleja el número real de jugadores de la partida.**
+- **Beat 7 — El costo.** El infiltrado encuentra la terminal abandonada de
+  otro que lo intentó antes: un código a medias y silencio. Respiración, agua.
+  A lo lejos se cierra una compuerta y la figura del atrio empieza a caminar.
+  El tono queda declarado: esto es survival horror, no un atraco.
+- **Beat 8 — Título.** El ₿ de la terminal se enciende por completo; corte a
+  negro; el título **BITCOIN PROTOCOL** se graba en naranja: SURVIVE · DECRYPT
+  · ESCAPE. Corte al Bloque 001, con el control en manos del jugador.
+
+**Producción — tiempo real vs. pregrabado:** la cinemática se produce **en
+tiempo real dentro del motor** (Godot), con la misma imagen que el juego. Tres
+razones: coherencia visual total con el gameplay; el Beat 6 puede reflejar
+cuántos jugadores hay en la partida (1–4) sin grabar versiones separadas; y se
+puede saltar sin archivos de video. El pregrabado queda solo como recurso
+puntual si una toma concreta lo exigiera. **El material de video generado de
+apoyo espera la renovación del cupo de generación (lunes 2026-12-21)**; la
+captura dentro del motor no depende de ese cupo.
+
+## 1B. El mundo — LA GRAN PROHIBICIÓN (premisa de Sr. Stone, 2026-12-17)
+
+Todo lo anterior — la instalación, los killers, la escalera de poder de la
+§3K — ocurre dentro de un mundo con una ley y una mentira. Esta sección es el
+fundamento: si algo del diseño contradice esta premisa, manda la premisa.
+
+### El decreto
+
+Los líderes mundiales declararon **Bitcoin ilegal**. Poseerlo, moverlo o
+minarlo es delito. El ₿ es **el símbolo de la resistencia**: llevarlo encima
+es llevar la bandera del enemigo del orden.
+
+Los firmantes públicos del decreto, en el lore, son **los siete líderes**:
+Richard «Rich» Coleman, Emil Varga, Shen Wei-Long, Rashid al-Kader, Adaeze
+Okonkwo, Rafael Duarte y Kael (roster de referencia en
+`~/workspace/lideres-juego/assets/`). Ellos son la cara que firma ante las
+cámaras. La escalera real del poder — quién se beneficia y quién manda de
+verdad — es la de la §3K: THE FAMILY, el poder visible y, arriba de todo,
+WHO KNOWS WHO.
+
+### La hipocresía — el motor del mundo
+
+La prohibición es una mentira con dos caras:
+
+- **En público**, Bitcoin es el crimen: el dinero de los terroristas, de los
+  traficantes, de los enemigos del sistema.
+- **En secreto**, la élite **lo acumula todo**. Entienden perfectamente su
+  importancia — precisamente por eso no quieren que nadie más lo tenga.
+
+**Prohibición para la gente, monopolio para ellos.** Cada confiscación «por
+su seguridad» alimenta las reservas de la élite: las bóvedas de acumulación
+de las casas de THE FAMILY, las reservas del Banco y, sobre todas, la gran
+reserva de WHO KNOWS WHO. La ley no existe para acabar con Bitcoin: existe
+para que todo el Bitcoin termine en las mismas manos.
+
+Y hay una razón técnica que la élite nunca dice en voz alta: **Bitcoin es
+incontrolable por diseño**. Nadie puede apagar la red, nadie puede imprimir
+más, y nadie puede confiscar de verdad lo que no puede abrir sin las claves.
+No pueden destruirlo ni controlarlo — así que hacen lo único que pueden:
+**prohibirlo, confiscarlo y acumularlo**.
+
+### La economía del gambling — el opio oficial
+
+Mientras Bitcoin está prohibido, a la población se la empuja a vivir dentro
+de una **economía del azar permanente**:
+
+- La moneda de todos los días es una **stablecoin del dólar altamente
+  centralizada**, emitida y vigilada por el Banco Central. Nombre diegético
+  propuesto: **ONE** *(propuesta pendiente de aprobación de Sr. Stone)*.
+  Cada pago con ONE queda registrado: el Banco lo ve todo.
+- Alrededor de ONE, una cultura de casino sin pausa: juegos de azar
+  estatales, apuestas y **meme coins** promovidos sin descanso en cada
+  pantalla. No es entretenimiento inocente: es **distracción y trampa**. La
+  gente busca en el casino la oportunidad que la moneda seria le tiene
+  prohibida — y en el casino, la casa siempre gana para la casa.
+
+**Dónde vive esta economía en la obra** *(corrección de Sr. Stone,
+2026-12-17, 18:54 AST)*: como **espectáculo** — la sala-casino, la multitud
+hipnotizada en las terminales, los tickers como escenografía — pertenece a
+la **capa animada**: la cinemática de apertura «BLOQUE CERO» (§1, Beat 0) y
+las cinemáticas de la historia. **No es un espacio de juego**: ningún nivel
+es un casino ni se juega entre terminales de apuestas. Dentro del juego, el
+gambling solo deja **rastros ligeros** — propaganda de la prohibición,
+documentos, una pantalla con tickers como detalle de fondo — sobre los
+espacios de siempre: la instalación brutalista y el sigilo.
+
+El jugador **nunca usa ONE**: usarla es dejar rastro en el libro del Banco.
+El jugador es la resistencia, y la resistencia se mueve fuera del registro.
+
+### Vigilancia extrema
+
+El mundo oficial funciona bajo **inteligencia artificial y vigilancia
+extrema**: drones, cámaras, sensores y el registro completo de cada pago
+(el Ledger). Todo lo que se hace con ONE queda escrito para siempre. Por
+eso la resistencia no paga con ONE, no habla en claro y no se mueve a la
+luz: se comunica por el **Cipher Protocol** (§9) y opera con Bitcoin
+**físico y escondido** — billeteras frías, papel, frases semilla escritas
+en paredes.
+
+### Cómo se representa
+
+1. **Lenguaje visual doble — y dos capas.** La economía oficial habla en
+   **neón de casino**: verde y dorado, pantallas con tickers de meme coins,
+   anuncios de apuestas. Ese espectáculo es de la **capa animada**
+   (cinemáticas, §1): la sala-casino, la gente hipnotizada en las
+   terminales, los tickers como escenografía. **En el juego** ese lenguaje
+   aparece solo como **rastro ligero**: la propaganda del régimen en las
+   paredes, una pantalla con tickers como detalle de fondo, una mención en
+   un documento — nunca un piso de casino jugable. Bitcoin, en cambio, sí
+   vive en el juego, y habla en **naranja, físico y escondido**: billeteras
+   frías, papel, semillas grabadas en la pared. La arquitectura sigue
+   siendo el brutalismo frío de la §12 — el neón es la piel mediática del
+   sistema, no su estructura.
+2. **Propaganda de la prohibición.** Carteles «BITCOIN IS ILLEGAL», el ₿
+   tachado en la señalética oficial, documentos y pantallas del régimen: el
+   rastro del mundo oficial dentro de la fortaleza. La escena completa —
+   la sala de ciudadanos convertida en casino, con la gente hipnotizada en
+   las terminales — **es de las cinemáticas, no del juego** (Beat 0 de
+   «BLOQUE CERO», §1).
+3. **La hipocresía descubrible.** Documentos y terminales con órdenes de
+   confiscación «por su seguridad» que enrutan el BTC confiscado a la
+   «Reserva Estratégica» de la élite. Las **bóvedas secretas de acumulación**
+   de cada casa — la primera, la del BANK BOSS tras su archivo (Bloque 003)
+   — y la **gran reserva final** de WHO KNOWS WHO sobre el Bloque 021. El
+   jugador no se lo cuentan: lo encuentra.
+4. **La vigilancia es el sistema que ya existe.** Drones (§3E), cámaras y
+   el registro total de pagos: la stablecoin no se puede gastar sin dejar
+   rastro, y por eso el jugador no la toca. Todo lo que el Banco ve del
+   mundo, lo ve porque el mundo paga con ONE.
+5. **El ₿ como contrabando y bandera.** El parche naranja del infiltrado no
+   es decoración: es la marca de la resistencia dentro de la fortaleza del
+   enemigo.
+
+**Latidos de la premisa por nivel (ejemplos, no lista cerrada):**
+
+- **001 THE UNDERGROUND:** frases semilla escritas en las paredes inundadas;
+  un cartel de la prohibición pudriéndose bajo el agua.
+- **003 THE PAPER ARCHIVES:** tras el archivo de la deuda, la bóveda de
+  acumulación del BANK BOSS; órdenes de confiscación firmadas «por su
+  seguridad».
+- **006 THE PACKET HALL:** una pantalla de fondo con los tickers de meme
+  coins del régimen, como detalle ambiental entre el enrutamiento de datos
+  — rastro ligero; el espectáculo completo de la señal de THE BROADCASTER
+  vendiendo el casino es material de las cinemáticas.
+- **007 THE WIRETAP:** el centro de escucha es, en la práctica, el registro
+  en vivo de cada pago con ONE.
+- **009 MONETARY CONTROL:** la cámara desde la que se emite y se vigila
+  ONE — un sistema de la instalación (emisión y registro de la stablecoin),
+  sin casino: aquí ONE es infraestructura del Banco, no espectáculo.
+- **013 THE FREEZE:** las cuentas congeladas de la gente que intentó salir
+  del sistema.
+- **015 THE LEDGER:** el gran libro: cada pago de cada persona, para
+  siempre — el libro de raciones de THE HARVEST LORD es solo su versión en
+  papel.
+- **017 THE MIRROR VAULT:** el corazón de la vigilancia: el mundo oficial
+  entero, reflejado y grabado.
+- **021 THE LAST PROTOCOL:** sobre la ruta de escape, la gran reserva: todo
+  el Bitcoin que el mundo creyó destruido, acumulado en las manos del dueño.
+
+## 2. El ciclo principal del juego
+
+Estructura que se repite en cada nivel:
+
+1. **Explorar** — Entras en una instalación del Banco Central. Investigas habitaciones,
+   buscas computadoras, herramientas y rutas alternativas.
+2. **Localizar los nodos** — Encuentras las estaciones informáticas que necesitas
+   intervenir para completar el objetivo.
+3. **Hackear** — Interactúas con cada computadora y resuelves un minijuego criptográfico
+   bajo presión.
+4. **Sobrevivir** — Evitas al Banco Central, esquivas drones y administras tus EMP.
+5. **Descifrar** — Al completar todos los nodos, obtienes fragmentos de un código que
+   debes reconstruir.
+6. **Escapar** — Abres la puerta, llegas al punto de extracción y avanzas al próximo nivel.
+
+**Clave:** ninguna de estas actividades es completamente segura. Incluso resolviendo un
+rompecabezas, debes sentir que alguien puede encontrarte.
+
+---
+
+## 3. Mecánicas principales
+
+### A. Movimiento y sigilo
+
+| Mecánica | Funcionamiento |
+|---|---|
+| Caminar | Movimiento normal, ruido bajo. |
+| Correr | Mayor velocidad, mucho ruido. |
+| Agacharse | Reduce visibilidad y sonido. |
+| Esconderse | Armarios, escritorios, conductos y habitaciones. |
+| Asomarse | Observar sin exponerse completamente. |
+| Interactuar | Computadoras, puertas, interruptores y objetos. |
+| Aguantar la respiración | Reduce el ruido durante momentos críticos. |
+
+**Decisión importante:** el jugador NO tiene armas convencionales. La defensa depende de
+su inteligencia, herramientas y capacidad para esconderse.
+
+### B. Las computadoras Bitcoin (mecánica central)
+
+Cada nivel tiene entre 3 y 5 estaciones informáticas, según su dificultad.
+
+Flujo: te acercas → inicias la conexión → aparece la interfaz de procesamiento → debes
+completar un desafío → si lo terminas, el nodo queda registrado como completado.
+
+**El problema es el tiempo:** cada computadora tiene un límite de procesamiento. Si el
+temporizador llega a cero, la computadora **explota** y genera una alerta sonora.
+
+Consecuencias de la explosión:
+
+- El enemigo recibe tu ubicación aproximada.
+- Los drones cercanos investigan el ruido.
+- Se activa una alarma de seguridad.
+- Algunas puertas pueden bloquearse.
+- Aumenta el nivel de vigilancia.
+
+Debe existir diferencia entre fallar un rompecabezas y dejar explotar la computadora:
+no todo error tiene la misma penalización.
+
+### C. Los rompecabezas criptográficos
+
+Bitcoin deja de ser decoración y se convierte en gameplay. Cinco tipos de desafío:
+
+| Desafío | Qué debe hacer el jugador |
+|---|---|
+| Hash Puzzle | Encontrar la combinación correcta de caracteres. |
+| Block Sequence | Ordenar bloques siguiendo reglas determinadas. |
+| Transaction Routing | Conectar transacciones correctamente. |
+| Nonce Challenge | Encontrar un valor que cumpla una condición. |
+| Private Key Fragment | Reconstruir una clave ficticia a partir de pistas. |
+
+Cada estación utiliza un desafío diferente. La dificultad aumenta progresivamente: al
+principio rompecabezas sencillos; después, resolverlos mientras se escuchan pasos
+acercándose. La dificultad depende de la cantidad de pasos, el tiempo disponible y la
+complejidad lógica — no solo de escribir más rápido.
+
+**Importante:** son simulaciones jugables inspiradas en conceptos reales de criptografía
+y Bitcoin, no operaciones sobre claves o fondos reales. SHA-256 se usa como referencia de
+autenticidad y verificación (es una función hash, no un sistema de descifrado).
+
+### D. El Banco Central: el enemigo principal
+
+No es un monstrufo convencional. Es una inteligencia artificial que controla toda la
+instalación **y** tiene una representación física humanoide. No son dos enemigos
+independientes: el cuerpo es la representación física del sistema.
+
+| Dimensión | Función |
+|---|---|
+| Digital | Controla cámaras, puertas, drones, sensores y alarmas. |
+| Física | Persigue al jugador, inspecciona escondites y bloquea rutas. |
+
+La inteligencia digital no desaparece cuando su representación física se aleja: el
+jugador debe sentir que está dentro de un sistema que lo observa constantemente.
+
+**Reglas de comportamiento (innegociables):**
+
+- No puede morir.
+- No puede ser desactivado permanentemente.
+- Puede ser distraído.
+- Puede perder temporalmente el rastro del jugador.
+- Aprende de comportamientos repetidos.
+- Puede modificar la seguridad de la instalación.
+- **No conoce mágicamente la posición del jugador.** Debe usar información que realmente
+  pueda obtener del entorno (visión, sonido, sensores, cámaras). Un enemigo que hace
+  trampa deja de dar miedo y empieza a frustrar.
+
+**Comportamientos:**
+
+- **Patrullaje:** recorre las instalaciones siguiendo rutas variables.
+- **Investigación:** cuando escucha un ruido, se dirige a investigar.
+- **Persecución:** cuando te identifica, comienza a perseguirte.
+- **Predicción:** aprende cuáles escondites y rutas utilizas con frecuencia.
+- **Adaptación:** modifica las medidas de seguridad para dificultarte el siguiente intento.
+
+Ejemplos de memoria de hábitos: si siempre te escondes en armarios, empieza a
+inspeccionarlos; si corres constantemente, instala más sensores acústicos; si utilizas
+mucho los conductos, comienza a vigilarlos; si hackeas siempre en el mismo orden,
+aumenta la vigilancia de las estaciones siguientes.
+
+**Estados de comportamiento:**
+
+| Estado | Descripción |
+|---|---|
+| 1. Vigilancia (PATROL) | El enemigo patrulla normalmente. |
+| 2. Sospecha (INVESTIGATE) | Detecta un ruido o anomalía. Investiga. |
+| 3. Alerta (SEARCH) | Sabe que hay un intruso en el área. Busca activamente. |
+| 4. Persecución (CHASE) | Te ha identificado visualmente y comienza a cazarte. |
+| 5. Contención (CONTAINMENT) | Activa bloqueos, sensores y unidades de seguridad para atraparte. |
+
+**Captura:** si el Banco Central te atrapa, no necesariamente te mata. Puede capturarte y
+enviarte a una instalación de contención, creando una secuencia especial de escape o una
+penalización de progreso.
+
+### E. Los drones de vigilancia
+
+Enemigos secundarios, especializados en detectar intrusos. Tres modelos:
+
+1. **Scout Drone (detección):** patrulla pasillos, detecta movimiento y transmite tu
+   posición al Banco Central.
+2. **Hunter Drone (persecución):** puede perseguirte por espacios pequeños y obligarte a
+   abandonar escondites.
+3. **Guardian Drone (protección):** protege las computadoras importantes y las zonas de
+   extracción.
+
+**El EMP — tu herramienta de defensa:**
+
+- Desactiva temporalmente los drones dentro de su radio.
+- Puede interrumpir sensores electrónicos.
+- Puede abrir una ventana para escapar.
+- **No funciona contra el Banco Central.**
+- Tiene cargas limitadas.
+
+Valores iniciales (a ajustar en pruebas de balance): **2 cargas**, **12 segundos** de
+desactivación, **radio 8 m**. No se recuperan instantáneamente. Esto obliga a pensar:
+¿usas el EMP para evitar que te descubran o lo reservas para la huida?
+
+#### El Flipper
+
+Un dispositivo estilo Flipper Zero que permite **dominar un dron enemigo**: en lugar de
+desactivarlo, lo vuelves tuyo.
+
+- El dron dominado pasa a estar **del lado del jugador**: lo acompaña y lo apoya contra
+  el sistema (vigilancia, distracción y presión sobre los demás drones).
+- **No tiene temporizador:** permanece aliado **hasta que lo destruyan**. Su fin no es
+  un reloj: es que los otros drones o el propio Banco Central lo destruyan.
+- **Límite duro: funciona solo 1 vez cada dos niveles.** Si lo usas en el nivel 1, no
+  vuelve a estar disponible hasta el nivel 3. La carga no se recupera dentro del nivel
+  ni en el siguiente.
+- Es una herramienta de inventario como el EMP, pero **mucho más escasa**: el EMP se
+  administra por nivel; el Flipper se administra por campaña.
+- **No funciona contra el Banco Central**, igual que el EMP: dominas máquinas menores,
+  nunca al sistema.
+- El **Threat Director** registra su uso como un hábito más. Posibilidad de adaptación
+  anotada: si el jugador lo usa siempre en cuanto puede, en niveles posteriores el
+  sistema puede proteger mejor a sus drones (firmas rotadas, enlaces más duros) para
+  que dominarlos cueste más — sin cambiar las reglas de la FSM.
+
+Esto obliga a la pregunta más cara del juego: ¿gastas tu único Flipper de estos dos
+niveles en este dron, o lo guardas para el que viene?
+
+### F. Sistema de sonido
+
+El sonido es una mecánica completa, no un efecto ambiental. Cada acción genera un nivel
+de ruido distinto:
+
+| Acción | Nivel de ruido |
+|---|---|
+| Caminar | Bajo |
+| Agacharse | Muy bajo |
+| Correr | Alto |
+| Abrir puertas | Variable |
+| Caer objetos | Alto |
+| Hackear | Bajo o moderado |
+| Explosión informática | Extremo |
+| Utilizar EMP | Moderado |
+
+El enemigo puede escuchar y distinguir algunos sonidos. Cada evento de ruido lleva:
+posición de origen, intensidad, radio máximo de detección, tipo de sonido y duración.
+La detección considera paredes y obstáculos (propagación simplificada por habitaciones),
+no solo distancia en línea recta.
+
+El jugador puede usar el sonido estratégicamente: lanzar un objeto para distraer un
+dron, activar una alarma en otra habitación, provocar que el Banco Central investigue
+una ubicación falsa, aprovechar el ruido de maquinaria para moverse.
+
+### G. Sistema de escondites
+
+No todos los escondites ofrecen la misma protección:
+
+| Escondite | Ventaja | Desventaja |
+|---|---|---|
+| Armario | Ocultación visual | Puede ser inspeccionado |
+| Debajo de mesas | Acceso rápido | Poca protección |
+| Conductos | Permiten cambiar de zona | Pueden tener sensores |
+| Cuartos técnicos | Buenos para ocultarse | Pueden tener drones |
+| Zonas oscuras | Difícil identificación | No garantizan protección |
+
+### H. El código final: la última barrera
+
+Al completar todas las computadoras del nivel no puedes simplemente salir: cada
+computadora entrega una pieza de información (primera secuencia, segundo fragmento,
+algoritmo de ordenamiento, clave de validación…). Debes **reconstruir el código final**.
+
+El Banco Central sabe que intentas escapar: mientras descifras el código, puede acercarse
+a tu ubicación. La última parte del nivel es una carrera entre completar la secuencia y
+sobrevivir. Si descifras, se abre la salida. Si no, puedes ser capturado.
+
+### I. Protocol Loop — el sistema de persecución (diseño de Juan, 2026-12-17)
+
+Cuando el Banco Central te descubre, huir en línea recta no es la única opción: el
+jugador puede **usar la arquitectura del nivel para mantener al perseguidor ocupado**,
+ganar tiempo y buscar su oportunidad de escapar. Es la mecánica conocida como
+*looping* en Dead by Daylight, llevada a un nivel propio: aquí no solo importa
+correr, importa **conocer el mapa**.
+
+**Elementos de persecución del escenario:**
+- **Ventanas:** saltar por una ventana; el enemigo debe rodearla o trepar por ella.
+- **Mesas y maquinaria:** correr alrededor de obstáculos para mantener la distancia.
+- **Puertas:** atravesarlas y cerrarlas para retrasar al perseguidor unos segundos.
+- **Habitaciones conectadas:** entrar por un lado y salir por otro.
+- **Escaleras:** usar las alturas para cambiar la ruta de persecución.
+- **Conductos:** espacios pequeños por donde el Banco Central no cabe.
+- **Obstáculos móviles:** moverlos para bloquear rutas temporalmente.
+
+**Los tres estilos de persecución (conviven en el mismo juego):**
+1. **LOOPING** — ventanas, obstáculos, puertas y habitaciones para mantener distancia.
+2. **STEALTH ESCAPE** — romper la línea de visión, esconderse y lograr que el
+   enemigo pierda el rastro.
+3. **ENVIRONMENTAL ESCAPE** — usar el entorno: apagar luces, activar maquinaria,
+   cerrar compuertas, provocar distracciones.
+
+**Conexión con el Threat Director — el Banco Central APRENDE tus loops:**
+- Si usas siempre la misma ventana → busca rutas alternativas para interceptarte.
+- Si das vueltas alrededor de una mesa → intenta cortarte el camino.
+- Si usas una puerta repetidamente → puede bloquearla electrónicamente.
+- Si te escondes después de cada persecución → inspecciona los escondites cercanos.
+- Si escapas por las escaleras → envía un dron a vigilar otra salida.
+
+**Regla fundamental (innegociable, como el resto de la IA):** el enemigo NUNCA
+contrarresta todas las estrategias de inmediato y nunca gana automáticamente.
+Siempre existe una oportunidad real de escapar. El jugador debe sentir que perdió
+por un error propio, jamás porque el juego hizo trampa.
+
+**Contra los loops infinitos (regla indispensable de Juan):** correr diez minutos
+alrededor de una mesa sin riesgo mata la emoción. Tres mecanismos lo impiden:
+1. **Resistencia:** correr constantemente consume energía; hay que administrar el esfuerzo.
+2. **Adaptación:** el Threat Director aprende patrones repetitivos y busca interceptar.
+3. **Entorno dinámico:** puertas, rutas y obstáculos pueden cambiar durante la persecución.
+
+**Regla de diseño de niveles:** cada habitación favorece posibilidades de persecución
+distintas — unas favorecen los loops, otras el sigilo, otras la improvisación. El
+jugador no aprende un truco: aprende a **dominar la arquitectura de cada instalación**.
+
+---
+
+### J. El arsenal y el combate (diseño de Juan, 2026-12-17)
+
+El protagonista puede defenderse y neutralizar a determinados **secuaces** del Banco
+Central, sin convertirse en un soldado ni abandonar la esencia de supervivencia,
+infiltración y sigilo. El combate es **una alternativa, nunca una obligación**.
+
+#### FRANKENSTEIN — la única arma fabricable
+
+El arma casera más poderosa del juego, y la más reconocible: una máquina absurda
+construida con basura que necesita tiempo para despertar. **Es única: no hay copias
+repartidas por el mapa.**
+
+- No se encuentra terminada: el jugador encuentra sus **componentes** en distintas
+  instalaciones y la construye en un **taller o estación de mantenimiento**.
+- Apariencia improvisada, extraña y casi ridícula, con identidad visual original,
+  construida con componentes recuperados de las instalaciones.
+- Capacidad de incapacitación superior contra determinados secuaces.
+- Produce **bastante ruido** y puede alertar al Banco Central.
+- Puede **mejorarse progresivamente** con piezas industriales.
+
+Componentes:
+
+| Componente | Función |
+|---|---|
+| Bobina de cobre | Parte del mecanismo eléctrico |
+| Placa electrónica | Control del dispositivo |
+| Estructura de madera | Cuerpo y empuñadura |
+| Cables y conectores | Componentes de ensamblaje |
+| Piezas industriales | Mejoras y modificaciones |
+
+#### BITCOIN CHARGE SYSTEM — carga y disparo de FRANKENSTEIN
+
+FRANKENSTEIN no dispara al instante: tiene un ritual propio.
+
+1. **Fase de carga** — Al mantener presionado el disparo: las bobinas se activan, se
+   escuchan sonidos eléctricos, el símbolo **₿** aparece en el centro de la mira, un
+   indicador circular se carga alrededor del símbolo y la iluminación naranja aumenta
+   progresivamente.
+2. **Fase de apuntado (BLOCKCHAIN TARGETING)** — Mientras carga, el jugador selecciona
+   varios secuaces: el primer objetivo aparece como un **nodo**; el segundo se conecta
+   con el primero; el tercero se añade como el siguiente bloque. Los enlaces forman una
+   **cadena digital** que recuerda una blockchain, no una mira militar tradicional.
+3. **Fase de disparo (BLOCKCHAIN DISCHARGE)** — Al 100 %: el ₿ alcanza su máxima
+   iluminación, suena la señal de carga completa, y una descarga recorre los objetivos
+   conectados, que quedan incapacitados. El disparo **no es una bala ni un láser**: es
+   una transacción de blockchain convertida en ataque visual — una onda de datos viaja
+   por la cadena.
+
+**La mecánica de riesgo:** mientras cargas eres más vulnerable; el Banco Central puede
+detectarte; si recibes un ataque, puedes perder la carga; cuantos más objetivos
+conectes, mayor puede ser el consumo de SCRAP FUEL. Decisión constante: ¿disparar
+rápido a uno o arriesgar más tiempo para conectar varios? El jugador **puede
+interrumpir la carga voluntariamente**, pero pierde parte de la energía acumulada: no
+queda obligado a completar la carga si la situación cambia.
+
+**Lenguaje visual** — la frase del arma es **CHARGE → HASH → CONNECT → VALIDATE →
+DISCHARGE**: hexadecimal y fragmentos de código flotando, nodos geométricos conectados
+entre objetivos, bloques de información que se ensamblan, líneas que transmiten la
+descarga. Colores: blanco, gris frío y naranja Bitcoin **moderado**. Los nodos se
+proyectan sobre los cuerpos de los enemigos como **interfaz de apuntado** — los
+enemigos no parecen hologramas; los efectos de la descarga ocurren físicamente en el
+entorno. No debe parecer un arma eléctrica convencional: debe parecer que el arma
+**ejecuta un protocolo digital en el mundo físico**.
+
+Parámetros iniciales (para probar, no definitivos):
+
+| Característica | Propuesta |
+|---|---|
+| Carga completa | 3 segundos |
+| Objetivos máximos | 3 inicialmente |
+| Indicador | Logo ₿ con anillo de progreso |
+| Color | Naranja Bitcoin |
+| Disparo | Descarga encadenada |
+| Combustible | SCRAP FUEL |
+| Penalización | Vulnerabilidad durante la carga |
+
+#### SCRAP FUEL — combustible de basura
+
+FRANKENSTEIN no usa munición convencional: consume un combustible ficticio producido
+desde basura y materiales de desecho recuperados. El jugador puede recolectar basura y
+componentes, encontrar **estaciones de procesamiento**, convertir materiales en SCRAP
+FUEL, almacenarlo y decidir cuándo gastar sus reservas. La escasez hace que cada
+descarga tenga valor.
+
+#### PEACEMAKER — escopeta de doble cañón (se encuentra, no se fabrica)
+
+Escopeta clásica estilo viejo oeste. Dos disparos antes de recargar. Gran impacto a
+corta distancia. **Ruido extremadamente alto**: puede generar una respuesta de
+seguridad importante. Pensada para situaciones desesperadas.
+
+#### GHOST — pistola con silenciador (se encuentra, no se fabrica)
+
+Menor potencia, mayor precisión, **menor ruido**: permite neutralizar secuaces con
+menor probabilidad de alertar al enemigo principal. No es completamente silenciosa: el
+Banco Central puede escucharla si está suficientemente cerca.
+
+#### El ruido como consecuencia del combate
+
+| Arma | Ruido relativo | Consecuencia |
+|---|---|---|
+| FRANKENSTEIN | Alto | Puede atraer al Banco Central |
+| PEACEMAKER | Extremadamente alto | Puede generar una respuesta de seguridad importante |
+| GHOST | Bajo | El enemigo debe estar más cerca para escucharla |
+
+El sistema de ruido (§3F) considera distancia, paredes y puertas, distribución de
+habitaciones, intensidad y sensores/vigilancia; el **Threat Director** puede usar las
+señales detectadas para modificar la vigilancia y la respuesta de seguridad.
+
+#### Reglas fundamentales del arsenal
+
+1. FRANKENSTEIN es la única arma fabricable, y es la más poderosa.
+2. PEACEMAKER y GHOST son armas convencionales que se encuentran durante la campaña.
+3. Las armas tienen recursos limitados.
+4. Cada arma tiene una identidad sonora distinta.
+5. El combate es una alternativa, no una obligación.
+6. Los secuaces pueden ser incapacitados.
+7. **El Banco Central no puede ser eliminado permanentemente con ninguna de estas
+   armas.**
+
+El arsenal se suma a — no reemplaza — PROTOCOL LOOP (§3I), THREAT DIRECTOR,
+ENVIRONMENTAL CONTROL, CIPHER PROTOCOL (§9), el hackeo de computadoras, el EMP, la
+infiltración y el sigilo, y la exploración y recolección. El jugador elige entre
+esconderse, engañar, hackear, escapar o defenderse.
+
+### K. Los killers — THE FAMILY, el poder visible y el dueño del mundo (diseño de Juan, 2026-12-17; reestructurado 2026-12-17 18:44–18:45 AST)
+
+El Banco Central es la máquina, pero la máquina tiene amos. Por encima del
+Banco hay una **escalera de personas** — el poder real — y cada peldaño que el
+jugador desarma es un **killer**. Arriba de todo está **WHO KNOWS WHO, el
+dueño del mundo**. Debajo de él, dos brazos de su poder: **THE FAMILY**, el
+poder oculto — cinco casas, cinco dinastías ficticias que se heredan y que
+hacen referencia a la teoría de las familias poderosas que controlan el mundo
+(ficción: nombres inventados, nunca familias reales) —, y el **poder
+visible**: **THE TECHNOCRAT**, que opera la máquina, y **THE PRESIDENT**, que
+la representa y la firma.
+
+**Siete capítulos, ocho figuras.** Los cinco primeros capítulos los cierran
+las cinco casas de THE FAMILY (Bloques 003, 006, 009, 012 y 015). El sexto
+capítulo lo cierra el **capítulo doble del poder visible** en el Bloque 018:
+primero THE TECHNOCRAT y después THE PRESIDENT. El séptimo capítulo (Bloque
+021) lo cierra WHO KNOWS WHO. La cadencia de capítulos vive en §5; su nivel
+es su arena, y terminar ese bloque exige enfrentarlos.
+
+**Regla de diseño (innegociable) — el killer cae; el Banco, nunca:**
+
+- Los killers **sí pueden ser derrotados e incapacitados de forma permanente**
+  dentro de su capítulo. Incapacitado queda incapacitado: no reaparece en
+  niveles posteriores. Si el jugador muere y reinicia el nivel, el killer sigue
+  activo — la derrota solo cuenta cuando el bloque se completa.
+- **Ningún killer es el Banco Central ni lo reemplaza.** Los patriarcas de
+  THE FAMILY no son secuaces del Banco: son sus amos por delegación del
+  dueño, y el Banco les sirve los sistemas de su pilar. El Banco sigue
+  presente en los niveles de killer con su FSM normal (§3D) — patrulla,
+  investiga, persigue — y sus reglas no cambian: no puede morir, no puede ser
+  desactivado permanentemente. Lo que se pierde con cada killer caído no es
+  una pieza del Banco: es **un pilar de WHO KNOWS WHO** (ver «qué cambia» en
+  cada killer), y la instalación lo nota porque ese pilar sostenía uno de
+  sus sistemas. **Esto no cambia con WHO KNOWS WHO**: él tampoco es el
+  Banco — es la **persona por encima de la institución**. El Banco sigue
+  intocable exactamente igual: ninguna arma lo elimina y nunca cae, ni
+  siquiera en el bloque final. Lo que cierra la campaña no es la caída del
+  Banco: es el enfrentamiento con su dueño.
+- **Ningún killer conoce mágicamente la posición del jugador** — la misma
+  regla innegociable del §3D. Cada killer detecta **por sus medios**: trazas
+  físicas, sensores de su dominio, registros con retardo, persecución visual y
+  sonora. Si un killer parece saber dónde estás, es porque su dominio se lo
+  contó, y el jugador puede aprender a no contárselo. **WHO KNOWS WHO no es la
+  excepción** (ver su entrada): lo suyo no es magia ni un radar en vivo — es
+  que su red lo sabe todo **de las personas** (quién es quién, quién hizo qué,
+  dónde estuvo), y ese saber llega por canales con retardo, con fuentes que se
+  pueden engañar, cegar o cortar. Sabe quién eres y lo que has hecho; **no**
+  tiene tu posición en directo. Por eso se le puede perder: si no, no habría
+  juego.
+- El **EMP no incapacita a un killer**: no es un dron (§3E). Las armas del
+  arsenal (§3J) sí pueden incapacitar a los patriarcas, al Tecnócrata y al
+  Presidente — son personas, no la institución — pero **siempre existe además
+  una ruta sistémica o ambiental** para derrotarlos: el combate directo es
+  una alternativa, nunca una obligación, también con los jefes. Los dos
+  primeros capítulos cierran **antes** de que el jugador tenga armas de fuego
+  (la GHOST aparece en el Bloque 008), así que su ruta principal es el entorno
+  y el sistema del propio nivel. **WHO KNOWS WHO no es un secuaz**: es el
+  final boss — el enfrentamiento que cierra la campaña — y su resolución es
+  la de su entrada del Bloque 021, no la regla general de secuaces.
+- Derrotar a un killer **cambia la campaña**: cada caída le quita a WHO
+  KNOWS WHO un pilar para el resto de la partida. La campaña recuerda quién
+  cayó — y qué dejó de responderle al dueño.
+
+#### THE FAMILY — el poder oculto
+
+Cinco casas, cinco pilares: **la banca, la señal, la energía, las armas y la
+cosecha**. Nadie elige a sus patriarcas: se heredan. Cada casa manda en el
+territorio de su pilar dentro de la instalación, y cada patriarca es el
+primer killer de su capítulo.
+
+- **Bloque 003 — THE BANK BOSS** *(THE PAPER ARCHIVES).* La casa de la
+  **banca**, y su patriarca es el cliché hecho personaje: gordo, adinerado,
+  con poco pelo, oro en los dedos y en la sonrisa, un puro que nunca se
+  apaga — la sonrisa de quien ya te cobró. **Arena:** los pasillos de
+  estanterías del archivo en papel, a oscuras. El archivo es el registro
+  físico de **la deuda del mundo**: cada deuda que la humanidad tiene con su
+  casa está escrita ahí, en papel, porque el papel no se borra a distancia.
+  **Mecánica:** el papel manda — levanta tormentas de papel que ciegan la
+  línea de visión de ambos y hacen ruido; levanta barricadas de registros
+  compactados que cierran rutas de loop (Protocol Loop, §3I); y **lee las
+  trazas**: el papel removido, las huellas en el polvo y los estantes
+  tocados le cuentan por dónde pasaste — detecta por rastro físico, nunca
+  por magia. La búsqueda (SEARCH) prolongada del nivel es su cacería
+  personal: está buscando al deudor que no pagó. **Cómo cae:** el archivo es
+  también su prisión — al completar los nodos del nivel, el Transaction
+  Routing reordena el índice de la deuda y su mapa mental se desordena con
+  él (busca más lento, duda entre pasillos); la incapacitación final es
+  ambiental: **sellarlo dentro de la bóveda de registros ignífuga** usando la
+  propia seguridad del archivo. **Qué cambia:** la banca deja de responderle
+  a WHO KNOWS WHO — el registro de la deuda queda desordenado y sellado con
+  su dueño dentro: en niveles posteriores **nadie lee tu rastro físico**;
+  las búsquedas vuelven a ser solo del Banco y sus drones.
+
+- **Bloque 006 — THE BROADCASTER** *(THE PACKET HALL).* La casa de los
+  **medios y las comunicaciones**: controla lo que el mundo ve y lo que el
+  mundo oye. **Arena:** el centro de enrutamiento — el salón por el que pasa
+  la señal del mundo, porque cada emisión también es un paquete —, un
+  espacio abierto pensado para el Protocol Loop. **Mecánica:** el cazador
+  de la señal: no te persigue por detrás, **te corta el camino**. Cuando
+  empieza una persecución, corre a los **puntos de intercepción** — las
+  salidas probables — en vez de seguirte; y redirige las compuertas del
+  salón a mitad de la huida para embudarte: quien redirige la señal,
+  redirige tus rutas (bloqueos dinámicos personales, la versión menor y
+  personal de los del Banco). Es el aprendizaje de patrones del §3I hecho
+  persona: si repites una ventana o una puerta, la próxima vez ya está ahí.
+  Detecta por los sensores de flujo del salón: tus hackeos son paquetes, y
+  un patrón descuidado se puede rastrear. Los señuelos le venden rutas
+  falsas — son señales falsas, su propio idioma —; su visor sensorial es su
+  punto ciego breve tras un EMP cercano (aturdido segundos, nunca
+  incapacitado). **Cómo cae:** con los nodos completados, el salón se inunda
+  de tráfico y sus intercepciones empiezan a fallar; la incapacitación final
+  es su propia trampa devuelta — **encerrarlo en la esclusa de
+  mantenimiento** redirigiendo las compuertas durante una de sus carreras de
+  intercepción. **Qué cambia:** la señal deja de responderle a WHO KNOWS
+  WHO — las alertas **ya no se propagan entre sectores**: la capa digital
+  del Banco (cámaras y sensores) pierde su coordinación por emisión y cada
+  zona queda local, sin avisar a la siguiente; y su llave de enrutamiento
+  abre la capa profunda del Bloque 007.
+
+- **Bloque 009 — THE OIL KING** *(MONETARY CONTROL).* La casa de la
+  **energía**: detrás de cada billete hay un barril suyo, y la cámara de
+  compensación se mueve con su corriente. **Arena:** la cámara de
+  compensación, dividida en sectores. **Mecánica:** **congela sectores** a
+  voluntad — y congelar un sector es **racionarlo**: le corta la energía y
+  el sector se apaga (puertas selladas, nodos inaccesibles mientras dure el
+  corte), y si te quedas dentro de un sector que se está sellando, debes
+  salir por conductos o rutas secundarias antes del cierre total o es
+  contención. Él decide el ciclo de qué sectores reciben energía y cuáles
+  se quedan a oscuras — bloqueos dinámicos personales, adaptativos, suyos.
+  Detecta por los sensores de consumo: cada hackeo en un sector con energía
+  es un gasto visible, y viene a auditarlo en persona. Los rompecabezas
+  combinados del nivel (Hash + Routing) revelan su **calendario de
+  suministro** al jugador atento: su ciclo se puede leer, y lo leído se
+  puede usar. **Cómo cae:** atraerlo a un sector y **disparar su propio
+  corte desde la consola de liquidación** (el nodo final del nivel): el rey
+  del petróleo, apagado por su propio mecanismo, sellado en la reserva a
+  oscuras. **Qué cambia:** la energía deja de responderle a WHO KNOWS WHO —
+  los bloqueos dinámicos de zona **siguen existiendo** (son sistema del
+  Banco desde este bloque), pero la red pasa a modo manual: **ciclos fijos
+  y predecibles** para el resto de la campaña, porque ya nadie ajusta el
+  suministro en tiempo real.
+
+- **Bloque 012 — THE ARMS BROKER** *(THE BOARDROOM).* La casa de las
+  **armas**: la guerra no se declara en el campo de batalla — se firma en
+  su sala de juntas. **Arena:** el piso ceremonial de salas de juntas, con
+  Auditores en parejas bajo su mando: la fuerza que su casa financia.
+  **Mecánica:** su arma es **el expediente de autorización** — un dossier
+  que crece con cada alarma, cada ruido fuerte y cada avistamiento del
+  nivel (se alimenta de lo que el Threat Director registra). El expediente
+  le autoriza despliegues por niveles: expediente bajo, sus Auditores solo
+  patrullan; expediente medio, los Auditores pueden inspeccionar escondites
+  y detener; expediente alto, entra él en persona con control de luces,
+  sellos de puertas del piso y **refuerzos armados**. Su pelea no empieza
+  cuando lo ves: **empieza con el primer ruido que haces en el nivel** —
+  tu sigilo es su barra de vida al revés. Con la GHOST (008) y la
+  PEACEMAKER (011) ya en mano, el enfrentamiento directo existe, pero un
+  expediente alto lo convierte en un monstruo autorizado. **Cómo cae:**
+  incapacitarlo (arsenal, o el entorno ceremonial: la sala de juntas tiene
+  su propia sala de pánico sellable) antes de que el expediente lo corone —
+  o con el expediente ya alto, sobrevivirlo. **Qué cambia:** las armas
+  dejan de responderle a WHO KNOWS WHO — la fuerza de la instalación pierde
+  su cadena de autorización: los Auditores pierden coordinación y sistema
+  de expediente para el resto de la campaña, y **no vuelven a llegar
+  refuerzos armados autorizados**; su archivo del expediente queda como
+  registro narrativo legible.
+
+- **Bloque 015 — THE HARVEST LORD** *(THE LEDGER).* La casa de los
+  **alimentos y las medicinas**: quién come y quién se cura está escrito en
+  su libro. **Arena:** el archivo del gran libro contable, donde las
+  terminales del nivel registran tu paso de forma visible — el libro es el
+  registro de **raciones y remedios del mundo**: cada persona tiene una
+  entrada, y la entrada decide su mesa y su farmacia. **Mecánica:** es el
+  aprendizaje del Threat Director hecho jefe — despliega contramedidas
+  contra **tus patrones reales de la campaña**: si abusaste de los
+  armarios, los pre-inspecciona; si repetiste loops, se pre-posiciona; si
+  el EMP fue tu muleta, su escolta viene protegida. Respeta la regla de oro
+  del §3I: **nunca lo contrarresta todo ni gana automáticamente** — cubre
+  tus hábitos dominantes, y su registro **envejece**: si juegas contra tu
+  propio estilo, sus contramedidas fallan y debe volver a las terminales
+  del libro a consultarlo, vulnerable mientras lee. Detecta por el libro:
+  cada nodo, puerta y escondite escribe una entrada que él lee **con
+  retardo** — sabe dónde estuviste con precisión; jamás dónde estás. Los
+  señuelos escriben entradas falsas; hackear las terminales del libro
+  borra entradas (y las piezas del Private Key Fragment avanzado del nivel
+  son páginas de ese mismo libro). Con FRANKENSTEIN ya ensamblable (013),
+  el combate directo es plenamente viable. **Cómo cae:** destruir su
+  **libro maestro** a mitad de la pelea le borra todo el conocimiento de
+  patrones al instante; la incapacitación final llega con su registro
+  ardiendo. **Qué cambia:** la cosecha deja de responderle a WHO KNOWS
+  WHO — y es la caída con mayor premio sistémico: el Threat Director sigue
+  adaptándose **dentro** de cada nivel, pero su memoria de tus hábitos
+  **entre niveles** queda destruida — desde el Bloque 016, el Director
+  empieza cada nivel sabiendo mucho menos de ti — y las reservas de
+  raciones y medicinas de la instalación quedan **fuera de registro**: lo
+  que el libro no escribe, el sistema no lo vigila.
+
+#### El poder visible — el capítulo doble del Bloque 018
+
+En la cámara donde se firman las decisiones del mundo hay dos sillas, y
+ninguna es de THE FAMILY. **Uno redacta y el otro firma:** THE TECHNOCRAT
+escribe la decisión — la calcula, la redacta, la ejecuta en los sistemas —
+y THE PRESIDENT la firma y la presenta al mundo. Están **por encima de las
+casas y por debajo del dueño**: son los dos brazos, operativo y visible,
+del mismo poder. El Bloque 018 (THE DECISION CHAMBER) los trae en
+secuencia: cae el que redacta, y entonces entra el que firma.
+
+- **Bloque 018 (primero) — THE TECHNOCRAT.** El poder **no electo**: nadie
+  votó por él, y él es quien de verdad opera la máquina del mundo. Gris,
+  preciso, sin carisma a propósito — el anti-Presidente. Responde ante WHO
+  KNOWS WHO y sirve al mismo poder que THE PRESIDENT representa en público;
+  no pertenece a THE FAMILY. **Arena:** la cámara ceremonial de tasas,
+  compartida con el cuerpo físico del Banco guardando en persona (§5) y con
+  su guardia de élite: hay presión física en la sala, pero no es suya — él
+  nunca se ensucia las manos. **Mecánica:** su pelea es **con los sistemas
+  mismos** — no persigue con el cuerpo: **reescribe la cámara en directo**.
+  Recalcula los parámetros del rompecabezas del bloque mientras lo juegas,
+  re-sella puertas con el retardo de un trámite, reprograma los ciclos de
+  la cámara y mueve las prioridades de los nodos. Detecta por los sistemas
+  de la cámara: cada acción tuya es un trámite que pasa por su mesa — con
+  el retardo de todo trámite. El jugador lo **degrada cortando sus
+  canales**: cada terminal de gestión cegada es una orden suya que llega
+  tarde, una reescritura que no se aplica. **Cómo cae:** cuando sus canales
+  ya no le ejecutan nada, baja en persona a hacerlo él mismo — y ahí es
+  incapacitable (arsenal, o la ruta sistémica completa: dejarlo sin ningún
+  canal hasta que la cámara entera opera sin él y su silla queda vacía).
+  **Qué cambia:** WHO KNOWS WHO pierde a su **operador** — desde su caída,
+  los sistemas de la instalación **ya no se reescriben en directo**: ni en
+  el enfrentamiento con THE PRESIDENT ni en el Bloque 021 nadie recalcula
+  nada en tiempo real; todo corre con lo que quedó programado.
+
+- **Bloque 018 (después) — THE PRESIDENT.** El hombre de WHO KNOWS WHO en
+  el poder visible: un **magnate hecho presidente** — personaje ficticio,
+  de aspecto levemente evocador de Trump (el peinado barrido, el bronceado,
+  el traje impecable, la corbata larga) sin ser él —: oro, superlativos y
+  la firma como espectáculo. Entra a la cámara cuando el Tecnócrata ha
+  caído: lo suyo no es operar la máquina, es **firmarla**. **Mecánica:**
+  él no opera sistemas — los **autoriza**. A intervalos se sienta a firmar
+  decisiones, y **cada firma promulga una medida** de la cámara: sellado
+  progresivo de sectores, refuerzos, protocolos de contención. Una firma
+  interrumpida — ruido, un señuelo, llegar al nodo de promulgación antes de
+  que la pluma termine — anula la medida antes de que entre en vigor: su
+  pelea es una cuenta atrás de ceremonias. Detecta por su aparato: la
+  escolta, las cámaras de la cámara y los reportes que le llegan a la mesa
+  — todo con el retardo de lo ceremonial. Todo el arsenal está disponible
+  (FRANKENSTEIN con mejoras del 017, PEACEMAKER, GHOST) y la cámara misma
+  ofrece mecanismos ambientales. **Cómo cae:** incapacitarlo como a toda
+  persona — el más protegido de matar, el más satisfactorio de sobrevivir —
+  o completar el objetivo del bloque (el Private Key Fragment en su forma
+  final y la consola de tasas) **promulgando tu propia decisión** antes de
+  que su sellado se complete. **Qué cambia:** el poder visible cae — WHO
+  KNOWS WHO pierde a su **firmante**: en el Bloque 021 **nadie puede firmar
+  autorizaciones nuevas**; la instalación final corre solo con lo ya
+  firmado, y el dueño tiene que dar la cara él mismo.
+
+  *Nota de diseño (tensión resuelta, 2026-12-17):* el núcleo del antiguo
+  jefe de este bloque — el perseguidor físico pesado que rompe obstáculos —
+  **no se traslada** a ninguno de los dos jefes del 018: ni el Tecnócrata
+  (pelea con sistemas) ni el Presidente (pelea firmando) son brutos. Ese
+  núcleo sobrevive en la cámara como **secuaz de élite** (THE SENTENCE,
+  ver las clases retiradas, abajo): la presión física pesada del bloque la
+  aportan él y el cuerpo del Banco, mientras los jefes del capítulo son el
+  que redacta y el que firma.
+
+- **Bloque 021 — WHO KNOWS WHO, EL DUEÑO DEL MUNDO** *(THE LAST PROTOCOL).*
+  El final boss: no un ejecutor del Banco, sino el **dueño** al que el Banco
+  responde. El Banco Central administra el sistema financiero; **el mundo es
+  de él**. **Su nombre es su amenaza:** sabe quién es quién, quién hizo qué,
+  quién está dónde — el conocimiento total **sobre las personas**, no solo
+  sobre el dinero. Donde el Banco ve transacciones, él ve personas: nombres,
+  historias, culpas, deudas que no son de dinero. **Aspecto:** el de la figura
+  del keyframe del encuentro (referencia: `assets/concepto-final/`, el frame
+  del atrio) — abrigo largo, **sin rostro visible**, inmóvil bajo el haz de
+  luz mientras el infiltrado lo mira desde detrás de una columna. No corre,
+  no grita, no se apura: no le hace falta. **Arena:** la ruta de escape
+  final, durante la reconstrucción del código final en su forma definitiva
+  (§3H) bajo contención total. **Mecánica:** pelea con **lo que sabe de ti**:
+  conoce tu campaña — las casas que cayeron y cómo cayeron, al Tecnócrata sin
+  canales y al Presidente sin firmar, tus patrones que sobrevivieron a la
+  caída de THE HARVEST LORD, tu identidad dentro del sistema — y despliega lo
+  que queda en pie de su escalera con ese saber: cada decisión del jugador en
+  20 bloques se vuelve el guion de esta pelea.
+  **Cómo detecta (sin romper la regla de oro):** su omnisciencia es sobre el
+  **pasado y la identidad**, nunca un radar en vivo. Su red — registros,
+  sistemas que sobrevivieron, los ojos que quedan en la instalación — le
+  cuenta quién eres, qué has hecho y **dónde estuviste**, con el retardo y
+  los huecos de todo canal real. Durante el nivel, el jugador puede
+  **degradar ese saber en directo**: cegar fuentes, escribir entradas falsas
+  en lo que queda del libro, cortar canales — cada fuente muerta es algo que
+  él deja de saber a tiempo. Sabe más que nadie en el juego; **no lo sabe
+  todo al instante**, y en esa rendija vive la pelea. Si su saber fuera
+  perfecto y en directo, no habría juego: la tensión del bloque final es
+  exactamente esa — perder a quien mejor te conoce. **Cómo cae:** derrotarlo
+  en el encuentro final es la última barrera del nivel: **derrotarlo abre la
+  FINAL SEQUENCE (§11)**. **Qué cambia:** todo — tras él no queda nadie por
+  encima; el Banco sigue en pie, intocable como siempre, administrando un
+  sistema cuyo dueño ya no está.
+  **Pendiente de diseño (anotado 2026-12-17):** la **distinción visual**
+  entre la forma física del Banco Central y WHO KNOWS WHO. Hoy ambos son una
+  figura de abrigo largo sin rostro bajo la luz, y el jugador debe
+  distinguirlos **al instante** cuando aparezcan: hace falta un lenguaje
+  visual propio para cada uno (silueta, presencia, luz, sonido) que se
+  definirá antes de construir el Bloque 021.
+  *Nota opcional:* el material de **THE EXECUTOR** («la Mano del Banco»,
+  retirado como jefe del 021 en la corrección del 2026-12-17) puede
+  aprovecharse como título menor dentro de la corte de WHO KNOWS WHO o como
+  **fase previa** de su encuentro — lo que queda en pie de su escalera, con
+  las herramientas degradadas de los caídos como antesala — si al construir
+  el bloque suma más de lo que confunde. El jefe del 021 es WHO KNOWS WHO y
+  nadie más.
+
+#### Las clases retiradas — secuaces de élite del Banco (ya no son jefes)
+
+Los seis ejecutores que cerraban capítulos en el diseño anterior (2026-12-17,
+retirados como jefes el mismo día por la reestructuración de THE FAMILY) **se
+conservan como las clases de secuaces de élite del Banco Central** — por
+encima de los Auditores (§5, Bloque 008), por debajo de cualquier killer. No
+cierran capítulos, no tienen arena de jefe ni incapacitación de campaña: son
+presencias de élite dentro de los bloques de su dominio, y su material queda
+aquí para no perder el trabajo:
+
+- **THE ARCHIVIST (clase).** El rastreador de trazas de las zonas de archivo:
+  lee el papel removido, las huellas en el polvo y los estantes tocados. En
+  el Bloque 003 sirve en el territorio de THE BANK BOSS.
+- **THE INTERCEPTOR (clase).** La unidad de intercepción rápida: durante las
+  persecuciones corre a las salidas probables y redirige compuertas menores.
+  La precisión de jefe era de THE BROADCASTER; la clase conserva la función.
+- **THE LIQUIDATOR (clase).** El operador de los ciclos de racionamiento:
+  ejecuta los cortes de energía por sectores — tras la caída de THE OIL KING
+  opera los ciclos fijos y predecibles.
+- **THE CHIEF AUDITOR (clase).** El comandante de parejas de Auditores, con
+  expediente local por nivel: coordina inspecciones de escondites y
+  detenciones dentro de su bloque.
+- **THE REGISTRAR (clase).** El lector del libro con retardo: pre-inspecciona
+  escondites según los hábitos del jugador **dentro del nivel en curso** (la
+  memoria entre niveles muere con el libro maestro de THE HARVEST LORD).
+- **THE SENTENCE (clase).** La guardia personal del Banco: el perseguidor
+  físico pesado — rompe obstáculos móviles y barricadas ligeras, y fuerza
+  las puertas cerradas tras un retardo (cerrar puertas a mitad de persecución
+  contra él compra segundos, no salvación). En el Bloque 018 aporta la
+  presión física de la cámara junto al cuerpo del Banco, mientras los jefes
+  del capítulo son THE TECHNOCRAT y THE PRESIDENT. Se le oye venir: ese es
+  su precio.
+
+**Los killers en cooperativo 1–4:** la resistencia base de cada killer es la
+misma para 1 o para 4 jugadores — **nada de barras de vida infladas**. Lo que
+escala es su **presión**: secuaces de apoyo adicionales (Auditores, drones de
+escolta), ciclos más rápidos (el racionamiento de THE OIL KING, las
+intercepciones de THE BROADCASTER), el expediente de THE ARMS BROKER creciendo
+con el ruido **total del equipo**, y más frentes simultáneos que atender. El
+capítulo doble del 018 trae a sus dos jefes **en secuencia** también en
+equipo: la presión se reparte entre el que redacta y el que firma. Cuatro
+jugadores dividen su atención; un jugador solo enfrenta a un killer con menos
+presión pero sin ayuda — y la regla madre del §7 se mantiene intacta: **en
+solitario, todo killer se puede derrotar**, por la ruta del arsenal o por la
+sistémica.
+
+## 4. Otras mecánicas que completan el juego
+
+### Inventario y recursos
+
+El jugador no puede llevarlo todo:
+
+| Recurso | Uso |
+|---|---|
+| EMP | Desactivar drones. |
+| Flipper | Dominar un dron y volverlo aliado hasta que lo destruyan (1 uso cada dos niveles). |
+| Señuelo | Desviar enemigos. |
+| Tarjetas de acceso | Abrir zonas restringidas. |
+| Baterías | Alimentar herramientas. |
+
+### Sistema de salud
+
+Sin barra de vida tradicional. Tres estados:
+
+- **Saludable:** movimiento y capacidades normales.
+- **Herido:** movimiento más lento y respiración más audible.
+- **Crítico:** visión afectada y riesgo de perder el conocimiento.
+
+Los enemigos deben representar una amenaza real, no simples obstáculos.
+
+### Puertas y seguridad
+
+El Banco Central controla la infraestructura: puertas automáticas, cámaras, sensores de
+movimiento, lectores biométricos, ascensores y sistemas de bloqueo. El jugador puede
+manipular algunos de estos sistemas, pero hacerlo puede generar alertas.
+
+### Muerte y reinicio
+
+Al morir, pierdes el progreso del nivel actual. Se guarda el progreso **entre** niveles,
+pero no durante una infiltración normal: cada misión conserva su tensión.
+
+---
+
+## 5. Diseño de niveles y progresión
+
+La campaña completa son **21 niveles en 5 actos** (decisión de Sr. Stone,
+2026-12-17). Cada acto es una parte distinta de la infraestructura financiera, y
+cada nivel es un **bloque** de la cadena — **Bloque 001 a Bloque 021** — en
+coherencia con el menú principal, que presenta la campaña como una cadena de
+bloques.
+
+**Distribución: 4 – 4 – 5 – 5 – 3.** Los actos I y II reciben 4 niveles cada uno:
+primero se aprende a sobrevivir y después a administrar, sin prisa. Los actos III
+y IV reciben 5 cada uno porque ahí el juego es más rico — entran la adaptación
+plena del Banco, los bloqueos dinámicos, el arsenal y los rompecabezas
+combinados — y necesitan espacio para escalar sin saltos bruscos. El Acto V se
+comprime a 3 niveles deliberadamente: el final no se estira; cada nivel de
+GENESIS es más largo y denso que los anteriores, y la campaña cierra con
+intensidad, no con relleno.
+
+**Regla de diseño para los 21:** cada nivel introduce una novedad (de zona, de
+enemigo o de rompecabezas) y ningún nivel repite la combinación del anterior. La
+dificultad fija sube por acto y el Threat Director adapta dentro de cada nivel.
+**THE UNDERGROUND (Bloque 001) sigue siendo el vertical slice actual**: todo lo
+construido hasta la v0.7 vive en ese bloque.
+
+**Capítulos de 3 bloques y los killers (decisión de Sr. Stone, 2026-12-17).**
+Sobre los actos se superpone un segundo ritmo: la campaña se lee también en
+**capítulos de 3 bloques** (001–003, 004–006, 007–009, 010–012, 013–015,
+016–018, 019–021), y **cada capítulo lo cierra un killer** (§3K) en los
+Bloques **003, 006, 009, 012, 015, 018 y 021**: los cinco primeros son los
+patriarcas de **THE FAMILY** — las casas de la banca, la señal, la energía,
+las armas y la cosecha —; el capítulo del 018 es el **capítulo doble del
+poder visible** (**THE TECHNOCRAT** primero, **THE PRESIDENT** después); y
+el último capítulo lo cierra **WHO KNOWS WHO, el dueño del mundo**, que está
+por encima del Banco y de las casas (reestructuración de Sr. Stone,
+2026-12-17 18:44–18:45 AST). Las dos estructuras no compiten: **los actos son los arcos de
+historia** (qué parte de la institución estás desarmando) y **los capítulos son
+el pulso de tensión** (cada cuánto el juego te pone un jefe delante). Por eso
+las fronteras no coinciden a propósito — un capítulo puede cerrar dentro de un
+acto o justo en su borde — y el jugador siente dos relojes a la vez: el arco
+largo del acto y la cuenta atrás corta hasta el próximo killer.
+
+### Acto I — THE UNDERGROUND (Bloques 001–004)
+
+El vientre inundado de la institución: mantenimiento, agua y oscuridad, lo que el
+poder monumental de arriba esconde debajo. **Objetivo del acto: aprender a
+sobrevivir.**
+
+- **Bloque 001 — THE UNDERGROUND.** Zona: el nivel de mantenimiento inundado
+  (zonas A–G del vertical slice). Novedad: tutorial de sigilo, hackeo y EMP;
+  solo drones Scout; el Banco Central empieza a investigar. Rompecabezas
+  dominante: **Hash Puzzle**.
+- **Bloque 002 — THE FLOODGATES.** Zona: sala de bombas y canales de
+  inundación. Novedad: el ruido de la maquinaria tapa tus pasos, pero chapotear
+  te delata; el Banco patrulla con rutas variables. Rompecabezas dominante:
+  **Block Sequence**.
+- **Bloque 003 — THE PAPER ARCHIVES.** Zona: el archivo en papel anterior a la
+  era digital, a oscuras. Novedad: primera búsqueda (SEARCH) prolongada del
+  Banco; aparecen los señuelos como herramienta. Rompecabezas dominante:
+  **Transaction Routing** (introducción). **Killer: THE BANK BOSS** — la
+  casa de la banca de THE FAMILY; el archivo es el registro de la deuda del
+  mundo — cierra el capítulo en este bloque (§3K).
+- **Bloque 004 — THE ASCENT.** Zona: pozos de ascensores y conductos verticales
+  hacia el piso de red. Novedad: verticalidad — escaleras, conductos y ventanas
+  como rutas de loop; al final aparece el primer dron **Hunter**. Rompecabezas
+  dominante: **Nonce Challenge** (introducción).
+
+### Acto II — THE NETWORK (Bloques 005–008)
+
+El sistema nervioso de la institución: servidores, datos y comunicaciones.
+**Objetivo del acto: aprender a administrar recursos.**
+
+- **Bloque 005 — THE NETWORK.** Zona: granjas de servidores. Novedad: 4 nodos
+  por nivel y drones Hunter como estándar; la administración de EMP y señuelos
+  aprieta. Rompecabezas dominante: **Hash Puzzle** (con menos tiempo).
+- **Bloque 006 — THE PACKET HALL.** Zona: el centro de enrutamiento de datos.
+  Novedad: densidad de drones — cada EMP se vuelve una decisión. Rompecabezas
+  dominante: **Transaction Routing** (ramificado). **Killer: THE
+  BROADCASTER** — la casa de los medios y las comunicaciones de THE FAMILY —
+  cierra el capítulo en este bloque (§3K).
+- **Bloque 007 — THE WIRETAP.** Zona: el centro de escucha y vigilancia.
+  Novedad: la capa digital del Banco (cámaras y sensores) entra en juego pleno,
+  y el jugador puede alimentarla con señales falsas. Rompecabezas dominante:
+  **Block Sequence** bajo cámaras.
+- **Bloque 008 — THE UPLINK.** Zona: la torre interna de comunicaciones.
+  Novedad: aparecen los primeros **secuaces** (Auditores) y se encuentra la
+  **GHOST**: el combate silencioso se abre como opción. Rompecabezas dominante:
+  **Nonce Challenge** bajo presión.
+
+### Acto III — MONETARY CONTROL (Bloques 009–013)
+
+El Banco deja de reaccionar y empieza a anticipar; aparece la cara humana del
+poder. **Objetivo del acto: sobrevivir a la adaptación.**
+
+- **Bloque 009 — MONETARY CONTROL.** Zona: la cámara de compensación. Novedad:
+  comienzan los bloqueos dinámicos de zonas y el Threat Director se expresa
+  completo. Rompecabezas dominantes: **combinados** (Hash + Routing).
+  **Killer: THE OIL KING** — la casa de la energía de THE FAMILY — cierra
+  el capítulo en este bloque (§3K): los bloqueos dinámicos nacen como su
+  arma personal, el racionamiento de sectores.
+- **Bloque 010 — THE SETTLEMENT VAULT.** Zona: bóvedas de liquidación.
+  Novedad: drones **Guardian** protegen los nodos; aparecen los primeros
+  componentes de FRANKENSTEIN (bobina de cobre, placa electrónica). Rompecabezas
+  dominante: **Private Key Fragment** (introducción).
+- **Bloque 011 — THE TRADING FLOOR.** Zona: el piso de operaciones algorítmicas
+  abandonado, pantallas por todas partes. Novedad: caos sonoro — alarmas y
+  timbres como eventos de ruido que el Banco escucha; se encuentra la
+  **PEACEMAKER**. Rompecabezas dominante: **Block Sequence** a velocidad.
+- **Bloque 012 — THE BOARDROOM.** Zona: las salas ceremoniales donde decide la
+  cara humana del poder (línea de arte §12c). Novedad: secuaces en parejas y
+  control ambiental (luces) como arma de sigilo. Rompecabezas dominante:
+  **Transaction Routing** en varios pasos. **Killer: THE ARMS BROKER** —
+  la casa de las armas de THE FAMILY; la guerra se firma en su sala de
+  juntas — cierra el capítulo en este bloque (§3K).
+- **Bloque 013 — THE FREEZE.** Zona: la reserva de liquidez. Novedad: oleadas
+  de bloqueo recorren el nivel por sectores; hay un taller completo —
+  **FRANKENSTEIN puede ensamblarse aquí** si se reunieron sus componentes.
+  Rompecabezas dominante: **Nonce Challenge** (difícil).
+
+### Acto IV — THE CORE (Bloques 014–018)
+
+La infraestructura principal: máxima vigilancia y persecución constante.
+**Objetivo del acto: intervenir la infraestructura principal.**
+
+- **Bloque 014 — THE CORE.** Zona: el anillo exterior del núcleo. Novedad:
+  todos los tipos de dron a la vez y nodos de **dos etapas**. Rompecabezas
+  dominantes: **combinados**.
+- **Bloque 015 — THE LEDGER.** Zona: el archivo del gran libro contable.
+  Novedad: Guardianes en pareja sobre los nodos clave. Rompecabezas dominante:
+  **Private Key Fragment** (avanzado, en varias partes). **Killer: THE
+  HARVEST LORD** — la casa de los alimentos y las medicinas de THE FAMILY;
+  quién come y quién se cura está escrito en su libro — cierra el capítulo
+  en este bloque (§3K).
+- **Bloque 016 — PROOF OF WORK.** Zona: las calderas de hash de la propia
+  instalación. Novedad: ruido extremo y constante — cobertura sonora y peligro
+  a la vez — con temporizadores al límite. Rompecabezas dominante: **Hash
+  Puzzle** (máxima dificultad).
+- **Bloque 017 — THE MIRROR VAULT.** Zona: el corazón de la vigilancia, donde
+  el Banco se mira a sí mismo. Novedad: el jugador puede volver la capa digital
+  contra los drones por ventanas breves; mejoras de FRANKENSTEIN. Rompecabezas
+  dominantes: **combinados** (Routing + Nonce).
+- **Bloque 018 — THE DECISION CHAMBER.** Zona: la cámara ceremonial donde se
+  fijan las tasas. Novedad: el cuerpo físico del Banco Central guarda en
+  persona; guantelete de contención previo al acto final. Rompecabezas
+  dominante: **Private Key Fragment** (forma final). **Capítulo doble del
+  poder visible:** primero **THE TECHNOCRAT** — el poder no electo que
+  redacta y ejecuta — y después **THE PRESIDENT**, que entra a firmar;
+  entre ambos cierran el capítulo en este bloque (§3K). El cuerpo del Banco
+  y su guardia de élite (clase THE SENTENCE) aportan la presión física de
+  la cámara.
+
+### Acto V — GENESIS (Bloques 019–021)
+
+La misión final: descubrir la verdadera naturaleza del sistema y completar el
+último protocolo. Los niveles más largos y densos de la campaña. **Objetivo del
+acto: completar la misión.**
+
+- **Bloque 019 — GENESIS.** Zona: la cámara de origen, donde nació el sistema:
+  el primer servidor. Novedad: todas las mecánicas combinadas y el Banco usando
+  todo lo que aprendió del jugador en la campaña. Rompecabezas dominantes:
+  **combinados**.
+- **Bloque 020 — BLOCK ZERO.** Zona: la bóveda del bloque génesis. Novedad: la
+  cadena de rompecabezas más dura de la campaña — **los cinco tipos
+  encadenados** — con el Threat Director al máximo. Rompecabezas dominante: la
+  cadena completa.
+- **Bloque 021 — THE LAST PROTOCOL.** Zona: la ruta de escape final. Novedad:
+  la reconstrucción del código final (§3H) en su forma definitiva, bajo
+  contención total. Rompecabezas dominante: **el código final**. **Killer:
+  WHO KNOWS WHO, EL DUEÑO DEL MUNDO** — por encima del Banco Central, no un
+  ejecutor suyo —, cierra el último capítulo y la campaña (§3K; corrección
+  de Sr. Stone, 2026-12-17: sustituye a THE EXECUTOR, retirado).
+
+**Nota — menú principal:** cuando se implemente, la cadena de bloques del menú
+principal pasa de **5 a 21 bloques** (uno por nivel, en el orden de la campaña),
+con los cinco actos como agrupaciones de la cadena. Los **bloques de killer
+(003, 006, 009, 012, 015, 018 y 021) se marcarán como bloques sellados con
+jefe** dentro de esa misma cadena — sin rediseñar el menú aprobado: es una
+marca sobre los bloques que ya existen en él.
+
+### Progresión del jugador
+
+Se desbloquea información y herramientas, no armas cada vez más poderosas: acceso a
+nuevas instalaciones, nuevos tipos de rompecabezas, nuevas herramientas, nuevos peligros,
+documentos y registros narrativos, fragmentos de información sobre el Banco Central.
+
+### Dificultad híbrida
+
+Dos variables combinadas:
+
+- **Dificultad fija (progresiva):** cada nivel incorpora amenazas más difíciles.
+- **Dificultad adaptativa:** el enemigo aprende del comportamiento del jugador.
+
+Sistema interno: **Threat Director**. Recopila estadísticas (uso de escondites, tiempo
+escondido, carreras, uso de EMP, explosiones provocadas, tiempo por rompecabezas),
+genera un perfil de comportamiento y ajusta la respuesta del Banco Central:
+
+| Comportamiento | Respuesta del sistema |
+|---|---|
+| Usa repetidamente armarios | Inspecciona más armarios. |
+| Corre constantemente | Aumenta la vigilancia acústica. |
+| Usa muchos EMP | Introduce más drones y mayor cobertura. |
+| Hackea en orden predecible | Vigila las estaciones siguientes. |
+
+Reglas: la adaptación crea variaciones, no un castigo automático; no aumenta la
+dificultad indefinidamente — tiene límites, períodos de recuperación y una dificultad
+máxima definida por nivel. La arquitectura separa las estadísticas del jugador de las
+decisiones del enemigo para poder ajustar sin reescribir la IA.
+
+Modos de dificultad seleccionables: **Normal** (adaptación moderada, recursos
+equilibrados), **Hard** (mayor vigilancia, menos recursos), **Nightmare** (mayor
+agresividad, errores más costosos, recursos escasos). La dificultad híbrida funciona
+dentro de cada modalidad.
+
+---
+
+## 6. Interfaz del jugador (HUD)
+
+Minimalista. Nada de llenar la pantalla con indicadores innecesarios:
+
+- Objetivo actual: computadoras completadas.
+- Indicador de detección: si el enemigo sospecha.
+- Inventario: cargas EMP disponibles.
+- Estado físico del jugador.
+- Indicador de proximidad sonora del enemigo.
+- Temporizador de las computadoras.
+- Fragmentos del código de escape.
+
+### El menú principal (diseño oficial, aprobado por Juan el 2026-12-17)
+
+Referencia visual oficial: `assets/ui/menu-principal-oficial.png`. El menú no es
+una pantalla muerta sobre el juego: es la instalación misma, vista antes de
+entrar.
+
+**Fondo vivo.** La bóveda inundada de THE UNDERGROUND, en movimiento lento:
+el agua quieta con sus reflejos, la niebla entre las columnas, los drones
+patrullando el salón. Al fondo, inmóvil bajo el haz de luz, el Banco Central
+espera — nunca se mueve en el menú. En el primer plano, de espaldas al
+jugador, el infiltrado con el parche ₿ en la mochila ancla la escena: ese es
+el jugador antes de entrar.
+
+**Panel izquierdo.** Panel oscuro con el logo BITCOIN PROTOCOL grabado en
+oro y la lista de opciones:
+
+- **CONTINUE CHAIN** — la opción seleccionada por defecto; es el único toque
+  naranja del panel, junto al ₿ del logo.
+- **NEW CHAIN**
+- **CO-OP 1-4**
+- **CIPHER**
+- **SETTINGS**
+
+**Capa cypher.** El menú respira criptografía: hashes SHA-256 y cadenas
+hexadecimales en verde fósforo flotan en la niebla y se reflejan en el agua,
+como transmisiones cifradas cruzando la instalación. Bloques de texto cifrado
+enmarcan el panel izquierdo (arriba, el hash; abajo, el registro de terminal:
+verificación de la cadena y estado del nodo). La opción seleccionada lleva el
+prompt de terminal «> » con su cursor de bloque. El naranja Bitcoin sigue
+siendo el único color cálido; el verde es el frío del subsuelo.
+
+**Líneas de sistema.** Sobre el pie, la línea «THREAT DIRECTOR: ADAPTIVE».
+El pie del panel lee: «v1.0 // BLOCK 840,000 // SHA-256 VERIFIED» — el
+número de bloque es **vivo**: refleja la altura de bloque real de la red en
+el momento de abrir el menú.
+
+**Panel derecho — CAMPAIGN CHAIN.** La campaña entera como una cadena de
+bloques: los 21 bloques numerados 001–021, agrupados por sus 5 actos
+(I: 001–004 · II: 005–008 · III: 009–013 · IV: 014–018 · V: 019–021). El
+bloque actual del jugador se enciende en naranja; los demás permanecen
+sellados. Bajo la cadena, la regla madre del cooperativo, escrita en el
+propio menú: **«SOLO: EVERY BLOCK COMPLETABLE»**.
+
+---
+
+## 7. Modos de juego
+
+| Modo | Experiencia |
+|---|---|
+| Campaign | Historia principal con niveles progresivos. Jugable en solitario o en cooperativo de 1–4 jugadores (ver «Cooperativo 1–4 jugadores»). |
+| Endless Protocol | Sobrevivir mientras las instalaciones se vuelven cada vez más difíciles. |
+| Nightmare | Recursos extremadamente limitados y enemigo más inteligente. |
+| Cooperative (1–4) | La misma campaña con hasta 4 jugadores: nodos en paralelo, Threat Director de equipo, contención y rescate entre jugadores. Se construye tras el núcleo en solitario. |
+
+Se lanza inicialmente el modo principal; los demás se añaden posteriormente.
+
+### Cooperativo 1–4 jugadores (diseño confirmado, 2026-12-17)
+
+La campaña completa — los 21 niveles — se juega **en solitario o en
+cooperativo de hasta 4 jugadores**. No son dos campañas: es la misma campaña,
+los mismos niveles y la misma historia; lo que cambia es cuántos cuerpos hay
+dentro de la instalación.
+
+**Regla madre: el jugador en solitario puede completarlo todo.** Ningún
+rompecabezas, nodo, puerta o rescate exige un segundo jugador. El cooperativo
+añade paralelismo, opciones y presión compartida — nunca requisitos.
+
+- **Nodos en paralelo:** cada jugador puede hackear un nodo distinto a la vez,
+  dividiendo el trabajo y la atención del Banco. Hackear dos nodos a la vez es
+  más rápido, pero el sistema nota la actividad simultánea antes: velocidad a
+  cambio de exposición.
+- **Escalado por número de jugadores:** los nodos base son los mismos para 1 o
+  para 4 jugadores. Con más jugadores, el Threat Director responde más rápido
+  y los temporizadores de nodo se ajustan levemente. Nunca aparecen nodos
+  obligatorios extra: la dificultad escala por presión, no por contenido
+  bloqueado.
+- **Killers en equipo (§3K):** la resistencia base de cada killer es la misma
+  para 1 o para 4 jugadores — sin barras de vida infladas. Lo que escala es
+  su **presión**: secuaces de apoyo adicionales, ciclos más rápidos (el
+  racionamiento de THE OIL KING, las intercepciones de THE BROADCASTER) y
+  el expediente de THE ARMS BROKER creciendo con el ruido total del equipo;
+  el capítulo doble del 018 trae a THE TECHNOCRAT y a THE PRESIDENT en
+  secuencia también en equipo. En solitario, todo killer se puede derrotar:
+  la regla madre no se toca.
+- **Threat Director de equipo:** perfila al equipo y a cada jugador. El cuerpo
+  físico del Banco persigue a **un objetivo a la vez** — normalmente el más
+  expuesto o el más ruidoso — mientras su capa digital (cámaras, puertas,
+  sensores) hostiga a todos por zonas. Separarse diluye la persecución, pero un
+  jugador aislado es más vulnerable; el Director aprende también los patrones
+  del equipo (si siempre se dividen igual, pasa a vigilar varias estaciones a
+  la vez).
+- **Contención y rescate:** si el Banco captura a un jugador, va a la celda de
+  contención (§3D), igual que en solitario. Sus compañeros pueden **liberarlo**
+  llegando a la celda y hackeando su cerradura — con costo de tiempo y ruido —
+  y el capturado también puede intentar **su propia secuencia de escape**:
+  rescatar es una opción, nunca una obligación del diseño. Si un secuaz o un
+  dron incapacita a un jugador, un compañero puede reanimarlo, también con
+  tiempo y ruido. Si **todos** los jugadores activos están capturados a la
+  vez, el nivel se reinicia, como la muerte en solitario.
+- **Herramientas y arsenal en equipo:** el EMP es por jugador. El Flipper
+  mantiene su cadencia por campaña: **1 uso cada dos niveles para el grupo**,
+  no por jugador — su escasez es su identidad. FRANKENSTEIN sigue siendo
+  única: la construye y la porta un jugador.
+- **Comunicación:** sistema de marcas (ping) sobre nodos, drones, escondites
+  y rutas, para coordinarse sin voz obligatoria. Sin fuego amigo: las armas
+  no incapacitan compañeros; el ruido que hacen, en cambio, lo escucha el
+  Banco igual.
+- **Roles emergentes, no clases:** uno hackea, otro distrae, otro busca
+  recursos, otro vigila — el equipo lo decide en cada nivel; el juego no
+  asigna roles.
+- **Online / offline (aclarado el 2026-12-17):** el cooperativo es
+  **online** — cada jugador entra desde su propia PC; el anfitrión crea la
+  sesión e invita a sus amigos (en la versión de Steam, desde la lista de
+  amigos de Steam), sin servidores dedicados en el diseño inicial. La
+  campaña en solitario se juega **completa sin conexión**: lo online nunca
+  bloquea jugar solo. Los únicos elementos que usan conexión fuera del
+  cooperativo son opcionales — la altura de bloque viva del menú principal
+  (§6) y los mensajes globales del Cipher Protocol (§9); sin conexión, el
+  menú muestra la última altura verificada y el juego sigue igual.
+
+**Orden de construcción (honesto):** (1) primero el **núcleo en solitario
+probado** — la ruta actual del proyecto; (2) desde ya, **los niveles se
+diseñan para 4 cuerpos**: anchos de paso, entradas múltiples, espacio para
+nodos simultáneos y una celda de contención en cada nivel; (3) el
+**cooperativo en red** llega como hito siguiente, sobre los mismos niveles y
+con entrada al inicio de cada nivel — nunca como una campaña paralela.
+
+---
+
+## 8. Proof of Survival — el elemento especial
+
+El jugador no solo trata de escapar: trata de demostrar que un sistema descentralizado
+puede sobrevivir a una infraestructura centralizada que intenta controlarlo.
+
+| Concepto Bitcoin | Traducción al videojuego |
+|---|---|
+| Descentralización | Varias estaciones independientes. |
+| Proof of Work | Rompecabezas de procesamiento. |
+| Hash | Desafíos criptográficos. |
+| Blockchain | Secuencia de bloques y progresión. |
+| Private Keys | Fragmentos de acceso ficticios. |
+| Peer-to-peer | Comunicación entre nodos. |
+| Censorship resistance | Evitar que el Banco Central bloquee tu progreso. |
+
+No es necesario conocer Bitcoin para disfrutarlo; quien lo conoce encontrará referencias
+y mecánicas con significado. **Regla creativa:** no convertir el juego en propaganda
+financiera — debe funcionar como videojuego aunque el jugador no conozca Bitcoin.
+
+---
+
+## 9. Cipher Protocol — mensajes cifrados
+
+La criptografía no es solo rompecabezas: es una forma de comunicación secreta. Decisión
+confirmada: **ambos sistemas** (secretos de los desarrolladores + mensajes de jugadores)
+y **ambos alcances** (global y privado).
+
+### A. Transmisiones ocultas de los desarrolladores
+
+Mensajes encriptados escondidos en paredes y grafitis, computadoras abandonadas,
+documentos del Banco Central, archivos de audio, coordenadas dentro del mapa y servidores
+secretos. El jugador los encuentra aparentemente incomprensibles y debe descifrarlos.
+Pueden revelar información sobre Satoshi Nakamoto, la historia de Bitcoin y la verdadera
+intención del Banco Central dentro de la narrativa ficticia.
+
+### B. Mensajes creados por los jugadores (Player Cipher)
+
+En una terminal, el jugador escribe un mensaje, selecciona un método de cifrado y
+obtiene un código ilegible que puede guardarse como archivo en el juego, esconderse en
+ubicaciones, compartirse con otros jugadores, usarse como pista o formar parte de una
+comunidad de investigación. Tipos: mensajes públicos cifrados, mensajes privados entre
+jugadores, mensajes en ubicaciones específicas, claves compartidas y mensajes que
+requieren resolver acertijos.
+
+**Seguridad:** los mensajes privados se cifran en el dispositivo del usuario; las claves
+privadas nunca se envían al servidor. Se requieren límites de tamaño, moderación de
+contenido y protección contra spam. No se almacenan mensajes privados en una blockchain
+pública (expondría metadatos, sería costoso y complicaría su eliminación): Bitcoin
+inspira la mecánica sin escribir cada mensaje en su red. Para cifrado moderno se usan
+bibliotecas criptográficas confiables (AES-256-GCM simétrico, criptografía de clave
+pública para intercambio), no algoritmos inventados.
+
+### Niveles de cifrado
+
+| Nivel | Método |
+|---|---|
+| 1 | Binary — texto a código binario. |
+| 2 | Hexadecimal — representación en caracteres hexadecimales. |
+| 3 | Cipher — sustitución y cifrados clásicos que requieren pistas. |
+| 4 | Public Key Cryptography — clave pública / clave privada. |
+| 5 | Hash Secrets — coincidencias entre datos y hashes (SHA-256, Proof of Work) para verificar autenticidad. |
+
+### C. Satoshi Protocol — el Easter egg mayor
+
+A lo largo de la campaña existen **cinco fragmentos** — uno escondido en cada
+uno de los cinco actos — de una transmisión que
+nadie ha podido descifrar. Los jugadores deben encontrar los cinco fragmentos, descubrir
+el método de cifrado, reconstruir la secuencia, encontrar la clave y descifrar el mensaje
+final — que cambia la interpretación de toda la historia. Puede existir además un Easter
+egg global que requiera la colaboración de jugadores de todo el mundo. La meta: secretos
+que tarden días, semanas o meses en ser descifrados por la comunidad.
+
+---
+
+## 10. Elementos personales (INTOCABLES)
+
+> Esta sección es parte permanente del diseño. No se elimina ni se "optimiza" fuera.
+
+Entre las transmisiones ocultas de los desarrolladores existen dos transmisiones
+especiales que se mantienen en el diseño tal como fueron concebidas:
+
+- **MOTITA** — transmisión oculta especial (homenaje del creador a su perrita fallecida).
+- **RIAMAR** — transmisión oculta especial (homenaje del creador a su hermana gemela).
+
+Son parte del corazón del juego: easter eggs personales del creador escondidos en el
+universo de BITCOIN PROTOCOL, al mismo nivel de permanencia que el Satoshi Protocol.
+
+---
+
+## 11. THE FINAL DESKTOP (final secreto)
+
+Un secreto completamente separado del resto del juego. Nada de explosiones,
+persecuciones ni música épica. Después de sobrevivir a todo, el jugador encuentra algo
+inesperadamente familiar.
+
+### La llegada — FINAL SEQUENCE: THE BITCOIN MOBILE (diseño de Juan, 2026-12-17)
+
+Después de completar la misión final, el jugador cree que ya terminó. De repente
+aparece el **BITCOIN MÓVIL**, en medio de una situación de peligro: el jugador tiene
+que abordarlo y escapar. Es un cambio radical de género, ejecutado como el último acto
+de una película — no como otro juego dentro del juego.
+
+- **Segmento de conducción y batalla (3–5 minutos):** la cámara pasa a **tercera
+  persona**; el jugador conduce el BITCOIN MÓVIL; vehículos del Banco Central lo
+  persiguen; **se puede disparar mientras se conduce**; hay obstáculos, explosiones y
+  rutas alternativas. El objetivo es sobrevivir y llegar al destino.
+- **Atravesar la computadora:** durante la huida aparece una estructura gigantesca que
+  parece una computadora o una interfaz física. El BITCOIN MÓVIL acelera, la pantalla
+  se llena de código, datos y elementos digitales, el vehículo la atraviesa y…
+  **silencio absoluto.** El jugador sale disparado y cae en un lugar completamente
+  distinto.
+
+### La escena
+
+Un paisaje idéntico al fondo de escritorio clásico de Windows XP: la colina verde, el
+cielo azul y las nubes.
+
+No hay enemigos. No hay persecuciones. No hay alarmas. No hay Banco Central. Después de
+una campaña entera bajo vigilancia total, el jugador está por primera vez en un lugar
+sin objetivos obligatorios: puede simplemente caminar.
+
+En medio de esa tranquilidad encuentra una computadora antigua con un escritorio
+minimalista. En el escritorio hay un solo archivo:
+
+**BONO** — Archivo desconocido · Encriptado
+*(opcional: ARCHIVO PROTEGIDO — SHA-256 · ENCRYPTED DATA)*
+
+### Condiciones
+
+- Desbloqueable **solamente después de completar la campaña**.
+- **No aparece en ningún tráiler ni material promocional.** Nada de esta secuencia se
+  revela fuera del juego.
+- El jugador debe creer que el juego terminó. Y entonces descubre que todavía quedaba
+  un último secreto.
+- **BONO es opcional:** el jugador ya ganó al llegar a este lugar. Tiene dos
+  posibilidades: **Salir** — termina el juego y recibe su victoria — o **Abrir BONO** —
+  comienza el rompecabezas criptográfico más complejo de toda la campaña, que exige
+  combinar conocimientos y pistas encontrados durante la campaña (no es
+  introducir una contraseña: es el último gran desafío intelectual). Nadie lo obliga a
+  abrirlo; si siente curiosidad y lo resuelve, descubre el Easter egg personal.
+- **El contraste es el diseño** y debe protegerse:
+
+| Etapa | Sensación |
+|---|---|
+| BITCOIN MÓVIL | Adrenalina y caos |
+| Atravesar la computadora | Sorpresa y desconcierto |
+| Colina de Windows XP | Paz, nostalgia y curiosidad |
+
+### El Easter egg — "El corazón de la cadena"
+
+*(Diseño original de Sr. Stone, 2026-12-12, proveniente de Hash Rush.)*
+
+Es una prueba bono **doble** de descifrado, el acto final "El corazón de la cadena".
+
+- **Prueba I:** descifrar **PRWLWD → MOTITA** (cifrado César). Al resolverla, la foto de
+  Motita se revela letra a letra: comienza muy pixelada, con tinte verde y scanlines
+  como una computadora retro, y se va aclarando hasta verse nítida.
+- **Prueba II:** descifrar **ULDPDU → RIAMAR** (cifrado César). Al resolverla, se
+  revela igual la foto de Riamar junto a Juan de niños, con el mismo efecto de
+  despixelado retro.
+- **Al completar ambas:** se liberan las dos imágenes nítidas y aparece la carta de Juan
+  Stone (en español e inglés), firmada por él, agradeciendo por jugar y explicando que
+  Motita, su amada cachorrita fallecida, y Riamar, su querida hermana gemela, formaron
+  gran parte de su infancia; la carta conecta guardar recuerdos en bloques de Bitcoin
+  con guardarlos en el corazón.
+
+**Las fotos originales** las envió Sr. Stone el 2026-12-12 y están embebidas en el build
+de Hash Rush (archivos del proyecto en
+`~/workspace/goals/ingreso-de-300-mes-ejecutado-por-jarvis/hidden_files/opengame/`);
+deben recuperarse de ahí cuando se implemente, **sin sustituirlas por ninguna otra
+imagen**.
+
+### Relación con la §10
+
+Este final secreto es el **hogar definitivo** de MOTITA y RIAMAR en BITCOIN PROTOCOL
+(además de cualquier transmisión oculta menor). No se elimina ni se rediseña sin
+instrucción expresa de Sr. Stone.
+
+---
+
+## 12. Dirección de arte
+
+Referencias visuales enviadas por Sr. Stone (2026-12-16), guardadas en
+`assets/referencias/`. Portada oficial aprobada: `assets/ui/portada-oficial.jpg`.
+
+### (a) Línea principal — brutalismo financiero monumental
+
+Es la referencia dominante (estilo *Control*, de Remedy): atrios de hormigón de
+escala imposible, geometrías invertidas que desafían la gravedad, alfombras rojas
+institucionales, luz fría cenital y vegetación reclamando el interior. La
+arquitectura misma es el sistema: enorme, fría, diseñada para hacer sentir
+pequeño al infiltrado. El edificio del Banco Central no es un escenario — es el
+antagonista hecho espacio.
+
+Referencias: `brutalismo-atrio-vegetacion.jpg`, `brutalismo-atrio-piramide-rojo.jpg`,
+`brutalismo-geometria-invertida.jpg`, `brutalismo-atrio-control.jpg`,
+`brutalismo-atrio-arbol-central.jpg`.
+
+### (b) Capa de decadencia — el vientre podrido
+
+Los niveles inferiores de la institución están sumergidos e inundados: tonos
+verde-teal, moho, vegetación acuática y luz roja de emergencia. Es la casa
+natural de **THE UNDERGROUND** (Nivel 1): lo que el poder monumental de arriba
+esconde debajo.
+
+Referencias: `decadencia-inundado-verde.jpg`, `decadencia-tunel-sumergido.jpg`.
+
+### (c) La cara humana del poder
+
+El senado clásico dorado y la mesa redonda de trajes bajo el globo terráqueo:
+así se ven las salas donde el Banco Central decide. Ornamentación clásica,
+simetría ritual y escala ceremonial — el poder que se presenta como orden
+eterno.
+
+Referencias: `poder-senado-clasico.jpg`, `poder-mesa-redonda-globo.jpg`.
+
+### (d) Acento único — el naranja Bitcoin
+
+El naranja/dorado Bitcoin es el **único color cálido** del juego, igual que en
+la portada oficial: aparece sobre el gris-verde frío del hormigón y la
+decadencia. Todo lo que brille naranja importa: el ₿, los nodos, el objetivo.
+
+### (e) Referencia alterna — NO es dirección
+
+Una referencia (la ciudad neón "Cypherion City", `alterna-ciudad-neon-cypherion.jpg`)
+no encaja con la línea brutalista. Queda guardada como referencia alterna
+**pendiente de decisión de Sr. Stone**; no forma parte de la dirección de arte
+hasta que él diga lo contrario.
+
+### (f) El lenguaje del casino — la piel mediática del régimen
+
+La premisa de la §1B añade una capa visual que convive con las anteriores sin
+sustituirlas: la **economía del gambling** se representa en **neón de casino
+— verde y dorado —**, pero solo donde vive el régimen mediático: pantallas,
+tickers de meme coins, anuncios de apuestas, terminales estatales de juego y
+propaganda de la prohibición. Es luz de pantalla, plana y estridente, pegada
+sobre el hormigón frío: **no cambia la paleta arquitectónica** (gris-verde
+frío, naranja Bitcoin como único color cálido del mundo físico, §12d). El
+contraste es el mensaje: el casino brilla en las pantallas; Bitcoin brilla
+en lo físico y escondido.
+
+Y una precisión de capa *(corrección de Sr. Stone, 2026-12-17, 18:54 AST)*:
+este lenguaje es **sobre todo de las cinemáticas** — ahí el casino es
+escenario completo (la sala de ciudadanos del Beat 0 de «BLOQUE CERO», §1,
+y las cinemáticas de la historia). En el juego es **rastro, no escenario**:
+una pantalla con tickers, un cartel, un documento sobre el hormigón;
+ningún nivel adopta el casino como espacio de juego.
+
+---
+
+## 13. Arquitectura técnica
+
+Motor: **Godot 4.x con GDScript**. Gratuito y de código abierto, con herramientas de
+navegación para enemigos, interfaces interactivas y prototipado rápido, sin costos de
+licencia por éxito comercial. Para el primer prototipo: gráficos 3D sencillos — no se
+necesitan modelos cinematográficos para demostrar que el juego funciona.
+
+Sistemas independientes (el código del enemigo no se mezcla con el de las computadoras):
+
+- **Controlador principal de la partida**
+- **Player Controller** — movimiento y cámara.
+- **Enemy AI** — percepción y persecución.
+- **Computer System** — hackeo y temporizadores.
+- **EMP System** — herramientas y cargas.
+- **Sound Manager** — ruido y alertas.
+- **Puzzle Manager** — desafíos criptográficos.
+- **Threat Director** — adaptación del enemigo.
+- **Level Manager** — objetivos y progresión.
+
+### Controles iniciales
+
+| Tecla | Acción |
+|---|---|
+| W, A, S, D (y flechas) | Movimiento |
+| Mouse | Cámara |
+| Shift | Correr |
+| Ctrl | Agacharse |
+| E | Interactuar |
+| F | Utilizar EMP |
+| Tab | Inventario |
+| Esc | Pausa |
+
+### Qué NO se desarrolla todavía
+
+El cooperativo en red (diseñado en §7; se construye tras el núcleo en
+solitario), los 21 niveles completos, la cinemática de apertura producida,
+sistema avanzado de
+progresión, gran cantidad de personajes, gráficos de calidad cinematográfica,
+inteligencia artificial predictiva extremadamente sofisticada. Primero hay que demostrar
+que el Banco Central puede perseguirte de manera convincente mientras intentas completar
+las computadoras.
+
+### Primer entregable jugable: Vertical Slice — THE UNDERGROUND
+
+Un nivel funcional de ~10–15 minutos que demuestre todas las mecánicas esenciales:
+1 mapa industrial, 3 computadoras, 2 drones, 2 cargas EMP, Banco Central con IA de
+persecución, sistema de sonido y detección, 1 rompecabezas criptográfico y puerta de
+escape con código final. Zonas: A — Entrance (tutorial), B — Server Room (1ª
+computadora), C — Maintenance (1er dron y herramientas), D — Network Room (2ª
+computadora), E — Security Wing (antagonista físico), F — Core Terminal (3ª computadora),
+G — Exit (rompecabezas final y extracción).
+
+**Criterios de aceptación del prototipo (13):** el jugador puede moverse en primera
+persona; puede esconderse y salir de escondites; el Banco Central patrulla y detecta por
+visión; escucha e investiga sonidos; persigue y pierde el rastro de forma justa; los
+drones detectan y persiguen; el EMP desactiva drones por tiempo limitado; las
+computadoras inician y completan hackeos; las computadoras explotan al agotarse el
+temporizador; el sistema registra los tres nodos completados; el código final puede
+resolverse; la puerta de extracción se abre al completar el objetivo; el jugador puede
+morir, reiniciar y completar el nivel.
+
+### Reglas creativas finales
+
+1. No convertir el juego en propaganda financiera.
+2. No hacer de los rompecabezas tareas aburridas de programación: deben generar tensión
+   y satisfacción.
+3. No hacer trampas con la IA: el jugador debe poder aprender las reglas del enemigo y
+   superarlo.
+
+**La característica que vende BITCOIN PROTOCOL no es Bitcoin: es el antagonista.** Un
+enemigo que controla digitalmente el escenario mientras físicamente te persigue, aprende
+tus hábitos y modifica sus estrategias puede convertirse en la identidad del juego.
+Bitcoin aporta la temática, la filosofía y la identidad visual; la supervivencia es lo
+que hará que la gente quiera jugarlo.

@@ -1,0 +1,2132 @@
+# BITCOIN PROTOCOL
+
+**Escape the Central Bank.**
+
+Survival horror tecnológico en tercera persona, con sigilo, inteligencia artificial
+enemiga adaptativa, rompecabezas criptográficos y administración de recursos.
+
+Estás infiltrado en el sistema financiero más poderoso del mundo. No puedes derrotarlo
+por la fuerza. Tienes que entenderlo, sabotearlo y escapar antes de que te encuentre.
+
+El diseño completo vive en [GDD.md](GDD.md).
+
+## Decisiones confirmadas
+
+- **Género / perspectiva:** survival horror / stealth, **tercera persona** (cámara al hombro; al esconderse se cierra a casi primera persona). Oficializada por Sr. Stone el 2026-12-18 tras juzgar el prototipo.
+- **Antagonista híbrido:** CENTRAL BANK es a la vez la IA que controla la instalación
+  (cámaras, puertas, drones, sensores) y un cuerpo físico que te persigue. Nunca conoce
+  tu posición mágicamente: percibe por visión, sonido y sensores.
+- **Dificultad combinada:** progresiva por nivel + adaptativa (Threat Director aprende
+  tus hábitos: escondites, ruido, uso de EMP, orden de hackeo).
+- **Sin armas convencionales.** Defensa = sigilo, escondites y EMP (2 cargas, 12 s,
+  radio 8 m; solo contra drones, nunca contra el Banco Central).
+- **Flipper:** dominar un dron como aliado hasta que lo destruyan; 1 uso cada dos niveles.
+- **Computadoras con temporizador:** si llega a cero, explotan y delatan tu zona.
+- **Código final por fragmentos:** completar los nodos no basta; hay que reconstruir el
+  código de escape bajo presión.
+- **Cipher Protocol:** transmisiones ocultas de los desarrolladores + mensajes cifrados
+  creados por los jugadores (alcance global y privado), y el secreto **Satoshi
+  Protocol** repartido en 5 fragmentos, uno por acto, a lo largo de los
+  21 niveles.
+- **Elementos personales intocables:** las transmisiones ocultas especiales **MOTITA** y
+  **RIAMAR** se mantienen en el diseño (ver GDD §10).
+- **Final secreto — THE FINAL DESKTOP:** tras completar la campaña existe un final
+  secreto que alberga el Easter egg de MOTITA y RIAMAR (ver GDD §11). No forma parte de
+  ningún material promocional.
+- **Portada oficial aprobada:** el póster con el Banco Central sin rostro sobre la
+  fortaleza con el ₿ encendido, los drones de ojos rojos y el infiltrado de capucha
+  de espaldas — "SURVIVE · DECRYPT · ESCAPE", "MORE THAN SOFTWARE.", Eximia
+  Industries, PC/Steam. Archivo: `assets/ui/portada-oficial.jpg` (ver GDD §12).
+- **Menú principal oficial (aprobado 2026-12-17):** la bóveda inundada de
+  THE UNDERGROUND como fondo vivo con el Banco Central inmóvil al fondo y el
+  infiltrado de espaldas en primer plano; panel izquierdo con CONTINUE CHAIN /
+  NEW CHAIN / CO-OP 1-4 / CIPHER / SETTINGS y la capa cypher (hashes SHA-256
+  en verde fósforo); panel derecho CAMPAIGN CHAIN con los 21 bloques por
+  actos. Especificación completa en GDD §6. Referencia visual oficial:
+  `assets/ui/menu-principal-oficial.png`.
+- **Campaña:** 21 niveles (Bloques 001–021) en 5 actos — I The Underground,
+  II The Network, III Monetary Control, IV The Core, V Genesis (GDD §5).
+- **Killers (final bosses, decisión 2026-12-17; reestructuración 18:44–18:45
+  AST):** 7 killers en 7 capítulos, 8 figuras. Arriba, **WHO KNOWS WHO, EL
+  DUEÑO DEL MUNDO** (021), y debajo de él dos brazos: **THE FAMILY**, el
+  poder oculto — cinco casas ficticias, una por pilar: 003 **THE BANK
+  BOSS** (la banca; el patriarca es el cliché del banquero gordo, adinerado
+  y con poco pelo), 006 **THE BROADCASTER** (los medios y las
+  comunicaciones), 009 **THE OIL KING** (la energía), 012 **THE ARMS
+  BROKER** (las armas), 015 **THE HARVEST LORD** (los alimentos y las
+  medicinas) — y el **poder visible**, en el **capítulo doble del Bloque
+  018**: primero **THE TECHNOCRAT** (el poder no electo que redacta, calcula
+  y ejecuta) y después **THE PRESIDENT** (el magnate hecho presidente que
+  entra a firmar; ficticio, levemente evocador de Trump). Uno redacta y el
+  otro firma. Los seis ejecutores anteriores del Banco (Archivist,
+  Interceptor, Liquidator, Chief Auditor, Registrar, Sentence) quedan
+  **retirados como jefes** y se conservan como **clases de secuaces de
+  élite** del Banco (GDD §3K); **THE EXECUTOR** sigue retirado como jefe
+  del 021, con su material como opción menor. Los killers **sí** pueden ser
+  incapacitados permanentemente en su capítulo, y cada caída le quita a
+  WHO KNOWS WHO ese pilar para el resto de la campaña (la banca, la señal,
+  la energía, las armas o la cosecha dejan de responderle igual; el
+  Tecnócrata caído le quita a su operador y el Presidente a su firmante); el
+  Banco Central **nunca** puede ser eliminado ni lo reemplaza ningún
+  killer, y ninguno conoce mágicamente tu posición — tampoco WHO KNOWS WHO:
+  su red lo sabe todo de las personas (quién es quién, quién hizo qué),
+  pero con retardo y canales que se pueden cegar o cortar (GDD §3K). En el
+  menú-cadena oficial, sus bloques se marcarán como bloques sellados con
+  jefe cuando el menú se implemente.
+- **Premisa del mundo — LA GRAN PROHIBICIÓN (decisión 2026-12-17, GDD §1B):**
+  los líderes mundiales declararon **Bitcoin ilegal** — es el símbolo de la
+  resistencia — mientras en secreto **lo acumulan todo**: prohibición para la
+  gente, monopolio para ellos, y cada confiscación «por su seguridad»
+  alimenta las reservas de la élite (las bóvedas de las casas de THE FAMILY,
+  el Banco y la gran reserva de WHO KNOWS WHO sobre el Bloque 021). A la
+  población se la mantiene en la **economía del gambling**: la stablecoin del
+  dólar altamente centralizada del Banco (nombre diegético propuesto
+  **ONE**, pendiente de aprobación de Sr. Stone) — cada pago registrado —
+  más casino estatal, apuestas y meme coins como distracción y trampa, bajo
+  inteligencia artificial y **vigilancia extrema**. El jugador nunca usa la
+  stablecoin: dejaría rastro; es la resistencia (Cipher Protocol, Bitcoin
+  físico y escondido: billeteras frías, papel, semillas en paredes). En el
+  lore, los 7 líderes inventados (Coleman, Varga, Shen, Al-Kader, Okonkwo,
+  Duarte, Kael) son los firmantes públicos de la Prohibición.
+  **Corrección 2026-12-17 (18:54 AST):** el **espectáculo** del gambling
+  (la sala-casino estatal, la gente hipnotizada en las terminales, los
+  tickers de meme coins como escenario) pertenece a la **capa animada** —
+  la cinemática de apertura «BLOQUE CERO» (GDD §1, nuevo Beat 0: el mundo
+  de arriba) y las cinemáticas de la historia —, **no** a los espacios de
+  juego. En el juego, el gambling aparece solo como **rastros ligeros**
+  (propaganda de la prohibición, documentos, una pantalla con tickers como
+  detalle de fondo); los espacios siguen siendo la instalación brutalista
+  y el sigilo. Lo que sí vive en los niveles es lo de Bitcoin y la
+  acumulación (semillas en paredes del 001, bóveda del BANK BOSS en el
+  003, órdenes de confiscación, el Ledger del 015, la gran reserva del
+  021); la cámara de emisión de ONE del 009 se queda como sistema de la
+  instalación, sin casino.
+- **Motor:** Godot 4.x con GDScript.
+- **Cooperativo 1–4 jugadores:** requisito de diseño (GDD §7) — la misma
+  campaña, jugable en solitario o con hasta 4; ningún rompecabezas exige más
+  de un jugador. Se construye tras el núcleo en solitario, con los niveles
+  diseñados desde ya para 4 cuerpos. Sin cooperativo en el prototipo actual.
+- **Cinemática de apertura «BLOQUE CERO»:** especificada en el GDD (§1);
+  se producirá en tiempo real dentro del motor; el material de video
+  generado de apoyo espera la renovación del cupo (2026-12-21).
+
+## Estado: v0.30 — Bloque 018 THE DECISION CHAMBER jugable: el capítulo doble del poder visible, THE TECHNOCRAT → THE PRESIDENT (2026-12-18)
+
+THE UNDERGROUND ya se puede completar de principio a fin:
+
+- 3 nodos Bitcoin hackeables (B Server Room, D Network Room, F Core Terminal)
+  con E, quedándote cerca y temporizador de 45 s: si llega a cero el nodo
+  explota, suena la alarma y el Banco Central investiga la zona
+  (el nodo se enfría 10 s y puede reintentarse — simplificación del slice).
+- **Nuevo en v0.3:** el hackeo ya no es esperar — cada nodo abre un panel
+  con su rompecabezas (el mundo no se pausa: el Banco Central sigue
+  patrullando mientras resuelves):
+  - **NodeB — Hash Puzzle (Proof of Work):** de 4 nonces, solo uno produce
+    un SHA-256 real que empieza por `00` (verificado con HashingContext).
+    Fallar resta 5 s de sobrecarga y genera ruido que el Banco oye.
+  - **NodeD — Block Sequence:** pulsar 4 bloques de menor a mayor altura;
+    un error deshace el último bloque colocado.
+  - **NodeF — Private Key Fragment:** reconstruir la cadena de piezas
+    (9C → 41 → E7 → 02) siguiendo el puntero «va tras …» de cada una.
+  - Lógica pura y determinista por semilla en
+    `scripts/puzzles/node_puzzle.gd` (clase `NodePuzzle`), probada headless:
+    opciones, única solución válida, resolución por la UI del nivel y
+    progreso del nodo.
+- Cada nodo entrega un fragmento (7F / A3 / 9C).
+- **Nuevo en v0.4:** con los 3 fragmentos la puerta ya NO se abre sola
+  (GDD §3H). Hay que ir a la puerta del este, pulsar E y reconstruir
+  manualmente la secuencia 7F-A3-9C en su panel, con el Banco Central
+  patrullando: un error deshace el último fragmento colocado y genera
+  ruido (0.7) que el Banco oye en la puerta; alejarse interrumpe la
+  reconstrucción sin perder los fragmentos. Solo al completar la
+  secuencia se abre la puerta y salir completa el nivel. Lógica pura y
+  determinista en `scripts/puzzles/final_code_puzzle.gd`
+  (clase `FinalCodePuzzle`), probada headless (unidad + integración:
+  fragmentos=3 con puerta cerrada, panel en la puerta y apertura solo
+  tras resolver).
+- **Nuevo en v0.5:** escondites jugables (GDD §3G): 3 escondites en el
+  nivel — armario oeste (zona C), mesa central-sur y armario este (zona
+  E) — con E para entrar/salir. Clase `HidingSpot`
+  (`scripts/items/hiding_spot.gd`) con ocultación por tipo: armario =
+  total (1.0, invisible y sin captura posible dentro), bajo mesa =
+  parcial (0.55, acorta la visión enemiga); agacharse también reduce la
+  visión del Banco (0.3). Mientras te escondes no te mueves ni haces
+  ruido. La percepción del Banco Central y de los drones lee la
+  ocultación del jugador — nunca conocen tu posición mágicamente. Cada
+  uso se registra en el nuevo nodo ThreatDirector del nivel
+  (`register_hiding` con duración), base de la fase activa siguiente.
+- **Nuevo en v0.6:** Flipper jugable (GDD §3E): con R y un dron enemigo a
+  menos de 6 m lo dominas — nueva clase `FlipperDevice`
+  (`scripts/items/flipper_device.gd`) en el jugador. El dron aliado
+  (ojo naranja, sale del grupo `electronic_enemies`, inmune a tu EMP)
+  te sigue, intercepta drones hostiles cercanos desactivándolos 6 s a
+  costa de 1 HP propio (3 HP) y el Banco Central puede destruirlo si lo
+  alcanza; destruido es definitivo, sin temporizador. Límite duro de
+  campaña: 1 uso cada dos niveles (usado en el 1 → vuelve en el 3,
+  `advance_to_level()`), nunca contra el Banco Central. Cada uso se
+  registra en el Threat Director (`register_flipper_use`). HUD y prompt
+  [R] muestran estado/aliado y su salud.
+- 2 drones Scout con patrulla y detección por visión real: si te ven,
+  transmiten tu posición al Banco Central. EMP (F, 2 cargas) los desactiva
+  12 s; nunca afecta al Banco Central.
+- HUD: nodos, fragmentos, cargas EMP y estado del Banco Central en vivo.
+- Captura del Banco Central = reinicio del nivel.
+- Export Web de la vitrina: la produce la sesión diaria de las 22:00
+  (última: `builds/v0.9-web/`, 2026-12-17).
+
+- **Nuevo en v0.7:** Threat Director activo (GDD §5): ya no solo
+  registra hábitos — evalúa cada segundo y aplica adaptaciones al
+  Banco Central y a los drones, con tope por nivel (nivel 1 = 1
+  adaptación a la vez, nunca todo a la vez) y expiración a los 45 s
+  sin refuerzo (periodo de recuperación). Adaptaciones: escondite
+  repetido → su primera búsqueda tras perderte inspecciona tu
+  escondite favorito; correr mucho (≥20 s) → oído ×1.3 (×1.5 si
+  ≥60 s); EMP repetido → visión de drones ×1.25 y del Banco ×1.1;
+  explosión de nodo → búsqueda +4 s y patrulla ×1.15; tras un nodo
+  hackeado → patrulla vigilando la siguiente estación probable
+  (B→D→F). El nivel registra ahora también correr, EMP, explosiones
+  y tiempo de cada rompecabezas; el HUD anuncia cada adaptación
+  («EL BANCO CENTRAL SE ADAPTA: …») y la lista en el objetivo.
+  Nunca conoce tu posición: trabaja con posiciones aprendidas.
+
+- **Nuevo en v0.8:** Sound Manager completo (GDD §3F) y zonas A–G
+  diferenciadas. Nueva clase en `scripts/audio/sound_manager.gd` (nodo
+  `SoundManager` del nivel): cada ruido es un evento con tipo, posición,
+  intensidad, radio y duración (12 perfiles: agacharse, caminar, correr,
+  hackeo, EMP, Flipper, errores de puzzle y de código, nodo completado,
+  puerta, explosión, alarma), con tono procedural generado en código
+  (sin assets) e historial de eventos. La propagación se calcula por
+  zonas, no solo por distancia: misma zona ×1.0, vecina ×0.65, lejana
+  ×0.35, con caída por distancia dentro del radio. Zonas de THE
+  UNDERGROUND: **A** Entry (corredor inundado: caminar/correr
+  chapotean, +0.15), **B** Server Room, **C** West Hall, **D** Network
+  Room, **E** East Hall, **F** Core Terminal (la maquinaria de B/D/F
+  tapa los sonidos suaves: cobertura 0.25/0.25/0.35) y **G** Central
+  Hall (eco: radio ×1.25). El Banco Central recibe los eventos ya
+  propagados (`receive_sound_event`) y los drones Scout ahora
+  investigan los ruidos fuertes que oyen (`hear_sound`: van al origen
+  del evento, nunca a la posición mágica del jugador). Todos los
+  ruidos del nivel pasan por el manager: pasos del jugador, EMP,
+  Flipper, error de hash, error del código final, nodo completado,
+  puerta de escape y explosión. El HUD muestra la zona actual junto al
+  estado del Banco Central.
+
+- **Nuevo en v0.9:** Protocol Loop, fases 1–2 (GDD §3I). La columnata
+  norte (z = −16) diferencia sus 6 vanos: los dos centrales (x = ±4)
+  llevan **puertas de persecución** correderas (clase `ChaseDoor`,
+  `scripts/items/chase_door.gd`) que el jugador abre/cierra con E —
+  cerradas bloquean el paso y el Banco Central tarda 3 s en forzarlas
+  (con ruido de puerta por el Sound Manager); los vanos de x = ±20
+  llevan **ventanas saltables** (clase `VaultWindow`,
+  `scripts/items/vault_window.gd`): barrera baja que el jugador cruza
+  con E pagando 15 de resistencia y haciendo ruido, y que el Banco no
+  puede saltar — debe rodear por otro vano; los de x = ±12 quedan
+  abiertos. **Resistencia** en el jugador (fase 2, anti-loop
+  infinito): correr drena 16/s sobre 100, caminar/agacharse regenera
+  (14/22 por segundo); al vaciarse, el jugador queda AGOTADO y no
+  puede correr hasta recuperar 35. El HUD muestra la resistencia junto
+  al estado del Banco. La puerta ya trae la API de **bloqueo
+  electrónico** (`lock_for`) que usará la fase 3. Nota de balance: el
+  Banco trata la ventana como obstáculo físico, pero su navegación
+  aún no la rodea activamente (recorte de navmesh = fase posterior).
+
+- **Nuevo en v0.10:** Protocol Loop fase 3 (GDD §3I) — el Threat
+  Director aprende los patrones de persecución del jugador. El nivel
+  registra cada salto de ventana (por ventana), cada uso de puerta de
+  persecución (por puerta) y cada escondite tomado dentro de los 12 s
+  siguientes al fin de una persecución. Tres adaptaciones nuevas,
+  siempre bajo el tope por nivel y la expiración de 45 s (nunca se
+  contrarresta todo a la vez): **ventana repetida (≥2 en la misma) →
+  intercepción**: el Banco Central corre a la salida norte de esa
+  ventana cuando el jugador está cerca de ella (en persecución y como
+  variación de patrulla con enfriamiento de 20 s), en vez de seguirlo
+  por la ventana que no puede saltar; **puerta repetida (≥3 en la
+  misma) → bloqueo electrónico**: el nivel aplica `lock_for(8 s)`
+  una vez por activación sobre la puerta aprendida (la API ya existía
+  desde v0.9); **esconderse tras la persecución (≥2) → inspección
+  post-persecución**: su primera búsqueda inspecciona el escondite
+  usado tras huir. El HUD anuncia las tres adaptaciones nuevas. El
+  Banco sigue sin conocer la posición mágica: la intercepción solo
+  se activa con el jugador dentro de 10 m de la ventana aprendida;
+  lejos de ella persigue la última posición conocida, como siempre.
+
+- **Nuevo en v0.11:** Protocol Loop fase 4 (GDD §3I) — habitaciones
+  diferenciadas por estilo de persecución. Nueva clase pura
+  `ChaseRooms` (`scripts/levels/chase_rooms.gd`): cada zona A–G tiene
+  un estilo dominante y modificadores reales que el nivel aplica a
+  jugador y Banco según la sala de cada uno. **LOOPING** (B, D, G):
+  regeneración de resistencia ×1.5 y, entre racks de B/D, el Banco
+  se mueve ×0.90; **SIGILO** (C, E): +0.18 de ocultación ambiental
+  del jugador (si no corre; `effective_concealment()` en el jugador,
+  tope 0.85 fuera de escondite) y visión del Banco ×0.85;
+  **ENTORNO** (A, F): el agua de A frena al Banco (×0.85) y la
+  maquinaria de F da +0.10 de ocultación y visión del Banco ×0.90.
+  Geometría nueva acorde: **zonas oscuras** (ocultación 0.7) en C y
+  E — los escondites pasan de 3 a 5 — y la **maquinaria de loop**
+  central en G, un obstáculo bajo y largo que se puede rodear en
+  persecución. El Banco aplica sus multiplicadores de sala en
+  patrulla, investigación, búsqueda y persecución, y en su visión;
+  el HUD muestra el estilo junto a la zona («ZONA G · CENTRAL HALL
+  [LOOPING]»). Con esto el **Protocol Loop queda completo** (fases
+  1–4). Siguiente en la cola: el **Arsenal** (GDD §3J).
+
+- **Nuevo en v0.12:** Arsenal (GDD §3J) — **FRANKENSTEIN jugable de
+  principio a fin** en THE UNDERGROUND. Sus **5 componentes** (bobina
+  de cobre, placa electrónica, estructura de madera, cables y
+  conectores, piezas industriales) están repartidos por las salas del
+  nivel y se recogen con E; el **TALLER** (pasillo oeste, C) la
+  ensambla — clase `Frankenstein` en `scripts/items/frankenstein.gd`,
+  nodo del jugador — y **3 pilas de basura** alimentan el **PROCESADOR**
+  (este, E): 2 restos → 1 **SCRAP FUEL**. **Bitcoin Charge System:**
+  mantener **Q** carga el arma en 3 s (₿ y % en el HUD, postura de
+  carga del modelo, jugador vulnerable: media velocidad y ruido de
+  carga por el Sound Manager, perfil nuevo `frankenstein_charge`); el
+  **Blockchain Targeting** conecta automáticamente a los drones
+  hostiles más cercanos (hasta 3, 16 m) como nodos de una cadena, que
+  el HUD lista; soltar Q con la carga completa ejecuta el **Blockchain
+  Discharge**: gasta 1 SCRAP FUEL por objetivo y los **incapacita**
+  (nuevo estado `incapacitated` en el dron Scout: cae, se apaga y sale
+  del grupo electrónico). Soltar antes **interrumpe** la carga y pierde
+  la mitad de la energía. El Banco Central **nunca** es objetivo
+  (excluido por grupo, como con EMP y Flipper), y cada descarga se
+  registra en el Threat Director (`register_weapon_use`: los usos de
+  armas cuentan con el EMP para las contramedidas electrónicas).
+  Perfiles de ruido nuevos también para `peacemaker`, `ghost`,
+  `pickup` y `craft`. **PEACEMAKER y GHOST** quedan como sistema
+  completo probado (`scripts/items/found_weapon.gd`: capacidad 2/6,
+  recarga temporizada, rangos 12/22 m, incapacitación y su perfil de
+  ruido) **sin colocar en este nivel**: en la campaña se encuentran en
+  los Bloques 011 y 008. Simplificación declarada del slice: el
+  targeting es automático al hostil más cercano (sin apuntado manual
+  por cámara todavía) y la mejora progresiva de FRANKENSTEIN llega al
+  nivel 2 (+1 objetivo de cadena) con piezas industriales extra tras
+  ensamblar.
+
+- **Nuevo en v0.13:** Marco de campaña (GDD §5, §6 y §3K) — clase
+  pura `Campaign` (`scripts/managers/campaign.gd`) con los datos de
+  los **21 bloques en 5 actos** (4-4-5-5-3) y 7 capítulos, la
+  **progresión secuencial** persistida en JSON (desbloqueo al
+  completar el bloque anterior, bloque en curso, fin de campaña),
+  los **killers** de los bloques 003/006/009/012/015/018 (doble:
+  THE TECHNOCRAT → THE PRESIDENT)/021 con el **pilar** que cada
+  caída le quita a WHO KNOWS WHO, un **fragmento de Satoshi por
+  acto** (§9C), la regla del **Flipper entre bloques** (§3E) y
+  `chain_entries()` — el estado de la cadena (completed/current/
+  locked + sello de jefe) para el panel CAMPAIGN CHAIN del menú.
+  THE UNDERGROUND ya vive dentro del marco: carga la campaña al
+  entrar, el Threat Director queda en el nivel del Acto I, el uso
+  del Flipper se registra entre bloques y escapar **completa el
+  Bloque 001**, guarda la partida y anuncia el siguiente bloque
+  (002 THE FLOODGATES). Los bloques 002–021 tienen sus datos
+  completos en el marco; su construcción como niveles jugables es
+  el siguiente tramo de la cola.
+
+- **Nuevo en v0.14:** Bloque 002 **THE FLOODGATES** jugable de
+  principio a fin (`scenes/levels/level_02.tscn`, constructor
+  `tools/build_level_02.gd`, lógica en `scripts/levels/level_02.gd`)
+  sobre el mismo bucle completo del 001 (puzzles, código final,
+  escondites, Flipper, Director, sonido, Protocol Loop y Arsenal).
+  Su mecánica propia es el **sistema de compuertas y agua** —
+  clase pura `FloodgateSystem`
+  (`scripts/levels/floodgate_system.gd`): tres cuencas (oeste,
+  central, este) con niveles de agua 0–3, dos compuertas que
+  asientan el agua entre cuencas vecinas (el total se conserva) y
+  un **drenaje central** ruidoso que es la única forma de sacar
+  agua del sistema. **NodeF (este) nace inundado (3)** y no se
+  puede hackear hasta bajar el este a 1 (solución de referencia:
+  abrir ambas compuertas y drenar 4 veces → 1/1/1). El agua frena
+  y delata a todos: velocidad del jugador ×1.0/0.9/0.75/0.6 y
+  chapoteo +0/+0.1/+0.2/+0.3 por profundidad (nuevos
+  `water_speed_mult`/`water_noise_bonus` en el controlador), el
+  Banco se frena ×1.0/0.95/0.85/0.75 en su cuenca, y una compuerta
+  abierta da **cobertura de maquinaria 0.2** a sus cuencas («la
+  maquinaria tapa los pasos»). Perfiles de ruido nuevos
+  `floodgate` (0.75/22 m) y `drain` (0.85/26 m) en el Sound
+  Manager. Rompecabezas del bloque: **block_sequence dominante**
+  (NodeB y NodeD) + hash (NodeF), fragmentos propios **4D/B7/1E**
+  — `FinalCodePuzzle` ahora acepta fragmentos por bloque
+  (`create_with_fragments`, el 001 conserva 7F-A3-9C) — y escapar
+  **completa el Bloque 002** en la campaña y anuncia el 003.
+  Corrección colateral: `NodePuzzle.is_placed` ya no accede a la
+  clave `id` en los puzzles hash (error de script al abrir su
+  panel). Siguiente en la cola: Bloque 003 THE PAPER ARCHIVES con
+  el primer killer, THE BANK BOSS.
+
+- **Nuevo en v0.15:** Bloque 003 **THE PAPER ARCHIVES** jugable de
+  principio a fin (`scenes/levels/level_03.tscn`, constructor
+  `tools/build_level_03.gd`, lógica en `scripts/levels/level_03.gd`)
+  sobre el mismo bucle completo del 001/002, con el **primer
+  killer: THE BANK BOSS** (GDD §3K). Su sistema es la clase pura
+  `BankBossSystem` (`scripts/levels/bank_boss_system.gd`) y su
+  cuerpo, `scripts/ai/bank_boss.gd` (el cliché del banquero:
+  cuerpo ancho, cadena de oro y puro): caza **por rastro físico,
+  nunca por magia** — el nivel registra una traza del jugador
+  cada 4 s si se movió (pasillo y posición pasada) y los estantes
+  tocados cuentan como traza; el jefe se mueve a la traza más
+  reciente o patrulla. Con **3+ trazas en un pasillo** levanta una
+  **tormenta de papel** (6 s, visión de todos ×0.45, ruido nuevo
+  `paper_storm`) y una **barricada de registros** que cierra el
+  vano abierto de la columnata de ese lado (x = ±12; el jugador
+  la despeja con E). Los **señuelos** aparecen en este bloque:
+  3 estaciones (oeste, central y bóveda) plantan una traza falsa
+  que el jefe prioriza sobre las reales. **Puzzle nuevo
+  Transaction Routing** en `NodePuzzle` (ORIGEN → A → B → C →
+  SALIDA, saltos R1–R4; un error deshace el último salto):
+  dominante en NodeB/NodeD, hash en NodeF; fragmentos propios
+  **8A/C2/5F**. Al completar los 3 nodos, el routing **reordena
+  el índice de la deuda**: el jefe busca ×0.7. La **caída es
+  ambiental**: con el índice reordenado, se planta el señuelo de
+  bóveda, el jefe entra en la bóveda del este (rectángulo de
+  `BankBossSystem`) y el jugador lo **sella dentro** con el
+  control de seguridad — la puerta de la bóveda baja, el jefe
+  queda incapacitado permanente y la campaña registra la caída
+  (pilar **banca** perdido por WHO KNOWS WHO). **Sin su caída la
+  salida no se abre**: reconstruir el código con el jefe libre
+  deja la puerta cerrada; sellarlo con el código listo la abre.
+  Perfiles de ruido nuevos `decoy`, `vault_seal` y `barricade`.
+  `Campaign.block_info(3).scene` ya apunta al nivel y escapar
+  completa el Bloque 003. Siguiente en la cola: Bloque 004
+  THE ASCENT (verticalidad, puzzle nonce y el primer dron
+  Hunter al final).
+
+- **Nuevo en v0.16:** Bloque 004 **THE ASCENT** jugable de
+  principio a fin (`scenes/levels/level_04.tscn`, constructor
+  `tools/build_level_04.gd`, lógica en `scripts/levels/level_04.gd`)
+  sobre el mismo bucle completo del 001–003, y con él se cierra el
+  **Acto I**. Su novedad es la **verticalidad** — clase pura
+  `AscentSystem` (`scripts/levels/ascent_system.gd`): una
+  **pasarela superior** (y = 4) cruza la cámara norte sobre
+  pilares, y dos **pozos de ascensores** (oeste y este) con rampas
+  interiores de ~25° la conectan con la planta; el Banco Central
+  no tiene navmesh arriba, así que la pasarela es una ruta de loop
+  que no puede seguir (los pozos usados por lado se registran:
+  es el patrón vertical del bloque). **NodeF y la salida viven en
+  la pasarela**: se escapa hacia arriba, hacia el piso de red.
+  **Puzzle nuevo Nonce Challenge** en `NodePuzzle` (introducción):
+  minería iterativa real — el jugador suma incrementos (+1/+4/+16/
+  +64) al nonce y observa el SHA-256 de cada intento hasta que
+  empieza por `0`; el primer nonce válido tras el inicio es el
+  objetivo determinista de la semilla y cada intento hace ruido de
+  hackeo. Dominante en NodeB/NodeD, hash en NodeF; fragmentos
+  propios **3B/D4/6E**. Y **al final aparece el primer dron
+  HUNTER** (GDD §3E): nueva clase `scripts/drones/hunter_drone.gd`
+  que hereda del Scout — más rápido en persecución (4.8), vuela
+  bajo (2.0) para entrar en espacios pequeños y su **pulso de
+  expulsión** obliga a abandonar un escondite si lo encuentra
+  escondido a menos de 4.5 m durante 1.2 s (señal `flush_player`;
+  el nivel saca al jugador por su propio flujo). Nace **dormido**
+  en su bahía alta y el nivel lo **activa al caer el segundo
+  nodo** (`AscentSystem.HUNTER_NODE_THRESHOLD`); desde entonces
+  caza en todo el bloque, pasarela incluida (vuela: la altura no
+  lo detiene). Perfiles de ruido nuevos `hunter_active` y
+  `hunter_flush` en el Sound Manager. `Campaign.block_info(4).scene`
+  ya apunta al nivel y escapar completa el Bloque 004 (y el Acto I,
+  con su fragmento de Satoshi). Siguiente en la cola: Bloque 005
+  THE NETWORK (4 nodos, Hunters como estándar).
+
+- **Nuevo en v0.17:** Bloque 005 **THE NETWORK** jugable de
+  principio a fin (`scenes/levels/level_05.tscn`, constructor
+  `tools/build_level_05.gd`, lógica en `scripts/levels/level_05.gd`)
+  sobre el mismo bucle completo del 001–004, y con él se abre el
+  **Acto II**. Sus novedades son la **red en malla** — clase pura
+  `NetworkSystem` (`scripts/levels/network_system.gd`) — y los
+  **Hunters como estándar**. La malla tiene **4 nodos** (B, D, F
+  y el UPLINK CORE H) unidos por 5 enlaces (B-D, B-F, D-F, D-H,
+  F-H): un nodo solo se hackea si la red **llega** hasta él por
+  un enlace desde un nodo completado — la entrada es NodeB; D y
+  F se abren tras B en el orden que el jugador elija; **NodeH
+  exige D y F completados** (todos sus vecinos), así que siempre
+  es el último tramo. Cada compleción enciende los enlaces con
+  ambos extremos completos (integridad de la malla en el HUD) y
+  sube el **rastro de red**: con 2 nodos, la red alerta a los
+  Hunters y cazan más rápido (persecución +0.5, patrulla +0.3,
+  una sola vez). Los **dos Hunters nacen activos** (patrullas
+  oeste/este que cubren todo el bloque) con su pulso de
+  expulsión de escondites, junto a los 2 Scout de siempre.
+  Rompecabezas dominante **hash con menos tiempo** (38 s por
+  nodo, GDD §5): hash en NodeB/NodeF, block_sequence en NodeD,
+  key_chain en NodeH; fragmentos propios **2A/8F/C4/71** y código
+  final de **4 fragmentos** (el panel final del nivel trae 4
+  botones). El Threat Director corre ya en el **nivel del Acto
+  II** (hasta 2 adaptaciones a la vez). Perfiles de ruido nuevos
+  `network_link`, `network_denied` y `uplink_open` en el Sound
+  Manager. `Campaign.block_info(5).scene` ya apunta al nivel y
+  escapar completa el Bloque 005. Siguiente en la cola: Bloque
+  006 THE PACKET HALL con el segundo killer, THE BROADCASTER.
+
+- **Nuevo en v0.18:** Bloque 006 **THE PACKET HALL** jugable de
+  principio a fin (`scenes/levels/level_06.tscn`, constructor
+  `tools/build_level_06.gd`, lógica en `scripts/levels/level_06.gd`)
+  sobre el mismo bucle completo del 001–005, con el **segundo
+  killer: THE BROADCASTER** (GDD §3K), la casa de la señal de
+  THE FAMILY. Su sistema es la clase pura `BroadcasterSystem`
+  (`scripts/levels/broadcaster_system.gd`) y su cuerpo,
+  `scripts/ai/broadcaster.gd` (traje oscuro, visor sensorial
+  verde y antena): **no persigue por detrás — corta el camino**.
+  Cuando el Banco Central entra en persecución, el jefe corre
+  a un **punto de intercepción** calculado desde la última
+  posición conocida (nunca la actual): la salida probable más
+  cercana, o la **ruta de loop que el jugador repite** (ventana
+  o puerta usada 2+ veces, registrada por el nivel) y
+  **redirige las compuertas** del salón (vanos x = ±12 de la
+  columnata: cierra la del lado del jugador, abre la otra,
+  enfriamiento 12 s; el jugador también las acciona con E o
+  desde sus controles). Detecta por **sensores de flujo**: cada
+  hackeo es un paquete y el orden canónico B→D→F→H es un
+  **patrón rastreable** que lo acelera ×1.15 — romper el orden
+  lo rompe a él. Los señuelos del bloque son **señales falsas**
+  (3 estaciones: oeste, central y esclusa) que le venden rutas
+  inexistentes, y un **EMP cercano (≤6 m) aturde su visor 4 s**
+  — punto ciego breve, nunca incapacitación. **Densidad de
+  drones** del bloque (GDD §5): **3 Scout + 2 Hunter** activos.
+  Rompecabezas dominante **transaction_routing ramificado**
+  (NodeB/NodeD/NodeF) + key_chain en el núcleo de emisión
+  NodeH; fragmentos propios **9D/3E/7B/A6** y código final de
+  4 fragmentos. Al completar los 4 nodos el **tráfico inunda
+  el salón**: su intercepción se degrada al centro (inútil) y
+  las compuertas dejan de responderle. La **caída es su
+  propia trampa devuelta**: atraerlo a la **esclusa de
+  mantenimiento** del este con la señal falsa de esclusa y
+  **cerrarla** con su control — la campaña registra la caída
+  (pilar **señal** perdido por WHO KNOWS WHO). **Sin su caída
+  la salida no se abre** tras reconstruir el código. Perfiles
+  de ruido nuevos `false_signal`, `gate_redirect`,
+  `airlock_lock` y `visor_stun` en el Sound Manager.
+  `Campaign.block_info(6).scene` ya apunta al nivel y escapar
+  completa el Bloque 006 (y con él el capítulo 2).
+
+- **Nuevo en v0.19:** Bloque 007 **THE WIRETAP** jugable de
+  principio a fin (`scenes/levels/level_07.tscn`, constructor
+  `tools/build_level_07.gd`, lógica en `scripts/levels/level_07.gd`)
+  sobre el mismo bucle completo del 001–006, **sin killer**
+  (el del capítulo es el del Bloque 009). Su sistema es la
+  clase pura `WiretapSystem`
+  (`scripts/levels/wiretap_system.gd`): el centro de escucha y
+  vigilancia pone en juego pleno la **capa digital del Banco**
+  — **4 cámaras** (salas B/D/F y el salón G) con ciclo de
+  barrido que detectan solo dentro de su radio y su zona de
+  cobertura y sin ocultación total: la detección acumula
+  **alerta 0..1** (más despacio con ocultación parcial) y al
+  llenarse la cámara **reporta la última posición vista** al
+  Banco Central, que investiga ese punto — nunca telepatía
+  fuera de cámara. **3 sensores de suelo** (vanos de la
+  columnata y mesa del sur) se disparan con ruido solo si el
+  jugador **corre** sobre ellos; caminar agachado no los
+  dispara. La herramienta central del bloque son las
+  **señales falsas**: 3 estaciones (oeste, este y salón)
+  alimentan una cámara con una señal falsa que la **ciega
+  20 s** y hace que la capa reporte una **posición inventada**,
+  desviando la investigación del Banco a ese fantasma. Un
+  **EMP cercano también apaga cámaras** en su radio durante
+  12 s. Al completar los 4 nodos el **feed entra en loop**:
+  las cámaras dejan de reportar durante el tramo final (los
+  sensores siguen vivos). **Densidad de drones del Acto II:
+  2 Scout + 2 Hunter activos** (el bloque ya carga al jugador
+  con la vigilancia de cámaras y sensores; la presión de
+  drones vuelve a subir en el 008). Rompecabezas dominante
+  **block_sequence bajo cámaras** (NodeB/NodeD), hash en
+  NodeF y key_chain en el núcleo de escucha NodeH;
+  fragmentos propios **5C/91/E3/48** y código final de 4
+  fragmentos; escapar completa el Bloque 007 en la campaña,
+  sin caída de killer. Perfiles de ruido nuevos
+  `camera_alert`, `sensor_ping`, `false_feed` y `camera_off`
+  en el Sound Manager. Siguiente en la cola: Bloque 008
+  THE UPLINK (puzzle nonce, primeros Auditores y la GHOST).
+
+- **Nuevo en v0.20:** Bloque 008 **THE UPLINK** jugable de
+  principio a fin (`scenes/levels/level_08.tscn`, constructor
+  `tools/build_level_08.gd`, lógica en `scripts/levels/level_08.gd`)
+  sobre el mismo bucle completo del 001–007, **sin killer**
+  (el del capítulo es el del Bloque 009), y con él se cierra
+  el **Acto II**. Su sistema es la clase pura `UplinkSystem`
+  (`scripts/levels/uplink_system.gd`): la **VENTANA DE
+  SUBIDA** — el satélite del Banco pasa cada 40 s y abre el
+  enlace 18 s (el ciclo arranca abierto); el **NÚCLEO DE
+  SUBIDA (NodeH) solo acepta el hackeo con la ventana
+  abierta** — fuera de ventana ni responde —; el **HAZ DE
+  SUBIDA** barre los sectores B→D→F→H cada 9 s con la
+  ventana abierta e ilumina el sector que cubre (los
+  vigilantes allí detectan ×1.25); y la **AUDITORÍA**: cada
+  nodo completado despacha una auditoría a la posición DEL
+  NODO durante 25 s. Los **primeros secuaces humanos** del
+  Banco llegan aquí: 2 **AUDITORES** — nueva clase
+  `scripts/ai/auditor.gd`, una de las clases de élite de los
+  ejecutores retirados (§3K) — que patrullan, vigilan por
+  visión real (detección 0..1, más lenta con ocultación
+  parcial, invisible con ocultación total) y al llenarla
+  **reportan la última posición vista** al Banco Central,
+  que investiga ese punto — nunca telepatía. El auditor
+  asignado **va a inspeccionar cada nodo completado**. Como
+  secuaces (§3J) están en el grupo electrónico por su
+  equipo: el **EMP aturde su equipo** (no se mueven ni ven;
+  no los incapacita ni los domina), **FRANKENSTEIN puede
+  incapacitarlos** y el **Flipper no domina personas** (sin
+  `flip_to_ally`, lo ignora). Y en este bloque **se
+  encuentra la GHOST** (GDD §3J): en el suelo del pasillo
+  oeste, se recoge con E y se dispara con **V** (6 en el
+  cargador + 18 de reserva, recarga temporizada con V sin
+  balas; su nodo `GhostWeapon` con `found_weapon.gd` vive
+  en el nivel y sigue al jugador) — ruido bajo por el Sound
+  Manager, incapacita secuaces y drones, jamás al Banco
+  Central; cada disparo se registra en el Threat Director.
+  **Densidad de drones: 3 Scout + 2 Hunter activos** (la
+  presión vuelve a subir). Rompecabezas dominante
+  **nonce** — minería iterativa en NodeB/NodeD y en el
+  núcleo NodeH, hash en NodeF; fragmentos propios
+  **6D/2F/B8/93** y código final de 4 fragmentos; escapar
+  completa el Bloque 008 (y el Acto II, con su fragmento
+  de Satoshi). Perfiles de ruido nuevos `auditor_report`,
+  `uplink_window`, `auditor_down` y `ghost_pickup` en el
+  Sound Manager. `Campaign.block_info(8).scene` ya apunta
+  al nivel. Siguiente en la cola: Bloque 009 MONETARY
+  CONTROL con el tercer killer, THE OIL KING.
+
+- **Nuevo en v0.21:** Bloque 009 **MONETARY CONTROL** jugable de
+  principio a fin (`scenes/levels/level_09.tscn`, constructor
+  `tools/build_level_09.gd`, lógica en `scripts/levels/level_09.gd`)
+  sobre el mismo bucle completo del 001–008, con el **tercer
+  killer: THE OIL KING** (GDD §3K), la casa de la energía de
+  THE FAMILY, y con él se abre el **Acto III**. Su sistema es
+  la clase pura `OilKingSystem`
+  (`scripts/levels/oil_king_system.gd`) y su cuerpo,
+  `scripts/ai/oil_king.gd`: el Rey **RACIONA** la cámara de
+  compensación — un **calendario de suministro** fijo y
+  legible (B→D→F→H) congela un sector por ranura de 30 s
+  (5 s de sellado y el resto **sin energía: su nodo no
+  responde**, y la oscuridad del sector tapa al jugador
+  +0.15). Detecta por **sensores de consumo**: cada nodo
+  completado es un gasto visible y el Rey va a **auditar la
+  posición DEL NODO en persona** — nunca la del jugador —;
+  los **picos de consumo falsos** (3 estaciones: oeste,
+  central y reserva) le venden auditorías inventadas que
+  mandan sobre la real. Los rompecabezas **combinados
+  Hash + Routing** (hash en NodeB/NodeF, transaction_routing
+  en NodeD y en la consola NodeH) **revelan su calendario**:
+  con un hash y un routing completados, el HUD muestra qué
+  sector congela y cuál sigue. La **caída es su propio
+  corte devuelto**: con los 4 nodos, atraerlo a la **RESERVA
+  del este** (sala D, con el pico falso de reserva) y
+  disparar el corte desde la **CONSOLA DE LIQUIDACIÓN** —
+  queda sellado en la reserva a oscuras, la red pasa a
+  **modo manual** (ningún sector vuelve a congelarse) y la
+  campaña registra la caída (pilar **energía** perdido por
+  WHO KNOWS WHO). **Sin su caída la salida no se abre**:
+  reconstruir el código con el Rey libre deja la puerta
+  sellada; sellarlo con el código listo la abre. El Threat
+  Director corre ya en el **nivel del Acto III** (hasta 3
+  adaptaciones). Los 2 **Auditores** del 008 siguen como
+  secuaces y la densidad de drones se mantiene en **3 Scout
+  + 2 Hunter**. Fragmentos propios **A7/3C/E9/5B** y código
+  final de 4 fragmentos. Perfiles de ruido nuevos
+  `sector_cut`, `consumption_spike`, `settlement_seal` y
+  `king_audit` en el Sound Manager.
+  `Campaign.block_info(9).scene` ya apunta al nivel y escapar
+  completa el Bloque 009 (y el capítulo 3).
+
+- **Nuevo en v0.22:** Bloque 010 **THE SETTLEMENT VAULT** jugable de
+  principio a fin (`scenes/levels/level_10.tscn`, constructor
+  `tools/build_level_10.gd`, lógica en `scripts/levels/level_10.gd`)
+  sobre el mismo bucle completo del 001–009, **sin killer**. Su
+  sistema es la clase pura `SettlementVaultSystem`
+  (`scripts/levels/settlement_vault_system.gd`): cada nodo está
+  protegido por un **dron GUARDIAN** — nueva clase
+  `scripts/drones/guardian_drone.gd`, heredera del Scout — anclado
+  en una órbita corta alrededor de su nodo; mientras el Guardian
+  está **en su puesto, su ESCUDO cubre el nodo y el nodo no
+  responde** al hackeo. El escudo cae solo por medios reales:
+  **EMP** (desactivado temporal), **arsenal o Flipper** (caído,
+  permanente en el bloque) o los **señuelos de bóveda** — 4
+  controles (`scripts/items/vault_control.gd`), uno por nodo y
+  colocados lejos de él, que le venden una liquidación falsa y lo
+  sacan de su puesto **20 s**. El nivel sincroniza cada tick el
+  estado físico de cada Guardian con el sistema puro y anuncia
+  cada caída permanente. **Densidad de drones: 2 Scout + 2 Hunter
+  + 4 Guardianes.** Rompecabezas dominante **Private Key
+  Fragment (key_chain)** en NodeB/NodeD/NodeH y hash en NodeF;
+  fragmentos propios **D1/6A/F2/8E** y código final de 4
+  fragmentos; sin killer, la salida solo exige el código.
+  Threat Director en el nivel del Acto III. Perfiles de ruido
+  nuevos `guardian_shield`, `guardian_lure` y `guardian_down`
+  en el Sound Manager. `Campaign.block_info(10).scene` ya
+  apunta al nivel y escapar completa el Bloque 010. Siguiente
+  en la cola: Bloque 012 THE BOARDROOM con el cuarto killer,
+  THE ARMS BROKER.
+
+- **Nuevo en v0.23:** Bloque 011 **THE TRADING FLOOR** jugable de
+  principio a fin (`scenes/levels/level_11.tscn`, constructor
+  `tools/build_level_11.gd`, lógica en `scripts/levels/level_11.gd`)
+  sobre el mismo bucle completo del 001–010, **sin killer**. Su
+  sistema es la clase pura `TradingFloorSystem`
+  (`scripts/levels/trading_floor_system.gd`): el **CAOS SONORO**
+  del piso abandonado — un **ciclo de timbres** por sector
+  (rotación fija B→D→F→H: suena 6 s cada 14 s) que el nivel emite
+  por el Sound Manager en la posición del nodo del sector, así
+  que el Banco Central **investiga la posición del evento, nunca
+  la del jugador**; mientras un sector suena, el caos **tapa los
+  pasos del jugador** en ese sector (no se emite evento de
+  pasos). Las **consolas de distracción** (nueva clase
+  `scripts/items/trading_control.gd`, 3: oeste, este y salón)
+  venden una **campana falsa** en un sector lejano durante 8 s,
+  con enfriamiento global. Y en este bloque **se encuentra la
+  PEACEMAKER** (GDD §3J): en el suelo del pasillo oeste (pickup
+  nuevo `scripts/items/peacemaker_pickup.gd`), se recoge con E
+  y se dispara con **V** (2 en el cañón + 8 de reserva, recarga
+  temporizada con V sin cartuchos; su nodo `PeacemakerWeapon`
+  con `found_weapon.gd` vive en el nivel y sigue al jugador) —
+  ruido **extremadamente alto** por el Sound Manager, incapacita
+  secuaces y drones, jamás al Banco Central; cada disparo se
+  registra en el Threat Director. **Densidad de drones: 3 Scout
+  + 2 Hunter.** Rompecabezas dominante **Block Sequence a
+  velocidad** (30 s por nodo) en NodeB/NodeD/NodeH y hash en
+  NodeF; fragmentos propios **3F/9A/C7/2D** y código final de 4
+  fragmentos; sin killer, la salida solo exige el código.
+  Threat Director en el nivel del Acto III. Perfiles de ruido
+  nuevos `trading_bell`, `trading_alarm` y `peacemaker_pickup`
+  en el Sound Manager. `Campaign.block_info(11).scene` ya
+  apunta al nivel y escapar completa el Bloque 011. Siguiente
+  en la cola: Bloque 012 THE BOARDROOM con el cuarto killer,
+  THE ARMS BROKER.
+
+- **Nuevo en v0.24:** Bloque 012 **THE BOARDROOM** jugable de
+  principio a fin (`scenes/levels/level_12.tscn`, constructor
+  `tools/build_level_12.gd`, lógica en `scripts/levels/level_12.gd`)
+  sobre el mismo bucle completo del 001–011, con el **cuarto
+  killer: THE ARMS BROKER** (GDD §3K), la casa de las armas de
+  THE FAMILY. Su sistema es la clase pura `ArmsBrokerSystem`
+  (`scripts/levels/arms_broker_system.gd`) y su cuerpo,
+  `scripts/ai/arms_broker.gd`: su arma es el **EXPEDIENTE DE
+  AUTORIZACIÓN** — un dossier (0–100) que crece con lo que el
+  nivel registra: nodo completado +20, explosión +20, arma
+  disparada +15, reporte de auditor +15. **BAJO (<40):** sus
+  2 **Auditores en pareja** solo patrullan; **MEDIO (40–69):**
+  los Auditores **inspeccionan** los nodos completados (van a
+  la posición DEL NODO, nunca a la del jugador); **ALTO
+  (≥70):** el Broker **entra en persona** hacia la última
+  posición de su expediente y sus refuerzos quedan
+  autorizados. Su pelea no empieza cuando lo ves: empieza
+  con el primer ruido que haces — tu sigilo es su barra de
+  vida al revés. Las **trituradoras de expedientes** (2,
+  oeste y este; controles `scripts/items/boardroom_control.gd`)
+  borran −30 del dossier con enfriamiento global, y la
+  **convocatoria** le vende una reunión urgente en esa
+  posición. La **caída es el entorno ceremonial**: con los 4
+  nodos, atraerlo a la **SALA DE PÁNICO** del este (sala D)
+  con la convocatoria de dentro y **sellarla** desde el
+  control de fuera — la campaña registra la caída (pilar
+  **armas** perdido por WHO KNOWS WHO). **Sin su caída la
+  salida no se abre**: reconstruir el código con el Broker
+  libre deja la puerta sellada; sellarlo con el código listo
+  la abre. La PEACEMAKER del 011 sigue en el pasillo oeste
+  y cada disparo suyo alimenta el expediente. **Densidad de
+  drones: 3 Scout + 2 Hunter, más 2 Auditores.** Rompecabezas
+  dominante **Transaction Routing** en NodeB/NodeD/NodeH y
+  hash en NodeF; fragmentos propios **B4/7C/2E/91** y código
+  final de 4 fragmentos. Threat Director en el nivel del
+  Acto III. Perfiles de ruido nuevos `dossier_feed`,
+  `shredder`, `summon_call` y `panic_seal` en el Sound
+  Manager. `Campaign.block_info(12).scene` ya apunta al
+  nivel y escapar completa el Bloque 012 (y el capítulo 4).
+  Siguiente en la cola: Bloque 013 THE FREEZE (oleadas de
+  bloqueo por sectores y el taller completo; cierra el
+  Acto III).
+
+- **Nuevo en v0.25:** Bloque 013 **THE FREEZE** jugable de
+  principio a fin (`scenes/levels/level_13.tscn`, constructor
+  `tools/build_level_13.gd`, lógica en `scripts/levels/level_13.gd`)
+  sobre el mismo bucle completo del 001–012, **sin killer**,
+  y con él se cierra el **Acto III**. Su sistema es la clase
+  pura `FreezeSystem` (`scripts/levels/freeze_system.gd`):
+  una **OLEADA DE BLOQUEO** recorre los sectores en orden
+  fijo B→D→F→H — cada sector pasa por **aviso (4 s)** y
+  luego queda **CONGELADO 16 s** (solo uno congelado a la
+  vez; entre sectores, **6 s de respiro**). El sector
+  congelado **no responde al hackeo** (`can_hack` falso: el
+  nivel deniega el nodo con mensaje y ruido `freeze_denied`)
+  y su frío/oscuridad da al jugador **ocultación +0.10** en
+  ese sector. Al congelarse un sector, el ruido
+  `freeze_wave` suena en la posición de su nodo y el Banco
+  Central **investiga el evento, nunca al jugador**. Los
+  **controles de deshielo** (nueva clase
+  `scripts/items/freeze_control.gd`, 3: oeste, este y
+  salón) disparan la **ventilación**: descongela el sector
+  actual al instante y avanza la oleada, con
+  **enfriamiento global de 20 s** (ruido `thaw_vent`). Con
+  los **4 nodos** completados la reserva queda
+  **descongelada para siempre** y la oleada se detiene.
+  Sin killer: nada de sellado de salida; escapar solo
+  exige el código. La PEACEMAKER del 011 sigue en el
+  pasillo oeste. **Densidad de drones: 3 Scout + 2
+  Hunter.** Rompecabezas dominante **Nonce Challenge
+  difícil (35 s por nodo)** en NodeB/NodeD/NodeH y hash
+  en NodeF; fragmentos propios **7A/4C/D9/26** y código
+  final de 4 fragmentos. Threat Director en el nivel del
+  Acto III. Perfiles de ruido nuevos `freeze_wave`,
+  `thaw_vent` y `freeze_denied` en el Sound Manager.
+  `Campaign.block_info(13).scene` ya apunta al nivel y
+  escapar completa el Bloque 013 (y el Acto III, con su
+  fragmento de Satoshi). Siguiente en la cola: Bloque
+  014 THE CORE (abre el Acto IV).
+
+- **Nuevo en v0.26:** Bloque 014 **THE CORE** jugable de
+  principio a fin (`scenes/levels/level_14.tscn`, constructor
+  `tools/build_level_14.gd`, lógica en `scripts/levels/level_14.gd`)
+  sobre el mismo bucle completo del 001–013, **sin killer**,
+  y con él se abre el **Acto IV**. Su sistema es la clase
+  pura `CoreSystem` (`scripts/levels/core_system.gd`):
+  **NODOS DE DOS ETAPAS** — cada uno de los **5 nodos** del
+  Acto IV (B, D, F, H y el **NÚCLEO PRIMO K**, nuevo en el
+  salón) exige resolver dos rompecabezas en secuencia; la
+  etapa 1 devuelve el nodo a IDLE con su progreso a la
+  mitad, **no entrega fragmento** y dispara una
+  **SOBRECARGA DEL NÚCLEO** de 12 s: el ruido nuevo
+  `core_surge` suena en la posición del nodo y el Banco
+  Central **investiga el evento, nunca al jugador**; la
+  etapa 2 (tipo cruzado de cada nodo) completa y entrega
+  el fragmento. **Todos los tipos de dron a la vez:
+  3 Scout + 2 Hunter + 2 Guardianes** anclados a NodeF y
+  NodeH en órbitas cortas (sin escudo de bóveda: ese era
+  el sistema del 010). Rompecabezas **combinado**: etapa 1
+  hash / block_sequence / transaction_routing / nonce /
+  key_chain y etapa 2 cruzada; fragmentos propios
+  **9E/1A/C3/77/5D** y código final de **5 fragmentos**
+  (el panel final del nivel trae 6 botones). Threat
+  Director en el nivel del Acto IV (hasta 4 adaptaciones).
+  La PEACEMAKER del 011 sigue en el pasillo oeste.
+  Perfiles de ruido nuevos `core_surge` y `core_stage` en
+  el Sound Manager. `Campaign.block_info(14).scene` ya
+  apunta al nivel y escapar completa el Bloque 014.
+  Validado headless (`tools/test_run_14.gd`): 5 nodos,
+  7 enemigos electrónicos, etapa 1 sin fragmento con
+  sobrecarga y vuelta a IDLE, etapa 2 que completa, los
+  10 rompecabezas resueltos por la UI, pulso Hunter y
+  salida abierta; regresión de los Bloques 001 y 013 sin
+  errores de script. Siguiente en la cola: Bloque 015
+  THE LEDGER con el quinto killer, THE HARVEST LORD.
+
+- **Nuevo en v0.27:** Bloque 015 **THE LEDGER** jugable de
+  principio a fin (`scenes/levels/level_15.tscn`, constructor
+  `tools/build_level_15.gd`, lógica en `scripts/levels/level_15.gd`)
+  sobre el mismo bucle completo del 001–014, con el **quinto
+  killer: THE HARVEST LORD** (GDD §3K), la casa de los
+  alimentos y las medicinas de THE FAMILY, y con él se
+  cierra el **capítulo 5**. Su sistema es la clase pura
+  `HarvestLordSystem` (`scripts/levels/harvest_lord_system.gd`)
+  y su cuerpo, `scripts/ai/harvest_lord.gd`: caza con **EL
+  GRAN LIBRO** — cada nodo completado, escondite usado y
+  explosión escribe una **entrada con la posición DEL
+  EVENTO** que el Lord solo puede leer **6 s después**
+  (sabe dónde estuviste, jamás dónde estás) y que
+  **envejece a los 50 s**. Tus **hábitos** (escondites,
+  EMP, loops de puertas/ventanas) alimentan su patrón: con
+  3 repeticiones despliega **una sola contramedida** —
+  pre-inspección de tu escondite favorito, pre-posición en
+  tu punto de loop o escolta protegida (se mueve ×1.25) —,
+  nunca todas; jugar contra tu estilo se la borra. Sin
+  entradas legibles vuelve a la **terminal del libro a
+  leer, quieto y vulnerable**. Las **entradas falsas**
+  (3 estaciones) le venden un pasado inventado que
+  prioriza sobre las reales, y las **terminales del libro**
+  (2) borran entradas (no patrones). La **caída es su
+  registro ardiendo**: **quemar el LIBRO MAESTRO** dentro
+  del archivo del este le borra al instante todo el
+  conocimiento — entradas y patrones — y lo atrae al
+  archivo; con los 5 nodos, **sellarlo dentro** desde el
+  control de fuera lo incapacita permanente — la campaña
+  registra la caída (pilar **cosecha** perdido por WHO
+  KNOWS WHO) y el premio sistémico del §3K: la **memoria
+  del Threat Director entre niveles queda destruida**.
+  **Sin su caída la salida no se abre**: reconstruir el
+  código con el Lord libre deja la puerta sellada.
+  **Guardianes en pareja sobre los nodos clave: 3 Scout +
+  2 Hunter + 4 Guardianes** (dos anclados a NodeF y dos a
+  NodeH, sin escudo de bóveda). Rompecabezas dominante
+  **Private Key Fragment avanzado (key_chain)** en
+  NodeB/NodeD/NodeF/NodeK y hash en NodeH; fragmentos
+  propios **B2/6F/A9/3D/C8** (páginas del propio libro) y
+  código final de 5 fragmentos. Threat Director en el
+  nivel del Acto IV. Perfiles de ruido nuevos
+  `ledger_entry`, `false_entry`, `book_burn`,
+  `archive_seal` y `lord_read` en el Sound Manager.
+  `Campaign.block_info(15).scene` ya apunta al nivel y
+  escapar completa el Bloque 015. Validado headless
+  (`tools/test_run_15.gd`, 2026-12-18 09:09 AST): 5 nodos,
+  9 enemigos electrónicos, 7 controles del libro, entrada
+  con retardo no legible al instante, contramedida por
+  hábito desplegada, borrado de entradas sin borrar el
+  patrón, los 5 rompecabezas resueltos por la UI, quema
+  del libro maestro que borra la contramedida y atrae al
+  Lord, código reconstruido que NO abre con el Lord
+  libre, sellado del archivo que lo derrota y abre la
+  salida, y pulso Hunter; regresión de los Bloques 001 y
+  014 sin errores de script e importación del proyecto
+  limpia. Siguiente en la cola: Bloque 016 PROOF OF WORK
+  (ruido extremo constante y temporizadores al límite).
+
+- **Nuevo en v0.28:** Bloque 016 **PROOF OF WORK** jugable de
+  principio a fin (`scenes/levels/level_16.tscn`, constructor
+  `tools/build_level_16.gd`, lógica en `scripts/levels/level_16.gd`)
+  sobre el mismo bucle completo del 001–015, **sin killer**.
+  Su sistema es la clase pura `ProofOfWorkSystem`
+  (`scripts/levels/proof_of_work_system.gd`): las **calderas
+  de hash** de la instalación defienden el bloque con **ruido
+  extremo y constante** — una caldera **ruge** a la vez
+  rotando por los sectores B→D→F→H→K cada 12 s; el sector que
+  ruge da **cobertura sonora total** (los pasos del jugador
+  no se emiten allí: la caldera los tapa), pero cada rotación
+  suena en la posición del nodo de ese sector y el Banco
+  Central **investiga el evento, nunca al jugador**. El
+  **CALOR** sube +25 por nodo completado y +20 por explosión
+  y decae despacio (1.5/s); al llegar a 100,
+  **SOBRECALENTAMIENTO**: ventilación de emergencia de 10 s
+  en la que **ningún nodo responde** y el calor cae a 40.
+  Los **controles de caldera** (nueva clase
+  `scripts/items/boiler_control.gd`, 3: oeste, este y salón)
+  ventilan **−35 de calor** con enfriamiento global de 15 s.
+  **Temporizadores al límite: 28 s por nodo** (el límite más
+  corto de la campaña). Con los 5 nodos las calderas quedan
+  **ESTABILIZADAS**: sin calor, sin rugido y sin
+  sobrecalentamiento para el tramo final. Sin killer: la
+  salida solo exige el código. **Densidad de drones: 3 Scout
+  + 2 Hunter.** Rompecabezas dominante **Hash Puzzle (máxima
+  dificultad)** en los 5 nodos; fragmentos propios
+  **4E/B1/8C/2F/6A** y código final de **5 fragmentos**.
+  Threat Director en el nivel del Acto IV. Perfiles de ruido
+  nuevos `boiler_roar`, `heat_vent`, `overheat_vent` y
+  `pow_denied` en el Sound Manager.
+  `Campaign.block_info(16).scene` ya apunta al nivel y
+  escapar completa el Bloque 016. Validado headless
+  (`tools/test_run_16.gd`, 2026-12-18 09:40 AST): 5 nodos a
+  28 s, 5 enemigos electrónicos, 3 controles, rugido inicial
+  en NodeB con cobertura solo en su sector, evento de rugido
+  consumido por el nivel, sobrecalentamiento por explosión
+  que el propio nivel deniega, ventilación que expira con el
+  calor a 40, ventilación manual a 5 con enfriamiento activo,
+  los 5 rompecabezas Hash resueltos por la UI, calderas
+  estabilizadas, pulso Hunter y salida abierta; suite
+  principal en verde (203 líneas TEST, 0 errores de script,
+  con las pruebas unitarias del ProofOfWorkSystem) y
+  regresión del Bloque 015 sin errores. Siguiente en la
+  cola: Bloque 017 THE MIRROR VAULT (la capa digital contra
+  los drones y mejoras de FRANKENSTEIN).
+
+- **Nuevo en v0.29:** Bloque 017 **THE MIRROR VAULT** jugable de
+  principio a fin (`scenes/levels/level_17.tscn`, constructor
+  `tools/build_level_17.gd`, lógica en `scripts/levels/level_17.gd`)
+  sobre el mismo bucle completo del 001–016, **sin killer**.
+  Su sistema es la clase pura `MirrorVaultSystem`
+  (`scripts/levels/mirror_vault_system.gd`): la **ANULACIÓN
+  ESPEJO** vuelve la capa digital contra los drones por
+  ventanas breves — un control de espejo (nueva clase
+  `scripts/items/mirror_control.gd`, 3 de anulación: oeste,
+  este y salón) la activa **15 s** y el nivel desactiva a
+  todos los enemigos electrónicos durante esa ventana (el
+  Banco Central no es electrónico: solo pierde a sus ojos,
+  nunca se apaga), con **enfriamiento global de 30 s**. Y la
+  **MEJORA DE FRANKENSTEIN** del acto (GDD §3J): con **3
+  nodos** completados, el **NÚCLEO ESPEJO** del salón (el
+  cuarto control) se puede instalar — permanente en el
+  bloque, sube FRANKENSTEIN a `upgrade_level` 2 y su cadena
+  de Blockchain Targeting pasa de **3 a 4 objetivos**. Con
+  los 5 nodos la bóveda queda **ABIERTA** y la anulación ya
+  no hace falta. **Densidad de drones: 3 Scout + 2 Hunter.**
+  Rompecabezas **combinados Routing + Nonce** (transaction_
+  routing en NodeB/NodeF/NodeK, nonce en NodeD/NodeH) con
+  temporizadores de **40 s**; fragmentos propios
+  **7D/2B/E6/49/C1** y código final de 5 fragmentos. Threat
+  Director en el nivel del Acto IV. Perfiles de ruido nuevos
+  `mirror_override`, `mirror_core` y `mirror_denied` en el
+  Sound Manager. `Campaign.block_info(17).scene` ya apunta
+  al nivel y escapar completa el Bloque 017. Validado
+  headless (`tools/test_run_17.gd`, 2026-12-18 10:05 AST):
+  5 nodos a 40 s, 5 enemigos electrónicos, 4 controles,
+  núcleo denegado sin nodos, anulación por el propio nivel
+  con los 5 drones desactivados y segunda activación
+  bloqueada, núcleo instalado con 3 nodos (FRANKENSTEIN a
+  nivel 2), los 5 rompecabezas resueltos por la UI, bóveda
+  abierta, pulso Hunter y salida abierta; suite principal
+  en verde (209 líneas TEST, 0 errores de script, con las
+  pruebas unitarias del MirrorVaultSystem) y regresión del
+  Bloque 016 sin errores. Siguiente en la cola: Bloque 018
+  THE DECISION CHAMBER con el capítulo doble del poder
+  visible, THE TECHNOCRAT → THE PRESIDENT.
+
+- **Nuevo en v0.30:** Bloque 018 **THE DECISION CHAMBER** jugable de
+  principio a fin (`scenes/levels/level_18.tscn`, constructor
+  `tools/build_level_18.gd`, lógica en `scripts/levels/level_18.gd`)
+  sobre el mismo bucle completo del 001–017, con el **capítulo
+  doble del poder visible** (GDD §3K): primero **THE TECHNOCRAT**
+  y después **THE PRESIDENT**, en secuencia. Su sistema es la
+  clase pura `DecisionChamberSystem`
+  (`scripts/levels/decision_chamber_system.gd`). **EL
+  TECNÓCRATA** (cuerpo `scripts/ai/technocrat.gd`: gris,
+  preciso, el anti-Presidente; nunca persigue como bruto)
+  **reescribe la cámara cada 20 s** con un evento consumible
+  en rotación — denegar el sector de un nodo 12 s (estilo
+  FreezeSystem), re-sellar una puerta de persecución 8 s vía
+  `lock_for`, o acortar 5 s el temporizador del nodo en
+  hackeo — y **detecta con retardo de trámite**: trabaja con
+  eventos/posiciones pasadas ya tramitadas (5 s), nunca la
+  posición actual. Las **3 terminales de gestión** (controles
+  nuevos `scripts/items/decision_control.gd`, kind `blind`:
+  oeste, este y salón) ciegan sus canales: **+8 s de retardo
+  por canal**; con los 3 cegados el Tecnócrata **DESCIENDE**
+  en persona a su mesa central y queda expuesto — el control
+  de su **silla** (kind `chair`) registra su caída sistémica
+  (pilar **operador** perdido por WHO KNOWS WHO). **Sin su
+  caída no entra el Presidente y el panel del código final
+  no responde** (la cámara se reescribe). **EL PRESIDENTE**
+  (cuerpo `scripts/ai/president.gd`: magnate ficticio hecho
+  presidente, personaje inventado — traje impecable, corbata
+  larga, pelo barrido; ninguna persona real) entra solo tras
+  esa caída: su **ciclo de firma** (cada 22 s se sienta a
+  firmar 8 s en su mesa) **promulga medidas** que sellan un
+  sector en rotación B→D→F→H→K durante 18 s (su nodo no
+  responde); una firma se **interrumpe** con un ruido fuerte
+  (≥0.7) a ≤14 m de él mientras firma o con el control de
+  interrupción (kind `interrupt`) — la medida se anula. Su
+  caída es la del jugador: **reconstruir el código final
+  promulga la decisión del jugador y lo derriba** (pilar
+  **firmante**), y la salida se abre — exige Tecnócrata
+  caído + código reconstruido. La presión física la aporta
+  **THE SENTENCE** como secuaz de élite (nueva clase
+  `scripts/ai/sentence.gd`, adaptada del Banco y el
+  Auditor): perseguidor pesado que persigue la última
+  posición vista, **captura como el Banco** (reinicio) y se
+  oye venir (paso pesado por el Sound Manager); es secuaz,
+  **sin caída de campaña**, más los **2 Auditores**
+  reutilizados del 008. **Arsenal completo en el bloque:**
+  FRANKENSTEIN llega **mejorado** (nivel 2, cadena de 4, la
+  mejora del 017 ya instalada) y hay pickups de **GHOST**
+  (pasillo este) y **PEACEMAKER** (pasillo oeste), con V
+  disparando el arma activa (la última recogida). **Densidad
+  de drones: 3 Scout + 2 Hunter.** Rompecabezas dominante
+  **Private Key Fragment en su forma final (key_chain)** en
+  los 5 nodos B/D/F/H/K con temporizadores de **45 s**;
+  fragmentos propios **3A/F7/08/C9/5E** y código final de
+  5 fragmentos. Threat Director en el nivel del Acto IV,
+  con lo que el **Acto IV queda cerrado** (y su fragmento
+  de Satoshi). Perfiles de ruido nuevos `decision_rewrite`,
+  `channel_blind`, `technocrat_fall`, `signature_pen`,
+  `measure_sealed`, `president_fall`, `decision_denied` y
+  `sentence_steps` en el Sound Manager.
+  `Campaign.block_info(18).scene` ya apunta al nivel y
+  escapar completa el Bloque 018 registrando **ambas
+  caídas** (`block_killers_defeated(18)`). Validado headless
+  (`tools/test_run_18.gd`, 2026-12-18 10:39 AST): sistema
+  puro (retardo que solo conoce el pasado, reescritura
+  node_deny que bloquea el hackeo y expira, caída denegada
+  sin descenso, intervalos 20/28/44 s por canales, descenso,
+  caída «operador», firma débil/lejos que no interrumpe y
+  fuerte/cerca que sí, medida que sella NodeB y expira,
+  caída «firmante»), 5 nodos a 45 s, 8 enemigos
+  electrónicos (3 Scout + 2 Hunter + Sentence + 2
+  Auditores), 5 controles, código bloqueado sin la caída
+  del Tecnócrata, canales cegados por los controles del
+  nivel, descenso y caída por la silla con el Presidente
+  entrando y haciéndose visible, firma completada que
+  sella NodeB, firma interrumpida por ruido del nivel, los
+  5 rompecabezas key_chain resueltos por la UI, pulso
+  Hunter y código reconstruido que derriba al Presidente y
+  abre la salida con ambas caídas en campaña; suite
+  principal en verde (216 líneas TEST, 0 errores de script,
+  con las pruebas unitarias del DecisionChamberSystem) y
+  regresión de los Bloques 001 y 017 sin errores de script
+  e importación del proyecto limpia. Siguiente en la cola:
+  Bloque 019 GENESIS (abre el Acto V; todas las mecánicas
+  combinadas).
+
+### Cola de construcción (orden oficial — actualizado 2026-12-17)
+
+1. **Tercera persona — OFICIAL (resuelto 2026-12-18)**: Sr. Stone aprobó la
+   tercera persona tras el prototipo del showcase del 2026-12-17. Cámara al
+   hombro + modelo visible del infiltrado; al esconderse, cámara cerrada a
+   casi primera persona. El GDD ya lo refleja como la perspectiva definitiva.
+2. **Threat Director activo** — completado en v0.7.
+3. **Sound Manager completo** y zonas A–G diferenciadas — completado en v0.8.
+4. **Protocol Loop** (detalle abajo).
+5. **Arsenal** (detalle abajo).
+6. **Marco de campaña de 21 niveles en 5 actos (GDD §5)** — datos,
+   progresión y persistencia **completados en v0.13** (clase `Campaign`);
+   la construcción de los bloques como niveles jugables avanza:
+   **002 THE FLOODGATES completado en v0.14**, **003
+   THE PAPER ARCHIVES con THE BANK BOSS completado en v0.15** y
+   **004 THE ASCENT completado en v0.16** (con él se cierra el
+   Acto I), **005 THE NETWORK completado en v0.17** (abre el
+   Acto II) y **006 THE PACKET HALL con THE BROADCASTER
+   completado en v0.18** (cierra el capítulo 2) y **007
+   THE WIRETAP completado en v0.19** (la capa digital del
+   Banco en juego pleno, sin killer) y **008 THE UPLINK
+   completado en v0.20** (ventana de subida, primeros
+   Auditores y la GHOST; cierra el Acto II) y **009
+   MONETARY CONTROL con THE OIL KING completado en v0.21**
+   (racionamiento por sectores, sensores de consumo y la
+   consola de liquidación; abre el Acto III y cierra el
+   capítulo 3) y **010 THE SETTLEMENT VAULT completado en
+   v0.22** (Guardianes anclados con escudo sobre cada nodo,
+   señuelos de bóveda y key_chain dominante; sin killer);
+   y **011 THE TRADING FLOOR completado en v0.23** (caos
+   sonoro por sectores que el Banco investiga y que tapa los
+   pasos del jugador, consolas de distracción y la PEACEMAKER
+   encontrada; sin killer) y **012 THE BOARDROOM con
+   THE ARMS BROKER completado en v0.24** (el expediente de
+   autorización que crece con nodos, explosiones, disparos y
+   reportes, los Auditores en pareja que inspeccionan en
+   MEDIO, el Broker en persona en ALTO, las trituradoras que
+   borran el dossier y el sellado en la sala de pánico)
+   y **013 THE FREEZE completado en v0.25** (la oleada de
+   bloqueo por sectores B→D→F→H con aviso, congelación que
+   deniega el nodo y tapa al jugador, controles de deshielo
+   con enfriamiento global y la reserva descongelada para
+   siempre con los 4 nodos; sin killer — con él se cierra
+   el Acto III); y **014 THE CORE completado en v0.26** (nodos de dos etapas con sobrecarga del núcleo, el quinto nodo K y todos los tipos de dron a la vez — Scout, Hunter y Guardian —; sin killer; con él se abre el Acto IV); y **015 THE LEDGER con THE HARVEST LORD completado en v0.27** (el gran libro de entradas con retardo, la contramedida por hábito dominante, el libro maestro quemable y el archivo sellable; Guardianes en pareja sobre F y H; cierra el capítulo 5); y **016 PROOF OF WORK completado en v0.28** (las calderas de hash: rugido rotativo con cobertura sonora, calor que al llegar a 100 dispara la ventilación de emergencia sin nodos, controles de ventilación y temporizadores al límite de 28 s; sin killer); y **017 THE MIRROR VAULT completado en v0.29** (la anulación espejo que vuelve la capa digital contra los drones 15 s con enfriamiento de 30 s, y el núcleo espejo que mejora FRANKENSTEIN a cadena de 4 con 3 nodos; sin killer); y **018 THE DECISION CHAMBER completado en v0.30** (el capítulo doble del poder visible en secuencia: el Tecnócrata que reescribe la cámara con retardo de trámite, sus canales cegados y su descenso a la silla, y el Presidente que entra a firmar medidas selladoras interrumpibles, derribado al promulgar el jugador su propia decisión con el código reconstruido; THE SENTENCE como secuaz pesado y el arsenal completo; con él se cierra el Acto IV); sigue el 019 GENESIS, que abre el Acto V. El
+   cooperativo 1–4 (GDD §7) va tras el núcleo en solitario probado y
+   tras la decisión de perspectiva. Los niveles se diseñan desde ya
+   para 4 cuerpos. El cierre de campaña sigue al final de la cola,
+   como ya estaba.
+
+**Detalle de cola — PROTOCOL LOOP (GDD §3I):** el sistema
+de persecución con tres estilos (Looping, Stealth Escape, Environmental
+Escape). Implementación por fases tras el Threat Director activo: (1) ventanas
+saltables y puertas que se cierran durante la persecución — **completado
+en v0.9**; (2) resistencia al correr (anti-loop infinito) — **completado
+en v0.9**; (3) el Director aprende patrones de loop (ventana
+repetida → intercepción; puerta repetida → bloqueo electrónico — la API
+`lock_for` de la puerta ya existe desde v0.9; escondite tras
+cada persecución → inspección de escondites) sin contrarrestar todo de
+inmediato y sin ganar nunca automáticamente — **completado
+en v0.10**; (4) habitaciones con posibilidades
+de persecución diferenciadas — **completado en v0.11**.
+**Protocol Loop completo.**
+
+**Detalle de cola — ARSENAL (GDD §3J):** tras el
+Protocol Loop. FRANKENSTEIN (única arma fabricable: componentes, taller,
+mejoras, SCRAP FUEL), BITCOIN CHARGE SYSTEM (carga de 3 s, ₿ con anillo),
+BLOCKCHAIN TARGETING (cadena de hasta 3 objetivos) y BLOCKCHAIN DISCHARGE;
+PEACEMAKER (escopeta, ruido extremo) y GHOST (pistola con silenciador);
+el ruido de cada arma alimenta al Threat Director. El Banco Central nunca
+puede ser eliminado por estas armas. **— FRANKENSTEIN + Charge System +
+targeting + discharge completados en v0.12; PEACEMAKER y GHOST como
+sistema probado, su colocación llega con sus bloques (008/011).**
+**FINAL SEQUENCE (GDD §11):** el
+BITCOIN MÓVIL (conducción en tercera persona, 3–5 min) y el archivo BONO
+del escritorio final son contenido del cierre de la campaña, al final de
+la cola.
+
+**Detalle de cola — KILLERS (GDD §3K):** los 7 killers se
+construyen con sus bloques, dentro del marco de 21 niveles (punto 6 de la
+cola): el primero, THE BANK BOSS (casa de la banca de THE FAMILY), llega
+con el Bloque 003. Cada killer trae su arena, su mecánica de dominio (las
+trazas de la deuda, la intercepción de la señal, el racionamiento de
+energía, el expediente de autorización, el libro de raciones) y su cambio
+permanente de campaña al caer — cada caída le quita un pilar a WHO KNOWS
+WHO —; el Bloque 018 es un capítulo doble con dos jefes en secuencia
+(THE TECHNOCRAT → THE PRESIDENT) y el séptimo no es un ejecutor:
+**WHO KNOWS WHO, el dueño del mundo** (Bloque 021), por encima del Banco
+y de las casas, pelea con el conocimiento total sobre las personas y su
+derrota abre la FINAL SEQUENCE. Los seis ejecutores retirados como jefes
+sobreviven como clases de secuaces de élite y se construyen con los
+bloques de su dominio. Ninguno sustituye al Banco Central, que sigue sin
+poder ser eliminado.
+
+### Registro de construcción
+
+- **2026-12-18 10:39 AST (sesión continua):** Bloque 018
+  THE DECISION CHAMBER jugable, con el capítulo doble del
+  poder visible — v0.30: nueva clase pura
+  `DecisionChamberSystem` (reescritura de la cámara cada
+  20 s en rotación node_deny/door_lock/timer_cut con
+  retardo de trámite de 5 s sobre posiciones pasadas; 3
+  canales cegados a +8 s cada uno y descenso del
+  Tecnócrata; caída por la silla = pilar «operador»;
+  Presidente que entra solo tras esa caída, con ciclo de
+  firma 22 s/8 s que promulga sellos de sector de 18 s en
+  rotación B→D→F→H→K, interrumpible por ruido ≥0.7 a ≤14 m
+  o por control; caída al reconstruir el código = pilar
+  «firmante»), controles `DecisionControl` (3 `blind`, la
+  `chair` y el `interrupt`), cuerpos nuevos
+  `scripts/ai/technocrat.gd` (gris, preciso, patrulla su
+  zona de gestión y desciende a su mesa) y
+  `scripts/ai/president.gd` (magnate ficticio, traje,
+  corbata larga y pelo barrido; firma quieto en su mesa),
+  `scripts/ai/sentence.gd` (THE SENTENCE, secuaz de élite
+  pesado que captura como el Banco, sin caída de campaña)
+  y 2 Auditores reutilizados; nivel completo
+  `level_18.tscn`/`level_18.gd` con el bucle íntegro del
+  001–017, arsenal completo (FRANKENSTEIN mejorado a
+  nivel 2 de entrada, pickups de PEACEMAKER al oeste y de
+  GHOST al este, V dispara el arma activa) y **densidad:
+  3 Scout + 2 Hunter**; constructor
+  `tools/build_level_18.gd` (+ `builder18.tscn`); puzzles
+  key_chain (forma final) en los 5 nodos con
+  temporizadores de 45 s; fragmentos propios
+  3A-F7-08-C9-5E con código final de 5 fragmentos y
+  salida que exige ambas caídas; Threat Director en nivel
+  del Acto IV (con él se cierra el Acto IV);
+  `Campaign.block_info(18).scene` apuntando al nivel.
+  Perfiles de ruido `decision_rewrite`/`channel_blind`/
+  `technocrat_fall`/`signature_pen`/`measure_sealed`/
+  `president_fall`/`decision_denied`/`sentence_steps`.
+  Validado: importación sin errores, suite principal en
+  verde (216 líneas TEST, 0 errores de script: todo lo
+  anterior más DecisionChamberSystem — retardo que solo
+  conoce el pasado, reescritura que deniega y expira,
+  intervalos 20/28/44, descenso, ambas caídas y firma
+  interrumpible —), suite propia del 018 en verde
+  (`tools/test_run_18.gd`: estructura 5 nodos a 45 s/8
+  enemigos electrónicos/5 controles/Director nivel 4,
+  código bloqueado sin el Tecnócrata, canales cegados,
+  descenso, caída por la silla, entrada del Presidente,
+  firma que sella NodeB, firma interrumpida por ruido,
+  5 puzzles por la UI, pulso Hunter y salida abierta con
+  `block_killers_defeated(18)`), regresión de los Bloques
+  001 y 017 sin errores de script. Siguiente: Bloque 019
+  GENESIS.
+
+- **2026-12-18 10:05 AST (sesión continua):** Bloque 017
+  THE MIRROR VAULT jugable, sin killer — v0.29: nueva clase
+  pura `MirrorVaultSystem` (anulación espejo de 15 s con
+  enfriamiento global de 30 s que vuelve la capa digital
+  contra los drones; núcleo espejo accesible con 3 nodos
+  que instala la mejora de FRANKENSTEIN — upgrade_level 2,
+  cadena de 4 — una sola vez; bóveda abierta con los 5
+  nodos), controles `MirrorControl` (3 de anulación + el
+  núcleo), nivel completo `level_17.tscn`/`level_17.gd`
+  con el bucle íntegro del 001–016 (al activarse la
+  anulación el nivel desactiva a todos los enemigos
+  electrónicos 15 s vía su propio `disable_for`; el Banco
+  Central nunca se apaga) y **densidad: 3 Scout + 2
+  Hunter**, constructor `tools/build_level_17.gd`
+  (+ `builder17.tscn`); puzzles combinados routing en
+  B/F/K y nonce en D/H con temporizadores de 40 s;
+  fragmentos propios 7D-2B-E6-49-C1 con código final de
+  5 fragmentos y salida que solo exige el código; Threat
+  Director en nivel del Acto IV; `Campaign.block_info(17).scene`
+  apuntando al nivel. Perfiles de ruido `mirror_override`/
+  `mirror_core`/`mirror_denied`. Validado: importación sin
+  errores, suite principal en verde (209 líneas TEST, 0
+  errores de script: todo lo anterior más
+  MirrorVaultSystem — lista al inicio, activación única de
+  15 s, expiración con enfriamiento de 30 s y liberada,
+  núcleo denegado sin nodos e instalado una vez con 3,
+  bóveda abierta con 5 y anulación rechazada —), suite
+  propia del 017 en verde (`tools/test_run_17.gd`:
+  estructura 5 nodos a 40 s/5 enemigos electrónicos/2
+  Hunters/4 controles/Director nivel 4, núcleo denegado,
+  anulación con los 5 drones desactivados y segunda
+  bloqueada, lista de nuevo tras la ventana + el
+  enfriamiento, 5 fragmentos con la bóveda abierta,
+  núcleo instalado a FRANKENSTEIN nivel 2, pulso Hunter
+  que expulsa del escondite, código reconstruido y
+  salida abierta sin killer) y regresión del Bloque 016
+  en verde. Siguiente: Bloque 018 THE DECISION CHAMBER
+  con THE TECHNOCRAT → THE PRESIDENT.
+
+- **2026-12-18 09:40 AST (sesión continua):** Bloque 016
+  PROOF OF WORK jugable, sin killer — v0.28: nueva clase
+  pura `ProofOfWorkSystem` (rugido rotativo B→D→F→H→K cada
+  12 s con cobertura sonora total en el sector que ruge y
+  evento de rugido en la posición de su nodo; calor +25 por
+  nodo y +20 por explosión que decae 1.5/s; a 100,
+  sobrecalentamiento con ventilación de emergencia de 10 s
+  sin nodos y calor a 40; ventilación manual −35 con
+  enfriamiento global de 15 s; con los 5 nodos, calderas
+  estabilizadas), controles `BoilerControl` (3: oeste, este
+  y salón), nivel completo `level_16.tscn`/`level_16.gd`
+  con el bucle íntegro del 001–015 y **densidad: 3 Scout +
+  2 Hunter**, constructor `tools/build_level_16.gd`
+  (+ `builder16.tscn`); puzzles Hash de máxima dificultad
+  en los 5 nodos con **temporizadores al límite (28 s)**;
+  fragmentos propios 4E-B1-8C-2F-6A con código final de
+  5 fragmentos y salida que solo exige el código; Threat
+  Director en nivel del Acto IV; `Campaign.block_info(16).scene`
+  apuntando al nivel. Perfiles de ruido `boiler_roar`/
+  `heat_vent`/`overheat_vent`/`pow_denied`. Validado:
+  importación sin errores, suite principal en verde
+  (203 líneas TEST, 0 errores de script: todo lo anterior
+  más ProofOfWorkSystem — rugido inicial en B con cobertura
+  solo en B, rotación a D con su evento, calor 45 que la
+  ventilación baja a 10 y entra en enfriamiento, liberada a
+  los 15 s, sobrecalentamiento que deniega y expira con el
+  calor a 40, calderas estabilizadas con los 5 nodos —),
+  suite propia del 016 en verde (`tools/test_run_16.gd`:
+  estructura 5 nodos a 28 s/5 enemigos electrónicos/2
+  Hunters/3 controles/Director nivel 4, rugido y cobertura,
+  sobrecalentamiento denegado por el propio nivel,
+  ventilación manual a calor 5, 5 fragmentos con calderas
+  estabilizadas, pulso Hunter que expulsa del escondite,
+  código reconstruido y salida abierta sin killer) y
+  regresión del Bloque 015 en verde. Siguiente: Bloque 017
+  THE MIRROR VAULT.
+
+- **2026-12-18 08:07 AST (sesión continua):** Bloque 013
+  THE FREEZE jugable, sin killer — v0.25, y con él se
+  cierra el Acto III: nueva clase pura `FreezeSystem`
+  (oleada de bloqueo en orden fijo B→D→F→H: aviso de 4 s,
+  sector CONGELADO 16 s — uno solo a la vez — y 6 s de
+  respiro entre sectores; el sector congelado deniega su
+  nodo y da ocultación +0.10 al jugador en él; eventos
+  consumibles de aviso y de congelación; ventilación de
+  deshielo que descongela al instante, avanza la oleada
+  y entra en enfriamiento global de 20 s; con los 4
+  nodos la reserva queda descongelada para siempre y la
+  oleada se detiene), controles `FreezeControl` (3:
+  oeste, este y salón), nivel completo
+  `level_13.tscn`/`level_13.gd` con el bucle íntegro del
+  001–012 (al congelarse un sector el nivel emite
+  `freeze_wave` en la posición de su nodo — el Banco
+  investiga el evento, nunca al jugador —, deniega el
+  hackeo del nodo congelado con `freeze_denied` y los
+  controles llaman a `thaw_vent()` con `thaw_vent`; HUD
+  con el sector congelado/en aviso) y **densidad:
+  3 Scout + 2 Hunter**, constructor
+  `tools/build_level_13.gd` (+ `builder13.tscn`); puzzles
+  nonce difícil (35 s) en B/D/H y hash en F; fragmentos
+  propios 7A-4C-D9-26 con código final de 4 fragmentos y
+  salida que solo exige el código; la PEACEMAKER del 011
+  sigue en el pasillo oeste; Threat Director en nivel
+  del Acto III; `Campaign.block_info(13).scene` apuntando
+  al nivel. Perfiles de ruido `freeze_wave`/`thaw_vent`/
+  `freeze_denied`. Validado: importación sin errores,
+  suite principal en verde (196 líneas TEST, 0 errores
+  de script: todo lo anterior más FreezeSystem — inicio
+  sin congelar con aviso en B, aviso→congelado en B que
+  deniega su nodo y tapa +0.10, expiración y rotación a
+  D, deshielo que libera y entra en enfriamiento y a los
+  20 s se libera, reserva descongelada con los 4 nodos
+  y oleada detenida —), suites del 002 al 012 en verde
+  y suite propia del 013 en verde
+  (`tools/test_run_13.gd`: estructura 4 nodos/5 enemigos
+  electrónicos/2 Hunters/3 controles/Director nivel 3,
+  sector B congelado denegado por el propio nivel,
+  control de deshielo que lo libera, 4 fragmentos con la
+  reserva descongelada, pulso Hunter que expulsa del
+  escondite, código reconstruido y salida abierta sin
+  killer). Siguiente: Bloque 014 THE CORE.
+
+- **2026-12-18 07:40 AST (sesión continua):** Bloque 012
+  THE BOARDROOM jugable, con THE ARMS BROKER — v0.24:
+  nueva clase pura `ArmsBrokerSystem` (expediente de
+  autorización 0–100 que crece con nodos +20, explosiones
+  +20, disparos +15 y reportes de auditor +15; BAJO: los
+  Auditores patrullan; MEDIO: inspeccionan los nodos
+  completados; ALTO: el Broker se despliega en persona a la
+  última posición del expediente o a la convocatoria;
+  trituradoras −30 con enfriamiento global; sala lista con
+  los 4 nodos), cuerpo `ArmsBroker` (patrulla el piso
+  ceremonial, objetivo fijado por el sistema, nunca magia),
+  controles `BoardroomControl` (2 trituradoras, convocatoria
+  dentro de la sala de pánico y su sellado fuera), nivel
+  completo `level_12.tscn`/`level_12.gd` con el bucle
+  íntegro del 001–011 y **densidad: 3 Scout + 2 Hunter +
+  2 Auditores en pareja**, constructor
+  `tools/build_level_12.gd` (+ `builder12.tscn`); puzzles
+  transaction_routing en B/D/H y hash en F; fragmentos
+  propios B4-7C-2E-91 con código final de 4 fragmentos y
+  salida sellada hasta la caída del Broker; Threat Director
+  en nivel del Acto III; `Campaign.block_info(12).scene`
+  apuntando al nivel. Perfiles de ruido `dossier_feed`/
+  `shredder`/`summon_call`/`panic_seal`. Corrección durante
+  la construcción: la convocatoria se movió a la esquina de
+  la sala de pánico (26.5, −27.5) — en su centro robaba la
+  interacción del hackeo de NodeD. Validado: importación
+  sin errores, suite principal en verde (189 líneas TEST,
+  0 errores de script: todo lo anterior más
+  ArmsBrokerSystem — inicio vacío sin trituración posible,
+  nodo +20 con auditoría en la posición del nodo,
+  trituradora que borra y entra en enfriamiento, MEDIO que
+  inspecciona sin desplegar, ALTO que despliega hacia la
+  auditoría, convocatoria que manda, sellado fuera de la
+  sala que falla y dentro que devuelve «armas» —), suites
+  del 002 al 011 en verde y suite propia del 012 en verde
+  (`tools/test_run_12.gd`: estructura 4 nodos/7 enemigos
+  electrónicos/2 Auditores/4 controles/Director nivel 3,
+  expediente 20→triturado a 0→40 MEDIO→60 con la sala
+  lista, dos disparos de PEACEMAKER que lo llevan a 90
+  ALTO con el Broker desplegado, código reconstruido con
+  la salida sellada, convocatoria en la sala de pánico,
+  sellado con el Broker dentro, pilar «armas» registrado
+  en la campaña y salida abierta, pulso Hunter que expulsa
+  del escondite). Siguiente: Bloque 013 THE FREEZE.
+
+- **2026-12-18 07:00 AST (sesión continua):** Bloque 011
+  THE TRADING FLOOR jugable, sin killer — v0.23: nueva
+  clase pura `TradingFloorSystem` (ciclo de caos por
+  sectores con rotación B→D→F→H — 6 s de timbre cada 14 s —,
+  evento de timbre consumible una sola vez por el nivel,
+  cobertura que tapa los pasos del jugador en el sector que
+  suena, distracción de 8 s que manda sobre el ciclo con
+  enfriamiento global de 10 s y piso intervenido con los 4
+  nodos), consolas `TradingControl` (3 campanas falsas),
+  pickup `PeacemakerPickup` y la PEACEMAKER jugable con V
+  (2 + 8, ruido extremo `peacemaker` que oye todo el piso),
+  nivel completo `level_11.tscn`/`level_11.gd` con el bucle
+  íntegro del 001–010 y **densidad de drones: 3 Scout +
+  2 Hunter**, constructor `tools/build_level_11.gd`
+  (+ `builder11.tscn`); puzzles block_sequence a velocidad
+  (30 s por nodo) en B/D/H y hash en F; fragmentos propios
+  3F-9A-C7-2D con código final de 4 fragmentos y salida sin
+  puerta de killer; Threat Director en nivel del Acto III;
+  `Campaign.block_info(11).scene` apuntando al nivel.
+  Perfiles de ruido `trading_bell`/`trading_alarm`/
+  `peacemaker_pickup`. Validado: importación sin errores,
+  suite principal en verde (182 líneas TEST, 0 errores de
+  script: todo lo anterior más TradingFloorSystem — inicio
+  en silencio, primer timbre en B con evento único y
+  cobertura solo en B, expiración, distracción en F que
+  manda y bloquea la segunda, enfriamiento que bloquea y
+  luego libera, piso intervenido —), suites del 002 al 010
+  en verde y suite propia del 011 en verde
+  (`tools/test_run_11.gd`: estructura 4 nodos/5 enemigos
+  electrónicos/2 Hunters/3 consolas/Director nivel 3,
+  consola que hace sonar NodeD y tapa solo ese sector,
+  PEACEMAKER recogida con 2 en el cañón y disparo que
+  incapacita un Scout, 4 fragmentos y piso intervenido,
+  pulso que expulsa del escondite y código reconstruido
+  con la salida abierta). Siguiente: Bloque 012
+  THE BOARDROOM con THE ARMS BROKER.
+
+- **2026-12-18 06:35 AST (sesión continua):** Bloque 010
+  THE SETTLEMENT VAULT jugable, sin killer — v0.22: nueva
+  clase pura `SettlementVaultSystem` (escudo por nodo
+  mientras su Guardian está en su puesto: el nodo no
+  responde; el escudo cae con el Guardian desactivado por
+  EMP, caído de forma permanente o señuelado 20 s; señuelo
+  inútil sobre un Guardian caído; bóveda intervenida con
+  los 4 nodos), nueva clase de dron `GuardianDrone`
+  (hereda del Scout: órbita corta anclada a su nodo, ojo
+  dorado, estado `guard_state()` para el sistema), controles
+  `VaultControl` (4 señuelos de bóveda, uno por nodo),
+  nivel completo `level_10.tscn`/`level_10.gd` con el bucle
+  íntegro del 001–009 y **densidad de drones: 2 Scout +
+  2 Hunter + 4 Guardianes**, constructor
+  `tools/build_level_10.gd` (+ `builder10.tscn`);
+  puzzles key_chain en B/D/H y hash en F; fragmentos
+  propios D1-6A-F2-8E con código final de 4 fragmentos y
+  salida sin puerta de killer; Threat Director en nivel
+  del Acto III; `Campaign.block_info(10).scene` apuntando
+  al nivel. Perfiles de ruido `guardian_shield`/
+  `guardian_lure`/`guardian_down`. Validado: importación
+  sin errores, suite principal en verde (175 líneas TEST,
+  0 errores de script: todo lo anterior más
+  SettlementVaultSystem — 4 escudos activos que niegan su
+  nodo, EMP que abre, señuelo que saca 20 s y expira,
+  señuelo inútil sobre Guardian caído, caída permanente
+  contada y bóveda intervenida —), suites del 002 al 009
+  en verde y suite propia del 010 en verde
+  (`tools/test_run_10.gd`: estructura 4 nodos/8 enemigos
+  electrónicos/2 Hunters/4 Guardianes/4 controles/Director
+  nivel 3, escudo que niega NodeB, EMP que apaga a su
+  Guardian y abre el nodo, señuelo que saca al GuardianD
+  20 s, GuardianF incapacitado con su nodo libre, 4
+  fragmentos y bóveda intervenida, pulso que expulsa del
+  escondite y código reconstruido con la salida abierta).
+  Siguiente: Bloque 011 THE TRADING FLOOR.
+- **2026-12-18 06:05 AST (sesión continua):** Bloque 009
+  MONETARY CONTROL jugable con el tercer killer y Acto III
+  abierto — v0.21: nueva clase pura `OilKingSystem`
+  (calendario de suministro fijo B→D→F→H con ranuras de
+  30 s: 5 s de sellado y el resto del sector congelado sin
+  energía — su nodo no responde — y oscuridad que tapa
+  +0.15; sensores de consumo que despachan la auditoría del
+  Rey a la posición del nodo completado; calendario
+  revelado al completar un hash y un routing; pico de
+  consumo falso que manda sobre la auditoría real; y corte
+  de liquidación solo con los 4 nodos y el Rey dentro de
+  la reserva del este — pilar «energía» y red en modo
+  manual), cuerpo del jefe `scripts/ai/oil_king.gd`
+  (auditoría/pico/patrulla; el EMP no lo aturde ni lo
+  incapacita), controles `OilControl`
+  (`scripts/items/oil_control.gd`: 3 picos falsos y la
+  consola de liquidación), nivel completo
+  `level_09.tscn`/`level_09.gd` con el bucle íntegro del
+  001–008, los 2 Auditores y **densidad de drones: 3 Scout
+  + 2 Hunter**, constructor `tools/build_level_09.gd`
+  (+ `builder9.tscn`) con THE OIL KING y sus 4 controles;
+  puzzles combinados hash en B/F y transaction_routing en
+  D/H; fragmentos propios A7-3C-E9-5B con código final de
+  4 fragmentos y la salida **bloqueada hasta sellar al Rey
+  en la reserva** (sellarlo con el código listo la abre);
+  Threat Director en nivel del Acto III;
+  `Campaign.block_info(9).scene` apuntando al nivel
+  (escapar completa el Bloque 009 y registra la caída del
+  OIL KING). Perfiles de ruido `sector_cut`/
+  `consumption_spike`/`settlement_seal`/`king_audit`.
+  Validado: importación sin errores, suite principal en
+  verde (169 líneas TEST, 0 errores de script: todo lo
+  anterior más OilKingSystem — ranura B sellando que se
+  congela y niega su nodo, oscuridad 0.15 solo en el
+  sector congelado, rotación a D, auditoría a la posición
+  del nodo, calendario oculto con solo hash y revelado
+  con routing, pico falso dentro de la reserva que manda,
+  liquidación rechazada sin 4 nodos y fuera de la reserva
+  y corte «energía» dentro con modo manual —), suites del
+  002 al 008 en verde y suite propia del 009 en verde
+  (`tools/test_run_09.gd`: estructura 4 nodos/7 enemigos
+  electrónicos/2 Hunters/2 Auditores/Rey/4 controles/
+  Director nivel 3, auditor que detecta y reporta la
+  posición vista exacta, EMP que lo aturde sin
+  incapacitarlo, sector B congelado que niega NodeB y
+  energía que vuelve al rotar, Rey despachado a auditar
+  NodeB, pico de reserva que lo atrae al rectángulo, 4
+  fragmentos con calendario revelado y liquidación lista,
+  pulso que expulsa del escondite, código reconstruido
+  con la salida sellada por el Rey libre, consola que lo
+  sella en la reserva con la salida abierta y pilar
+  «energía» en la campaña). Siguiente: Bloque 010
+  THE SETTLEMENT VAULT.
+- **2026-12-18 05:36 AST (sesión continua):** Bloque 008
+  THE UPLINK jugable y Acto II cerrado — v0.20: nueva clase
+  pura `UplinkSystem` (ventana de subida de 18 s cada 40 s
+  que arranca abierta y sin la cual el núcleo NodeH no
+  responde, haz que barre B→D→F→H cada 9 s e ilumina su
+  sector con visión ×1.25, auditoría de 25 s despachada a
+  la posición de cada nodo completado y subida armada con
+  los 4 nodos), nueva clase de secuaz `Auditor`
+  (`scripts/ai/auditor.gd`: patrulla, visión real con
+  detección 0..1 que reporta la última posición vista al
+  Banco, inspección del nodo auditado, EMP que aturde su
+  equipo sin incapacitarlo, incapacitable por FRANKENSTEIN
+  y la GHOST, inmune al Flipper por no tener flip_to_ally),
+  la GHOST encontrada en el pasillo oeste (pickup nuevo
+  `scripts/items/ghost_pickup.gd`; nodo `GhostWeapon` con
+  `found_weapon.gd` que sigue al jugador; disparo con la
+  nueva acción `weapon_fire` en V, recarga con V sin
+  balas), nivel completo `level_08.tscn`/`level_08.gd` con
+  el bucle íntegro del 001–007 y **sin killer** (escapar
+  solo exige el código final), constructor
+  `tools/build_level_08.gd` (+ `builder8.tscn`) con la
+  antena de subida de ojo por estado, 2 Auditores y
+  **densidad de drones: 3 Scout + 2 Hunter**; puzzles
+  nonce en B/D/H y hash en F; fragmentos propios
+  6D-2F-B8-93 con código final de 4 fragmentos;
+  `Campaign.block_info(8).scene` apuntando al nivel
+  (escapar completa el Bloque 008 y el Acto II). Perfiles
+  de ruido `auditor_report`/`uplink_window`/
+  `auditor_down`/`ghost_pickup`. Validado: importación
+  sin errores, suite principal en verde (161 líneas TEST,
+  0 errores de script: todo lo anterior más UplinkSystem —
+  ventana que arranca abierta con 18 s, haz en B y su
+  ×1.25, haz en D a los 10 s, cierre sin respuesta del
+  núcleo, reapertura, auditoría a la posición del nodo que
+  expira a los 25 s y subida armada con 4 nodos —),
+  suites del 002 al 007 en verde y suite propia del 008
+  en verde (`tools/test_run_08.gd`: estructura 4 nodos/7
+  enemigos electrónicos/2 Hunters/2 Auditores/GHOST/
+  antena/Director nivel 2, auditor que detecta y reporta
+  la posición vista exacta, ocultación total que lo
+  ciega, EMP que lo aturde sin incapacitarlo, NodeH
+  denegado con la ventana cerrada y ventana reabierta,
+  GHOST recogida que incapacita a un auditor con 1 bala,
+  4 fragmentos con 4 auditorías despachadas y la última
+  en NodeH, pulso que expulsa del escondite, código de
+  4 fragmentos y salida abierta sin killer). Siguiente:
+  Bloque 009 MONETARY CONTROL con THE OIL KING.
+- **2026-12-18 05:08 AST (sesión continua):** Bloque 007
+  THE WIRETAP jugable, la capa digital del Banco en juego
+  pleno — v0.19: nueva clase pura `WiretapSystem` (4 cámaras
+  con barrido, radio y zona de cobertura; alerta 0..1 que al
+  llenarse reporta solo la última posición vista; ocultación
+  total que ciega y parcial que frena la alerta; 3 sensores
+  de suelo que solo disparan corriendo, nunca agachado; 3
+  estaciones de señal falsa que ciegan una cámara 20 s y
+  desvían la investigación del Banco a una posición
+  inventada; EMP que apaga cámaras en radio 12 s; y feed en
+  loop con los 4 nodos, que corta los reportes de cámara en
+  el tramo final), control `WiretapControl` (las 3
+  estaciones), nivel completo `level_07.tscn`/`level_07.gd`
+  con el bucle íntegro del 001–006 y **sin killer** (escapar
+  solo exige el código final), constructor
+  `tools/build_level_07.gd` (+ `builder7.tscn`) con las 4
+  cámaras de ojo visible que cambia de color por estado, los
+  3 sensores de rejilla y **densidad de drones: 2 Scout + 2
+  Hunter**; puzzles block_sequence en B/D, hash en F y
+  key_chain en H; fragmentos propios 5C-91-E3-48 con código
+  final de 4 fragmentos; `Campaign.block_info(7).scene`
+  apuntando al nivel (escapar completa el Bloque 007).
+  Perfiles de ruido `camera_alert`/`sensor_ping`/
+  `false_feed`/`camera_off`. Validado: importación sin
+  errores, suite principal en verde (153 líneas TEST, 0
+  errores de script: todo lo anterior más WiretapSystem —
+  sin objetivo al inicio, fuera de zona no ve, reporte con
+  la posición vista exacta, escondite invisible, alerta
+  parcial más lenta, sensor correr/agachado/caminar, señal
+  falsa que ciega y desvía, EMP que apaga solo cam_core,
+  feed en loop sin reportes —), suites del 002, 003, 004,
+  005 y 006 en verde y suite propia del 007 en verde
+  (`tools/test_run_07.gd`: estructura 4 nodos/4 drones/2
+  Hunters/4 cámaras/3 sensores/3 controles/Director nivel
+  2, cámara que detecta y reporta la posición vista,
+  ocultación total que la ciega, señal falsa de este que
+  desvía al punto inventado, sensor con correr frente a
+  agachado y caminar, EMP que apaga cam_core sin tocar
+  cam_west, 4 fragmentos con feed en loop y refuerzo de
+  Hunters, pulso que expulsa del escondite, código de 4
+  fragmentos y salida abierta sin killer). Siguiente:
+  Bloque 008 THE UPLINK.
+- **2026-12-18 04:36 AST (sesión continua):** Bloque 006
+  THE PACKET HALL jugable con el segundo killer — v0.18:
+  nueva clase pura `BroadcasterSystem` (puntos de
+  intercepción desde la última posición conocida, ruta de
+  loop repetida ≥2 que lo pre-posiciona, compuertas
+  redirigibles con enfriamiento de 12 s, patrón de flujo
+  canónico rastreable ×1.15, visor aturdido 4 s por EMP
+  cercano, tráfico inundado con 4 nodos que degrada su
+  intercepción y le quita las compuertas, y esclusa de
+  mantenimiento que solo cierra con el tráfico inundado y
+  el jefe dentro — pilar «señal»), cuerpo del jefe
+  `scripts/ai/broadcaster.gd` (intercepción/señal falsa/
+  patrulla; aturdido no se mueve; nunca la posición actual),
+  controles `PacketControl` (3 señales falsas, 2 controles
+  de compuerta y el cierre de la esclusa), nivel completo
+  `level_06.tscn`/`level_06.gd` con el bucle íntegro del
+  001–005, constructor `tools/build_level_06.gd`
+  (+ `builder6.tscn`) con THE BROADCASTER, compuertas en los
+  vanos x = ±12, puerta de esclusa y **densidad de drones:
+  3 Scout + 2 Hunter**; puzzles transaction_routing en
+  B/D/F y key_chain en H; fragmentos propios 9D-3E-7B-A6
+  con código final de 4 fragmentos y la salida **bloqueada
+  hasta cerrar la esclusa con el jefe dentro** (cerrarla
+  con el código listo la abre); `Campaign.block_info(6).scene`
+  apuntando al nivel (escapar completa el Bloque 006 y
+  registra la caída del BROADCASTER). Perfiles de ruido
+  `false_signal`/`gate_redirect`/`airlock_lock`/
+  `visor_stun`. Validado: importación sin errores, suite
+  principal en verde (142 líneas TEST, 0 errores de script:
+  todo lo anterior más BroadcasterSystem — sin objetivo al
+  inicio, intercepción exit_east, aprendida window_west por
+  ruta repetida, redirección este con enfriamiento, EMP
+  lejano sin efecto y cercano que aturde, patrón rastreable
+  ×1.15 y roto al salirse del orden, cierre rechazado sin
+  tráfico y fuera de la esclusa, cierre «señal» dentro —),
+  suites del 002, 003, 004 y 005 en verde y suite propia
+  del 006 en verde (`tools/test_run_06.gd`: estructura
+  4 nodos/5 drones/2 Hunters/6 controles/jefe/compuertas/
+  esclusa/Director nivel 2, intercepción aprendida y
+  redirección por el propio sistema con panel visible,
+  reapertura de compuerta por el jugador, visor aturdido,
+  señuelo de esclusa con objetivo dentro, cierre rechazado
+  sin tráfico, 4 fragmentos con patrón rastreable y
+  tráfico inundado, intercepción degradada, pulso que
+  expulsa del escondite, código reconstruido con la salida
+  bloqueada por el jefe libre, esclusa cerrada con puerta
+  bajada y salida abierta, y pilar «señal» en la campaña).
+  Siguiente: Bloque 007 THE WIRETAP.
+- **2026-12-18 04:04 AST (sesión continua):** Bloque 005
+  THE NETWORK jugable y Acto II abierto — v0.17: nueva clase pura
+  `NetworkSystem` (malla de 4 nodos con 5 enlaces: hackeo solo
+  con enlace desde un nodo completado, entrada NodeB, el UPLINK
+  CORE NodeH exige D y F; integridad de la malla y rastro de red
+  que con 2 nodos alerta a los Hunters, +0.5 persecución/+0.3
+  patrulla una vez), nivel completo `level_05.tscn`/`level_05.gd`
+  con el bucle íntegro del 001–004, **dos Hunters activos desde
+  el inicio** (estándar del acto, con pulso de expulsión) + 2
+  Scout, constructor `tools/build_level_05.gd` (+ `builder5.tscn`)
+  con NodeH en la granja central y temporizador de nodo a 38 s
+  (hash dominante con menos tiempo); puzzles hash en B/F,
+  block_sequence en D y key_chain en H; fragmentos propios
+  2A-8F-C4-71 con código final de 4 fragmentos (panel de 4
+  botones); Threat Director en nivel del Acto II (tope 2);
+  `Campaign.block_info(5).scene` apuntando al nivel (escapar
+  completa el Bloque 005). Perfiles de ruido `network_link`/
+  `network_denied`/`uplink_open`. Validado: importación sin
+  errores, suite principal en verde (133 líneas TEST, 0 errores
+  de script: todo lo anterior más NetworkSystem — entrada única
+  al inicio, denegación fuera de malla, enlaces 0→1→3→5,
+  integridad 0.6 tras F, núcleo que se abre solo con D y F —),
+  suites del 002, 003 y 004 en verde y suite propia del 005 en
+  verde (`tools/test_run_05.gd`: estructura 4 nodos/4 drones/2
+  Hunters activos/Director nivel 2, denegación de D y H sin
+  enlace por el propio nivel, orden de red B→D→F→H resuelto por
+  la UI con el refuerzo de Hunters al segundo nodo, pulso que
+  expulsa del escondite, código de 4 fragmentos y salida abierta
+  en planta). Siguiente: Bloque 006 THE PACKET HALL con
+  THE BROADCASTER.
+- **2026-12-18 03:35 AST (sesión continua):** Bloque 004
+  THE ASCENT jugable y Acto I cerrado — v0.16: nueva clase pura
+  `AscentSystem` (bandas de altura planta/conducto/pasarela, pozos
+  por lado con registro de uso, activación del Hunter con 2
+  nodos), puzzle nuevo **Nonce Challenge** en `NodePuzzle`
+  (minería iterativa con SHA-256 real: incrementos +1/+4/+16/+64
+  hasta un hash con prefijo `0`; objetivo = primer nonce válido
+  tras el inicio, determinista por semilla), nuevo dron
+  `HunterDrone` que hereda del Scout (persecución 4.8, vuelo bajo
+  2.0, pulso de expulsión de escondites a 4.5 m en 1.2 s vía
+  señal `flush_player`; nace dormido en su bahía y despierta al
+  caer el segundo nodo), nivel completo `level_04.tscn`/
+  `level_04.gd` con el bucle íntegro del 001–003, constructor
+  `tools/build_level_04.gd` (+ `builder4.tscn`) con la pasarela
+  superior a y = 4 sobre pilares, dos pozos con rampas de ~25°,
+  NodeF y la salida en la pasarela; fragmentos propios 3B-D4-6E y
+  `Campaign.block_info(4).scene` apuntando al nivel (escapar
+  completa el Bloque 004 y el Acto I). Perfiles de ruido
+  `hunter_active`/`hunter_flush`. Validado: importación sin
+  errores, suite principal en verde (126 líneas TEST, 0 errores
+  de script: todo lo anterior más Nonce — objetivo válido,
+  resuelto en 60 intentos con hash en `0` — y AscentSystem —
+  bandas, pozo oeste registrado, Hunter que no activa con 1 nodo
+  y sí con 2, activación única —), suites del 002 y del 003 en
+  verde y suite propia del 004 en verde (`tools/test_run_04.gd`:
+  estructura 3 nodos/3 drones/Hunter dormido/rampas, bandas y uso
+  del pozo oeste por el nivel, 2 nodos nonce resueltos por la UI
+  con el Hunter activo al segundo, pulso que expulsa al jugador
+  del escondite, NodeF en la pasarela (y = 4), código reconstruido
+  y salida abierta arriba). Siguiente: Bloque 005 THE NETWORK.
+- **2026-12-18 03:05 AST (sesión continua):** Bloque 003
+  THE PAPER ARCHIVES jugable con el primer killer — v0.15:
+  nueva clase pura `BankBossSystem` (trazas por pasillo con
+  posición pasada, estantes tocados, señuelos prioritarios,
+  tormenta de papel con 3+ trazas en un pasillo — 6 s, visión
+  ×0.45 —, barricadas de registros en los vanos x = ±12
+  despejables con E, índice de la deuda que al reordenarse deja
+  al jefe en ×0.7 y sellado ambiental en la bóveda del este con
+  el pilar «banca»), cuerpo del jefe `scripts/ai/bank_boss.gd`
+  (patrulla/trazas/señuelo; nunca la posición actual del
+  jugador), puzzle nuevo **Transaction Routing** en `NodePuzzle`
+  (R1–R4, ORIGEN → SALIDA), controles `ArchiveControl`
+  (señuelos oeste/central/bóveda + sello), nivel completo
+  `level_03.tscn`/`level_03.gd` con el bucle íntegro del
+  001/002, constructor `tools/build_level_03.gd`
+  (+ `builder3.tscn`) con estanterías, jefe, barricadas y
+  puerta de bóveda; fragmentos propios 8A-C2-5F y la salida
+  **bloqueada hasta sellar al jefe** (sellar con el código
+  listo la abre); `Campaign.block_info(3).scene` apunta al
+  nivel y escapar completa el Bloque 003 registrando la caída
+  del BANK BOSS. Perfiles de ruido `paper_storm`/`decoy`/
+  `vault_seal`/`barricade`. Validado: importación sin
+  errores, suite principal en verde (121 líneas TEST, 0
+  errores de script: todo lo anterior más BankBossSystem —
+  pasillos, traza/señuelo, tormenta y expiración, barricada,
+  sello rechazado sin índice y fuera de la bóveda, sello
+  «banca» dentro — y Transaction Routing resuelto y con
+  error que deshace), suite del 002 en verde y suite propia
+  del 003 en verde (`tools/test_run_03.gd`: estructura
+  3 nodos/2 drones/jefe/4 controles/2 barricadas/bóveda,
+  tormenta+barricada por el propio nivel y despeje, sello
+  rechazado sin índice, 3 fragmentos con índice reordenado,
+  código reconstruido con la salida bloqueada por el jefe
+  libre, señuelo de bóveda con objetivo dentro, sellado con
+  puerta de bóveda bajada y salida abierta, y pilar «banca»
+  en la campaña). Siguiente: Bloque 004 THE ASCENT.
+- **2026-12-18 02:36 AST (sesión continua):** Bloque 002
+  THE FLOODGATES jugable — v0.14: nueva clase pura `FloodgateSystem`
+  (3 cuencas, agua 0–3, 2 compuertas con asentamiento que conserva
+  el total, drenaje central como única salida de agua, acceso a
+  nodos por inundación y modificadores de velocidad/ruido/cobertura
+  para jugador y Banco), nueva estación `FloodgateControl`, nivel
+  completo `level_02.tscn`/`level_02.gd` con el bucle íntegro del
+  001, constructor `tools/build_level_02.gd` (+ `builder2.tscn`)
+  con planos de agua por cuenca, paneles de compuerta y los 3
+  controles; NodeF nace inundado y exige drenar el este a 1
+  (referencia: ambas compuertas abiertas + 4 drenajes → 1/1/1);
+  puzzles block_sequence dominantes y código final propio
+  4D-B7-1E vía `FinalCodePuzzle.create_with_fragments`;
+  `Campaign.block_info(2).scene` ya apunta al nivel y escapar
+  completa el Bloque 002. Perfiles de ruido `floodgate`/`drain` y
+  ganchos de agua en el jugador (`water_speed_mult`,
+  `water_noise_bonus`, neutros en el 001). Corrección:
+  `NodePuzzle.is_placed` sin acceso a `id` en puzzles hash.
+  Validado: importación sin errores, suite principal completa en
+  verde (110 líneas TEST, 0 errores de script: todo lo anterior
+  más FloodgateSystem — inicial 2/2/3, drenaje sin compuertas no
+  mueve el este, solución exacta, conservación, cobertura 0.2 — y
+  el código final por bloque) y suite propia del 002 en verde
+  (`tools/test_run_02.gd`: estructura 3 nodos/2 drones/3 controles,
+  NodeF bloqueado por inundación, NodeB abre block_sequence,
+  solución aplicada con E por el propio nivel con paneles y agua
+  actualizados, NodeF abre hash, modificadores 0.9/0.1 frente a
+  0.6/0.3 inundado, y compleción de principio a fin: 3 fragmentos,
+  código listo, panel final y salida abierta). Siguiente: Bloque
+  003 THE PAPER ARCHIVES con THE BANK BOSS.
+- **2026-12-18 02:05 AST (sesión continua):** Marco de campaña
+  (GDD §5, §6 y §3K) — v0.13: nueva clase pura `Campaign`
+  (`scripts/managers/campaign.gd`), única fuente de datos de la
+  campaña: los **21 bloques** con título, acto (4-4-5-5-3), capítulo
+  de 3 bloques, rompecabezas dominante, novedad, herramienta que se
+  encuentra (GHOST en el 008, PEACEMAKER en el 011), número de nodos
+  por bloque (3/4/5 por acto) y nivel del Threat Director (= acto,
+  escala 1–5). **Progresión secuencial** con desbloqueo al completar
+  el bloque anterior (completar un bloque bloqueado no cuenta),
+  bloque en curso y fin de campaña; **killers de §3K**: las 8 figuras
+  en los bloques 003/006/009/012/015/018 (doble)/021, cada caída
+  registrada de forma permanente y con su **pilar** restado a WHO
+  KNOWS WHO (banca, señal, energía, armas, cosecha, operador,
+  firmante, conocimiento); **fragmentos de Satoshi** (§9C): uno por
+  acto cerrado (5 al completar la campaña); **Flipper entre bloques**
+  (§3E) en el estado: usado en el N, vuelve en el N+2;
+  **`chain_entries()`** con el estado de cada bloque
+  (completed/current/locked + sello de jefe) para el panel CAMPAIGN
+  CHAIN del menú (§6); y **persistencia JSON**
+  (serialize/deserialize/save_to/load_from). Integración en THE
+  UNDERGROUND: el nivel carga la campaña desde
+  `user://bitcoin_protocol_campaign.json`, fija el Director en el
+  nivel del Acto I, restaura la disponibilidad del Flipper
+  (con corrección del centinela: el 0 de Campaign = «nunca usado» no
+  debe bloquear el dispositivo), registra el uso del Flipper y, al
+  escapar, completa el Bloque 001, guarda y anuncia el siguiente
+  bloque de la cadena en la pantalla de escape. Validado:
+  importación sin errores, 0 errores de script y suite headless
+  completa en verde (100 líneas TEST: todo lo anterior íntegro —
+  Flipper incluido tras la corrección — más campaña: tamaños de
+  acto exactos, capítulos 6/7 en 018/021, nodos 3/4/5, niveles de
+  Director 1/5, compleción bloqueada rechazada, acto I cerrado con
+  su fragmento, pilares en orden y el 018 exigiendo sus dos
+  figuras, Flipper bloqueado en el bloque siguiente y libre dos
+  después, cadena de 21 con sellos, ida y vuelta de persistencia en
+  memoria y en archivo, y campaña completa 21/21 con 5 fragmentos).
+  Los errores `Parameter "m" is null` al cerrar siguen siendo los
+  preexistentes. Siguiente: construir el Bloque 002 THE FLOODGATES
+  como segundo nivel jugable sobre este marco, o la decisión de
+  perspectiva cuando Sr. Stone juzgue el prototipo TP.
+- **2026-12-18 01:30 AST (sesión continua):** Arsenal (GDD §3J) —
+  v0.12: FRANKENSTEIN jugable completo. Nuevas clases
+  `Frankenstein` (`scripts/items/frankenstein.gd`: 5 componentes,
+  ensamblaje, SCRAP FUEL 2→1, carga de 3 s, cadena automática de
+  hasta 3 objetivos a 16 m, descarga a 1 fuel por objetivo e
+  interrupción con pérdida del 50 %), `FoundWeapon`
+  (`scripts/items/found_weapon.gd`: PEACEMAKER 2 tiros/12 m y GHOST
+  6 tiros/22 m, con recarga; sistema probado, colocación en sus
+  bloques 011/008), `PickupItem` y `WorkshopStation`. El dron Scout
+  gana el estado permanente `incapacitated`; el jugador, el estado
+  vulnerable `is_charging_weapon` (media velocidad, ruido 0.5 y
+  postura de carga del modelo vía `set_charging`). Constructor
+  regenerado: nodo Frankenstein en el jugador, 5 componentes, 3
+  pilas de basura, TALLER en C y PROCESADOR en E; acción de entrada
+  nueva `weapon_charge` (Q). Sound Manager con perfiles de armas
+  (carga 0.55/16 m, descarga 0.85/28 m, peacemaker 1.0/40 m, ghost
+  0.35/10 m) y el Threat Director registra los usos de armas junto
+  al EMP. HUD v0.12 con estado de FRANKENSTEIN y ₿ CARGA % + cadena
+  al cargar. Validado: importación sin errores, 0 errores de script
+  y suite headless completa en verde (85 líneas TEST: todo lo
+  anterior más Arsenal — 8 recogibles y 2 estaciones, 5/5
+  componentes y 6 restos recogidos por el nivel, ensamblada, 3 fuel
+  procesados, carga completa con cadena [DroneScout1], descarga con
+  1 objetivo incapacitado y 1 fuel gastado, interrupción que
+  conserva 0.25, GHOST que incapacita con 5 de munición restante y
+  PEACEMAKER con capacidad 2; el Banco Central intacto). Siguiente:
+  el marco de campaña de 21 niveles (punto 6 de la cola) o la
+  decisión de perspectiva cuando Sr. Stone juzgue el prototipo TP.
+- **2026-12-18 01:22 AST (sesión continua):** Protocol Loop fase 4
+  (GDD §3I) — v0.11: habitaciones diferenciadas por estilo de
+  persecución, con lo que el Protocol Loop queda completo. Nueva
+  clase pura `ChaseRooms` (`scripts/levels/chase_rooms.gd`) con el
+  perfil de cada zona A–G (estilo + ocultación ambiental +
+  regeneración de resistencia + velocidad/visión del Banco en esa
+  sala): LOOPING en B/D/G (regeneración ×1.5; Banco ×0.90 entre
+  racks), SIGILO en C/E (ocultación +0.18 sin correr, visión del
+  Banco ×0.85) y ENTORNO en A/F (Banco ×0.85 en el agua de A;
+  ocultación +0.10 y visión ×0.90 en F). El jugador gana
+  `effective_concealment()` (agacharse 0.3 + bono de sala, tope 0.85
+  fuera de escondite, sin bono corriendo) y su regeneración lee el
+  multiplicador de sala; el Banco Central lee su ocultación por ese
+  método y aplica sus multiplicadores de sala a las cuatro
+  velocidades y a la visión. Geometría nueva en el constructor:
+  zonas oscuras (0.7) en C y E (escondites 3 → 5) y la maquinaria de
+  loop central en G (`LoopMachineryG`, obstáculo rodeable con
+  colisión). El nivel aplica los perfiles al cambiar de zona
+  (`_apply_chase_rooms`) y el HUD anuncia el estilo de la zona.
+  Validado: importación sin errores, 0 errores de script y suite
+  headless completa en verde (todo lo anterior más fase 4: estilos
+  A–G exactos con 3 distintos, bono de sigilo > bono de looping,
+  A frena al Banco frente a G, aplicación por el nivel — jugador en
+  C: bono 0.18 / regeneración 1.1; Banco en A: velocidad 0.85 /
+  visión 0.95 —, ocultación agachado en C = 0.48 y corriendo pierde
+  el bono, regeneración 1.5 en G, 2 zonas oscuras y maquinaria
+  presente). Los 4 errores `Parameter "m" is null` al cerrar siguen
+  siendo los preexistentes. Siguiente: el Arsenal (GDD §3J) —
+  FRANKENSTEIN y el Bitcoin Charge System.
+- **2026-12-18 00:37 AST (sesión continua):** Protocol Loop fase 3
+  (GDD §3I) — v0.10: el Threat Director aprende patrones de loop.
+  Nuevos registros en `threat_director.gd` (saltos por ventana, usos
+  por puerta, persecuciones terminadas y escondites tras persecución,
+  con posiciones de ventanas y puertas registradas por el nivel) y
+  tres adaptaciones nuevas bajo el mismo tope por nivel y la misma
+  expiración de 45 s: `intercept_favorite_window` (≥2 saltos en la
+  misma ventana), `lock_favorite_door` (≥3 usos de la misma puerta)
+  y `post_chase_inspection` (≥2 escondites tras persecución). El
+  Banco Central (`central_bank.gd`) gana la intercepción:
+  `get_chase_target()` devuelve la salida norte de la ventana
+  aprendida solo si el jugador está a ≤10 m de ella — lejos, sigue
+  persiguiendo la última posición conocida — y la patrulla la vigila
+  como variación temporal (enfriamiento 20 s). El nivel
+  (`level_01.gd`) registra saltos, usos de puerta y el fin de cada
+  persecución (ventana de 12 s para el escondite posterior), y al
+  activarse el bloqueo aplica `lock_for(8 s)` una vez por activación
+  sobre la puerta aprendida; HUD actualizado a v0.10 con los nombres
+  de las tres adaptaciones. Validado: importación sin errores y
+  suite headless completa en verde (todo lo anterior más fase 3:
+  posiciones 2/2, intercepción activa con objetivo exacto en la
+  salida de la ventana y objetivo normal lejos de ella, bloqueo de
+  8 s aplicado por el nivel, inspección post-persecución con el
+  escondite exacto y tope de nivel 1 = 1 adaptación). Los 4 errores
+  `Parameter "m" is null` al cerrar siguen siendo los preexistentes.
+  Siguiente: Protocol Loop fase 4 (habitaciones diferenciadas por
+  estilo de persecución).
+- **2026-12-17 22:00 AST (sesión VITRINA diaria):** showcase de la
+  **v0.9** con el **prototipo de tercera persona como titular** para el
+  juicio de Sr. Stone (el GDD NO se cambió: la oficialización espera su
+  veredicto). Export Web generado en `builds/v0.9-web/` (index.html +
+  wasm + pck completos) y validado: importación con 0 errores de script
+  y suite headless completa en verde (sistemas, Protocol Loop fases 1–2
+  y prototipo TP: rig/brazo/modelo, caminar 2,39 m, cámara cerrada al
+  esconderse). Evidencia fresca en `builds/v0.9-evidence/`: 7 capturas
+  desde la cámara del jugador con `tools/capture_tp.tscn` (modos shots)
+  y video de 12 s `recorrido-tp-v0.9.mp4` (360 frames a 30 fps, H.264
+  1152×648). Exposición de captura declarada: la herramienta duplica el
+  Environment con más luz solo en memoria (la escena real no se toca)
+  y congela a los enemigos para una captura estable. Acumulado del día
+  presentado: v0.3 puzzles, v0.4 código final manual, v0.5 escondites,
+  v0.6 Flipper, v0.7 Threat Director activo, v0.8 Sound Manager y zonas
+  A–G, prototipo TP (~17:20) y v0.9 Protocol Loop fases 1–2. Falta:
+  Protocol Loop fases 3–4 y, tras el veredicto, la decisión de
+  perspectiva.
+- **2026-12-17 ~21:50 AST (sesión continua):** Protocol Loop fases 1–2
+  (GDD §3I) — v0.9: nuevas clases `ChaseDoor`
+  (`scripts/items/chase_door.gd`: puerta corredera con E, bloqueo
+  físico real, el Banco la fuerza en 3 s con ruido, API de bloqueo
+  electrónico `lock_for` lista para la fase 3) y `VaultWindow`
+  (`scripts/items/vault_window.gd`: barrera baja, cruce con E al lado
+  opuesto, coste de resistencia, el Banco no la salta); colocadas en
+  la columnata z = −16 (puertas en los vanos x = ±4, ventanas en
+  x = ±20, vanos x = ±12 abiertos). Resistencia en
+  `player_controller.gd`: 100 máx., correr drena 16/s, regeneración
+  14/s (22 agachado), agotamiento hasta recuperar 35, pago fijo con
+  `spend_stamina()`; nuevo perfil de ruido «vault» en el Sound
+  Manager y resistencia visible en el HUD. **Incidencia resuelta en
+  la misma sesión:** al regenerar las escenas, el constructor aún
+  construía el jugador de primera persona y pisó el rig de tercera
+  persona del prototipo; el rig completo (CameraRig + SpringArm3D +
+  maniquí de primitivas animado por `infiltrator_visual.gd`) quedó
+  reconstruido dentro de `tools/build_level.gd`, así que regenerar ya
+  no lo pierde. Validado: importación sin errores, 0 errores de
+  script y suite headless completa en verde (todo lo anterior más
+  Protocol Loop: 2 puertas y 2 ventanas, cierre/reapertura por el
+  jugador, bloqueo electrónico que impide abrir, forzado del Banco
+  tras el retardo, cruce de ventana con z al otro lado y resistencia
+  100→85, pago que agota a 0 con bandera de agotado; y el prototipo
+  TP íntegro: rig/brazo/modelo, caminar 2,39 m con ciclo avanzando,
+  cámara cerrada al esconderse). Los 4 errores `Parameter "m" is
+  null` al cerrar siguen siendo los preexistentes. Siguiente:
+  Protocol Loop fase 3 (el Director aprende patrones de loop).
+- **2026-12-17 18:54 AST (corrección de diseño de Sr. Stone):** la
+  economía del gambling como **espectáculo** se mueve del juego a la
+  **capa animada**. La premisa de la §1B (LA GRAN PROHIBICIÓN) se mantiene
+  como fundamento del mundo, pero su representación se reubica: la
+  sala-casino estatal, la gente hipnotizada en las terminales y los
+  tickers de meme coins como escenario pertenecen a la cinemática de
+  apertura «BLOQUE CERO» y a las cinemáticas de la historia — no son
+  entorno de juego ni nivel. En el GDD: nuevo **Beat 0 — El mundo de
+  arriba** en «BLOQUE CERO» (§1, con los beats anteriores renumerados
+  1–8) que establece el mundo oficial — sala de ciudadanos convertida en
+  casino, ONE en todas las manos, el cartel «BITCOIN IS ILLEGAL» — antes
+  de bajar a la instalación (el mundo de arriba → la fortaleza → la
+  infiltración), citando el keyframe de la sala-casino de
+  `assets/concepto-final/` como referencia visual de la cinemática, no de
+  nivel; §1B con la aclaración de capa en la subsección del gambling, los
+  puntos 1–2 de representación reescritos (en el juego: rastros ligeros —
+  propaganda, documentos, pantalla de fondo; nunca un piso de casino
+  jugable) y los latidos por nivel revisados (el del 006 queda como
+  pantalla de fondo y el espectáculo del Broadcaster pasa a cinemáticas;
+  el del 009 se queda como cámara de emisión y vigilancia de ONE, sistema
+  de la instalación sin casino; se conservan en el juego los de Bitcoin y
+  acumulación: 001, 003, 007, 013, 015, 017 y 021); y la §12(f) aclara que
+  el lenguaje del casino vive en las superficies mediáticas del régimen y
+  sobre todo en las cinemáticas — en el juego es rastro, no escenario.
+  Solo documentación — sin cambios de código.
+
+- **2026-12-17 18:44–18:45 AST (reestructuración de diseño de Sr. Stone):**
+  los 7 killers se redefinen como una escalera de poder. Arriba queda
+  **WHO KNOWS WHO** (021, sin cambios) y debajo de él dos brazos: **THE
+  FAMILY** — el poder oculto: cinco casas ficticias que cierran los
+  capítulos 003–015 (003 **THE BANK BOSS**, la banca, con el aspecto y la
+  personalidad del cliché del banquero gordo, adinerado y con poco pelo;
+  006 **THE BROADCASTER**, los medios; 009 **THE OIL KING**, la energía;
+  012 **THE ARMS BROKER**, las armas; 015 **THE HARVEST LORD**, los
+  alimentos y las medicinas) — y el **poder visible**, en el **capítulo
+  doble del Bloque 018**: primero **THE TECHNOCRAT** (el poder no electo
+  que redacta, calcula y ejecuta; su pelea es con los sistemas mismos) y
+  después **THE PRESIDENT** (el magnate hecho presidente que entra a
+  firmar; ficticio, levemente evocador de Trump). Uno redacta y el otro
+  firma. GDD §3K reescrita: jerarquía nueva, las cinco casas con el núcleo
+  mecánico de su bloque rejustificado (trazas/deuda, intercepción/señal,
+  congelación/racionamiento, caso/expediente de autorización,
+  registro/libro de raciones), el capítulo doble del 018, WHO KNOWS WHO
+  intacto en lo esencial, y los seis ejecutores del Banco **retirados como
+  jefes** y conservados como **clases de secuaces de élite** en la misma
+  §3K. Actualizados también la nota de cabecera y la tabla de identidad
+  del GDD, los punteros de killer de §5 (003/006/009/012/015/018) y el
+  escalado cooperativo de §7. Reglas intactas: el Banco Central nunca cae,
+  ningún killer conoce mágicamente la posición del jugador, y cada caída
+  de THE FAMILY le quita ese pilar a WHO KNOWS WHO para el resto de la
+  campaña. Solo documentación — sin cambios de código.
+
+- **2026-12-17 18:41 AST (corrección de diseño de Sr. Stone):** el killer
+  del Bloque 021 **no es THE EXECUTOR**: la figura sin rostro del keyframe
+  del encuentro **es WHO KNOWS WHO, el dueño del mundo** — por encima del
+  Banco Central, que responde ante él; su nombre es su amenaza (sabe quién
+  es quién, quién hizo qué, quién está dónde: conocimiento total sobre las
+  personas, no solo sobre el dinero). GDD §3K reescrita (intro, reglas con
+  la precisión de que su saber llega por canales con retardo que se pueden
+  cegar o cortar — no es un radar en vivo — y la entrada del 021 con su
+  aspecto del keyframe del atrio y la distinción visual Banco/WHO KNOWS
+  WHO como pendiente de diseño), §5 (intro de capítulos y Bloque 021) y la
+  lista de Decisiones confirmadas de este README. THE EXECUTOR queda
+  retirado como jefe; su material queda anotado como opción menor (título
+  o fase previa del encuentro final). El Banco Central sigue intocable:
+  ninguna arma lo elimina, nunca cae. Solo documentación — sin cambios de
+  código.
+
+- **2026-12-17 ~18:50 AST (sesión continua):** Sound Manager completo
+  (GDD §3F) y zonas A–G diferenciadas — v0.8: nueva clase
+  `scripts/audio/sound_manager.gd` con 12 perfiles de ruido (tipo,
+  intensidad, radio, duración), propagación por zonas (misma ×1.0,
+  vecina ×0.65, lejana ×0.35 + caída por distancia), efectos de zona
+  (chapoteo en A, cobertura de maquinaria en B/D/F, eco en G), tonos
+  procedurales sin assets e historial de eventos; el Banco Central
+  recibe eventos propagados (`receive_sound_event`, sin doble chequeo
+  de alcance) y los drones investigan ruidos oídos (`hear_sound`);
+  el nivel enruta por el manager pasos, EMP, Flipper, errores de
+  puzzle/código, nodo completado, puerta y explosión, y el HUD
+  muestra la zona actual. Nodo `SoundManager` añadido a
+  `level_01.tscn` y al constructor `tools/build_level.gd`. Validado:
+  importación sin errores y suite headless completa en verde (todo lo
+  anterior más sonido: zonas ABCDEFG exactas por posición, orden de
+  propagación misma>vecina>lejana, cobertura F<G, chapoteo A>G,
+  silencio fuera de radio, explosión en NodeB oída por el Banco con
+  `last_known` en el evento y registro en historial, dron que guarda
+  el origen del ruido, y puente de pasos walk/run/crouch/silencio).
+  Los 4 errores `Parameter "m" is null` al cerrar la suite son
+  preexistentes (verificados idénticos sin el SoundManager).
+  Siguiente: Protocol Loop (ventanas y puertas de persecución,
+  resistencia, aprendizaje de loops).
+- **2026-12-17 ~18:10 AST (decisión de diseño de Sr. Stone):** los 7
+  killers entran al diseño (GDD §3K nueva, §5 con capítulos de 3 bloques y
+  punteros en los 7 bloques de jefe, §7 con su escalado cooperativo):
+  ejecutores de élite que cierran cada capítulo (003/006/009/012/015/018/
+  021), incapacitables de forma permanente, con el Banco Central intacto
+  en sus reglas. Solo documentación — sin cambios de código; su
+  construcción va con los bloques del marco de 21 niveles.
+
+- **2026-12-17 ~17:20 AST (sesión del prototipo aprobado por Sr. Stone):**
+  PROTOTIPO de tercera persona construido para juzgarlo en el showcase
+  de las 22:00 de hoy, ANTES de oficializarlo (el GDD todavía dice
+  primera persona; no se ha cambiado). Cámara sobre el hombro
+  (`CameraRig` + `SpringArm3D`, distancia 3.4 m, desplazamiento de
+  hombro 0.55 m; el brazo se acorta al chocar con paredes y excluye el
+  propio cuerpo), movimiento relativo a la cámara y modelo visible del
+  infiltrado: maniquí de primitivas definido en `player.tscn` (capucha,
+  mochila y parche ₿ naranja en Label3D) animado por código en
+  `scripts/player/infiltrator_visual.gd` — respiración en reposo,
+  caminar, correr, agacharse/sigilo y postura de carga
+  (`set_charging()`, lista para la Frankenstein del Arsenal §3J).
+  Al esconderse, el brazo baja a 0 (casi primera persona) y el modelo
+  se oculta mientras la cámara está pegada: el miedo de cerca se
+  conserva. El cuerpo físico ya no gira con el ratón (la percepción
+  enemiga nunca usó su rotación: solo posición y estados); ningún
+  sistema existente cambió — Banco Central, drones, EMP, Flipper,
+  Threat Director, rompecabezas, escondites y el loop del nivel
+  funcionan igual. Validado: importación limpia y suite headless
+  completa en verde (las 40 comprobaciones anteriores + 4 nuevas del
+  prototipo: estructura rig/brazo/modelo con 11 mallas, caminar
+  2.39 m con el ciclo de marcha avanzando, cámara cerrada y modelo
+  oculto al esconderse, restauración al salir). Evidencia en
+  `builds/tp-proto-evidence/` (7 capturas desde la cámara del jugador
+  y video de 12 s `recorrido-tp.mp4`, con la exposición de captura
+  declarada de siempre). Herramienta: `tools/capture_tp.tscn`.
+  Pendiente: el juicio de Sr. Stone en el showcase; si aprueba, se
+  actualiza el GDD y la tercera persona queda oficial.
+- **2026-12-17 15:40 AST (sesión continua):** Threat Director activo
+  (GDD §5): `threat_director.gd` reescrito de esqueleto a sistema de
+  decisiones (candidatas puntuadas por señal, tope por nivel,
+  duración 45 s con expiración/recuperación, registro de posiciones
+  de escondites y nodos, siguiente estación probable B→D→F);
+  `central_bank.gd` aplica los modificadores (oído, visión,
+  velocidad de patrulla, duración de búsqueda, inspección del
+  escondite favorito como primer objetivo de SEARCH y guardia de la
+  siguiente estación en PATROL con enfriamiento de 20 s); los drones
+  reciben el multiplicador de visión; el nivel registra correr, EMP,
+  explosiones y tiempos de rompecabezas, reevalúa cada 1 s y anuncia
+  las adaptaciones en el HUD. Validado: importación sin errores y
+  prueba headless completa en verde (todo lo anterior más Director:
+  3 adaptaciones simultáneas con tope 3, oído ×1.5, inspección con
+  objetivo de búsqueda exacto en el armario favorito, guardia sola
+  hacia NodeD, tope 1 en nivel 1 y expiración total tras la
+  recuperación). Siguiente: Sound Manager completo.
+- **2026-12-17 12:39 AST (sesión continua):** Flipper jugable
+  (GDD §3E): nueva clase `FlipperDevice` (radio 6 m, tecla R, límite
+  de campaña 1 uso cada dos niveles: nivel 2 bloqueado, nivel 3 libre),
+  dron aliado sin temporizador que sigue al jugador, intercepta drones
+  hostiles (desactiva 6 s, cuesta 1 HP de 3), inmune al EMP propio,
+  destruible por intercepciones o por el Banco Central al alcanzarlo,
+  y registro de cada uso en el Threat Director. Validado: importación
+  sin errores y prueba headless completa en verde (patrulla, nodos,
+  drones, EMP, puzzles, código final, escondites y Flipper: dominio,
+  salida del grupo enemigo, enfriamiento por niveles, jam con coste de
+  salud, registro en el Director y destrucción definitiva). Siguiente:
+  Threat Director activo.
+- **2026-12-17 09:43 AST (sesión continua):** escondites jugables
+  (GDD §3G): nueva clase `HidingSpot` (armario = ocultación total,
+  mesa = parcial 0.55), 3 escondites colocados en el nivel (armarios
+  oeste/este y mesa central-sur) con E para entrar/salir, jugador
+  inmóvil y silencioso dentro, percepción del Banco Central y de los
+  drones ajustada por ocultación (incl. agacharse 0.3) y sin captura
+  dentro de un armario; nodo ThreatDirector añadido al nivel y cada
+  escondite usado se registra con su duración. Validado: importación
+  sin errores y prueba headless completa en verde (patrulla, nodos,
+  drones, EMP, puzzles, código final y escondites: 3 spots, entrada,
+  Banco incapaz de ver al jugador en el armario, salida y registro en
+  el Director). Siguiente: Flipper.
+- **2026-12-17 06:37 AST (sesión continua):** reconstrucción manual del
+  código final en la puerta de escape (GDD §3H): nueva clase pura
+  `FinalCodePuzzle` (orden 7F→A3→9C, error deshace el último fragmento
+  y cuenta intento fallido), panel propio en la puerta del este con
+  prompt [E], interrupción por distancia y ruido al Banco Central en
+  cada error; completar los 3 nodos ahora solo marca el código listo.
+  Validado: importación sin errores y prueba headless completa en verde
+  (patrulla, nodos, drones, EMP, puzzles de nodo y código final:
+  puerta cerrada con 3 fragmentos y apertura solo tras reconstruir).
+  Siguiente: escondites.
+- **2026-12-17 03:37 AST (sesión continua):** rompecabezas criptográficos
+  jugables en los 3 nodos (Hash PoW real, Block Sequence, Key Chain) con
+  panel integrado, penalizaciones diferenciadas por error y progreso del
+  nodo ligado al rompecabezas. Validado: importación sin errores y prueba
+  headless completa en verde (patrulla, nodos, drones, EMP, apertura del
+  panel, resolución por UI y lógica de los 3 puzzles). Siguiente:
+  reconstrucción manual del código final en la puerta de escape.
+
+## Historial: andamiaje — Fase 1 (v0.1)
+
+Esto es la fundación del proyecto, no el juego:
+
+- `project.godot` válido para Godot 4.x, con las acciones de entrada del GDD
+  (movimiento WASD + flechas, run Shift, crouch Ctrl, interact E, EMP F,
+  inventario Tab, pausa Esc) y escena principal `scenes/main/main.tscn`.
+- Estructura de carpetas del GDD: `scenes/`, `scripts/`, `assets/`, `ui/`.
+- Código base en GDScript:
+  - `scripts/player/player_controller.gd` — controlador en primera persona.
+  - `scripts/ai/central_bank.gd` — FSM del antagonista
+    (PATROL/INVESTIGATE/SEARCH/CHASE/CONTAINMENT) con percepción por visión y
+    sonido sobre NavigationAgent3D.
+  - `scripts/computers/bitcoin_node.gd` — estación con estados
+    IDLE/HACKING/COMPLETED/EXPLODED, temporizador y señales.
+  - `scripts/items/emp_device.gd` — EMP con cargas y radio sobre el grupo
+    `electronic_enemies`.
+  - `scripts/managers/threat_director.gd` — esqueleto de registro de hábitos y
+    perfil (sin decisiones todavía).
+  - `scripts/puzzles/cipher_protocol.gd` — cifrado binario, hexadecimal y César
+    (encode/decode), funciones puras.
+
+Quedan como stub/TODO: la capa digital completa del antagonista (cámaras, puertas,
+alarmas), los drones, los rompecabezas jugables, el Sound Manager, el HUD y los niveles.
+
+## Siguiente paso: Vertical Slice — THE UNDERGROUND
+
+Un nivel jugable de 10–15 minutos que demuestre las mecánicas esenciales:
+
+- Mapa industrial transitable con NavigationMesh y zonas A–G del GDD.
+- Protagonista en primera persona (ya hay controlador).
+- Banco Central con patrullaje y persecución (ya hay FSM; falta la escena y el mapa).
+- 1 dron funcional (Scout) en el grupo `electronic_enemies` con `disable_for()`.
+- 1 computadora hackeable con temporizador y un rompecabezas simple.
+- EMP funcional y puerta de escape con código final simplificado.
+
+Si ese nivel genera tensión y ganas de reintentarlo, la base es sólida.

@@ -1,0 +1,260 @@
+extends CharacterBody3D
+## Controlador del jugador — PROTOTIPO de tercera persona (2026-12-17).
+##
+## Sr. Stone aprobó probar la tercera persona y juzgarla en el showcase
+## antes de oficializarla en el GDD (que todavía dice primera persona).
+## Cámara sobre el hombro con SpringArm3D (el brazo se acorta al chocar
+## con paredes), movimiento relativo a la cámara y modelo visible del
+## infiltrado que gira hacia donde camina. Al esconderse, la cámara se
+## cierra del todo (brazo a 0 = casi primera persona) para conservar el
+## miedo de cerca, y el modelo se oculta mientras la cámara está pegada.
+##
+## Lo que NO cambia respecto a la primera persona: velocidades, ruido por
+## estado (§3F), escondites (§3G) y la física del cuerpo. La percepción
+## enemiga usa posición y estados, nunca la rotación del jugador; por eso
+## el cuerpo físico ya no gira con el ratón: giran la cámara y el modelo.
+
+@export var walk_speed := 3.5
+@export var run_speed := 6.0
+@export var crouch_speed := 1.6
+@export var mouse_sensitivity := 0.002
+## Distancia normal de la cámara sobre el hombro.
+@export var camera_distance := 3.4
+## Al esconderse el brazo baja a esta distancia (0 = primera persona).
+@export var camera_hiding_distance := 0.0
+
+@onready var rig: Node3D = $CameraRig
+@onready var spring: SpringArm3D = $CameraRig/SpringArm3D
+@onready var camera: Camera3D = $CameraRig/SpringArm3D/Camera3D
+@onready var visual: Node3D = $Visual
+
+var is_crouching := false
+var is_running := false
+## Resistencia — Protocol Loop (GDD §3I, fase 2, anti-loop infinito):
+## correr la consume; al llegar a 0 el jugador queda AGOTADO y no puede
+## volver a correr hasta recuperar un mínimo (35). Caminar, agacharse
+## y estar quieto la regeneran. Saltar una ventana cuesta un pago fijo
+## (ver spend_stamina, lo cobra el nivel al cruzar).
+var stamina := STAMINA_MAX
+var is_exhausted := false
+
+const STAMINA_MAX := 100.0
+const STAMINA_RUN_DRAIN := 16.0 ## por segundo corriendo
+const STAMINA_REGEN := 14.0 ## por segundo sin correr
+const STAMINA_REGEN_CROUCH := 22.0 ## agachado se recupera antes
+const STAMINA_RECOVER_MIN := 35.0 ## umbral para salir del agotamiento
+## Escondite (GDD §3G): mientras is_hiding, el jugador no se mueve ni hace
+## ruido y su visibilidad la fija el escondite (hiding_concealment 0..1;
+## 1.0 = invisible para visión enemiga). Lo gestiona el nivel.
+var is_hiding := false
+var hiding_concealment := 0.0
+var current_hiding_spot: Node3D = null
+## Habitaciones diferenciadas (Protocol Loop fase 4, GDD §3I): los
+## fija el nivel según la sala actual (ver ChaseRooms). La ocultación
+## ambiental solo ayuda si NO se corre (correr te delata en cualquier
+## sala); la regeneración de resistencia depende de la sala.
+var room_concealment_bonus := 0.0
+var room_stamina_regen_mult := 1.0
+## Agua de THE FLOODGATES (Bloque 002): los fija el nivel según la
+## cuenca del jugador (FloodgateSystem). Sin agua quedan neutros y
+## el Bloque 001 no cambia: velocidad ×1 y sin chapoteo extra.
+var water_speed_mult := 1.0
+var water_noise_bonus := 0.0
+## Arsenal (GDD §3J): mientras carga FRANKENSTEIN el jugador es
+## vulnerable — se mueve a media velocidad y hace ruido de carga.
+## Lo fija frankenstein.gd vía _sync_visual.
+var is_charging_weapon := false
+## Verdadero mientras la cámara está en modo cerrado (escondido o el
+## brazo colapsó contra una pared): el modelo no se renderiza.
+var camera_close_active := false
+
+var _yaw := 0.0
+var _pitch := 0.14
+var _facing := 0.0 ## Yaw hacia el que mira el modelo (suavizado).
+var _rig_height := 0.72
+
+const RIG_HEIGHT_STAND := 0.72
+const RIG_HEIGHT_CROUCH := 0.38
+const PITCH_MIN := -1.0
+const PITCH_MAX := 0.55
+const VISUAL_HIDE_DISTANCE := 0.7
+
+
+func enter_hiding(spot: Node3D, concealment: float) -> void:
+	is_hiding = true
+	hiding_concealment = concealment
+	current_hiding_spot = spot
+	velocity = Vector3.ZERO
+	current_noise_level = 0.0
+
+
+func exit_hiding() -> void:
+	is_hiding = false
+	hiding_concealment = 0.0
+	current_hiding_spot = null
+
+# Nivel de ruido actual del jugador (0.0 = silencio, 1.0 = máximo).
+# Lo leen el Sound Manager y la IA enemiga; ver GDD §3F.
+var current_noise_level := 0.0
+
+
+func _ready() -> void:
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	# El brazo de la cámara no debe chocar con el propio cuerpo del jugador.
+	spring.add_excluded_object(get_rid())
+	spring.spring_length = camera_distance
+	_apply_camera_angles()
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+		_yaw -= event.relative.x * mouse_sensitivity
+		_pitch = clampf(_pitch - event.relative.y * mouse_sensitivity, PITCH_MIN, PITCH_MAX)
+		_apply_camera_angles()
+
+
+func _apply_camera_angles() -> void:
+	rig.rotation.y = _yaw
+	spring.rotation.x = _pitch
+
+
+## Coloca la cámara de golpe (herramientas de captura y pruebas).
+func set_camera_look(yaw: float, pitch: float) -> void:
+	_yaw = yaw
+	_pitch = clampf(pitch, PITCH_MIN, PITCH_MAX)
+	_apply_camera_angles()
+
+
+func get_camera() -> Camera3D:
+	return camera
+
+
+func _physics_process(delta: float) -> void:
+	if is_hiding:
+		# Inmóvil y en silencio dentro del escondite; la cámara sigue libre.
+		velocity = Vector3.ZERO
+		current_noise_level = 0.0
+		_update_camera(delta)
+		return
+	is_crouching = Input.is_action_pressed("crouch")
+	var input_dir := Input.get_vector(
+		"move_left", "move_right", "move_forward", "move_back"
+	)
+	var moving := input_dir != Vector2.ZERO
+	_update_stamina(delta, moving)
+	is_running = Input.is_action_pressed("run") and not is_crouching \
+		and moving and not is_exhausted and stamina > 0.0
+
+	var speed := walk_speed
+	if is_running:
+		speed = run_speed
+	elif is_crouching:
+		speed = crouch_speed
+	if is_charging_weapon:
+		speed *= 0.5
+		is_running = false
+	speed *= water_speed_mult
+	# Movimiento relativo a la cámara (solo su yaw, sin inclinación).
+	var cam_basis := Basis(Vector3.UP, _yaw)
+	var direction := (cam_basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
+
+	if not is_on_floor():
+		velocity += get_gravity() * delta
+
+	velocity.x = direction.x * speed
+	velocity.z = direction.z * speed
+	move_and_slide()
+
+	# El modelo gira hacia donde camina; en reposo conserva la orientación.
+	if input_dir != Vector2.ZERO:
+		var target_facing := atan2(-direction.x, -direction.z)
+		_facing = lerp_angle(_facing, target_facing, 1.0 - exp(-11.0 * delta))
+	visual.rotation.y = _facing
+
+	_update_noise_level(input_dir)
+	_update_camera(delta)
+
+
+## Cámara: altura según postura, distancia según estado (escondido =
+## cerrada) y visibilidad del modelo según la distancia real del brazo.
+func _update_camera(delta: float) -> void:
+	var target_height := RIG_HEIGHT_CROUCH if is_crouching else RIG_HEIGHT_STAND
+	_rig_height = lerpf(_rig_height, target_height, 1.0 - exp(-8.0 * delta))
+	rig.position.y = _rig_height
+
+	var target_dist := camera_hiding_distance if is_hiding else camera_distance
+	spring.spring_length = lerpf(spring.spring_length, target_dist,
+		1.0 - exp(-7.0 * delta))
+	var hit := spring.get_hit_length()
+	camera_close_active = is_hiding or hit < VISUAL_HIDE_DISTANCE
+	visual.visible = not camera_close_active
+
+
+## Traduce el estado de movimiento al nivel de ruido del GDD §3F:
+## agacharse = muy bajo, caminar = bajo, correr = alto.
+func _update_noise_level(input_dir: Vector2) -> void:
+	if is_charging_weapon:
+		current_noise_level = 0.5
+	elif input_dir == Vector2.ZERO:
+		current_noise_level = 0.0
+	elif is_crouching:
+		current_noise_level = 0.1
+	elif is_running:
+		current_noise_level = 0.8
+	else:
+		current_noise_level = 0.3
+	# Chapoteo (Bloque 002): moverse en el agua delata más.
+	if input_dir != Vector2.ZERO and not is_charging_weapon:
+		current_noise_level = minf(current_noise_level + water_noise_bonus, 1.0)
+
+
+## Resistencia (GDD §3I): correr en movimiento drena; cualquier otro
+## estado regenera (agachado, más rápido). Al vaciarse, agotamiento
+## hasta recuperar STAMINA_RECOVER_MIN — sin atajos.
+func _update_stamina(delta: float, moving: bool) -> void:
+	var want_run := Input.is_action_pressed("run") and not is_crouching
+	if want_run and moving and not is_exhausted:
+		stamina = maxf(stamina - STAMINA_RUN_DRAIN * delta, 0.0)
+		if stamina <= 0.0:
+			is_exhausted = true
+	else:
+		var regen := STAMINA_REGEN_CROUCH if is_crouching else STAMINA_REGEN
+		regen *= room_stamina_regen_mult
+		stamina = minf(stamina + regen * delta, STAMINA_MAX)
+		if is_exhausted and stamina >= STAMINA_RECOVER_MIN:
+			is_exhausted = false
+
+
+## Pago fijo de resistencia (saltar una ventana, §3I). Devuelve la
+## resistencia restante; si el pago vacía la reserva, hay agotamiento.
+func spend_stamina(amount: float) -> float:
+	stamina = maxf(stamina - amount, 0.0)
+	if stamina <= 0.0:
+		is_exhausted = true
+	return stamina
+
+
+func stamina_fraction() -> float:
+	return stamina / STAMINA_MAX
+
+
+## Ocultación efectiva frente a la visión enemiga (0..1): dentro de un
+## escondite manda el escondite; fuera, agacharse da 0.3 y la sala
+## suma su bono ambiental (fase 4) solo si no se corre. Fuera de un
+## escondite nunca llega a ocultación total: tope 0.85.
+func effective_concealment() -> float:
+	if is_hiding:
+		return hiding_concealment
+	var base := 0.3 if is_crouching else 0.0
+	if not is_running:
+		base += room_concealment_bonus
+	return minf(base, 0.85)
+
+
+## Velocidad efectiva actual (la usa el sistema de salud: herido = más lento).
+func get_current_speed() -> float:
+	if is_running:
+		return run_speed
+	if is_crouching:
+		return crouch_speed
+	return walk_speed
