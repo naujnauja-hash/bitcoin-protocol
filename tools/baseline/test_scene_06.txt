@@ -1,0 +1,32 @@
+Godot Engine v4.3.stable.official.77dcf97d8 - https://godotengine.org
+
+TEST6 start player=(0, 0.95, 29) boss=(0, 0, -12)
+ERROR: NavigationServer navigation map query failed because it was made before first map synchronization.
+	NavigationServer 'map_changed' signal can be used to receive update notifications.
+	NavigationServer 'map_get_iteration_id()' can be used to check if a map has finished its newest iteration.
+   at: get_path (modules/navigation/nav_map.cpp:141)
+TEST6 nodes=4 drones=5 hunters=2 controls=6 boss=true gates=true/true airlock_panel=true director_level=2
+TEST6 learned_intercept=window_west target_source=intercept
+TEST6 redirect=true gate_east_closed=true gate_west_closed=false panel_visible=true
+TEST6 player_reopened_gate=true
+TEST6 stun_far=false stun_near=true stunned=true speed_mult=0
+TEST6 decoy_target=decoy pos=(24, 0, -23) in_airlock=true
+TEST6 lock_without_traffic=false
+TEST6 fragments=4 pattern_traceable=true traffic_flooded=true hunter_boosted=true code_ready=true
+TEST6 degraded_intercept=degraded redirect_fails=true
+TEST6 hiding_before_flush=true flushed=true hiding_after=false
+TEST6 exit_blocked_by_boss=true
+TEST6 locked=true boss_defeated=true airlock_panel_y=1.6 exit_open_after_lock=true
+TEST6 campaign=true block=6 scene6=res://scenes/levels/level_06.tscn killer_in_campaign=true pillars_lost=["banca", "senal", "energia", "armas", "cosecha", "operador", "firmante"]
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)

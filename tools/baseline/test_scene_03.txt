@@ -1,0 +1,22 @@
+Godot Engine v4.3.stable.official.77dcf97d8 - https://godotengine.org
+
+TEST3 start player=(0, 0.95, 29) boss=(0, 0, -12)
+ERROR: NavigationServer navigation map query failed because it was made before first map synchronization.
+	NavigationServer 'map_changed' signal can be used to receive update notifications.
+	NavigationServer 'map_get_iteration_id()' can be used to check if a map has finished its newest iteration.
+   at: get_path (modules/navigation/nav_map.cpp:141)
+TEST3 nodes=3 drones=2 controls=4 boss=true barricades=true/true vault_panel=true
+TEST3 storm=true storms=1 vision=0.45 barricade_west=true panel_visible=true
+TEST3 barricade_cleared=true
+TEST3 seal_without_index=false
+TEST3 fragments=3 debt_reordered=true boss_speed_mult=0.7 code_ready=true
+TEST3 exit_blocked_by_boss=true
+TEST3 decoy_target=decoy pos=(22.5, 0, -22.5) in_vault=true
+TEST3 sealed=true boss_defeated=true vault_panel_y=1.6 exit_open_after_seal=true
+TEST3 campaign=true block=3 scene3=res://scenes/levels/level_03.tscn killer_in_campaign=true pillars_lost=["banca", "senal", "energia", "armas", "cosecha", "operador", "firmante"]
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)

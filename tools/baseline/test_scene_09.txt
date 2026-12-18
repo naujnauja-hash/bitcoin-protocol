@@ -1,0 +1,31 @@
+Godot Engine v4.3.stable.official.77dcf97d8 - https://godotengine.org
+
+TEST9 start player=(0, 0.95, 29)
+ERROR: NavigationServer navigation map query failed because it was made before first map synchronization.
+	NavigationServer 'map_changed' signal can be used to receive update notifications.
+	NavigationServer 'map_get_iteration_id()' can be used to check if a map has finished its newest iteration.
+   at: get_path (modules/navigation/nav_map.cpp:141)
+TEST9 nodes=4 enemies=7 hunters=2 auditors=2 oil_controls=4 king=true director_level=3
+TEST9 auditor_seen=true reported=true report_is_seen_pos=true
+TEST9 emp_auditor_disabled=true not_incapacitated=true
+TEST9 frozen_denied=true frozen_b=true
+TEST9 b_powered_again=true slot=D
+TEST9 king_audit_source=audit king_target_is_node=true king_has_target=true
+TEST9 spike_source=spike spike_in_reserve=true
+TEST9 fragments=4 audits=4 revealed=true settlement_ready=true code_ready=true
+TEST9 hiding_before_flush=true flushed=true hiding_after=false
+TEST9 exit_blocked_by_king=true code_solved=true
+TEST9 king_defeated=true sys_defeated=true manual=true exit_open=true pillar_energia=true pillars_lost=["banca", "senal", "energia", "armas", "cosecha", "operador", "firmante"]
+TEST9 campaign=true block=9 scene9=res://scenes/levels/level_09.tscn director_tier9=3
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)

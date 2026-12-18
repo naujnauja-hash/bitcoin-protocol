@@ -1,0 +1,24 @@
+Godot Engine v4.3.stable.official.77dcf97d8 - https://godotengine.org
+
+TEST2 start player=(0, 0.95, 29)
+ERROR: NavigationServer navigation map query failed because it was made before first map synchronization.
+	NavigationServer 'map_changed' signal can be used to receive update notifications.
+	NavigationServer 'map_get_iteration_id()' can be used to check if a map has finished its newest iteration.
+   at: get_path (modules/navigation/nav_map.cpp:141)
+TEST2 nodes=3 drones=2 controls=3 water_east=true gate_panel=true
+TEST2 flood_initial={ "west": 2, "central": 2, "east": 3 } summary=OESTE 2 · CENTRAL 2 · ESTE 3
+TEST2 nodef_blocked=true node_state=0
+TEST2 nodeb_open=true type=block_sequence
+TEST2 flood_solved={ "west": 1, "central": 1, "east": 1 } east_accessible=true panel_east_y=3.4 water_east_y=0.2
+TEST2 nodef_open=true type=hash
+TEST2 water_mods_east=0.9/0.1 west_flooded=0.6/0.3 slower=true
+TEST2 full_fragments=3 code_ready=true
+TEST2 full_final_open=true
+TEST2 full_exit_open=true
+TEST2 campaign=true block=2 scene2=res://scenes/levels/level_02.tscn title2=THE FLOODGATES
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)

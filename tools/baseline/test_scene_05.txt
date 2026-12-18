@@ -1,0 +1,31 @@
+Godot Engine v4.3.stable.official.77dcf97d8 - https://godotengine.org
+
+TEST5 start player=(0, 0.95, 29)
+ERROR: NavigationServer navigation map query failed because it was made before first map synchronization.
+	NavigationServer 'map_changed' signal can be used to receive update notifications.
+	NavigationServer 'map_get_iteration_id()' can be used to check if a map has finished its newest iteration.
+   at: get_path (modules/navigation/nav_map.cpp:141)
+TEST5 nodes=4 drones=4 hunters=2 hunter1_active=true hunter2_active=true director_level=2
+TEST5 time_limit=38 reachable_start=["NodeB"] can_hack_D_start=false can_hack_H_start=false
+TEST5 denied_D_puzzle=true nodeD_state=0
+TEST5 denied_H_puzzle=true nodeH_state=0
+TEST5 after_B_fragments=1 reachable=["NodeD", "NodeF"] links_lit=0 hunters_alerted=false
+TEST5 after_D_fragments=2 hunter_boosted=true hunter_chase=5.3 can_hack_H_after_D=false
+TEST5 hiding_before_flush=true flushed=true hiding_after=false
+TEST5 after_F_fragments=3 can_hack_H_after_F=true integrity=0.6
+TEST5 fragments=4 code_ready=true network_complete=true summary=RED 4/4 NODOS · ENLACES 5/5 · RASTRO 4 · HUNTERS ALERTADOS
+TEST5 final_options=4
+TEST5 exit_open=true exit_y=0
+TEST5 campaign=true block=5 scene5=res://scenes/levels/level_05.tscn nodes5=4 tier5=2
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)

@@ -1,0 +1,33 @@
+Godot Engine v4.3.stable.official.77dcf97d8 - https://godotengine.org
+
+TEST8 start player=(0, 0.95, 29)
+ERROR: NavigationServer navigation map query failed because it was made before first map synchronization.
+	NavigationServer 'map_changed' signal can be used to receive update notifications.
+	NavigationServer 'map_get_iteration_id()' can be used to check if a map has finished its newest iteration.
+   at: get_path (modules/navigation/nav_map.cpp:141)
+TEST8 nodes=4 enemies=7 hunters=2 auditors=2 ghost_pickup=1 dish=true director_level=2
+TEST8 auditor_seen=true reported=true report_is_seen_pos=true
+TEST8 auditor_blind_to_hidden=true
+TEST8 emp_auditor_disabled=true not_incapacitated=true
+TEST8 uplink_denied_closed=true window_open=false
+TEST8 window_reopened=true
+TEST8 ghost_collected=true pickup_done=true
+TEST8 ghost_fired_down=true chamber=5
+TEST8 fragments=4 audits=4 audit_at_last_node=true armed=true hunter_boosted=true code_ready=true
+TEST8 hiding_before_flush=true flushed=true hiding_after=false
+TEST8 exit_open=true
+TEST8 campaign=true block=8 scene8=res://scenes/levels/level_08.tscn unlock8=ghost director_tier8=2
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)

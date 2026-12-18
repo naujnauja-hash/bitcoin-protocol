@@ -1,0 +1,34 @@
+Godot Engine v4.3.stable.official.77dcf97d8 - https://godotengine.org
+
+TEST11 start player=(0, 0.95, 29)
+ERROR: NavigationServer navigation map query failed because it was made before first map synchronization.
+	NavigationServer 'map_changed' signal can be used to receive update notifications.
+	NavigationServer 'map_get_iteration_id()' can be used to check if a map has finished its newest iteration.
+   at: get_path (modules/navigation/nav_map.cpp:141)
+TEST11 nodes=4 enemies=5 hunters=2 trading_controls=3 director_level=3
+TEST11 distraction_ringing=NodeD masked_d=true masked_b=false bell_event=NodeD distractions=1
+TEST11 distraction_expired=true ready_again=true
+TEST11 pm_collected=true chamber=2
+TEST11 pm_fired_target_down=true chamber_after=1
+TEST11 node_done NodeB=true fragments=1
+TEST11 node_done NodeD=true fragments=2
+TEST11 node_done NodeF=true fragments=3
+TEST11 node_done NodeH=true fragments=4
+TEST11 floor_armed=true code_ready=true summary=CAOS EN SILENCIO · TIMBRES 1 · DISTRACCIONES 1 · PISO INTERVENIDO
+TEST11 hiding_before_flush=true flushed=true hiding_after=false
+TEST11 exit_open=true
+TEST11 campaign=true block=11 scene11=res://scenes/levels/level_11.tscn director_tier11=3 unlock11=peacemaker
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)
