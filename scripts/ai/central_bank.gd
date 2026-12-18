@@ -106,13 +106,15 @@ func get_intercept_target() -> Vector3:
 
 
 ## Objetivo de persecución: si el Director aprendió la ventana
-## favorita y el jugador está cerca de ella, el Banco corre a su
-## salida (intercepción) en vez de seguirlo a ciegas; en cualquier
-## otro caso persigue la última posición conocida, como siempre.
-## Nunca usa la posición real fuera de ese radio aprendido.
+## favorita y la ÚLTIMA POSICIÓN CONOCIDA del jugador (lo último
+## visto u oído) está cerca de ella, el Banco corre a su salida
+## (intercepción) en vez de seguirlo a ciegas; en cualquier otro
+## caso persigue la última posición conocida, como siempre.
+## Fase 1.5, Tarea 3: la decisión usa SOLO last_known_position —
+## nunca la posición real del jugador (conocimiento mágico).
 func get_chase_target() -> Vector3:
-	if _has_intercept_target and _player != null:
-		if _player.global_position.distance_to(_intercept_window_position) <= 10.0:
+	if _has_intercept_target:
+		if last_known_position.distance_to(_intercept_window_position) <= 10.0:
 			return _intercept_position
 	return last_known_position
 

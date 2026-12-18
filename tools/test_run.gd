@@ -231,14 +231,26 @@ func _test_protocol_loop_phase3() -> void:
 	print("TEST loop3_intercept=", m.get("has_intercept"), " window=", m.get("intercept_window_id"),
 		" pos=", m.get("intercept_position"))
 	print("TEST loop3_lock=", m.get("has_lock"), " door=", m.get("lock_door_id"))
-	# El Banco recibe la intercepción: con el jugador cerca de la
-	# ventana aprendida, su objetivo de persecución es la salida.
+	# El Banco recibe la intercepción (Tarea 3, Fase 1.5): decide
+	# SOLO con last_known_position. Jugador cerca de la ventana pero
+	# NO percibido (última conocida lejos) -> NO intercepta.
 	_bank.apply_director_modifiers(m)
 	_player.global_position = Vector3(-20, 0.95, -14)
+	_bank.set("last_known_position", Vector3(0, 0.95, 29))
+	print("TEST loop3_bank_no_intercept_sin_percepcion=",
+		_bank.get_chase_target().distance_to(_bank.get("last_known_position")) < 0.01)
+	_assert.check(_bank.get_chase_target().distance_to(_bank.get("last_known_position")) < 0.01,
+		"001 Banco no intercepta sin percepción")
+	# Percibido cerca de la ventana aprendida -> SÍ intercepta: su
+	# objetivo de persecución es la salida registrada por el nivel.
+	_bank.set("last_known_position", Vector3(-20, 0.95, -14))
 	print("TEST loop3_bank_intercept=", _bank.has_intercept_target(),
 		" chase_target=", _bank.get_chase_target(),
 		" is_intercept=", _bank.get_chase_target().distance_to(Vector3(m.get("intercept_position"))) < 0.01)
+	_assert.check(_bank.get_chase_target().distance_to(Vector3(m.get("intercept_position"))) < 0.01,
+		"001 Banco intercepta con percepción cerca de ventana")
 	_player.global_position = Vector3(0, 0.95, 29)
+	_bank.set("last_known_position", Vector3(0, 0.95, 29))
 	print("TEST loop3_chase_far_target_is_last_known=",
 		_bank.get_chase_target().distance_to(_bank.get("last_known_position")) < 0.01)
 	# El nivel aplica el bloqueo: la puerta aprendida queda bloqueada.

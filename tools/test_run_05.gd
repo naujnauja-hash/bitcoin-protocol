@@ -144,3 +144,15 @@ func _run_checks() -> void:
 	_assert.check(bool(_level.get("_exit_open")), "005 salida abierta")
 	_assert.check(lc != null, "005 campaña cargada")
 	_assert.check_eq(int(_level.get("CAMPAIGN_BLOCK")), 5, "005 bloque de campaña")
+	# Tarea 3 (Fase 1.5): el Director usa el orden de nodos DEL
+	# BLOQUE 005 (B->D->F->H), no el del 001: tras B vigila D y,
+	# con B/D/F completados, vigila el UPLINK H.
+	var d5 = _level.get_node_or_null("ThreatDirector")
+	d5.reset_stats()
+	d5.register_puzzle_completed("NodeB", 5.0)
+	var m5: Dictionary = d5.evaluate_adaptations()
+	_assert.check_eq(String(m5.get("guard_node_id", "")), "NodeD", "005 Director siguiente nodo tras B")
+	d5.register_puzzle_completed("NodeD", 5.0)
+	d5.register_puzzle_completed("NodeF", 5.0)
+	var m5b: Dictionary = d5.evaluate_adaptations()
+	_assert.check_eq(String(m5b.get("guard_node_id", "")), "NodeH", "005 Director siguiente nodo es H")

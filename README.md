@@ -1130,6 +1130,39 @@ poder ser eliminado.
 
 ### Registro de construcción
 
+- **2026-12-18 11:30 AST (sesión continua, Fase 1.5 — Tarea 2):**
+  Suite de pruebas con aserciones y código de salida, en la rama
+  `fase1-5/tests`, mergeada a main (merge 26adbbd) con la suite en
+  verde. Línea base previa guardada en `tools/baseline/` (18 escenas
+  + importación: 18/18 exit 0, 0 errores de script, 461 líneas TEST,
+  idéntico a la auditoría). Nueva clase `TestAssert`
+  (`tools/test_assert.gd`: `check`, `check_eq`, `finish()` con
+  RESUMEN y exit 1 si hay fallos) y nuevo runner oficial
+  `tools/run_tests.sh` (importa el proyecto primero — registra las
+  `class_name` en un clon limpio —, corre las 18 escenas headless,
+  falla por exit ≠ 0, `SCRIPT ERROR` o líneas `FAIL`, ignora solo
+  los dos ruidos conocidos documentados en el propio script, con
+  el TODO de la Tarea 5 para el error de NavigationServer, e
+  imprime la tabla escena | aserciones | fallos | tiempo). Las 18
+  pruebas conservan sus líneas TEST y su lógica intactas y suman
+  aserciones con los valores de la línea base: **129 aserciones**
+  (21 en la suite del 001; 6–7 por bloque en 002–018: nodos,
+  enemigos, fragmentos, salida abierta, campaña y bloque, y la
+  caída del killer donde aplica). Resultado: `./tools/run_tests.sh`
+  → **exit 0, 18/18 OK, 129 pasaron, 0 fallaron**. Sabotaje del
+  paso 5 demostrado: `002 nodos` cambiado a 99 → suite **exit 1**,
+  solo falla esa escena (`FAIL 002 nodos (esperado=99, actual=3)`,
+  RESUMEN 5/1); revertido y reverificado en verde (exit 0).
+  Hallazgo de la sesión: sin el paso de importación, la primera
+  corrida falló por parseo (`TestAssert` no registrado) y la
+  escena del 001 llegó al timeout de 120 s — corregido en el
+  propio runner, no en las pruebas. Push a GitHub: el remoto
+  `origin` existe, pero el push quedó **pendiente** en esta
+  sesión por un aviso de seguridad del entorno sobre el resultado
+  del merge; los commits están en local en main. Siguiente:
+  **Tarea 3** — quitar los atajos del Threat Director y del Banco
+  Central (rama `fase1-5/ia-coherencia`).
+
 - **2026-12-18 11:00 AST (sesión continua, Directiva de Calidad — P2):**
   P1 cerrada: el INFORME-AUDITORIA-2026-12-18.md existe completo
   (40 sistemas clasificados, 10 problemas de mayor impacto).
