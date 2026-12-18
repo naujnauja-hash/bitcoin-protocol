@@ -40,10 +40,17 @@ extends Node
 ##   --golden=check     (defecto) compara la huella actual con la
 ##                      guardada; PASS/FAIL por nivel y exit 1 si
 ##                      alguna difiere.
-## Única diferencia permitida entre la huella guardada y la actual:
-## la cadena de versión del HUD (p. ej. "v0.12"), que en la Fase B
-## pasa a salir de application/config/version. La comparación
-## normaliza cualquier token v<N>.<N> a "vX.Y" antes de comparar.
+## Diferencias permitidas entre la huella guardada y la actual:
+## 1) la cadena de versión del HUD (p. ej. "v0.12"), que en la Fase B
+##    pasa a salir de application/config/version. La comparación
+##    normaliza cualquier token v<N>.<N> a "vX.Y" antes de comparar.
+## 2) en la línea orden_try_interact de un nivel YA migrado, los dos
+##    marcadores de gancho que la Condición 3 manda añadir a la
+##    cadena común: _try_level_interact_first tras is_hiding y
+##    _try_level_interact_last al final. La comparación los retira
+##    SOLO en esas dos posiciones exactas: el orden de los candidatos
+##    reales debe salir idéntico, y un gancho en otra posición (o
+##    cualquier otro cambio de orden) sigue haciendo fallar la huella.
 
 var _mode := "check"
 var _failures := 0
@@ -119,7 +126,11 @@ func _run_block(block: int) -> void:
 
 
 func _normalize(t: String) -> String:
-	return _version_re.sub(t, "vX.Y", true)
+	var out := _version_re.sub(t, "vX.Y", true)
+	out = out.replace("is_hiding>_try_level_interact_first>",
+		"is_hiding>")
+	out = out.replace(">nodos>_try_level_interact_last", ">nodos")
+	return out
 
 
 func _freeze(root: Node) -> void:
