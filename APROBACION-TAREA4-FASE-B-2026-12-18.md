@@ -53,3 +53,11 @@ Al terminar los 18: suite completa + 18 huellas idénticas, una búsqueda que de
 4. Pausa después del 001: el 001 marca el patrón para los otros 17; si el patrón tiene un defecto, se replica 17 veces. Migrar el 001, detenerse, revisar, y luego seguir en lotes.
 
 Cuando la sesión se detenga después del 001, Sr. Stone quiere recibir lo entregado (sobre todo base_level.gd y el diff del 001) para juzgar el patrón antes de replicarlo.
+
+---
+
+## OK AL PATRÓN DEL 001 — Sr. Stone, 2026-12-18 14:21 AST
+
+Sr. Stone revisó el paquete de la detención tras el 001 (ENTREGABLE-TAREA4-001.md: diff 1.073 → 49 líneas, base_level.gd, level_hud.gd, puzzle_panel.gd, decisión de la Condición 1 = métodos virtuales) y respondió en el chat principal: **«El patrón está bien, sigue con el lote 002–006»**.
+
+Autorizado: migrar el lote **002–006**, un nivel por commit, suite + huella tras cada nivel, revirtiendo cualquier nivel cuya huella cambie. Al cerrar el lote, DETENERSE y entregar: niveles migrados, niveles revertidos (con motivo), líneas antes/después y resultado de suite y huella. Los lotes 007–012 y 013–018 esperan la entrega y el OK de este lote.

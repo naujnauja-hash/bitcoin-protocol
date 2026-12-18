@@ -1130,6 +1130,14 @@ poder ser eliminado.
 
 ### Registro de construcción
 
+- **2026-12-18 14:21 AST (Sr. Stone, chat principal):** ✅ **OK AL
+  PATRÓN DEL 001** — Sr. Stone revisó el paquete de la detención
+  (ENTREGABLE-TAREA4-001.md) y aprobó: «El patrón está bien, sigue
+  con el lote 002–006». Registrado en
+  `APROBACION-TAREA4-FASE-B-2026-12-18.md`. Sigue el lote **002–006**,
+  un nivel por commit, con entrega al cerrar el lote (migrados,
+  revertidos con motivo, líneas antes/después, suite y huella).
+
 - **2026-12-18 14:00 AST (sesión continua, Fase 1.5 — Tarea 4 FASE B, verificación en la puerta):**
   Sesión de control en la rama `fase1-5/base-level`, sin cambios de
   código. Se verificó que NO existe en el proyecto ninguna
