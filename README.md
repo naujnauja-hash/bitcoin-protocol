@@ -1130,6 +1130,33 @@ poder ser eliminado.
 
 ### Registro de construcción
 
+- **2026-12-18 (sesión continua de las 15:30 AST, Fase 1.5 — Tarea 4 FASE B, lote 007–012 EN CURSO):**
+  Línea base de la sesión: suite **135 aserciones + huella 18/18 +
+  prioridad 12/12, VERDE**. Migrados, un nivel por commit, suite
+  completa tras cada uno: **007 THE WIRETAP** 1.270 → 267 líneas
+  (commit `28ca7e7`; WiretapSystem por `_try_level_interact_mid`
+  en su posición original — estaciones de señal falsa —,
+  `_extra_prompts_early`, `_on_emp_level` para el apagado de
+  cámaras, `_on_node_completed_level` y `_extra_objective_lines`
+  CAPA DIGITAL) y **008 THE UPLINK** 1.336 → 340 líneas (commit
+  `6c16f19`; la GHOST por `_try_level_interact_mid` con la
+  comprobación en línea del original, `_can_hack`/`_on_hack_denied`
+  para el NodeH sin ventana, `_handle_level_input` para el disparo
+  con V, `_extra_status` de ventana/haz; el reporte de Auditor
+  queda como método propio del nivel, `_on_auditor_reported`).
+  Gancho genérico nuevo en la base (commit `067ad1a`):
+  `_extra_objective_lines_early()` — líneas del objetivo antes del
+  sufijo de código; por defecto vacío, sin cambio para 001–007; lo
+  usa el segmento GHOST del 008, que en el original iba antes del
+  sufijo y con SUBIDA después. Revertidos: ninguno. Suite al
+  cierre: **135 + huella 18/18 + prioridad 12/12, VERDE**. Sin
+  merge a main ni sincronización a GitHub (HEAD es la rama
+  `fase1-5/base-level`). **Siguiente: 009–012 del mismo lote**, un
+  nivel por commit; al cerrar el 012, DETENERSE y entregar el
+  reporte combinado (`ENTREGABLE-TAREA4-A-PLUS-Y-LOTE-007-012.md`,
+  ya actualizado con 007/008 y la lista viva de ganchos, incluida
+  la revisión de ganchos de un solo nivel ordenada el 15:17).
+
 - **2026-12-18 15:20 AST (Sr. Stone, chat principal):** 🎬 **DIRECCIÓN
   OFICIAL DE ANIMACIÓN recibida y archivada** en
   **`DIRECCION-ANIMACION-2026-12-18.md`** (texto íntegro): identidad
