@@ -251,7 +251,7 @@ func _apply_chase_rooms() -> void:
 		var bz: String = _sound.zone_at(_bank.global_position)
 		_bank_zone = bz
 		var bp := ChaseRooms.profile_for_zone(bz)
-		_bank.set("room_speed_multiplier", float(bp["bank_speed_mult"]))
+		_bank.set("room_speed_multiplier", float(bp["bank_speed_mult"]) * _bank_room_speed_mult())
 		_bank.set("room_view_multiplier", float(bp["bank_view_mult"]))
 
 
@@ -885,6 +885,10 @@ func _update_prompt() -> void:
 	if win != null:
 		_hud.set_prompt("[E] Saltar la ventana (resistencia -%d)" % int(float(win.get("stamina_cost"))))
 		return
+	var early_prompt := _extra_prompts_early()
+	if early_prompt != "":
+		_hud.set_prompt(early_prompt)
+		return
 	var spot := _nearest_hiding_spot()
 	if spot != null:
 		_hud.set_prompt("[E] Esconderse: %s" % spot.display_name())
@@ -900,7 +904,8 @@ func _update_prompt() -> void:
 	for n in _nodes:
 		if n.state == n.NodeState.IDLE and _cooldowns.get(n.name, 0.0) <= 0.0:
 			if _player.global_position.distance_to(n.global_position) <= INTERACT_RANGE:
-				text = "[E] Hackear nodo %s" % _node_title(n)
+				var denied_prompt := _node_denied_prompt(n)
+				text = denied_prompt if denied_prompt != "" else "[E] Hackear nodo %s" % _node_title(n)
 				break
 	if text == "" and _flipper and _flipper.has_method("can_use") and _flipper.can_use():
 		for d in get_tree().get_nodes_in_group("electronic_enemies"):
@@ -1086,6 +1091,26 @@ func _on_hack_denied(_node: Node3D) -> void:
 ## Línea de estado propia que va ANTES de la resistencia (p. ej. la
 ## altitud del 004: "PLANTA BAJA" / "PASARELA SUPERIOR").
 func _extra_status_early() -> String:
+	return ""
+
+
+## Multiplicador propio sobre la velocidad de sala del Banco (p. ej.
+## el agua del 002 frena al Banco en su cuenca). 1.0 = sin cambio.
+func _bank_room_speed_mult() -> float:
+	return 1.0
+
+
+## Prompt propio en la posición temprana de la cadena de prompts
+## (tras la ventana saltable, antes de los escondites), donde los
+## bloques con controles propios muestran su prompt ("" si no hay).
+func _extra_prompts_early() -> String:
+	return ""
+
+
+## Prompt alternativo cuando un nodo cercano no se puede hackear
+## por el sistema propio (p. ej. nodo inundado del 002); "" = prompt
+## normal de hackeo.
+func _node_denied_prompt(_node: Node3D) -> String:
 	return ""
 
 
