@@ -1130,6 +1130,21 @@ poder ser eliminado.
 
 ### Registro de construcción
 
+- **2026-12-18 15:20 AST (Sr. Stone, chat principal):** 🎬 **DIRECCIÓN
+  OFICIAL DE ANIMACIÓN recibida y archivada** en
+  **`DIRECCION-ANIMACION-2026-12-18.md`** (texto íntegro): identidad
+  *Cinematic Stylized Realism* — realismo cinematográfico +
+  estilización + terror/supervivencia, con captura de movimiento y
+  keyframes; referencias Fortnite / Dead by Daylight / The Last of
+  Us sin copiarlas. Cinco fases: auditoría del sistema actual,
+  protagonista completo, Central Bank y enemigos diferenciados,
+  cinemáticas híbridas (MoCap + facial + keyframe) y prueba de
+  calidad en un nivel. **Instrucción expresa: NO se ejecuta ahora**
+  — Sr. Stone solo adelanta las instrucciones. Le toca en la
+  **Prioridad 3** de la Directiva de Elevación de Calidad
+  (personajes/animaciones/físicas/cámaras), tras cerrar la Fase 1.5
+  y la Fase 2 visual. Ninguna sesión la adelanta sobre lo vigente.
+
 - **2026-12-18 15:17 AST (Sr. Stone, chat principal):** ✅ **RECIBIDA
   Y APROBADA la etapa (A+)** — sabotaje, prueba de prioridad y
   migraciones 002/003/006. Sigue el lote 007–012. **Instrucción para
