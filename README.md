@@ -1130,6 +1130,15 @@ poder ser eliminado.
 
 ### Registro de construcción
 
+- **2026-12-18 15:17 AST (Sr. Stone, chat principal):** ✅ **RECIBIDA
+  Y APROBADA la etapa (A+)** — sabotaje, prueba de prioridad y
+  migraciones 002/003/006. Sigue el lote 007–012. **Instrucción para
+  el reporte combinado del 012:** para cada gancho que use un solo
+  nivel (empezando por `_on_chase_route_used`), indicar qué código
+  de BaseLevel lo llama; si solo lo llama el propio nivel, no es un
+  gancho — sacarlo de la base y dejarlo como método del nivel.
+  Texto íntegro en `DECISION-BLOQUEO-DE-ORDEN-2026-12-18.md`.
+
 - **2026-12-18 (sesión continua de las 15:00 AST, Fase 1.5 — Tarea 4 FASE B, decisión A+ pasos a–d EJECUTADOS; sigue el lote 007–012 sin OK nuevo):**
   Línea base de la sesión: suite **135 aserciones + huella 18/18,
   VERDE**. **(a)** El extractor de `tools/test_golden.gd` ahora
