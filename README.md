@@ -1130,6 +1130,30 @@ poder ser eliminado.
 
 ### Registro de construcción
 
+- **2026-12-18 (sesión continua de las 16:30 AST, Fase 1.5 — Tarea 4 FASE B, lote 007–012 EN CURSO):**
+  Línea base de la sesión: suite **135 aserciones + huella 18/18 +
+  prioridad 12/12, VERDE**. Migrado, un nivel por commit:
+  **010 THE SETTLEMENT VAULT** 1.240 → 273 líneas (commit
+  `96b0a58`; SettlementVaultSystem por `_try_level_interact_mid`
+  en su posición original — controles de bóveda/señuelos que
+  sacan al Guardian de su puesto —, `_extra_prompts_early` en el
+  mismo orden, `_can_hack`/`_on_hack_denied` para el nodo
+  cubierto por el escudo del Guardian (ruido `guardian_shield`),
+  `_on_node_completed_level` para el registro en la bóveda y el
+  refuerzo de los Hunters con 2 nodos, `_extra_status` de
+  escudos activos; el segmento BOVEDA del objetivo va en
+  `_extra_objective_lines` y el separador literal « - » que el
+  original ponía antes del sufijo se preserva con un segmento
+  vacío en `_extra_objective_lines_early`, documentado en el
+  encabezado del nivel). Sin ganchos nuevos en la base.
+  Revertidos: ninguno. Suite al cierre: **135 + huella 18/18 +
+  prioridad 12/12, VERDE**. Sin merge a main ni sincronización a
+  GitHub (HEAD es la rama `fase1-5/base-level`). **Siguiente:
+  011–012 del mismo lote**, un nivel por commit; al cerrar el
+  012, DETENERSE y entregar el reporte combinado
+  (`ENTREGABLE-TAREA4-A-PLUS-Y-LOTE-007-012.md`, ya actualizado
+  con el 010 y la lista viva de ganchos).
+
 - **2026-12-18 (sesión continua de las 16:00 AST, Fase 1.5 — Tarea 4 FASE B, lote 007–012 EN CURSO):**
   Línea base de la sesión: suite **135 aserciones + huella 18/18 +
   prioridad 12/12, VERDE**. Migrado, un nivel por commit:
