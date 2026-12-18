@@ -1130,6 +1130,33 @@ poder ser eliminado.
 
 ### Registro de construcción
 
+- **2026-12-18 (sesión continua de las 16:00 AST, Fase 1.5 — Tarea 4 FASE B, lote 007–012 EN CURSO):**
+  Línea base de la sesión: suite **135 aserciones + huella 18/18 +
+  prioridad 12/12, VERDE**. Migrado, un nivel por commit:
+  **009 MONETARY CONTROL (THE OIL KING)** 1.413 → 445 líneas
+  (commit `676b718`; OilKingSystem por `_try_level_interact_mid`
+  en su posición original — recogida de la GHOST en línea, inerte,
+  y controles de la cámara: picos de consumo falsos y consola de
+  liquidación —, `_can_hack`/`_on_hack_denied` para el nodo sin
+  energía, `_on_node_completed_level` para la auditoría del Rey a
+  la posición DEL NODO, `_extra_objective_lines` CAMARA/SALIDA
+  SELLADA y `_extra_status` de sector; el reporte de Auditor queda
+  como método propio del nivel, `_on_auditor_reported`).
+  Ganchos genéricos nuevos en la base (commit previo `6cc1762`):
+  `_can_open_final()` — por defecto devuelve `_can_exit()`, sin
+  cambio para 001–008 — y `_on_exit_blocked_level()` — por defecto
+  vacío —: el original del 009 abre el panel del código final con
+  el Rey libre y sella solo la salida dejando el código resuelto,
+  y la base bloqueaba el panel vía `_can_exit`; suite verde tras
+  ese commit solo, antes de migrar. Revertidos: ninguno. Suite al
+  cierre, verificada dos veces (migración y registro): **135 +
+  huella 18/18 + prioridad 12/12, VERDE**. Sin merge a main ni
+  sincronización a GitHub (HEAD es la rama `fase1-5/base-level`).
+  **Siguiente: 010–012 del mismo lote**, un nivel por commit; al
+  cerrar el 012, DETENERSE y entregar el reporte combinado
+  (`ENTREGABLE-TAREA4-A-PLUS-Y-LOTE-007-012.md`, ya actualizado
+  con el 009 y la lista viva de ganchos).
+
 - **2026-12-18 (sesión continua de las 15:30 AST, Fase 1.5 — Tarea 4 FASE B, lote 007–012 EN CURSO):**
   Línea base de la sesión: suite **135 aserciones + huella 18/18 +
   prioridad 12/12, VERDE**. Migrados, un nivel por commit, suite

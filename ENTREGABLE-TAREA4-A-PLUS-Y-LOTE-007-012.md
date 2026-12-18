@@ -48,7 +48,10 @@ cadena común) · `_extra_prompts_early` (en `_update_prompt`,
 tras la ventana, antes de escondites) · `_node_denied_prompt`
 (en el bucle de nodos de `_update_prompt`) · `_can_hack` /
 `_on_hack_denied` (en el bucle de nodos de `_try_interact`) ·
-`_can_exit` (en `_open_final` y en `_on_exit_body_entered`) ·
+`_can_exit` (en `_open_final` vía `_can_open_final` y en
+`_on_exit_body_entered`) · `_can_open_final` (en `_open_final`) ·
+`_on_exit_blocked_level` (en `_open_exit` cuando `_can_exit` es
+falso) ·
 `_on_node_completed_level` / `_on_node_exploded_level` ·
 `_on_exit_opened_level` · `_extra_objective_lines`,
 `_extra_status_early`, `_extra_status`, `_extra_prompts` ·
@@ -58,36 +61,38 @@ tras la ventana, antes de escondites) · `_node_denied_prompt`
 
 | Gancho | Niveles que lo usan |
 |---|---|
-| `_get_*` (datos, Condición 1) | 001–008 (todos los migrados) |
-| `_show_welcome` | 002, 003, 004, 005, 006, 007, 008 |
-| `_register_level_systems` | 002, 003, 004, 005, 006, 007, 008 |
-| `_tick_level_systems` | 002 (`_apply_water`), 003 (`_apply_boss`), 004 (`_apply_ascent`), 006 (`_apply_broadcaster`), 007 (`_apply_wiretap`), 008 (`_apply_uplink`) |
-| `_try_level_interact_mid` | 002, 003, 006, 007, 008 |
-| `_extra_prompts_early` | 002, 003, 006, 007, 008 |
-| `_can_hack` / `_on_hack_denied` | 002 (inundado), 005 (red en malla), 008 (NodeH sin ventana) |
+| `_get_*` (datos, Condición 1) | 001–009 (todos los migrados) |
+| `_show_welcome` | 002, 003, 004, 005, 006, 007, 008, 009 |
+| `_register_level_systems` | 002, 003, 004, 005, 006, 007, 008, 009 |
+| `_tick_level_systems` | 002 (`_apply_water`), 003 (`_apply_boss`), 004 (`_apply_ascent`), 006 (`_apply_broadcaster`), 007 (`_apply_wiretap`), 008 (`_apply_uplink`), 009 (`_apply_oil_king`) |
+| `_try_level_interact_mid` | 002, 003, 006, 007, 008, 009 |
+| `_extra_prompts_early` | 002, 003, 006, 007, 008, 009 |
+| `_can_hack` / `_on_hack_denied` | 002 (inundado), 005 (red en malla), 008 (NodeH sin ventana), 009 (nodo sin energía) |
 | `_node_denied_prompt` | 002 |
-| `_can_exit` | 003 (BANK BOSS), 006 (BROADCASTER) |
-| `_on_node_completed_level` | 003, 004, 005, 006, 007, 008 |
-| `_extra_objective_lines` | 002 (AGUA), 003 (BOSS), 004, 005 (red), 006 (BOSS), 007 (CAPA DIGITAL), 008 (SUBIDA) |
-| `_extra_objective_lines_early` | 008 (GHOST) — gancho nuevo en el lote 007–012; lo llama `_update_objective` de la base |
-| `_extra_status` | 008 (ventana/haz de subida) |
+| `_can_exit` | 003 (BANK BOSS), 006 (BROADCASTER), 009 (OIL KING) |
+| `_can_open_final` / `_on_exit_blocked_level` | 009 (código resuelto con la salida sellada) — ganchos nuevos en el lote 007–012; `_can_open_final` lo llama `_open_final` de la base (por defecto devuelve `_can_exit`) y `_on_exit_blocked_level` lo llama `_open_exit` cuando `_can_exit` es falso |
+| `_on_node_completed_level` | 003, 004, 005, 006, 007, 008, 009 |
+| `_extra_objective_lines` | 002 (AGUA), 003 (BOSS), 004, 005 (red), 006 (BOSS), 007 (CAPA DIGITAL), 008 (SUBIDA), 009 (CAMARA / SALIDA SELLADA) |
+| `_extra_objective_lines_early` | 008 (GHOST), 009 (GHOST) — gancho nuevo en el lote 007–012; lo llama `_update_objective` de la base |
+| `_extra_status` | 008 (ventana/haz de subida), 009 (sector sellando/congelado o calendario) |
 | `_extra_status_early` | 004 (altitud) |
 | `_bank_room_speed_mult` | 002 (agua frena al Banco) |
 | `_on_emp_level` | 006 (visor del Broadcaster), 007 (cámaras del Wiretap) |
 | `_on_chase_route_used` | 006 (rutas de loop → Broadcaster) — gancho nuevo en esta etapa |
-| `_handle_level_input` | 008 (disparo de la GHOST con V); lo llama el `_input` común de la base |
-| `_on_hunter_flush` | 004, 005, 006, 007, 008 |
+| `_handle_level_input` | 008 (disparo de la GHOST con V), 009 (disparo con V, inerte); lo llama el `_input` común de la base |
+| `_on_hunter_flush` | 004, 005, 006, 007, 008, 009 |
 
 Al cerrar los 18 se revisará si sobra o se puede fusionar
 algún gancho, como ordenó Sr. Stone.
 
-## 5. Lote 007–012 (EN CURSO: 007 y 008 migrados el 2026-12-18)
+## 5. Lote 007–012 (EN CURSO: 007, 008 y 009 migrados el 2026-12-18)
 
 | Bloque | Líneas antes → después | Commit |
 |---|---|---|
 | 007 THE WIRETAP | 1.270 → 267 | `28ca7e7` |
 | 008 THE UPLINK | 1.336 → 340 | `6c16f19` |
-| 009–012 | — | pendientes |
+| 009 MONETARY CONTROL | 1.413 → 445 | `676b718` |
+| 010–012 | — | pendientes |
 
 Revertidos en este lote (hasta ahora): ninguno. Suite tras cada
 migración: 135 aserciones + huella 18/18 + prioridad 12/12, VERDE.
@@ -98,12 +103,14 @@ Posiciones de interacción propia (Condición 3):
 |---|---|---|
 | 007 | estaciones de señal falsa (Wiretap) | mid (tras estaciones, antes de puertas) |
 | 008 | recoger la GHOST (comprobación en línea sobre `_ghost_pickup`, sin función `_nearest_*`, como el original) | mid (tras estaciones, antes de puertas) |
+| 009 | recoger la GHOST (en línea, inerte en este bloque) y luego controles de la cámara (`_nearest_oil_control`: picos de consumo falsos y consola de liquidación/sellado) | mid (tras estaciones, antes de puertas; mismo orden interno que el original) |
 
 Ganchos nuevos en este lote:
 
 | Gancho | Lo llama (código común de BaseLevel) | Niveles |
 |---|---|---|
 | `_extra_objective_lines_early` (commit `067ad1a`) | `_update_objective()` de la base, entre FRANKENSTEIN y el sufijo de código | 008 (segmento GHOST; SUBIDA sigue en `_extra_objective_lines`, tras el sufijo, como el original) |
+| `_can_open_final` y `_on_exit_blocked_level` (commit `6cc1762`) | `_open_final()` y `_open_exit()` de la base | 009 (el original abre el panel del código con el Rey libre y sella solo la salida, dejando `_code_solved = true`; la base bloqueaba el panel vía `_can_exit` y habría roto ese comportamiento). Por defecto `_can_open_final` devuelve `_can_exit` y el bloqueo no hace nada: sin cambio para 001–008 (suite verde tras ese commit solo) |
 
 Notas para la revisión de ganchos de un solo nivel (orden del
 2026-12-18 15:17 AST, se completa al cerrar los 18):
@@ -113,8 +120,11 @@ Notas para la revisión de ganchos de un solo nivel (orden del
   propio nivel a la señal `report_player`). Candidato a salir de
   la base en la revisión final.
 - `_handle_level_input` lo llama el `_input` común de la base
-  (tras las acciones comunes); lo usa solo el 008 por ahora
+  (tras las acciones comunes); lo usan el 008 y el 009
   (disparo de la GHOST con V) — justificado como gancho.
+- En el 009, igual que en el 008, el reporte del Auditor quedó
+  como método propio del nivel (`_on_auditor_reported`, conectado
+  por el propio nivel a la señal `report_player`).
 - `_on_chase_route_used` lo llaman las ramas de puerta y ventana
   de la cadena común `_try_interact`; lo usa solo el 006 —
   justificado como gancho.
