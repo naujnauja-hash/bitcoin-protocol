@@ -1130,6 +1130,37 @@ poder ser eliminado.
 
 ### Registro de construcción
 
+- **2026-12-18 12:00 AST (sesión continua, Fase 1.5 — Tarea 3):**
+  IA coherente, en la rama `fase1-5/ia-coherencia`, mergeada a main
+  (merge 0f41721) con la suite en verde. Línea base antes: 129
+  aserciones, 18/18 OK. Cambios: (A) `threat_director.gd` ya no trae
+  constantes del Bloque 001 — nueva API `register_node_order(ids)` y
+  `register_window_wait_position(id, pos)`; sin orden registrado el
+  Director no aplica `guard_next_station` y avisa una vez por print,
+  y sin posición de espera registrada no aplica la intercepción.
+  Los 18 niveles registran su orden propio (001–004: B→D→F;
+  005–013: B→D→F→H; 014–018: B→D→F→H→K) y la espera de cada ventana
+  (su posición + (0,0,-3.4), el valor que el 001 ya usaba, así su
+  comportamiento no cambia). (B) `central_bank.gd::get_chase_target()`
+  decide la intercepción SOLO con `last_known_position` (lo último
+  visto u oído), nunca con la posición real del jugador. Pruebas
+  nuevas con TestAssert (+6 = **135 aserciones, 18/18 OK, exit 0**):
+  en 005 el Director vigila D tras B y H con B/D/F; en 014 vigila D
+  tras B y el NÚCLEO K con B/D/F/H; en 001 el Banco NO intercepta si
+  el jugador está cerca de la ventana sin ser percibido y SÍ
+  intercepta si fue percibido cerca. Rastreo de otros usos de la
+  posición real en `scripts/ai/`, `scripts/managers/` y
+  `scripts/drones/`: `RASTREO-POSICION-JUGADOR-TAREA3.md` —
+  conclusión: todos los demás usos son la percepción misma
+  (visión/raycast/radio/contacto) o el dron aliado del Flipper.
+  Nota: el commit e9d12d8 incluyó por `git add -A` tres archivos
+  sueltos preexistentes ajenos a la tarea (imagen de concepto en
+  `assets/concepto-final/`, su .import/.json y
+  `git-mirror-2026-12-18.log`); quedan versionados, sin efecto en
+  el juego. Siguiente: **Tarea 4 Fase A** — análisis y propuesta de
+  BaseLevel (PUERTA DE DETENCIÓN: entregar la propuesta y esperar
+  la aprobación de Sr. Stone, sin implementar la Fase B).
+
 - **2026-12-18 11:30 AST (sesión continua, Fase 1.5 — Tarea 2):**
   Suite de pruebas con aserciones y código de salida, en la rama
   `fase1-5/tests`, mergeada a main (merge 26adbbd) con la suite en
