@@ -1,0 +1,31 @@
+Godot Engine v4.3.stable.official.77dcf97d8 - https://godotengine.org
+
+TEST13 start player=(0, 0.95, 29)
+ERROR: NavigationServer navigation map query failed because it was made before first map synchronization.
+	NavigationServer 'map_changed' signal can be used to receive update notifications.
+	NavigationServer 'map_get_iteration_id()' can be used to check if a map has finished its newest iteration.
+   at: get_path (modules/navigation/nav_map.cpp:141)
+TEST13 nodes=4 enemies=5 hunters=2 freeze_controls=3 director_level=3
+TEST13 frozen_b=NodeB can_hack_b=false conceal_b=0.1
+TEST13 frozen_denied_by_level=true puzzle_open=false
+TEST13 thaw_freed=true can_hack_b=true thaws=1 cooldown_blocks=true
+TEST13 node_done NodeB=true fragments=1
+TEST13 node_done NodeD=true fragments=2
+TEST13 node_done NodeF=true fragments=3
+TEST13 node_done NodeH=true fragments=4
+TEST13 reserve_thawed=true code_ready=true summary=RESERVA DESCONGELADA · DESHIELOS 1
+TEST13 hiding_before_flush=true flushed=true hiding_after=false
+TEST13 exit_open=true
+TEST13 campaign=true block=13 scene13=res://scenes/levels/level_13.tscn director_tier13=3 act13=3 killers13=0
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)

@@ -1,0 +1,40 @@
+Godot Engine v4.3.stable.official.77dcf97d8 - https://godotengine.org
+
+TEST14 start player=(0, 0.95, 29)
+ERROR: NavigationServer navigation map query failed because it was made before first map synchronization.
+	NavigationServer 'map_changed' signal can be used to receive update notifications.
+	NavigationServer 'map_get_iteration_id()' can be used to check if a map has finished its newest iteration.
+   at: get_path (modules/navigation/nav_map.cpp:141)
+TEST14 nodes=5 enemies=7 hunters=2 guardians=2 director_level=4
+TEST14 stage1 NodeB stage=1 completed=false frags_unchanged=true surge=true state_idle=true
+TEST14 stage2 NodeB stage=2 completed=true fragments=1
+TEST14 stage1 NodeD stage=1 completed=false frags_unchanged=true surge=true state_idle=true
+TEST14 stage2 NodeD stage=2 completed=true fragments=2
+TEST14 stage1 NodeF stage=1 completed=false frags_unchanged=true surge=true state_idle=true
+TEST14 stage2 NodeF stage=2 completed=true fragments=3
+TEST14 stage1 NodeH stage=1 completed=false frags_unchanged=true surge=true state_idle=true
+TEST14 stage2 NodeH stage=2 completed=true fragments=4
+TEST14 stage1 NodeK stage=1 completed=false frags_unchanged=true surge=true state_idle=true
+TEST14 stage2 NodeK stage=2 completed=true fragments=5
+TEST14 all_complete=true stages=10 surges=5 code_ready=true summary=NUCLEO ABIERTO · SOBRECARGAS 5
+TEST14 hiding_before_flush=true flushed=true hiding_after=false
+TEST14 exit_open=true
+TEST14 campaign=true block=14 scene14=res://scenes/levels/level_14.tscn director_tier14=4 act14=4 nodes14=5 killers14=0
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)

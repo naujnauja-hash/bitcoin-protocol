@@ -10,9 +10,12 @@ var _level: Node
 var _player: Node3D
 var _t := 0.0
 var _reported := false
+var _assert: TestAssert
 
 
 func _ready() -> void:
+	_assert = TestAssert.new()
+	add_child(_assert)
 	var ps: PackedScene = load("res://scenes/levels/level_02.tscn")
 	_level = ps.instantiate()
 	add_child(_level)
@@ -25,7 +28,7 @@ func _physics_process(delta: float) -> void:
 	if _t >= 3.0 and not _reported:
 		_reported = true
 		_run_checks()
-		get_tree().quit()
+		_assert.finish()
 
 
 func _find_control(kind_or_id: String) -> Node3D:
@@ -43,6 +46,8 @@ func _use_control(ctl: Node3D) -> void:
 func _run_checks() -> void:
 	var nodes := get_tree().get_nodes_in_group("bitcoin_nodes")
 	var drones := get_tree().get_nodes_in_group("electronic_enemies")
+	_assert.check_eq(nodes.size(), 3, "002 nodos")
+	_assert.check_eq(drones.size(), 2, "002 enemigos electrónicos")
 	print("TEST2 nodes=", nodes.size(), " drones=", drones.size(),
 		" controls=", get_tree().get_nodes_in_group("floodgate_controls").size(),
 		" water_east=", _level.get_node_or_null("WaterEast") != null,
@@ -137,3 +142,7 @@ func _run_checks() -> void:
 	print("TEST2 campaign=", lc != null, " block=", _level.get("CAMPAIGN_BLOCK"),
 		" scene2=", Campaign.block_info(2)["scene"],
 		" title2=", Campaign.block_info(2)["title"])
+	_assert.check_eq(int(_level.get("fragments_collected")), 3, "002 fragmentos")
+	_assert.check(bool(_level.get("_exit_open")), "002 salida abierta")
+	_assert.check(lc != null, "002 campaña cargada")
+	_assert.check_eq(int(_level.get("CAMPAIGN_BLOCK")), 2, "002 bloque de campaña")

@@ -1,0 +1,232 @@
+Godot Engine v4.3.stable.official.77dcf97d8 - https://godotengine.org
+
+TEST start bank=(0, 0.05, -22) player=(0, 0.95, 29)
+ERROR: NavigationServer navigation map query failed because it was made before first map synchronization.
+	NavigationServer 'map_changed' signal can be used to receive update notifications.
+	NavigationServer 'map_get_iteration_id()' can be used to check if a map has finished its newest iteration.
+   at: get_path (modules/navigation/nav_map.cpp:141)
+TEST t=6 bank=(-10.94546, 0.05, -23.09465) moved=11.0000600814819 state=0 player=(0, 0.900043, 29)
+TEST nodes=3 drones=2
+TEST node_completed=true fragments=1
+TEST emp_ok=true charges_left=1 drone_disabled=true
+TEST exit_portal=true
+TEST flipper_can_use_before=true
+TEST flipper_got_ally=true flipped=true in_enemies=false in_allies=true
+TEST flipper_can_use_after=false next_level=3
+TEST flipper_ally_emp_immune=true
+TEST flipper_jam=true hostile_disabled=true ally_health=2
+TEST flipper_director_uses=0
+TEST flipper_director_after=1 last=DroneScout1
+TEST flipper_destroyed=true in_allies=false current_ally=<null>
+TEST flipper_level2_can_use=false
+TEST flipper_level3_can_use=true
+TEST sound_zones=ABCDEFG label=B · SERVER ROOM
+TEST sound_prop_same=0.76 adj=0.4 far=0 ordered=true
+TEST sound_masked=0.17 clear=0.27 masking_works=true
+TEST sound_splash=0.89 dry=0.76 splash_works=true
+TEST sound_walk_out_of_range=0 explosion_far=0
+TEST sound_event_zone=B type=explosion heard_by=["CentralBank"] history_grew=true bank_state=1 bank_last_known=(-20, 0, -23.5)
+TEST sound_drone_target=(5, 2.3, 5) timer_set=true
+TEST sound_steps_walk=walk run=run crouch=crouch silent='' total=5
+TEST director_spots=5 nodes=3
+TEST director_active=["acoustic_vigilance", "electronic_countermeasures", "inspect_favorite_spot"] count=3
+TEST director_hearing_mult=1.5 drone_view_mult=1.25 has_inspect=true inspect_spot=armario_oeste_c has_guard=false guard_node=
+TEST director_bank_hearing=1.5 bank_has_inspect=true
+TEST director_search_target_is_inspect=true target=(-24, 0, 8)
+TEST director_guard_only=["guard_next_station"] has_guard=true guard_node=NodeD
+TEST director_cap_level1=1
+TEST director_after_recovery=0
+TEST hiding_spots=5
+TEST hiding_entered=true concealment=1
+TEST hiding_bank_can_see=false
+TEST hiding_exited=true director_hiding_total=1 director_by_spot={ "armario_oeste_c": 1 }
+TEST puzzle_open=true type=block_sequence panel=true
+TEST puzzle_integration_completed=true fragments=2
+TEST puzzle_hash_options=4 valid=1 correct=0
+TEST puzzle_hash_wrong_ok=false solved=true
+TEST puzzle_blocks_solved=true progress=1
+TEST puzzle_chain_solved=true progress=1
+TEST final_options=3 full=7F-A3-9C
+TEST final_wrong_ok=false failed=1
+TEST final_unit_solved=true code=7F-A3-9C
+TEST final_fragments=3 code_ready=true exit_open_before=false
+TEST final_panel_open=true panel=true
+TEST final_exit_open_after=true
+TEST loop_doors=2 windows=2
+TEST loop_door_starts_open=true
+TEST loop_door_closed_by_player=true
+TEST loop_door_reopened=true
+TEST loop_door_locked_toggle=false still_closed=true locked=true
+TEST loop_door_forced_open=true
+TEST loop_vault_crossed=true player_z=-19.4 stamina_after=85
+TEST loop_stamina_spent=0 exhausted=true
+TEST loop3_positions_windows=2 doors=2
+TEST loop3_active=["intercept_favorite_window", "lock_favorite_door"]
+TEST loop3_intercept=true window=ventana_oeste_z16 pos=(-20, 0, -19.4)
+TEST loop3_lock=true door=puerta_oeste_z16
+TEST loop3_bank_intercept=true chase_target=(-20, 0, -19.4) is_intercept=true
+TEST loop3_chase_far_target_is_last_known=true
+TEST loop3_door_locked_by_level=true remaining=8
+TEST loop3_postchase_active=["inspect_favorite_spot", "post_chase_inspection"] inspect=true spot=armario_oeste_c
+TEST loop3_cap_level1=1
+TEST rooms_styles={ "A": "environmental", "B": "looping", "C": "stealth", "D": "looping", "E": "stealth", "F": "environmental", "G": "looping" } distinct=3
+TEST rooms_stealth_bonus=0.18 loop_regen=1.5 env_bank_speed=0.85 stealth_gt_loop_bonus=true a_slows_bank=true
+TEST rooms_player_bonus=0.18 regen=1.1 bank_speed=0.85 bank_view=0.95 bank_zone=A
+TEST rooms_conceal_crouch=0.48
+TEST rooms_conceal_running=0.3
+TEST rooms_player_g_regen=1.5
+TEST rooms_dark_zones=2 loop_machinery=true spots_total=5
+TEST arsenal_frank=true pickups=8 stations=2
+TEST arsenal_components=5 scrap=6 all=true
+TEST arsenal_assembled=true fuel=3 scrap_left=0
+TEST arsenal_charge_start=true player_vulnerable=true
+TEST arsenal_charge_full=1 chain=["DroneScout1"]
+TEST arsenal_discharge_targets=1 drone_incapacitated=true fuel_spent=1 bank_in_cb_group=true
+TEST arsenal_interrupt_kept=0.25 charging=false
+TEST arsenal_ghost_hit=true incapacitated=true ammo=5 noise=ghost
+TEST arsenal_peacemaker_capacity=2 noise=peacemaker director_weapon_uses=1
+TEST camp_blocks=21 killer_blocks=[3, 6, 9, 12, 15, 18, 21] titles=THE UNDERGROUND/MONETARY CONTROL/THE LAST PROTOCOL
+TEST camp_act_sizes=[4, 4, 5, 5, 3] ch18=6 ch21=7 nodes1=3 nodes5=4 nodes14=5 tier1=1 tier21=5 killers18=2
+TEST camp_start_current=1 unlocked1=true unlocked2=false locked_complete=false
+TEST camp_complete1=true next=2 unlocked2=true
+TEST camp_act1_done=1 satoshi=1
+TEST camp_pillar_bank=banca again='' lost=["banca"] remaining=7
+TEST camp_018_half=false
+TEST camp_018_done=true lost=["banca", "operador", "firmante"]
+TEST camp_flipper_fresh=true
+TEST camp_flipper_b2=false b3=true next=3
+TEST camp_chain=21 first=current second=locked sealed3=true sealed21=true
+TEST camp_roundtrip=2 current=3 killer=true flipper_next=4
+TEST camp_save=true load=true loaded_current=3
+TEST camp_full=true current=0 satoshi=5 count=21
+TEST camp_level=true director_tier=1 level_current=1
+TEST flood_initial={ "west": 2, "central": 2, "east": 3 } total=7 east_accessible=false west_accessible=true
+TEST flood_sectors=westcentraleast
+TEST flood_closed_drain={ "west": 2, "central": 0, "east": 3 } east=3
+TEST flood_solution={ "west": 1, "central": 1, "east": 1 } drained=4 east_accessible=true total=3
+TEST flood_conservation=true after_drain=true
+TEST flood_mods_east=0.6 noise=0.3 bank=0.75 cover_closed=0
+TEST flood_cover_open=0.2 dry_speed=0.75
+TEST final2_options=3 full=4D-B7-1E
+TEST final2_solved=true code=4D-B7-1E
+TEST final2_wrong_ok=false failed=1
+TEST boss_aisles=westcentraleast vault_center_in=true spawn_in_vault=false
+TEST boss_no_target=false
+TEST boss_trace_target=trace pos=(-19, 0, -8) shelves=1
+TEST boss_decoy_wins=decoy in_vault=true
+TEST boss_storm_should=true triggered=true vision=0.45 barricade=true closed=true cleared=true
+TEST boss_storm_expired=true
+TEST boss_seal_no_index=''
+TEST boss_seal_outside='' speed_mult=0.7 seal='banca' defeated=true again=''
+TEST routing_type=transaction_routing options=4 title_has=true
+TEST routing_wrong_ok=false
+TEST routing_solved=true progress=1
+TEST nonce_type=nonce options=4 target_gt_start=true target_valid=true title_has=true
+TEST nonce_solved=true attempts=60 nonce=24978 hash0=true progress=1
+TEST ascent_bands=planta/conducto/pasarela shaft_w=west shaft_e=east
+TEST ascent_shaft_used=west uses=1 hunter_before=false
+TEST ascent_hunter_at_1=false at_2=true activate=true again=false summary=POZOS O:1 E:0 · HUNTER ACTIVO
+TEST net_start_reachable=["NodeB"] can_D=false can_F=false can_H=false links=0/5
+TEST net_denied_D=false count=0
+TEST net_B=true reachable=["NodeD", "NodeF"] can_H_after_B=false alerted=false
+TEST net_D=true links=1 trace=2 alerted=true can_H_after_D=false
+TEST net_F=true links=3 integrity=0.6 core_unlocked=true
+TEST net_H=true complete=true links=5 summary=RED 4/4 NODOS · ENLACES 5/5 · RASTRO 4 · HUNTERS ALERTADOS
+TEST net_neighbors_H=["NodeD", "NodeF"] neighbors_B=["NodeD", "NodeF"]
+TEST caster_no_target=false airlock_center_in=true spawn_in_airlock=false
+TEST caster_intercept=exit_east source=intercept
+TEST caster_learned=window_west favorite=ventana_oeste_z16
+TEST caster_redirect=true east_closed=true west_closed=false redirect_cooldown=false
+TEST caster_stun_far=false stun_near=true stunned=true speed=0
+TEST caster_pattern=true speed=1.15 lock_no_traffic=''
+TEST caster_pattern_broken=true
+TEST caster_flooded=true degraded=degraded redirect_fails=true lock_outside='' lock='senal' defeated=true again=''
+TEST caster_decoy_after_defeat=false
+TEST wire_cameras=4 sensors=3 feeds=3 no_target=true all_active=true
+TEST wire_outside_seen=false inside_seen=true alert=0.5 reported_yet=false
+TEST wire_reported=true reports=1 report_pos_ok=true target=camera
+TEST wire_hidden_seen=false alert=0
+TEST wire_partial_seen=true alert_lt_full=true
+TEST wire_sensor_run=true trips=1
+TEST wire_sensor_crouch=false walk=false far=false
+TEST wire_feed_cam=cam_west blind=true active=false again='' target_source=false_feed target_false=true
+TEST wire_emp_off=["cam_core"] core_disabled=true east_untouched=true
+TEST wire_after_tick_active=true core_active=true target_back=camera
+TEST wire_loop_before=false loop=true loop_seen=false loop_reported=false summary_has=true
+TEST up_starts_open=true can_open=true left=18 beam=B beam_zone=B
+TEST up_beam_mult_in=1.25 out=1
+TEST up_beam_after_10s=D mult_f=1
+TEST up_closed=true can_open=false beam='' reopen_in=21
+TEST up_reopened=true can_open=true
+TEST up_audit=true pos_ok=true dispatched=1
+TEST up_audit_expired=true
+TEST up_armed_before=false armed=true summary_has=true
+TEST oil_slot0=B sealing=true frozen=false can_hack_b=true calendar=D
+TEST oil_frozen_b=true can_hack_b=false can_hack_d=true dark_b=0.15 dark_d=0
+TEST oil_slot1=D next=F frozen_b=false
+TEST oil_audit=true pos_ok=true revealed=false
+TEST oil_revealed=true target_source=audit
+TEST oil_spike_source=spike pos_ok=true in_reserve=true
+TEST oil_settle_early=true
+TEST oil_ready=true settle_outside=true settle=energia defeated=true manual=true frozen_none=true summary_has=true
+TEST vault_all_shielded=4 can_hack_b=false guardian_b=GuardianB node_of_g=NodeH
+TEST vault_emp_opens=true state=disabled
+TEST vault_lure=true state_d=lured can_hack_d=true lure_again=false
+TEST vault_lure_expired=station shielded=4
+TEST vault_down_opens=true down_count=1 lure_on_down=false
+TEST vault_open=true summary_has=true
+TEST trade_silent_start=true masked_none=false
+TEST trade_first_ring=NodeB bell=NodeB bell_again=true masked_b=true masked_d=false
+TEST trade_ring_expired=true
+TEST trade_distraction=true ringing=NodeF second=false
+TEST trade_distraction_expired=true cooldown_blocks=false
+TEST trade_distraction_ready=true bells=3 distractions=2
+TEST trade_floor_armed=true summary_has=true
+TEST broker_start=0 tier=0 inspect=false deployed=false shred_empty=false
+TEST broker_node_b=20 audit_is_node=true
+TEST broker_shred=true dossier=0 shred_again=false
+TEST broker_medium=40 tier=1 inspect=true deployed=false target_blocked=true
+TEST broker_high=75 tier=2 deployed=true armed=true target_source=audit
+TEST broker_summon_source=summon in_panic=true seal_outside=
+TEST broker_seal=armas defeated=true summary_has=true
+TEST freeze_start_frozen='' warning=NodeB can_hack_b=true warning_event=NodeB warning_again=''
+TEST freeze_b_frozen=NodeB can_hack_b=false can_hack_d=true conceal_b=0.1 conceal_d=0 freeze_event=NodeB freeze_again=''
+TEST freeze_b_expired=true can_hack_b=true
+TEST freeze_rotated_d=NodeD warning_event_was=NodeD
+TEST freeze_thaw=true frozen_after='' can_hack_d=true thaw_again=false ready=false
+TEST freeze_thaw_released=true thaws=1
+TEST freeze_reserve=true frozen_none=true warning_none=true can_hack_all=true thaw_dead=true summary_has=true
+TEST pow_start_roar=NodeB cover_b=true cover_d=false roar_event=NodeB roar_again=''
+TEST pow_roar_rotated=NodeD cover_d=true roar_event=NodeD
+TEST pow_heat=45 vent=true heat_after_vent=10 vent_again=false ready=false
+TEST pow_vent_released=true vents=1
+TEST pow_overheat=true can_hack_b=false vent_event=true vent_again=false overheats=1
+TEST pow_vent_done=true heat_after=40 can_hack_b=true
+TEST pow_stabilized=true heat_zero=0 roar_none=true cover_none=true vent_dead=true summary_has=true
+TEST mirror_ready=true active=false upgrade_early=false install_early=false
+TEST mirror_activate=true active=true again=false left=15
+TEST mirror_expired=true ready_cooling=false cooldown=14.9
+TEST mirror_ready_again=true overrides=1
+TEST mirror_upgrade_available=true install=true installed=true install_again=false frank_level=2
+TEST mirror_open=true nodes=5 activate_open=false summary_has=true
+TEST decision_delay=true known=true known_is_past=true interval=20
+TEST decision_rewrite=node_deny sector=NodeB deny_blocks=true fall_early=true
+TEST decision_blind=28 interval3=44 channels=3 descended=true
+TEST decision_fall=operador president_in=true code_panel=true
+TEST decision_sign_interrupt=true weak_no=true far_no=true near_yes=true interrupted=1
+TEST decision_measure=NodeB sealed=NodeB seal_blocks=true completed=1
+TEST decision_seal_expired=true president_fall=firmante summary_has=true
+TEST tp_rig=true spring=true visual=true meshes=12 spring_len=3.40000009536743
+TEST tp_walk_moved=2.39 phase=5.54 facing=0
+TEST tp_hiding_close=true spring_len=0 visual_visible=false
+TEST tp_after_exit_close=false hiding=false
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)

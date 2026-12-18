@@ -9,12 +9,15 @@ var _bank: Node3D
 var _t := 0.0
 var _bank_start := Vector3.ZERO
 var _reported := false
+var _assert: TestAssert
 var _tp_stage := 0
 var _tp_t := 0.0
 var _tp_start_pos := Vector3.ZERO
 
 
 func _ready() -> void:
+	_assert = TestAssert.new()
+	add_child(_assert)
 	var ps: PackedScene = load("res://scenes/levels/level_01.tscn")
 	_level = ps.instantiate()
 	add_child(_level)
@@ -35,6 +38,8 @@ func _physics_process(delta: float) -> void:
 		var nodes := get_tree().get_nodes_in_group("bitcoin_nodes")
 		var drones := get_tree().get_nodes_in_group("electronic_enemies")
 		print("TEST nodes=", nodes.size(), " drones=", drones.size())
+		_assert.check_eq(nodes.size(), 3, "001 nodos")
+		_assert.check_eq(drones.size(), 2, "001 drones")
 		# Hackeo: iniciar y completar el primer nodo.
 		if nodes.size() > 0:
 			var n = nodes[0]
@@ -43,6 +48,7 @@ func _physics_process(delta: float) -> void:
 			n.complete_hacking()
 			print("TEST node_completed=", n.is_completed(),
 				" fragments=", _level.get("fragments_collected"))
+			_assert.check(n.is_completed(), "001 nodo completado")
 		# EMP: teletransportar un dron junto al jugador y pulsar.
 		if drones.size() > 0 and _player:
 			var d = drones[0]
@@ -51,7 +57,10 @@ func _physics_process(delta: float) -> void:
 			var ok: bool = emp.activate_emp()
 			print("TEST emp_ok=", ok, " charges_left=", emp.get("charges"),
 				" drone_disabled=", d.get("disabled"))
+			_assert.check(ok, "001 EMP ok")
+			_assert.check(bool(d.get("disabled")), "001 dron desactivado por EMP")
 		print("TEST exit_portal=", _level.get_node_or_null("ExitPortal") != null)
+		_assert.check(_level.get_node_or_null("ExitPortal") != null, "001 portal de salida existe")
 		_test_flipper(drones)
 		_test_sound_manager(drones)
 		_test_threat_director()
@@ -102,6 +111,8 @@ func _tp_begin() -> void:
 		" spring=", spring_arm != null, " visual=", visual != null,
 		" meshes=", meshes,
 		" spring_len=", spring_arm.get("spring_length") if spring_arm else -1.0)
+	_assert.check(spring_arm != null, "001 rig tercera persona")
+	_assert.check(visual != null, "001 visual del jugador")
 	_player.global_position = Vector3(0, 0.95, 29)
 	_tp_start_pos = _player.global_position
 	Input.action_press("move_forward")
@@ -145,7 +156,8 @@ func _tp_process(delta: float) -> void:
 			if _tp_t >= 1.2:
 				print("TEST tp_after_exit_close=", _player.get("camera_close_active"),
 					" hiding=", _player.get("is_hiding"))
-				get_tree().quit()
+				_assert.check(not bool(_player.get("is_hiding")), "001 fuera del escondite al final")
+				_assert.finish()
 
 
 func _test_protocol_loop() -> void:
@@ -282,12 +294,14 @@ func _test_arsenal(drones: Array) -> void:
 	print("TEST arsenal_components=", frank.components_collected(),
 		" scrap=", frank.get("scrap_carried"),
 		" all=", frank.has_all_components())
+	_assert.check(frank.has_all_components(), "001 Frankenstein componentes completos")
 	# Taller (oeste): ensamblar. Procesador (este): 6 restos -> 3 fuel.
 	for s in get_tree().get_nodes_in_group("workshop_stations"):
 		_player.global_position = s.global_position + Vector3(0, 0.95, 0.5)
 		_level._try_interact()
 	print("TEST arsenal_assembled=", frank.get("is_assembled"),
 		" fuel=", frank.get("scrap_fuel"), " scrap_left=", frank.get("scrap_carried"))
+	_assert.check(bool(frank.get("is_assembled")), "001 Frankenstein ensamblado")
 	# Carga completa con un dron en rango: cadena de 1 y descarga.
 	# (La prueba de Flipper destruyó drones[0]: se revive aquí como
 	# blanco de prácticas, solo dentro de la suite.)
@@ -308,6 +322,7 @@ func _test_arsenal(drones: Array) -> void:
 		" drone_incapacitated=", d0.get("incapacitated"),
 		" fuel_spent=", fuel_before - int(frank.get("scrap_fuel")),
 		" bank_in_cb_group=", _bank.is_in_group("central_bank"))
+	_assert.check(bool(d0.get("incapacitated")), "001 descarga Frankenstein incapacita dron")
 	# Interrupción a mitad de carga: se pierde la mitad de la energía.
 	frank.start_charge()
 	frank._physics_process(1.5)
@@ -343,6 +358,7 @@ func _test_campaign() -> void:
 		" killer_blocks=", Campaign.killer_blocks(),
 		" titles=", Campaign.block_info(1)["title"], "/",
 		Campaign.block_info(9)["title"], "/", Campaign.block_info(21)["title"])
+	_assert.check_eq(Campaign.TOTAL_BLOCKS, 21, "001 campaña 21 bloques")
 	var act_sizes := []
 	for act in [1, 2, 3, 4, 5]:
 		act_sizes.append(int(Campaign.ACTS[act]["last"]) - int(Campaign.ACTS[act]["first"]) + 1)
@@ -406,6 +422,7 @@ func _test_campaign() -> void:
 		full.complete_block(n)
 	print("TEST camp_full=", full.campaign_complete, " current=", full.current_block(),
 		" satoshi=", full.satoshi_fragments(), " count=", full.completed_count())
+	_assert.check(bool(full.campaign_complete), "001 campaña completa 21/21")
 	# Integración con el nivel: el Bloque 001 trae su Campaign cargada
 	# y el Director queda en el nivel del Acto I.
 	var lc = _level.get("_campaign")
@@ -629,6 +646,7 @@ func _test_flipper(drones: Array) -> void:
 	print("TEST flipper_destroyed=", ally.get("destroyed"),
 		" in_allies=", ally.is_in_group("ally_drones"),
 		" current_ally=", flipper.current_ally())
+	_assert.check(bool(ally.get("destroyed")), "001 aliado Flipper destruido")
 	# Regla de campaña: nivel 2 sigue bloqueado, nivel 3 lo libera.
 	flipper.advance_to_level(2)
 	print("TEST flipper_level2_can_use=", flipper.can_use())
@@ -753,6 +771,7 @@ func _test_threat_director() -> void:
 	director.register_emp_use()
 	director.evaluate_adaptations()
 	print("TEST director_cap_level1=", director.active_list().size())
+	_assert.check_eq(director.active_list().size(), 1, "001 Director tope nivel 1")
 	# Recuperación: sin refuerzo, las adaptaciones expiran.
 	director.tick(999.0)
 	print("TEST director_after_recovery=", director.active_list().size())
@@ -775,6 +794,7 @@ func _test_hiding() -> void:
 	_level._try_interact()
 	print("TEST hiding_entered=", _player.get("is_hiding"),
 		" concealment=", _player.get("hiding_concealment"))
+	_assert.check(bool(_player.get("is_hiding")), "001 escondite entrado")
 	# Ocultación total: el Banco no puede verlo ni teniéndolo delante.
 	_bank.global_position = _player.global_position + Vector3(0, 0, -3.0)
 	print("TEST hiding_bank_can_see=", _bank._can_see_player())
@@ -862,6 +882,7 @@ func _test_final_code(nodes: Array) -> void:
 			if String(fz.options[i]["id"]) == frag:
 				_level._on_final_option(i)
 	print("TEST final_exit_open_after=", _level.get("_exit_open"))
+	_assert.check(bool(_level.get("_exit_open")), "001 salida abierta tras código final")
 
 
 func _test_puzzles() -> void:
@@ -873,6 +894,7 @@ func _test_puzzles() -> void:
 			valid += 1
 	print("TEST puzzle_hash_options=", hp.options.size(), " valid=", valid,
 		" correct=", hp.correct_index)
+	_assert.check_eq(valid, 1, "001 hash una sola opción válida")
 	var wrong := (hp.correct_index + 1) % hp.options.size()
 	print("TEST puzzle_hash_wrong_ok=", hp.choose(wrong)["ok"],
 		" solved=", hp.choose(hp.correct_index)["solved"])
@@ -886,6 +908,7 @@ func _test_puzzles() -> void:
 	for pair in order:
 		last = bp.choose(int(pair[1]))
 	print("TEST puzzle_blocks_solved=", last.get("solved"), " progress=", bp.progress())
+	_assert.check(bool(last.get("solved")), "001 block_sequence resuelto")
 	# Cadena de clave: GENESIS -> 9C -> 41 -> E7 -> 02.
 	var kp := NodePuzzle.create("key_chain", 517)
 	var chain := ["9C", "41", "E7", "02"]
@@ -895,6 +918,7 @@ func _test_puzzles() -> void:
 			if String(kp.options[i]["id"]) == piece:
 				last = kp.choose(i)
 	print("TEST puzzle_chain_solved=", last.get("solved"), " progress=", kp.progress())
+	_assert.check(bool(last.get("solved")), "001 key_chain resuelto")
 
 
 func _test_nonce_and_ascent() -> void:

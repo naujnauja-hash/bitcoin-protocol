@@ -12,9 +12,12 @@ var _level: Node
 var _player: Node3D
 var _t := 0.0
 var _reported := false
+var _assert: TestAssert
 
 
 func _ready() -> void:
+	_assert = TestAssert.new()
+	add_child(_assert)
 	var ps: PackedScene = load("res://scenes/levels/level_11.tscn")
 	_level = ps.instantiate()
 	add_child(_level)
@@ -27,7 +30,7 @@ func _physics_process(delta: float) -> void:
 	if _t >= 3.0 and not _reported:
 		_reported = true
 		_run_checks()
-		get_tree().quit()
+		_assert.finish()
 
 
 func _solve_current_puzzle() -> void:
@@ -51,6 +54,8 @@ func _solve_current_puzzle() -> void:
 func _run_checks() -> void:
 	var nodes := get_tree().get_nodes_in_group("bitcoin_nodes")
 	var enemies := get_tree().get_nodes_in_group("electronic_enemies")
+	_assert.check_eq(nodes.size(), 4, "011 nodos")
+	_assert.check_eq(enemies.size(), 5, "011 enemigos electrónicos")
 	var sys = _level.get("_trade_sys")
 	var hunters: Array = _level.get("_hunters")
 	print("TEST11 nodes=", nodes.size(), " enemies=", enemies.size(),
@@ -128,3 +133,7 @@ func _run_checks() -> void:
 		" scene11=", Campaign.block_info(11)["scene"],
 		" director_tier11=", Campaign.block_info(11)["director_tier"],
 		" unlock11=", Campaign.block_info(11)["unlock"])
+	_assert.check_eq(int(_level.get("fragments_collected")), 4, "011 fragmentos")
+	_assert.check(bool(_level.get("_exit_open")), "011 salida abierta")
+	_assert.check(lc != null, "011 campaña cargada")
+	_assert.check_eq(int(_level.get("CAMPAIGN_BLOCK")), 11, "011 bloque de campaña")

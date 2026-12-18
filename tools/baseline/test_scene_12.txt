@@ -1,0 +1,39 @@
+Godot Engine v4.3.stable.official.77dcf97d8 - https://godotengine.org
+
+TEST12 start player=(0, 0.95, 29)
+ERROR: NavigationServer navigation map query failed because it was made before first map synchronization.
+	NavigationServer 'map_changed' signal can be used to receive update notifications.
+	NavigationServer 'map_get_iteration_id()' can be used to check if a map has finished its newest iteration.
+   at: get_path (modules/navigation/nav_map.cpp:141)
+TEST12 nodes=4 enemies=7 hunters=2 auditors=2 boardroom_controls=4 broker=true director_level=3
+TEST12 shred_empty=false
+TEST12 node_done NodeB=true fragments=1
+TEST12 dossier_after_b=20 tier=0 inspect=false
+TEST12 dossier_after_shred=0 shreds=1
+TEST12 node_done NodeD=true fragments=2
+TEST12 node_done NodeF=true fragments=3
+TEST12 dossier_40=40 tier=1 inspect=true deployed=false
+TEST12 node_done NodeH=true fragments=4
+TEST12 board_armed=true code_ready=true summary=EXPEDIENTE 60/100 (MEDIO) · AUDITORIAS 4 · TRITURADAS 1 · SALA LISTA
+TEST12 dossier_after_shots=90 tier=2 deployed=true pm_chamber=0
+TEST12 exit_blocked=true code_solved=true
+TEST12 summon_source=summon summon_in_panic=true
+TEST12 broker_defeated=true sys_defeated=true exit_open=true
+TEST12 hiding_before_flush=true flushed=true hiding_after=false
+TEST12 campaign=true block=12 killer_down=true pillars_lost=["banca", "senal", "energia", "armas", "cosecha", "operador", "firmante"] scene12=res://scenes/levels/level_12.tscn killers12=["arms_broker"]
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)

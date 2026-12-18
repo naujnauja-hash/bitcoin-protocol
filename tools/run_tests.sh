@@ -1,0 +1,63 @@
+#!/bin/bash
+# Suite oficial de pruebas de BITCOIN PROTOCOL (Fase 1.5, Tarea 2).
+# Corre las 18 escenas de prueba headless con el Godot del proyecto.
+# Una escena FALLA si: su proceso devuelve exit != 0, aparece
+# "SCRIPT ERROR" en su salida, o aparece alguna línea "FAIL "
+# de TestAssert. Al final imprime una tabla por escena y este
+# script devuelve exit 1 si cualquier escena falla.
+#
+# Ruidos conocidos que NO hacen fallar la suite (y solo esos):
+#  - 'Parameter "m" is null' del renderer dummy headless al liberar
+#    escenas con mallas (no es un error del juego con renderer real).
+#  - El error de NavigationServer "before first map synchronization"
+#    al arrancar. TODO(Tarea 5): cuando la Tarea 5 lo corrija, esta
+#    excepción debe retirarse y el error debe hacer fallar la suite.
+# Ninguno de los dos contiene "SCRIPT ERROR" ni "FAIL ", así que
+# quedan ignorados por las reglas de fallo de arriba.
+set -u
+cd "$(dirname "$0")/.."
+GODOT="./tools/godot-4.3/Godot_v4.3-stable_linux.x86_64"
+# Importar primero: registra las clases globales (class_name, p. ej.
+# TestAssert) en .godot/; sin esto, en un clon limpio las escenas de
+# prueba no parsean. Si la importación falla, la suite falla.
+IMPORT_LOG="$(mktemp)"
+if ! timeout 120 "$GODOT" --headless --path . --import > "$IMPORT_LOG" 2>&1 || grep -q "SCRIPT ERROR" "$IMPORT_LOG"; then
+	echo "SUITE: FALLO en la importación del proyecto"
+	cat "$IMPORT_LOG"
+	rm -f "$IMPORT_LOG"
+	exit 1
+fi
+rm -f "$IMPORT_LOG"
+SCENES="test_scene test_scene_02 test_scene_03 test_scene_04 test_scene_05 test_scene_06 test_scene_07 test_scene_08 test_scene_09 test_scene_10 test_scene_11 test_scene_12 test_scene_13 test_scene_14 test_scene_15 test_scene_16 test_scene_17 test_scene_18"
+OUT_DIR="$(mktemp -d)"
+TOTAL_FAIL=0
+TOTAL_ASSERT=0
+printf "%-16s %10s %7s %8s %s\n" "ESCENA" "ASERCIONES" "FALLOS" "TIEMPO" "RESULTADO"
+for s in $SCENES; do
+	START=$(date +%s)
+	timeout 120 "$GODOT" --headless --path . "res://tools/$s.tscn" > "$OUT_DIR/$s.log" 2>&1
+	CODE=$?
+	END=$(date +%s)
+	ELAPSED=$((END - START))
+	PASSES=$(grep -c "^PASS " "$OUT_DIR/$s.log" || true)
+	FAILS=$(grep -c "^FAIL " "$OUT_DIR/$s.log" || true)
+	SCRIPTERR=$(grep -c "SCRIPT ERROR" "$OUT_DIR/$s.log" || true)
+	RESULT="OK"
+	if [ "$CODE" -ne 0 ] || [ "$FAILS" -ne 0 ] || [ "$SCRIPTERR" -ne 0 ]; then
+		RESULT="FALLA (exit=$CODE fail=$FAILS script_error=$SCRIPTERR)"
+		TOTAL_FAIL=1
+		# Conservar el registro de la escena que falló para revisarlo.
+		cp "$OUT_DIR/$s.log" "/tmp/run_tests-$s.log"
+		echo "  registro de la falla: /tmp/run_tests-$s.log"
+	fi
+	TOTAL_ASSERT=$((TOTAL_ASSERT + PASSES + FAILS))
+	printf "%-16s %10s %7s %7ss %s\n" "$s" "$((PASSES + FAILS))" "$FAILS" "$ELAPSED" "$RESULT"
+done
+echo "TOTAL: $TOTAL_ASSERT aserciones en 18 escenas"
+rm -rf "$OUT_DIR"
+if [ "$TOTAL_FAIL" -ne 0 ]; then
+	echo "SUITE: FALLO"
+	exit 1
+fi
+echo "SUITE: VERDE"
+exit 0

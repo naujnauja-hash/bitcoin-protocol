@@ -13,9 +13,12 @@ var _player: Node3D
 var _boss: Node3D
 var _t := 0.0
 var _reported := false
+var _assert: TestAssert
 
 
 func _ready() -> void:
+	_assert = TestAssert.new()
+	add_child(_assert)
 	var ps: PackedScene = load("res://scenes/levels/level_06.tscn")
 	_level = ps.instantiate()
 	add_child(_level)
@@ -29,7 +32,7 @@ func _physics_process(delta: float) -> void:
 	if _t >= 3.0 and not _reported:
 		_reported = true
 		_run_checks()
-		get_tree().quit()
+		_assert.finish()
 
 
 func _find_control(cid: String) -> Node3D:
@@ -68,6 +71,8 @@ func _solve_current_puzzle() -> void:
 func _run_checks() -> void:
 	var nodes := get_tree().get_nodes_in_group("bitcoin_nodes")
 	var drones := get_tree().get_nodes_in_group("electronic_enemies")
+	_assert.check_eq(nodes.size(), 4, "006 nodos")
+	_assert.check_eq(drones.size(), 5, "006 enemigos electrónicos")
 	var sys = _level.get("_caster_sys")
 	var hunters: Array = _level.get("_hunters")
 	print("TEST6 nodes=", nodes.size(), " drones=", drones.size(),
@@ -165,3 +170,8 @@ func _run_checks() -> void:
 		" scene6=", Campaign.block_info(6)["scene"],
 		" killer_in_campaign=", lc.is_killer_defeated("broadcaster") if lc else false,
 		" pillars_lost=", lc.pillars_lost() if lc else [])
+	_assert.check_eq(int(_level.get("fragments_collected")), 4, "006 fragmentos")
+	_assert.check(bool(_level.get("_exit_open")), "006 salida abierta")
+	_assert.check(lc != null, "006 campaña cargada")
+	_assert.check_eq(int(_level.get("CAMPAIGN_BLOCK")), 6, "006 bloque de campaña")
+	_assert.check(lc != null and lc.is_killer_defeated("broadcaster"), "006 killer broadcaster en campaña")
