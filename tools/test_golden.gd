@@ -40,17 +40,19 @@ extends Node
 ##   --golden=check     (defecto) compara la huella actual con la
 ##                      guardada; PASS/FAIL por nivel y exit 1 si
 ##                      alguna difiere.
-## Diferencias permitidas entre la huella guardada y la actual:
-## 1) la cadena de versión del HUD (p. ej. "v0.12"), que en la Fase B
-##    pasa a salir de application/config/version. La comparación
-##    normaliza cualquier token v<N>.<N> a "vX.Y" antes de comparar.
-## 2) en la línea orden_try_interact de un nivel YA migrado, los dos
-##    marcadores de gancho que la Condición 3 manda añadir a la
-##    cadena común: _try_level_interact_first tras is_hiding y
-##    _try_level_interact_last al final. La comparación los retira
-##    SOLO en esas dos posiciones exactas: el orden de los candidatos
-##    reales debe salir idéntico, y un gancho en otra posición (o
-##    cualquier otro cambio de orden) sigue haciendo fallar la huella.
+## Diferencia permitida entre la huella guardada y la actual (ÚNICA):
+## la cadena de versión del HUD (p. ej. "v0.12"), que en la Fase B
+## pasa a salir de application/config/version. La comparación
+## normaliza cualquier token v<N>.<N> a "vX.Y" antes de comparar.
+## Decisión A+ de Sr. Stone (2026-12-18): en un nivel migrado, el
+## extractor de orden EXPANDE cada marcador de gancho
+## (_try_level_interact_first/_mid/_last) con los candidatos que
+## evalúa la versión que el nivel sobrescribe en su level_XX.gd, en
+## la posición exacta del marcador; si el nivel no sobrescribe el
+## gancho, el marcador desaparece sin dejar nada. No hay ninguna
+## otra diferencia permitida: la huella expandida de un nivel
+## migrado debe coincidir con la guardada, y un control en el
+## gancho equivocado hace fallar la huella.
 
 var _mode := "check"
 var _failures := 0
@@ -126,11 +128,8 @@ func _run_block(block: int) -> void:
 
 
 func _normalize(t: String) -> String:
-	var out := _version_re.sub(t, "vX.Y", true)
-	out = out.replace("is_hiding>_try_level_interact_first>",
-		"is_hiding>")
-	out = out.replace(">nodos>_try_level_interact_last", ">nodos")
-	return out
+	# Única normalización (A+): la cadena de versión del HUD.
+	return _version_re.sub(t, "vX.Y", true)
 
 
 func _freeze(root: Node) -> void:
@@ -369,24 +368,54 @@ func _label(path: String) -> String:
 	return String(n.get("text")).replace("\n", "\\n")
 
 
-func _interact_order(block: int) -> String:
-	var src := FileAccess.get_file_as_string(
-		"res://scripts/levels/level_%02d.gd" % block)
-	if not src.contains("func _try_interact"):
-		src = FileAccess.get_file_as_string(
-			"res://scripts/levels/base_level.gd")
-	var start := src.find("func _try_interact")
+func _func_body(src: String, func_name: String) -> String:
+	var start := src.find("func " + func_name)
 	if start < 0:
-		return "<sin _try_interact>"
+		return ""
 	var end := src.find("\nfunc ", start + 10)
-	var body := src.substr(start, (end - start) if end > start else src.length() - start)
+	return src.substr(start, (end - start) if end > start else src.length() - start)
+
+
+func _order_tokens(body: String) -> Array[String]:
 	var re := RegEx.new()
-	re.compile("is_hiding|_try_level_interact_first|_try_level_interact_last|_nearest_[a-z_]+|_near_exit|for n in _nodes")
-	var seen: Array[String] = []
+	re.compile("is_hiding|_try_level_interact_first|_try_level_interact_mid|_try_level_interact_last|_nearest_[a-z_]+|_near_exit|for n in _nodes")
+	var out: Array[String] = []
 	for m in re.search_all(body):
 		var tok := m.get_string()
 		if tok == "for n in _nodes":
 			tok = "nodos"
-		if tok not in seen:
+		out.append(tok)
+	return out
+
+
+func _interact_order(block: int) -> String:
+	var level_src := FileAccess.get_file_as_string(
+		"res://scripts/levels/level_%02d.gd" % block)
+	if level_src.contains("func _try_interact"):
+		# Nivel sin migrar: el orden sale de su propia _try_interact.
+		var seen0: Array[String] = []
+		for tok in _order_tokens(_func_body(level_src, "_try_interact")):
+			if tok not in seen0:
+				seen0.append(tok)
+		return ">".join(seen0)
+	# Nivel migrado (A+): el orden sale de BaseLevel EXPANDIENDO cada
+	# marcador de gancho con los candidatos de la versión que el
+	# nivel sobrescribe; sin sobrescritura, el marcador no deja nada.
+	var base_src := FileAccess.get_file_as_string(
+		"res://scripts/levels/base_level.gd")
+	var hooks := ["_try_level_interact_first", "_try_level_interact_mid",
+		"_try_level_interact_last"]
+	var seen: Array[String] = []
+	for tok in _order_tokens(_func_body(base_src, "_try_interact")):
+		if tok in hooks:
+			var hook_body := _func_body(level_src, tok)
+			if hook_body == "":
+				continue
+			for htok in _order_tokens(hook_body):
+				if htok in hooks:
+					continue
+				if htok not in seen:
+					seen.append(htok)
+		elif tok not in seen:
 			seen.append(tok)
 	return ">".join(seen)
