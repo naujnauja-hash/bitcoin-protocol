@@ -381,6 +381,7 @@ func _try_interact() -> void:
 		if door.toggle():
 			if _director and _director.has_method("register_door_use"):
 				_director.register_door_use(String(door.get("door_id")))
+			_on_chase_route_used(String(door.get("door_id")))
 			_emit_noise("door", door.global_position, 0.4)
 			_show_message("Puerta %s." % ("cerrada" if door.get("is_closed") else "abierta"), 2.0)
 		else:
@@ -392,6 +393,7 @@ func _try_interact() -> void:
 		_player.global_position = target
 		if _director and _director.has_method("register_vault"):
 			_director.register_vault(String(win.get("window_id")))
+		_on_chase_route_used(String(win.get("window_id")))
 		if _player.has_method("spend_stamina"):
 			_player.spend_stamina(float(win.get("stamina_cost")))
 		_emit_noise("vault", win.global_position, 0.5)
@@ -1170,6 +1172,14 @@ func _on_emp_level(_pos: Vector3) -> void:
 ## flush_player del Hunter no lleva argumentos: la firma es sin
 ## parámetros, como en los niveles que la conectan (004/005/006).
 func _on_hunter_flush() -> void:
+	pass
+
+
+## Reacción propia al uso de una ruta de loop (puerta de
+## persecución o ventana saltable) por la cadena común: algunos
+## sistemas de bloque aprenden de las rutas repetidas (p. ej. el
+## Broadcaster del 006 registra cada ruta en su sistema).
+func _on_chase_route_used(_route_id: String) -> void:
 	pass
 
 
