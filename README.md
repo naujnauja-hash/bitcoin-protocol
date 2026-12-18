@@ -1130,6 +1130,43 @@ poder ser eliminado.
 
 ### Registro de construcción
 
+- **2026-12-18 (sesión continua de las 17:30 AST, Fase 1.5 — Tarea 4 FASE B, lote 007–012 CERRADO y DETENIDO en la puerta del lote):**
+  Línea base de la sesión: suite **135 aserciones + huella 18/18 +
+  prioridad 12/12, VERDE**. Gancho genérico nuevo en la base
+  (commit `3f12e20`, suite verde con ese commit solo):
+  `_on_frankenstein_discharged_level` — efecto propio tras la
+  descarga de FRANKENSTEIN, por defecto vacío —. Migrado, un
+  nivel por commit: **012 THE BOARDROOM** 1.400 → 490 líneas
+  (commit `6c7ddbd`; ArmsBrokerSystem por
+  `_try_level_interact_after_pickups` en su posición original
+  — recoger la PEACEMAKER en línea, entre pickups y
+  estaciones —, `_try_level_interact_mid` para los controles
+  de la sala, `_extra_prompts_early` en el mismo orden
+  (PEACEMAKER, luego control), `_handle_level_input` para el
+  disparo con V, `_on_node_completed_level` para el
+  expediente y la inspección de Auditores,
+  `_on_node_exploded_level` y
+  `_on_frankenstein_discharged_level` para el expediente por
+  explosiones y disparos, `_can_exit` con el Broker libre y
+  `_can_open_final`/`_on_exit_blocked_level` para el código
+  resuelto con la salida sellada del original,
+  `_extra_objective_lines_early` PEACEMAKER + segmento vacío
+  que preserva el separador literal « - » del original,
+  `_extra_objective_lines` JUNTA y `_extra_status` de
+  expediente; el reporte de Auditor queda como método propio
+  del nivel, `_on_auditor_reported`). Revertidos: ninguno.
+  Suite al cierre: **135 + huella 18/18 + prioridad 12/12,
+  VERDE**. Con el 012 queda **CERRADO el lote 007–012** y la
+  entrega combinada (A+ 002/003/006 + lote 007–012) está en
+  **`ENTREGABLE-TAREA4-A-PLUS-Y-LOTE-007-012.md`**, con la
+  lista viva de ganchos completa y la revisión de ganchos de
+  un solo nivel (cada uno con el código común de la base que
+  lo llama; `_on_auditor_report` sigue señalado como
+  candidato a salir de la base al cerrar los 18). Sin merge
+  a main ni sincronización a GitHub (HEAD es la rama
+  `fase1-5/base-level`). **⛔ DETENIDO: el lote 013–018
+  espera el OK de Sr. Stone a la entrega combinada.**
+
 - **2026-12-18 (sesión continua de las 17:00 AST, Fase 1.5 — Tarea 4 FASE B, lote 007–012 EN CURSO):**
   Línea base de la sesión: suite **135 aserciones + huella 18/18 +
   prioridad 12/12, VERDE**. Primero, ganchos genéricos nuevos en
