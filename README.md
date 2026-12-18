@@ -1130,6 +1130,30 @@ poder ser eliminado.
 
 ### Registro de construcción
 
+- **2026-12-18 12:30 AST (sesión continua, Fase 1.5 — Tarea 4 FASE A):**
+  Análisis y propuesta de BaseLevel, en la rama `fase1-5/base-level`
+  (sin merge a main: la fase termina en puerta de detención). Línea
+  base antes: `./tools/run_tests.sh` exit 0, **135 aserciones,
+  18/18 OK**. NO se cambió código del juego. Comparación automática
+  de los 18 scripts de nivel (23.212 líneas): 114 nombres de función;
+  de las 57 compartidas por ≥2 niveles, **28 son idénticas**, **2
+  difieren solo en parámetros** y **27 son distintas** — de estas,
+  casi todas resultan «esqueleto común + gancho propio» (solo
+  `_on_hunter_flush` se propone que se quede en el nivel). Propuesta
+  completa con tabla función por función, estructura
+  (`base_level.gd` + `scripts/ui/level_hud.gd` +
+  `scripts/ui/puzzle_panel.gd`), ganchos virtuales, orden de
+  migración de un nivel por commit y riesgos en
+  **`PROPUESTA-BASELEVEL.md`**. Deriva confirmada: el HUD del 001
+  dice «v0.12» (literal en `level_01.gd:799`); la Fase B la corrige
+  desde `application/config/version`. **⛔ DETENIDO: la Fase B no se
+  implementa sin la aprobación expresa de Sr. Stone.** Push a
+  GitHub: no intentado (el remoto HTTPS ya pidió credenciales
+  interactivas en la Tarea 3); los commits quedan en local en la
+  rama, como permite el Prompt 0. Siguiente: esperar el OK de
+  Sr. Stone a la propuesta; con su OK, Tarea 4 Fase B desde el
+  Bloque 001, un nivel por commit.
+
 - **2026-12-18 12:00 AST (sesión continua, Fase 1.5 — Tarea 3):**
   IA coherente, en la rama `fase1-5/ia-coherencia`, mergeada a main
   (merge 0f41721) con la suite en verde. Línea base antes: 129
