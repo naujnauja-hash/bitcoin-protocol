@@ -1130,6 +1130,27 @@ poder ser eliminado.
 
 ### Registro de construcción
 
+- **2026-12-18 14:51 AST (Sr. Stone, chat principal):** ✅ **LOTE
+  002–006 APROBADO y BLOQUEO DE ORDEN resuelto con la opción (A+)**.
+  Sr. Stone aprobó lo hecho (004 y 005 migrados, ampliaciones
+  genéricas de la base, cambio de firma de `_on_hunter_flush`) y
+  rechazó la (A) por aflojar la huella y la (B) por cambiar la
+  prioridad real. La (A+): el extractor de `tools/test_golden.gd`
+  **expande** cada marcador de gancho (first/mid/last) con los
+  candidatos reales del nivel en su posición exacta — sin
+  diferencias permitidas nuevas y sin regenerar las huellas
+  guardadas. Orden de trabajo: (a) commit solo del extractor y
+  suite 18/18; (b) sabotaje en rama temporal (002 con el control en
+  FIRST) — la huella debe fallar, mostrar la salida y descartar la
+  rama; (c) prueba de prioridad en ejecución para 002/003/006
+  agregada ANTES de migrarlos, pasando con el código original;
+  (d) migrar 002/003/006 con el gancho mid, un nivel por commit;
+  (e) seguir al lote 007–012 sin detenerse y entregar el reporte
+  combinado al cerrar el 012, con **lista viva de ganchos** (qué
+  niveles usan cada uno y su orden de llamada). Texto íntegro en
+  **`DECISION-BLOQUEO-DE-ORDEN-2026-12-18.md`**. Sin merge a main
+  hasta cerrar los 18.
+
 - **2026-12-18 14:30 AST (sesión continua, Fase 1.5 — Tarea 4 FASE B, lote 002–006 EJECUTADO y DETENIDO en la puerta del lote):**
   Con el OK de Sr. Stone al patrón del 001 (14:21), se ejecutó el
   lote 002–006, un nivel por commit, suite + huella tras cada uno.

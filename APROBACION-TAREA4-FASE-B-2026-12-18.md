@@ -61,3 +61,9 @@ Cuando la sesión se detenga después del 001, Sr. Stone quiere recibir lo entre
 Sr. Stone revisó el paquete de la detención tras el 001 (ENTREGABLE-TAREA4-001.md: diff 1.073 → 49 líneas, base_level.gd, level_hud.gd, puzzle_panel.gd, decisión de la Condición 1 = métodos virtuales) y respondió en el chat principal: **«El patrón está bien, sigue con el lote 002–006»**.
 
 Autorizado: migrar el lote **002–006**, un nivel por commit, suite + huella tras cada nivel, revirtiendo cualquier nivel cuya huella cambie. Al cerrar el lote, DETENERSE y entregar: niveles migrados, niveles revertidos (con motivo), líneas antes/después y resultado de suite y huella. Los lotes 007–012 y 013–018 esperan la entrega y el OK de este lote.
+
+---
+
+## DECISIÓN DEL LOTE 002–006 Y DEL BLOQUEO DE ORDEN — Sr. Stone, 2026-12-18 14:51 AST
+
+El lote cerró con 004 y 005 migrados y el «Bloqueo de Orden» (002 revertido; 003 y 006 sin migrar). Sr. Stone **aprobó lo hecho** y decidió el bloqueo con la **opción (A+)** — expandir los marcadores de gancho en el extractor de la huella en vez de retirarlos, más una prueba de prioridad en ejecución para 002/003/006 y una prueba de sabotaje que demuestre que la huella expandida sí falla. El texto íntegro y el orden de trabajo (a–e) están en **`DECISION-BLOQUEO-DE-ORDEN-2026-12-18.md`**, que manda. Con los tres bloques migrados se sigue al lote 007–012 sin detenerse entre ambos, con entrega combinada al cerrar el 012.
