@@ -1130,6 +1130,38 @@ poder ser eliminado.
 
 ### Registro de construcción
 
+- **2026-12-18 14:30 AST (sesión continua, Fase 1.5 — Tarea 4 FASE B, lote 002–006 EJECUTADO y DETENIDO en la puerta del lote):**
+  Con el OK de Sr. Stone al patrón del 001 (14:21), se ejecutó el
+  lote 002–006, un nivel por commit, suite + huella tras cada uno.
+  **Migrados y en verde: 004** (1.146 → 113 líneas, commit `8ee101d`)
+  **y 005** (1.134 → 124, commit `ffba630`). **002 REVERTIDO** y
+  **003/006 NO MIGRADOS** por el **Bloqueo de Orden**: sus controles
+  propios van en mitad de la cadena de `_try_interact` (tras
+  estaciones, antes de puertas) y la huella dorada extrae ese orden
+  desde `base_level.gd`, que no puede contener el nombre propio del
+  nivel (`_nearest_flood_control`, `_nearest_archive_control`,
+  `_nearest_packet_control`). Verificado con el 002: comportamiento
+  6/6 PASS con el gancho intermedio `_try_level_interact_mid()` en
+  la posición exacta, pero la huella difirió SOLO en esa línea de
+  orden; por la regla de nunca arreglar la prueba para que pase, se
+  revirtió (commit `2432306`) y la decisión (ampliar la
+  normalización de la huella con el marcador mid en su posición
+  exacta, opción recomendada, o mover los controles al gancho
+  first) queda para Sr. Stone en la entrega del lote:
+  **`ENTREGABLE-TAREA4-LOTE-002-006.md`**. Ampliaciones genéricas
+  de la base en este lote: código final con los fragmentos de cada
+  bloque, segmento «BLOQUE 0XX» en el objetivo, rama nonce en base
+  y PuzzlePanel, y ganchos `_show_welcome`, `_extra_status_early`,
+  `_on_hack_denied`, `_bank_room_speed_mult`,
+  `_extra_prompts_early`, `_node_denied_prompt`,
+  `_try_level_interact_mid`; `_on_hunter_flush` sin argumentos
+  (la señal del Hunter no lleva ninguno). Suite al cierre del
+  lote: **exit 0, 135 aserciones, 18/18 OK, huella 18/18, VERDE**
+  (línea base de la sesión: la misma). Sin merge a main ni
+  sincronización a GitHub (HEAD es la rama). Siguiente: OK de
+  Sr. Stone al lote + su decisión del Bloqueo de Orden; después,
+  lote 007–012 (y reintento de 002/003/006 si aprueba la opción A).
+
 - **2026-12-18 14:21 AST (Sr. Stone, chat principal):** ✅ **OK AL
   PATRÓN DEL 001** — Sr. Stone revisó el paquete de la detención
   (ENTREGABLE-TAREA4-001.md) y aprobó: «El patrón está bien, sigue
