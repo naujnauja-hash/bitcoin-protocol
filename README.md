@@ -1130,6 +1130,25 @@ poder ser eliminado.
 
 ### Registro de construcción
 
+- **2026-12-18 13:32 AST (sesión continua, Fase 1.5 — Tarea 4 FASE B, verificación en la puerta):**
+  Sesión de control en la rama `fase1-5/base-level`, sin cambios de
+  código. Se verificó que NO existe en el proyecto ninguna
+  aprobación posterior de Sr. Stone al patrón del 001 (la única
+  aprobación registrada sigue siendo la de las 6 condiciones), así
+  que la **DETENCIÓN de la Condición 4 sigue vigente**: no se migró
+  ningún nivel más y no se pasó a ninguna tarea siguiente.
+  Verificación ejecutada: `./tools/run_tests.sh` → **exit 0, 135
+  aserciones, 18/18 OK, huella dorada 18/18 OK, SUITE: VERDE**;
+  árbol git limpio al abrir y al cerrar la verificación. El
+  entregable para revisión sigue en **`ENTREGABLE-TAREA4-001.md`**
+  (diff del 001: 1.073 → 49 líneas; `base_level.gd` 1.103 líneas;
+  `level_hud.gd` 69; `puzzle_panel.gd` 148; decisión Condición 1:
+  métodos virtuales, opción (a)). Sin merge a main y sin
+  sincronización a GitHub (HEAD no es main; la rama sigue sin
+  mergear, como manda la regla de respaldo). Siguiente: esperar el
+  OK expreso de Sr. Stone al patrón; con su OK, lote 002–006, un
+  nivel por commit, con entrega al cerrar el lote.
+
 - **2026-12-18 13:00 AST (sesión continua, Fase 1.5 — Tarea 4 FASE B, paso 0 + SOLO el 001):**
   Con la aprobación registrada abajo, en la rama `fase1-5/base-level`:
   **paso 0 (commit 655abbb)** — huella dorada de los 18 niveles
