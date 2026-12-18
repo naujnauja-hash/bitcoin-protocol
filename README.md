@@ -1157,7 +1157,11 @@ poder ser eliminado.
   sueltos preexistentes ajenos a la tarea (imagen de concepto en
   `assets/concepto-final/`, su .import/.json y
   `git-mirror-2026-12-18.log`); quedan versionados, sin efecto en
-  el juego. Siguiente: **Tarea 4 Fase A** — análisis y propuesta de
+  el juego. Push a GitHub: intentado al cierre
+  (`git push origin main fase1-5/ia-coherencia`) — no posible en
+  este entorno (el remoto HTTPS pide credenciales interactivas:
+  "could not read Username"); los commits quedan en local en main,
+  como permite el Prompt 0. Siguiente: **Tarea 4 Fase A** — análisis y propuesta de
   BaseLevel (PUERTA DE DETENCIÓN: entregar la propuesta y esperar
   la aprobación de Sr. Stone, sin implementar la Fase B).
 
