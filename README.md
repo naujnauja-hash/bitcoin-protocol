@@ -1130,6 +1130,37 @@ poder ser eliminado.
 
 ### Registro de construcción
 
+- **2026-12-18 23:00 AST (sesión continua, Fase 1.5 — Tarea 4
+  Fase B, CIERRE según Condición 6 y punto 4 de la aprobación
+  del lote final):** ✅ **TAREA 4 CERRADA Y MERGEADA A MAIN**
+  (merge `c9dbc3f`, sin tag). Línea base de la sesión: suite
+  VERDE (135 aserciones + huella 18/18 + prioridad 125/125).
+  Cierre en su orden (commit `d639727`): (1) `_on_auditor_report`
+  fuera de la base — sin llamador ni uso; los niveles usan su
+  propio `_on_auditor_reported`; (2) búsqueda de las 28 funciones
+  de la categoría (a) en los `level_XX.gd`: quedaban `_node_by_id`
+  (011/013/014/016) y `_sector_at` (011/013/016), idénticas y puras
+  sobre `_nodes` — **subieron a BaseLevel** y se borraron de los
+  niveles; resultado final **27/28 fuera de los niveles**, con una
+  excepción documentada: `_try_ghost_fire` (008/009) no puede subir
+  sin subir antes el estado de la GHOST (`_ghost`/`_has_ghost`
+  viven en el nivel; Condición 1) — queda en la Deuda 4.5 del
+  entregable, sin forzar. (3) Tabla final: niveles **23.140 →
+  5.802 líneas (−74,9 %)**; común nuevo base_level.gd 1.361 +
+  level_hud.gd 69 + puzzle_panel.gd 168 = 1.598; total `.gd` del
+  proyecto 82.816 (v0.30) → **68.766**. (4) Lista final de
+  **41 ganchos** con su llamador en la base: los 13 de un solo
+  nivel están todos llamados por código común (justificados);
+  `_try_level_interact_first`/`_last` y `_extra_prompts` quedan
+  sin uso, anotados para la Tarea 4.5 junto con la fusión de pares
+  `_early`/normal y la regeneración de huellas — NO ejecutado.
+  Suite tras cada paso y **sobre main tras el merge: 135 +
+  huella 18/18 + prioridad 125/125, VERDE, exit 0**. Entregable
+  completo: `ENTREGABLE-TAREA4-CIERRE.md`. Respaldo a GitHub con
+  `git_mirror.py` (HEAD = main) en esta misma sesión. **Siguiente
+  paso: Tarea 5 (colisiones/navegación), en su propia sesión y
+  rama, tras el OK de Sr. Stone a este cierre** — no empezada.
+
 - **2026-12-18 22:35 AST (sesión continua, Fase 1.5 — Tarea 4
   Fase B, lote final 013–018, SEXTO Y ÚLTIMO nivel):** ✅
   **BLOQUE 018 THE DECISION CHAMBER MIGRADO A BaseLevel**

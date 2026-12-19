@@ -62,9 +62,9 @@ Código común nuevo: `base_level.gd` **1.361** + `level_hud.gd` **69** +
 `puzzle_panel.gd` **168** = **1.598 líneas**. Niveles + común: 7.400
 (antes 23.140 solo en niveles).
 Total del proyecto (todos los `.gd` del repo, mismo método en ambos
-extremos): v0.30 = 82.816 líneas → tras el merge = verificado en el
-registro del README de esta sesión (incluye las herramientas de prueba
-nuevas de las Tareas 2–4: huella dorada y prioridad).
+extremos): v0.30 = 82.816 líneas → tras el merge = **68.766 líneas
+(−14.050)**, incluyendo las herramientas de prueba nuevas de las
+Tareas 2–4 (huella dorada y prioridad, ~1.400 líneas).
 
 Revertidos en toda la Tarea 4: ninguno de forma definitiva (el 002 se
 revirtió en su lote y se migró después con la etapa A+ aprobada).
@@ -134,9 +134,10 @@ usa `after_pickups`/`mid`): candidatos a retirar en la Tarea 4.5.
 ## 4. Merge
 
 Merge de `fase1-5/base-level` a `main` ejecutado solo tras la suite
-verde del cierre; suite repetida sobre `main` tras el merge y respaldo
-a GitHub con `git_mirror.py` (HEAD = main). Resultado exacto en el
-registro del README de esta sesión. **Sin tag v0.31** (es de la Tarea 7).
+verde del cierre (merge `c9dbc3f`); suite repetida sobre `main` tras
+el merge: **135 + huella 18/18 + prioridad 125/125, VERDE, exit 0**.
+Respaldo a GitHub con `git_mirror.py` (HEAD = main) en la misma sesión.
+**Sin tag v0.31** (es de la Tarea 7).
 
 ## 5. Deuda para la Tarea 4.5 (solo anotada, NO ejecutada — orden de Sr. Stone)
 
