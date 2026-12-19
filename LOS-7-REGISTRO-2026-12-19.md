@@ -26,7 +26,9 @@ Sr. Stone nombró él mismo a los 7 personajes jefe, en este orden textual:
 
 ## Primera imagen de conjunto (propuesta, 2026-12-19)
 
-A petición de Sr. Stone («¿Tienes la imagen de los 7?»), Jarvis generó la primera hoja de conjunto: `assets/concepto-final/media-generation-photorealistic-cinematic-group-0-17cd7630-82d3-4806-9fdd-5292ec32532c.webp` — el consejo en una sala brutalista, WHO KNOWS WHO al centro bajo el haz de luz, la Familia como bloque a la derecha. Es **PROPUESTA, no oficial**: los rostros del PRESIDENT, el TECHNOCRAT y la FAMILIA salen de sus imágenes oficiales; **THE WATCHER** (máscara pálida con un solo lente de cámara) y **THE 33RD DEGREE MASON** (mandil masónico, guantes blancos, medallón) son invención de Jarvis a falta de diseño, y **THE BANKER** usa provisionalmente el retrato del BANK BOSS. Sr. Stone puede sustituir cualquiera con su propia versión, como hizo con la Familia.
+A petición de Sr. Stone («¿Tienes la imagen de los 7?»), Jarvis generó la primera hoja de conjunto: `assets/concepto-final/media-generation-photorealistic-cinematic-group-0-17cd7630-82d3-4806-9fdd-5292ec32532c.webp` — el consejo en una sala brutalista, WHO KNOWS WHO al centro bajo el haz de luz, la Familia como bloque a la derecha. Fue **PROPUESTA**: el Mason y el Banker llevaban rostros inventados por Jarvis.
+
+**Hoja de conjunto v2 — con los rostros oficiales (2026-12-19 01:29 AST):** regenerada a petición suya con las imágenes oficiales del BANKER y del MASON ya archivadas: `assets/concepto-final/media-generation-photorealistic-cinematic-group-0-454a94de-c9d6-49dc-9878-904993df0061.webp` — el consejo alrededor de una mesa de mármol: el Watcher a la izquierda, el Banker reclinado con su puro, el Technocrat, WHO KNOWS WHO encapuchado y sin rostro al centro elevado, el President, el Mason sentado al frente con su cabeza y manos de metal dorado, y la Familia como bloque a la derecha. De los 7, solo **THE WATCHER** sigue llevando un rostro inventado por Jarvis (la máscara de un solo lente), a la espera de su versión.
 
 ## Qué NO fija todavía
 

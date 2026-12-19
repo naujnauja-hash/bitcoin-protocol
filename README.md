@@ -1130,6 +1130,15 @@ poder ser eliminado.
 
 ### Registro de construcción
 
+- **2026-12-19 01:29 AST (Sr. Stone, chat principal):** 🖼️
+  **HOJA DE LOS 7 v2 — CON SUS ROSTROS OFICIALES:** regenerada a
+  petición suya con el Banker y el Mason de sus imágenes oficiales
+  (`media-generation-…group-0-454a94de….webp`): el consejo
+  alrededor de la mesa de mármol, WHO KNOWS WHO encapuchado al
+  centro. Solo el Watcher sigue con el rostro inventado por Jarvis
+  (máscara de un solo lente). Detalle en
+  `LOS-7-REGISTRO-2026-12-19.md`.
+
 - **2026-12-19 01:28 AST (Sr. Stone, chat principal):** 🏦
   **THE BANKER Y THE 33RD DEGREE MASON TIENEN IMAGEN OFICIAL** —
   suministradas por Sr. Stone: el Banker en
