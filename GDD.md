@@ -773,11 +773,18 @@ componentes, encontrar **estaciones de procesamiento**, convertir materiales en 
 FUEL, almacenarlo y decidir cuándo gastar sus reservas. La escasez hace que cada
 descarga tenga valor.
 
-#### PEACEMAKER — escopeta de doble cañón (se encuentra, no se fabrica)
+#### PEACEMAKER — escopeta de doble cañón (equipo inicial, no se fabrica)
 
 Escopeta clásica estilo viejo oeste. Dos disparos antes de recargar. Gran impacto a
 corta distancia. **Ruido extremadamente alto**: puede generar una respuesta de
 seguridad importante. Pensada para situaciones desesperadas.
+
+**DECISIÓN DE SR. STONE (2026-12-19 13:46 AST): el jugador EMPIEZA con la
+PEACEMAKER y dos cartuchos**, desde el Bloque 001, para poder **eliminar a los
+drones voladores** desde el primer bloque. El intercambio es el de siempre: cada
+disparo derriba un dron, pero el estruendo delata la zona y alimenta al Director.
+Los cartuchos adicionales se encuentran durante la campaña; los dos iniciales son
+un recurso que se piensa antes de gastarse.
 
 #### GHOST — pistola con silenciador (se encuentra, no se fabrica)
 
@@ -800,7 +807,9 @@ señales detectadas para modificar la vigilancia y la respuesta de seguridad.
 #### Reglas fundamentales del arsenal
 
 1. FRANKENSTEIN es la única arma fabricable, y es la más poderosa.
-2. PEACEMAKER y GHOST son armas convencionales que se encuentran durante la campaña.
+2. La PEACEMAKER es el equipo inicial del jugador (con dos cartuchos; decisión de
+   Sr. Stone, 2026-12-19); la GHOST es un arma convencional que se encuentra
+   durante la campaña.
 3. Las armas tienen recursos limitados.
 4. Cada arma tiene una identidad sonora distinta.
 5. El combate es una alternativa, no una obligación.
