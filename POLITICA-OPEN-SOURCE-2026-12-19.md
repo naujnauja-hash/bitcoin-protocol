@@ -32,4 +32,10 @@ cero es la última opción, no la primera.
 | **ProtonScatter** | MIT | Dispersión de props al construir el mapa | Etapa 1 (construcción) |
 | **Netfox** | MIT | Red con rollback (candidato a evaluar junto a GodotSteam) | Red |
 
+| **Cyclops Level Builder** (blackears/cyclopsLevelBuilder) | MIT | Construcción de niveles dentro del editor: bloques con colisión incluida — la cáscara de 10.012 m² sin la clase de fallo «pared sin cuerpo» | Etapa 1 (construcción) |
+| **G.U.I.D.E** (godotneers) | MIT | Entrada unificada teclado/PS/Xbox con contextos, remapeo en vivo y **avisos en pantalla según el dispositivo** (iconos Xelu CC0) — cierra la tarea pendiente de prompts por dispositivo. Ojo: su README admite poco uso todavía; entra como candidato a evaluar, no como hecho | Etapa 3 |
+| **GLoot** (peter-kish/gloot) | MIT | Inventario universal: pilas, prototipos de objeto, restricciones y guardado — la gestión de munición, componentes y equipo detrás de la rueda del arsenal | Etapas 3–4 |
+| **Godot State Charts** (derkork/godot-statecharts) | MIT | Máquinas de estado jerárquicas para mecánicas complejas: estados del jugador (sano/herido/crítico, escondido, contenido) y del Banco sin explosión de estados | Etapas 2–3 |
+| **godotshaders.com** | Por shader (verificar cada uno) | Biblioteca comunitaria de shaders: agua de LA CISTERNA, hologramas, glitch cypher | Etapa 5 |
+
 La lista crece por la misma vía: candidato → verificación → esta tabla.
