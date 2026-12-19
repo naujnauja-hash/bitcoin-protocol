@@ -315,6 +315,50 @@ else
 	printf "%-16s %10s %7s %7ss %s\n" "test_harvest_lord_wall" "$HL_PASSES" "0" "$((HL_END - HL_START))" "OK"
 fi
 rm -f "$HL_LOG"
+# Pruebas de rodeo de los dos jefes del 018 (Tarea 6; identidad
+# vigente del capítulo 016–018: THE FAMILY, de LOS 7 — el código
+# aún los nombra Technocrat y President hasta el renombrado
+# INC-1): cada uno, con punto de patrulla al otro lado del pilar
+# de la columnata, lo rodea por la ruta de navegación y llega;
+# el cuerpo derrotado deja de bloquear. El segundo cuerpo se
+# activa con su enter_chamber(), como hace el nivel al caer el
+# primero.
+TC_LOG="$(mktemp)"
+TC_START=$(date +%s)
+timeout 120 "$GODOT" --headless --path . "res://tools/test_technocrat_wall.tscn" > "$TC_LOG" 2>&1
+TC_CODE=$?
+TC_END=$(date +%s)
+TC_PASSES=$(grep -c "^PASS " "$TC_LOG" || true)
+TC_FAILS=$(grep -c "^FAIL " "$TC_LOG" || true)
+TC_SCRIPTERR=$(grep -c "SCRIPT ERROR" "$TC_LOG" || true)
+TC_NAVERR=$(grep -c "before first map synchronization" "$TC_LOG" || true)
+if [ "$TC_CODE" -ne 0 ] || [ "$TC_FAILS" -ne 0 ] || [ "$TC_SCRIPTERR" -ne 0 ] || [ "$TC_NAVERR" -ne 0 ]; then
+	printf "%-16s %10s %7s %7ss %s\n" "test_technocrat_wall" "$((TC_PASSES + TC_FAILS))" "$TC_FAILS" "$((TC_END - TC_START))" "FALLA (exit=$TC_CODE fail=$TC_FAILS script_error=$TC_SCRIPTERR nav_error=$TC_NAVERR)"
+	cp "$TC_LOG" "/tmp/run_tests-technocrat_wall.log"
+	echo "  registro de la falla: /tmp/run_tests-technocrat_wall.log"
+	TOTAL_FAIL=1
+else
+	printf "%-16s %10s %7s %7ss %s\n" "test_technocrat_wall" "$TC_PASSES" "0" "$((TC_END - TC_START))" "OK"
+fi
+rm -f "$TC_LOG"
+PR_LOG="$(mktemp)"
+PR_START=$(date +%s)
+timeout 120 "$GODOT" --headless --path . "res://tools/test_president_wall.tscn" > "$PR_LOG" 2>&1
+PR_CODE=$?
+PR_END=$(date +%s)
+PR_PASSES=$(grep -c "^PASS " "$PR_LOG" || true)
+PR_FAILS=$(grep -c "^FAIL " "$PR_LOG" || true)
+PR_SCRIPTERR=$(grep -c "SCRIPT ERROR" "$PR_LOG" || true)
+PR_NAVERR=$(grep -c "before first map synchronization" "$PR_LOG" || true)
+if [ "$PR_CODE" -ne 0 ] || [ "$PR_FAILS" -ne 0 ] || [ "$PR_SCRIPTERR" -ne 0 ] || [ "$PR_NAVERR" -ne 0 ]; then
+	printf "%-16s %10s %7s %7ss %s\n" "test_president_wall" "$((PR_PASSES + PR_FAILS))" "$PR_FAILS" "$((PR_END - PR_START))" "FALLA (exit=$PR_CODE fail=$PR_FAILS script_error=$PR_SCRIPTERR nav_error=$PR_NAVERR)"
+	cp "$PR_LOG" "/tmp/run_tests-president_wall.log"
+	echo "  registro de la falla: /tmp/run_tests-president_wall.log"
+	TOTAL_FAIL=1
+else
+	printf "%-16s %10s %7s %7ss %s\n" "test_president_wall" "$PR_PASSES" "0" "$((PR_END - PR_START))" "OK"
+fi
+rm -f "$PR_LOG"
 if [ "$TOTAL_FAIL" -ne 0 ]; then
 	echo "SUITE: FALLO"
 	exit 1
