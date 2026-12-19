@@ -1130,6 +1130,51 @@ poder ser eliminado.
 
 ### Registro de construcción
 
+- **2026-12-18 20:38 AST (sesión continua, Fase 1.5 — Tarea 4
+  Fase B, lote final 013–018, segundo nivel):** ✅ **BLOQUE 016
+  PROOF OF WORK MIGRADO A BaseLevel** (rama `fase1-5/base-level`,
+  sin merge a main y sin sincronizar a GitHub, HEAD no es
+  main). Línea base de la sesión: suite VERDE (135 aserciones
+  + huella 18/18 + prioridad 64/64). **Paso de prioridad en
+  su propio commit** (`08c3d7c`): `tools/test_priority.gd`
+  crece de 64 a **75 aserciones** con los casos del 016 —
+  PEACEMAKER en after_pickups (pierde contra un pickup del
+  Arsenal, gana a la estación, sola se recoge) y control de
+  caldera en mid (gana la estación con ambos en radio; solo,
+  se usa), con el calor del ProofOfWorkSystem fijado en 50
+  para que la ventilación actúe. **Validación contra el
+  ORIGINAL:** worktree en el tag `v0.30` con solo los
+  archivos de la prueba copiados (`test_priority.gd`,
+  `test_priority.tscn` y `test_assert.gd`, que en v0.30 aún
+  no existía) → **75/75 PASS, exit 0**; después en la rama
+  actual sin migrar todavía → **75/75 PASS, exit 0**. Ningún
+  caso pasa en el original y falla en la rama. **Sin ganchos
+  nuevos:** todos los que el 016 necesita ya existían en la
+  base. **Migración en un commit** (`950985c`): **016 PROOF
+  OF WORK 1.315 → 397 líneas**; ProofOfWorkSystem por
+  ganchos reutilizados `_try_level_interact_after_pickups`
+  (PEACEMAKER en línea, entre pickups y estaciones),
+  `_try_level_interact_mid` (controles de caldera),
+  `_extra_prompts_early` en el mismo orden (PEACEMAKER,
+  luego control con su texto propio «Ventilar calderas
+  (-35 de calor)»), `_can_hack`/`_on_hack_denied` (nodo
+  durante la ventilación de emergencia, ruido `pow_denied`)
+  y `_node_denied_prompt` para su prompt,
+  `_handle_level_input` (disparo con V),
+  `_effective_player_noise` para la cobertura sonora del
+  rugido (ruido efectivo 0.0, como en el 011),
+  `_on_node_completed_level` (registro de calor y refuerzo
+  Hunter), `_on_node_exploded_level` (calor de la
+  explosión), `_extra_objective_lines_early` PEACEMAKER +
+  segmento vacío que preserva el separador literal del
+  original + `_extra_objective_lines` CALDERAS +
+  `_extra_status` de calderas. Suite completa tras migrar:
+  **135 aserciones + huella 18/18 idéntica + prioridad
+  75/75, VERDE, exit 0**. Revertidos en el lote final hasta
+  aquí: ninguno. Siguiente paso del lote final (orden de
+  Sr. Stone): **017** (luego 015 → 014 → 018). La Tarea 4
+  NO se cierra todavía.
+
 - **2026-12-18 20:16 AST (sesión continua, Fase 1.5 — Tarea 4
   Fase B, lote final 013–018, primer nivel):** ✅ **BLOQUE 013
   THE FREEZE MIGRADO A BaseLevel** (rama `fase1-5/base-level`,
