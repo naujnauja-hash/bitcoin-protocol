@@ -132,6 +132,30 @@ else
 	printf "%-16s %10s %7s %7ss %s\n" "test_nav_detour" "$NAV_PASSES" "0" "$((NAV_END - NAV_START))" "OK"
 fi
 rm -f "$NAV_LOG"
+# Pruebas de los fallos jugables 2026-12-19 (reportados por
+# Sr. Stone): paredes sólidas (pared norte de 001, compuertas de
+# 002, bóveda de 003 y esclusa de 006) y escondido = no visible
+# para el Banco ni los drones, con oclusión real por pared.
+for fs in test_fallos_01 test_fallos_02 test_fallos_03; do
+	F_LOG="$(mktemp)"
+	F_START=$(date +%s)
+	timeout 120 "$GODOT" --headless --path . "res://tools/$fs.tscn" > "$F_LOG" 2>&1
+	F_CODE=$?
+	F_END=$(date +%s)
+	F_PASSES=$(grep -c "^PASS " "$F_LOG" || true)
+	F_FAILS=$(grep -c "^FAIL " "$F_LOG" || true)
+	F_SCRIPTERR=$(grep -c "SCRIPT ERROR" "$F_LOG" || true)
+	F_NAVERR=$(grep -c "before first map synchronization" "$F_LOG" || true)
+	if [ "$F_CODE" -ne 0 ] || [ "$F_FAILS" -ne 0 ] || [ "$F_SCRIPTERR" -ne 0 ] || [ "$F_NAVERR" -ne 0 ]; then
+		printf "%-16s %10s %7s %7ss %s\n" "$fs" "$((F_PASSES + F_FAILS))" "$F_FAILS" "$((F_END - F_START))" "FALLA (exit=$F_CODE fail=$F_FAILS script_error=$F_SCRIPTERR nav_error=$F_NAVERR)"
+		cp "$F_LOG" "/tmp/run_tests-$fs.log"
+		echo "  registro de la falla: /tmp/run_tests-$fs.log"
+		TOTAL_FAIL=1
+	else
+		printf "%-16s %10s %7s %7ss %s\n" "$fs" "$F_PASSES" "0" "$((F_END - F_START))" "OK"
+	fi
+	rm -f "$F_LOG"
+done
 if [ "$TOTAL_FAIL" -ne 0 ]; then
 	echo "SUITE: FALLO"
 	exit 1
