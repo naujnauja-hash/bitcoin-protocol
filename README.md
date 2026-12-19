@@ -1627,6 +1627,97 @@ poder ser eliminado.
   sigue abierta). **Siguiente: implementar la migración,
   empezando por Scout, en la sesión siguiente sobre esta rama.**
 
+- **2026-12-19 ~13:00–13:25 AST (rama `controles/gamepad-ps5-xbox`,
+  worktree separado, SIN merge a `main`): CORRECCIÓN DE LOS DOS
+  FALLOS JUGABLES REPORTADOS POR SR. STONE** («atravieso algunas
+  paredes»; «me escondo y cuando pasan por el frente, me ven
+  rápido, como si vieran a través»). Informe completo en
+  `INFORME-FALLOS-JUGABLES-2026-12-19.md`. **FALLO 1 (paredes):**
+  diagnóstico con herramienta nueva `tools/diag_walls.gd` (mallas
+  con forma de muro contra colisiones que bloquean al jugador):
+  40 señaladas, 36 falsos positivos y 4 reales — las capas de la
+  Tarea 5 estaban bien. Reales: (a) 002, `GatePanelWest/East` eran
+  solo mallas sin cuerpo (y sus postes también): cerradas, se
+  atravesaban; (b) 003/006, el builder añadía un duplicado huérfano
+  de la forma de la puerta de la bóveda/esclusa como hijo del
+  nivel y el nivel activaba ESE (inerte), así que la forma real
+  quedaba deshabilitada para siempre y la puerta sellada se
+  atravesaba. Corrección en el punto común: postes con `_box` y
+  cuerpos `GateBodyWest/East` que `level_02.gd` mueve con los
+  paneles; huérfano eliminado y `level_03.gd`/`level_06.gd`
+  resuelven la forma por la ruta completa del cuerpo; escenas
+  002/003/006 regeneradas y navmesh rehorneada. Diagnóstico final:
+  **0 muros sin colisión en los 18 niveles**. **FALLO 2
+  (escondido visible):** la visión sí tenía oclusión real (cono +
+  raycast; las paredes bloquean), pero solo el armario (ocultación
+  ≥ 0,99) hacía invisible: en mesa (0,55) y zona oscura (0,7) solo
+  se acortaba la distancia de visión y el raycast pasa por encima
+  del mueble (sin cuerpo de colisión) → «ven a través» al pasar
+  por delante. Corrección en el código compartido: jugador
+  `is_hiding` = no visible para el Banco (`_can_see_player` y
+  captura en CHASE) ni para los drones (`_update_detection` del
+  Scout, heredado por Hunter/Guardian), en cualquier escondite;
+  intactos la inspección en SEARCH del Director, el flush del
+  Hunter y la ocultación graduada de cámaras/auditores/sentencia.
+  **Pruebas nuevas** `test_fallos_01/02/03` integradas en
+  `run_tests.sh` (**48 aserciones**: escondido invisible de frente
+  en los 3 tipos de escondite + controles sin esconder, oclusión
+  por pared con control, pared norte que detiene en z = −27,65,
+  compuerta cerrada que detiene en x = −11,11 y abierta que deja
+  pasar, bóveda sellada que choca con la cápsula y abierta que
+  no). **Suite final: VERDE, exit 0 — 135 + huella dorada 18/18 +
+  prioridad 125/125 + rodeo 9/9, idéntica a la línea base de la
+  rama, + 48 nuevas. La huella dorada NO se movió.**
+  **Exportación web v3** en `builds/pagina-jugable-v3/` y
+  `builds/bitcoin-protocol-jugable-v3.zip` (9 archivos en la raíz;
+  index.pck 53,670,288 B). Sin merge a `main` ni despliegue: lo
+  decide la sesión principal.
+- **2026-12-19 ~12:44–12:53 AST (rama `controles/gamepad-ps5-xbox`,
+  worktree separado, SIN merge a `main` — orden directa de Sr. Stone
+  12:43 AST): CONTROLES PS5/XBOX + CORRECCIÓN DE ILUMINACIÓN.**
+  Línea base antes de tocar nada: **suite VERDE, exit 0 — 135
+  aserciones + huella dorada 18/18 + prioridad 125/125 + rodeo 9/9**.
+  **(1) Mandos:** bindings joypad añadidos a las 13 acciones
+  existentes sin quitar ningún binding de teclado (stick izquierdo
+  analógico en `move_*` vía `Input.get_vector`, que ya era la vía de
+  lectura; L3 correr, ○/B agacharse, ✕/A interactuar, □/X EMP,
+  △/Y Flipper, panel táctil/View inventario, Options/Menu pausa) y
+  gatillos analógicos: **L2/LT = `weapon_charge`** (la semántica del
+  código ya era pressed→cargar / released→descargar, así que
+  mantener carga y soltar descarga, igual que Q) y **R2/RT =
+  `weapon_fire`** (pressed, igual que V) — sin ajuste de código.
+  Cámara con stick derecho: acciones nuevas `look_*` aplicadas en
+  `_process` con `gamepad_sensitivity = 2.2`. Tabla completa en
+  `MAPA-CONTROLES-PS5-XBOX.md`. **Pendiente anotado:** los prompts
+  del HUD siguen diciendo «[E]» (~40 apariciones en 16 archivos,
+  bajo huella dorada); mostrar el botón según el último dispositivo
+  exige un helper propio y no se forzó.
+  **(2) Iluminación (añadido urgente 12:48 AST — Sr. Stone entró al
+  Bloque 001 y no se distinguía el nivel):** diagnóstico — el juego
+  se enviaba con el Environment en crudo de los builders (ambiente
+  Color(0.25, 0.3, 0.42) × 0.45, tonemap lineal, sin ajuste) y TODAS
+  las capturas de evidencia subían la exposición solo en memoria
+  (ambiente × 3.2, color (0.55, 0.62, 0.78), tonemap fílmico, ajuste
+  1.15/1.05/1.05): esa receta nunca llegó al juego. Corrección en el
+  punto común: la receta de las capturas pasa a ser el Environment
+  real, aplicada idéntica en los **18 builders**
+  (`tools/build_level*.gd`, para que sobreviva a una regeneración)
+  y en las **18 escenas** ya construidas (sin regenerar, para no
+  perder la navmesh horneada de la Tarea 5). Verificación con la
+  herramienta nueva `tools/capture_sin_truco.tscn`, que fotografía
+  la escena TAL CUAL (sin tocar el Environment ni materiales):
+  antes = casi negro, solo emisivos y HUD; después = salón y
+  corredor claramente legibles manteniendo el ambiente oscuro
+  (capturas en `builds/verificacion-luz-2026-12-19/`, carpeta
+  ignorada por git). **Suite tras ambos cambios: VERDE, exit 0 —
+  135 + 18/18 + 125/125 + rodeo 9/9, idéntica a la línea base.**
+  **Exportación web v2** con el preset «Web» en
+  `builds/pagina-jugable-v2/` (index.html 4,852 B · index.js
+  331,495 B · index.wasm 35,376,909 B · index.pck 53,625,856 B,
+  con `_headers` copiado del paquete v1): incluye mandos y luz
+  corregida. Commits `167f3d6`, `a1a2572`, `e076267` y el de este
+  registro. **Sin merge a `main`** (lo decide la sesión principal)
+  y sin espejo a GitHub.
 - **2026-12-19 12:19 AST (sesión continua, Fase 1.5 — ✅ TAREA 5
   CERRADA y mergeada a `main`, merge `3fc7206`):** línea base de
   la sesión: **suite VERDE, exit 0 — 135 aserciones + huella

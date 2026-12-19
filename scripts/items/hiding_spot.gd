@@ -5,10 +5,20 @@ extends Node3D
 ## Cada tipo ofrece una ocultación distinta (concealment 0..1):
 ## - locker (armario): ocultación total (1.0) — nadie puede verte dentro,
 ##   pero es un punto fijo que el Threat Director registra como hábito.
-## - desk (bajo mesa): acceso rápido, ocultación parcial (0.55): reduce
-##   la distancia efectiva a la que Banco Central y drones pueden verte.
+## - desk (bajo mesa): acceso rápido, ocultación parcial (0.55) frente
+##   a cámaras, auditores y demás sensores que leen la ocultación.
 ## - dark_zone (zona oscura): ocultación media (0.7), sin punto de entrada
 ##   fijo más allá de estar dentro de su radio.
+##
+## Regla de visión (corrección 2026-12-19): frente a la VISIÓN directa
+## del Banco Central y de los drones, un jugador escondido no es
+## visible en NINGÚN escondite — esconderse rompe la detección visual
+## (antes la mesa y la zona oscura solo acortaban la distancia de
+## visión y el enemigo "veía a través" al pasar por delante). El grado
+## de ocultación sigue mandando donde el diseño lo pide: cámaras,
+## auditores y la sentencia leen la ocultación efectiva, y encontrar
+## al jugador escondido exige búsqueda física (inspección del
+## escondite en SEARCH, flush del Hunter), nunca visión.
 ##
 ## La percepción enemiga lee `concealment` a través del jugador
 ## (player.hiding_concealment) — nunca al revés: el escondite no conoce

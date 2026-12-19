@@ -286,15 +286,16 @@ func _update_detection(delta: float) -> bool:
 		return detection > 0.5
 	_detect_timer = 0.2
 	var seen := false
-	# Escondites (GDD §3G): ocultación total = invisible para el dron;
-	# parcial acorta su distancia efectiva de visión.
-	var concealment := 0.0
+	# Escondites (GDD §3G; corrección 2026-12-19): mientras el jugador
+	# está escondido, el dron NO lo ve — en ningún escondite. Antes
+	# solo el armario (ocultación >= 0.99) era invisible; en la mesa
+	# o la zona oscura el dron lo detectaba al pasar por delante,
+	# porque su raycast de oclusión vuela por encima del mueble (el
+	# escondite no tiene cuerpo de colisión que lo bloquee).
 	if _player.get("is_hiding"):
-		concealment = float(_player.get("hiding_concealment"))
-		if concealment >= 0.99:
-			detection = maxf(detection - 0.15, 0.0)
-			return false
-	var effective_view := view_distance * director_view_multiplier * (1.0 - concealment * 0.7)
+		detection = maxf(detection - 0.15, 0.0)
+		return false
+	var effective_view := view_distance * director_view_multiplier
 	var dist := global_position.distance_to(_player.global_position)
 	if dist <= effective_view:
 		var query := PhysicsRayQueryParameters3D.create(

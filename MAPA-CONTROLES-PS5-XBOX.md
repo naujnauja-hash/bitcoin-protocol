@@ -1,0 +1,48 @@
+# MAPA DE CONTROLES — Teclado · PS5 (DualSense) · Xbox
+
+Implementado el 2026-12-19 en la rama `controles/gamepad-ps5-xbox`
+(orden directa de Sr. Stone, 12:43 AST). Los tres esquemas conviven:
+ningún binding de teclado se quitó, y los eventos de mando usan
+`device = -1` (cualquier mando conectado vale: DualSense, Xbox o
+genérico). Tabla tal como quedó en `project.godot` y
+`scripts/player/player_controller.gd`.
+
+| Acción | Teclado | PS5 (DualSense) | Xbox |
+|---|---|---|---|
+| Moverse | WASD / flechas | Stick izquierdo (analógico) | Stick izquierdo (analógico) |
+| Cámara | Ratón | Stick derecho | Stick derecho |
+| Correr | Shift (mantener) | L3 — pulsar el stick izquierdo (mantener) | L3 — pulsar el stick izquierdo (mantener) |
+| Agacharse | Ctrl (mantener) | ○ (mantener) | B (mantener) |
+| Interactuar (nodos, escondites, puertas, recoger) | E | ✕ | A |
+| EMP | F | □ | X |
+| Flipper (dominar un dron) | R | △ | Y |
+| Cargar LA HALVIN-GUN (mantener; soltar = descargar) | Q (mantener) | L2 (mantener; soltar = descargar) | LT (mantener; soltar = descargar) |
+| Disparar arma convencional (GHOST / PEACEMAKER) | V | R2 | RT |
+| Inventario | Tab | Panel táctil | View (⧉) |
+| Pausa | Esc | Options | Menu (☰) |
+
+## Notas de implementación
+
+- **Movimiento analógico real:** las acciones `move_*` reciben el
+  stick izquierdo como `InputEventJoypadMotion` (ejes 0/1, zona
+  muerta 0.2, la misma de todo el mapa) y el controlador ya leía el
+  movimiento con `Input.get_vector`, así que la magnitud del stick
+  manda: inclinar poco = andar despacio.
+- **Cámara:** acciones nuevas `look_left/right/up/down` (stick
+  derecho, ejes 2/3) aplicadas en `_process` con sensibilidad propia
+  (`gamepad_sensitivity = 2.2` rad/s), con el mismo sentido que el
+  ratón y activas también dentro de un escondite. El ratón no cambia.
+- **Gatillos (semántica verificada en el código antes de bindear):**
+  `weapon_charge` se consume en `base_level.gd` con
+  `is_action_pressed` → empezar a cargar e `is_action_released` →
+  descargar; un eje analógico genera ambos eventos al cruzar la zona
+  muerta (0.2), así que **mantener L2/LT carga y soltarlo descarga**,
+  idéntico a Q. `weapon_fire` se consume con `is_action_pressed`
+  (niveles 008, 009 y 011–018): **apretar R2/RT dispara**, idéntico
+  a V. No hizo falta ningún ajuste de código para los gatillos.
+- **Pendiente (no forzado):** los textos de ayuda del HUD siguen
+  mostrando la tecla («[E] …», «Pulsa E para salir») — son ~40
+  apariciones en 16 archivos y las captura la huella dorada; mostrar
+  el botón del último dispositivo usado exige un helper de prompts
+  con memoria de dispositivo y tocar todos los sitios. Queda anotado
+  para una tarea propia.

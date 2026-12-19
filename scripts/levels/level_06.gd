@@ -95,7 +95,7 @@ func _register_level_systems() -> void:
 		if gp:
 			_gate_panels[gn] = gp
 	_airlock_door_panel = get_node_or_null("AirlockDoorPanel")
-	_airlock_door_shape = get_node_or_null("AirlockDoorShape")
+	_airlock_door_shape = get_node_or_null("AirlockDoorBody/AirlockDoorShape")
 	if _bank and _bank.has_signal("state_changed"):
 		_bank.state_changed.connect(_on_bank_state_changed)
 	_update_packet_visuals()

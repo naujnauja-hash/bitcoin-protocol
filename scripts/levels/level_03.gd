@@ -81,7 +81,7 @@ func _register_level_systems() -> void:
 		if bp:
 			_barricade_panels[bn] = bp
 	_vault_door_panel = get_node_or_null("VaultDoorPanel")
-	_vault_door_shape = get_node_or_null("VaultDoorShape")
+	_vault_door_shape = get_node_or_null("VaultDoorBody/VaultDoorShape")
 	_trace_last_pos = _player.global_position if _player else Vector3.ZERO
 	_update_archive_visuals()
 

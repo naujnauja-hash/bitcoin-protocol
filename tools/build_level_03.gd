@@ -561,8 +561,13 @@ func _build_level() -> Node3D:
 	env.background_mode = Environment.BG_COLOR
 	env.background_color = Color(0.015, 0.015, 0.025)
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	env.ambient_light_color = Color(0.25, 0.3, 0.42)
-	env.ambient_light_energy = 0.45
+	env.ambient_light_color = Color(0.55, 0.62, 0.78)
+	env.ambient_light_energy = 3.2
+	env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
+	env.adjustment_enabled = true
+	env.adjustment_brightness = 1.15
+	env.adjustment_contrast = 1.05
+	env.adjustment_saturation = 1.05
 	we.environment = env
 	level.add_child(we)
 
@@ -772,11 +777,13 @@ func _build_level() -> Node3D:
 	vshape.position = Vector3(22.5, 1.6, -16.5)
 	vshape.disabled = true
 	vault_body.add_child(vshape)
-	# El shape se busca desde el nivel por nombre global: se anade
-	# tambien como hijo directo con el nombre esperado.
-	level.add_child(vshape.duplicate())
-	var vd = level.get_child(level.get_child_count() - 1)
-	vd.name = "VaultDoorShape"
+	# La forma vive SOLO dentro de su cuerpo: el nivel la resuelve
+	# por la ruta "VaultDoorBody/VaultDoorShape". (Corrección
+	# 2026-12-19: antes se añadía un duplicado huérfano como hijo
+	# directo del nivel con el mismo nombre; el nivel resolvía el
+	# nombre al huérfano y activaba/desactivaba ESE, así que la
+	# forma real quedaba deshabilitada para siempre y la bóveda
+	# sellada se atravesaba andando.)
 
 	# Threat Director (registro de hábitos; decisiones en la siguiente fase)
 	var director := Node.new()

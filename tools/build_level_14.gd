@@ -598,8 +598,13 @@ func _build_level() -> Node3D:
 	env.background_mode = Environment.BG_COLOR
 	env.background_color = Color(0.015, 0.015, 0.025)
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	env.ambient_light_color = Color(0.25, 0.3, 0.42)
-	env.ambient_light_energy = 0.45
+	env.ambient_light_color = Color(0.55, 0.62, 0.78)
+	env.ambient_light_energy = 3.2
+	env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
+	env.adjustment_enabled = true
+	env.adjustment_brightness = 1.15
+	env.adjustment_contrast = 1.05
+	env.adjustment_saturation = 1.05
 	we.environment = env
 	level.add_child(we)
 

@@ -245,26 +245,33 @@ func _perception_tick(delta: float) -> void:
 			player_lost()
 
 	# Captura: solo si está persiguiendo y realmente alcanza al jugador
-	# (nunca dentro de un escondite de ocultación total: no lo ha visto).
+	# (nunca a un jugador escondido: no lo ha visto; atraparlo exige
+	# encontrarlo físicamente — inspección en SEARCH o flush del
+	# Hunter —, no proximidad a ciegas tras el escondite).
 	if current_state == State.CHASE:
-		var fully_hidden: bool = _player.get("is_hiding") and float(_player.get("hiding_concealment")) >= 0.99
-		if not fully_hidden and global_position.distance_to(_player.global_position) <= catch_distance:
+		var player_hiding: bool = _player.get("is_hiding")
+		if not player_hiding and global_position.distance_to(_player.global_position) <= catch_distance:
 			player_caught.emit()
 
 
 func _can_see_player() -> bool:
-	# Escondites (GDD §3G): ocultación total = invisible; parcial reduce la
-	# distancia efectiva de visión. El Banco nunca "sabe" que está ahí:
-	# simplemente no lo ve.
+	# Escondites (GDD §3G; corrección 2026-12-19): mientras el jugador
+	# está escondido, el Banco NO lo ve — en ningún escondite.
+	# Esconderse rompe la detección visual. Antes solo el armario
+	# (ocultación >= 0.99) era invisible: en la mesa y la zona oscura
+	# el Banco "veía a través" al pasar por delante, porque el
+	# raycast de oclusión no lo salvaba — el mueble del escondite no
+	# tiene cuerpo de colisión y el rayo pasa por encima de la mesa.
+	# Lo que el Banco sí puede hacer es BUSCAR: al perder el rastro
+	# pasa a SEARCH y puede inspeccionar el escondite (búsqueda
+	# física, no visión a través del escondite).
+	if _player.get("is_hiding"):
+		return false
 	var concealment := 0.0
 	if _player.has_method("effective_concealment"):
 		concealment = float(_player.effective_concealment())
-	elif _player.get("is_hiding"):
-		concealment = float(_player.get("hiding_concealment"))
 	elif _player.get("is_crouching"):
 		concealment = 0.3
-	if _player.get("is_hiding") and concealment >= 0.99:
-		return false
 	var effective_view := view_distance * view_multiplier * room_view_multiplier * (1.0 - concealment * 0.7)
 	var to_player := _player.global_position - global_position
 	if to_player.length() > effective_view:
