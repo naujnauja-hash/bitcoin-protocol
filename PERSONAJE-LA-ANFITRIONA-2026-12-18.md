@@ -19,3 +19,9 @@
 ## RECORDATORIO Y LUGAR EN EL ORDEN POR BLOQUES (Sr. Stone, 2026-12-19 11:33 AST)
 
 Sr. Stone la recordó expresamente hoy — «la que te da la bienvenida a cada nuevo nivel, la conejita sexy» — confirmando su función: **ella da la bienvenida al jugador en cada nuevo nivel**, con su máscara de conejo. Con el orden por bloques adoptado hoy, su bienvenida forma parte de lo que se completa con cada bloque: ningún bloque se da por terminado sin su recepción en la entrada. Las tres preguntas de diseño (nombre, en persona o por pantallas, si sus líneas llevan información real) siguen abiertas para cuando Sr. Stone quiera cerrarlas.
+
+## NOMBRE Y FUNCIÓN DE SUS LÍNEAS — DECIDIDOS (Sr. Stone, 2026-12-19 11:35 AST)
+
+- **Su nombre es MISS BUNNY.** «La Anfitriona» queda como su papel, no su nombre.
+- **Sus líneas SÍ dejan información real: un consejo o algo así.** Entre el coqueteo siniestro, Miss Bunny suelta un dato verdadero y útil para el nivel que empieza — la bienvenida no es solo ambiente: es también la pista amable del régimen, dicha por su cara más dulce. La información es real (no una pista falsa plantada).
+- Pregunta que sigue abierta: si recibe en persona (umbral físico) o a través de las pantallas del régimen, o en persona solo en ciertos bloques.
