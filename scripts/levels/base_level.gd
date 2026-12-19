@@ -52,6 +52,18 @@ func _get_puzzle_seeds() -> Dictionary:
 	return {}
 
 
+## Diccionarios de la ETAPA 2 para los bloques con nodos de dos
+## etapas (solo el 014); vacíos en los demás. La etapa vigente
+## de cada nodo la reporta _puzzle_stage() y PuzzlePanel elige
+## el diccionario con ese parámetro (ver make_puzzle).
+func _get_puzzles_stage2() -> Dictionary:
+	return {}
+
+
+func _get_puzzle_seeds_stage2() -> Dictionary:
+	return {}
+
+
 func _get_final_code_seed() -> int:
 	return 1
 
@@ -427,6 +439,7 @@ func _try_interact() -> void:
 					return
 				_active_node = n
 				n.start_hacking()
+				_on_hack_started_level(n)
 				_open_puzzle(n)
 				_show_message("Hackeando %s... no te alejes." % _node_title(n), 3.0)
 				return
@@ -965,8 +978,11 @@ func _update_status() -> void:
 
 func _open_puzzle(n: Node3D) -> void:
 	_puzzle_started_msec = Time.get_ticks_msec()
-	var type: String = _get_puzzles().get(n.name, "hash")
-	_puzzle = NodePuzzle.create(type, int(_get_puzzle_seeds().get(n.name, 1)))
+	if _panels:
+		_puzzle = _panels.make_puzzle(String(n.name), _puzzle_stage(String(n.name)),
+			_get_puzzles(), _get_puzzle_seeds(), _get_puzzles_stage2(), _get_puzzle_seeds_stage2())
+	else:
+		_puzzle = NodePuzzle.create(String(_get_puzzles().get(n.name, "hash")), int(_get_puzzle_seeds().get(n.name, 1)))
 	if _panels:
 		_panels.refresh_puzzle(_puzzle, "Resuelve el desafío antes de la sobrecarga.")
 		_panels.set_puzzle_visible(true)
@@ -992,6 +1008,11 @@ func _on_puzzle_option(idx: int) -> void:
 	var n = _active_node
 	var result: Dictionary = _puzzle.choose(idx)
 	if bool(result["solved"]):
+		# Bloques con nodos de dos etapas (el 014): si el nivel
+		# consume la resolución como cierre de una etapa
+		# intermedia, el nodo NO se completa todavía.
+		if _on_puzzle_stage_solved(n):
+			return
 		n.set_progress(1.0)
 		n.complete_hacking()
 		return
@@ -1120,6 +1141,32 @@ func _show_welcome() -> bool:
 ## de denegación de la red del 005), antes de mostrar el motivo.
 func _on_hack_denied(_node: Node3D) -> void:
 	pass
+
+
+## Etapa vigente de un nodo para elegir su puzzle (parámetro de
+## etapa de PuzzlePanel.make_puzzle): 0 en los bloques de una
+## sola etapa; el 014 devuelve las etapas de su CoreSystem
+## (0 = etapa 1, 1 = etapa 2).
+func _puzzle_stage(_node_id: String) -> int:
+	return 0
+
+
+## Efecto propio justo tras start_hacking() de un nodo y antes
+## de abrir su panel (p. ej. el 014 hace ruido core_stage si se
+## hackea durante la sobrecarga del núcleo). Sin efecto por
+## defecto.
+func _on_hack_started_level(_node: Node3D) -> void:
+	pass
+
+
+## Consumo propio de un puzzle RESUELTO antes de completar el
+## nodo: devolver true si la resolución cerró solo una etapa
+## intermedia y el nodo debe quedar sin completar (el 014 con
+## su CoreSystem: la etapa 1 devuelve el nodo a IDLE al 50% y
+## dispara la sobrecarga). Por defecto false: el nodo se
+## completa como siempre.
+func _on_puzzle_stage_solved(_node: Node3D) -> bool:
+	return false
 
 
 ## Línea de estado propia que va ANTES de la resistencia (p. ej. la
