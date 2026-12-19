@@ -109,6 +109,29 @@ else
 	printf "%-16s %10s %7s %7ss %s\n" "test_priority" "$PRI_PASSES" "0" "$((PRI_END - PRI_START))" "OK"
 fi
 rm -f "$PRI_LOG"
+# Prueba de rodeo de navegación (Tarea 5, paso 6): en 001, 005 y 014
+# la ruta entre dos puntos separados por la columnata norte debe
+# RODEAR el pilar de x=0 cruzando solo por los vanos (puertas ±4,
+# vanos abiertos ±12, ventanas ±20). Con la rejilla plana antigua
+# esta prueba fallaba (la ruta cruzaba por el pilar).
+NAV_LOG="$(mktemp)"
+NAV_START=$(date +%s)
+timeout 120 "$GODOT" --headless --path . "res://tools/test_nav_detour.tscn" > "$NAV_LOG" 2>&1
+NAV_CODE=$?
+NAV_END=$(date +%s)
+NAV_PASSES=$(grep -c "^PASS " "$NAV_LOG" || true)
+NAV_FAILS=$(grep -c "^FAIL " "$NAV_LOG" || true)
+NAV_SCRIPTERR=$(grep -c "SCRIPT ERROR" "$NAV_LOG" || true)
+NAV_NAVERR=$(grep -c "before first map synchronization" "$NAV_LOG" || true)
+if [ "$NAV_CODE" -ne 0 ] || [ "$NAV_FAILS" -ne 0 ] || [ "$NAV_SCRIPTERR" -ne 0 ] || [ "$NAV_NAVERR" -ne 0 ]; then
+	printf "%-16s %10s %7s %7ss %s\n" "test_nav_detour" "$((NAV_PASSES + NAV_FAILS))" "$NAV_FAILS" "$((NAV_END - NAV_START))" "FALLA (exit=$NAV_CODE fail=$NAV_FAILS script_error=$NAV_SCRIPTERR nav_error=$NAV_NAVERR)"
+	cp "$NAV_LOG" "/tmp/run_tests-nav_detour.log"
+	echo "  registro de la falla: /tmp/run_tests-nav_detour.log"
+	TOTAL_FAIL=1
+else
+	printf "%-16s %10s %7s %7ss %s\n" "test_nav_detour" "$NAV_PASSES" "0" "$((NAV_END - NAV_START))" "OK"
+fi
+rm -f "$NAV_LOG"
 if [ "$TOTAL_FAIL" -ne 0 ]; then
 	echo "SUITE: FALLO"
 	exit 1
