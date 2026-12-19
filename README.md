@@ -1130,6 +1130,73 @@ poder ser eliminado.
 
 ### Registro de construcción
 
+- **2026-12-18 22:35 AST (sesión continua, Fase 1.5 — Tarea 4
+  Fase B, lote final 013–018, SEXTO Y ÚLTIMO nivel):** ✅
+  **BLOQUE 018 THE DECISION CHAMBER MIGRADO A BaseLevel**
+  (rama `fase1-5/base-level`, sin merge a main y sin
+  sincronizar a GitHub, HEAD no es main). Línea base de la
+  sesión, verificada antes de empezar: suite VERDE (135
+  aserciones + huella 18/18 + prioridad 104/104).
+  **Paso de prioridad en su propio commit** (`9aebd6f`):
+  `tools/test_priority.gd` crece de 104 a **125
+  aserciones** con los casos del 018 — PEACEMAKER y GHOST
+  en línea en after_pickups, en ese orden (la PEACEMAKER
+  pierde contra un pickup del Arsenal, gana a la estación
+  y sola se recoge; la GHOST igual; con ambas en radio
+  gana la PEACEMAKER, su orden interno) y controles de la
+  cámara en mid (gana la estación con ambos en radio;
+  solo, se usa, con `channels_blinded` del
+  DecisionChamberSystem como comprobación).
+  **Validación contra el ORIGINAL:** worktree en el tag
+  `v0.30` con solo los archivos de la prueba copiados →
+  **125/125 PASS, exit 0**; después en la rama actual sin
+  migrar todavía → **125/125 PASS, exit 0**. Ningún caso
+  pasa en el original y falla en la rama. **FRENO DEL
+  018: NO activado** — el análisis previo contó **2
+  ganchos nuevos** (de un máximo de 3), cada uno en su
+  propio commit previo con la suite en verde tras él
+  (135 + huella 18/18 + prioridad 125/125 en ambos):
+  `_objective_suffix` (`122c15a`, sufijo de código/salida
+  de la línea de objetivo, llamado por
+  `BaseLevel._update_objective()`; por defecto el sufijo
+  estándar de 001–017 — el 018 es el único bloque con
+  sufijo propio: «CODIGO LISTO: PRIMERO DEBE CAER EL
+  TECNOCRATA» / «…Y DERRIBA AL PRESIDENTE») y
+  `_on_noise_emitted` (`8688cb0`, reacción a cada ruido
+  emitido, llamado al final de `BaseLevel._emit_noise()`;
+  por defecto vacío — el 018 lo usa para interrumpir la
+  firma del Presidente ante un ruido fuerte cercano, como
+  hacía su `_emit_noise` original). Todo lo demás lo
+  cubren ganchos ya existentes. **Migración en un
+  commit** (`b13209c`): **018 THE DECISION CHAMBER
+  1.525 → 658 líneas**; DecisionChamberSystem por
+  `_try_level_interact_after_pickups` (PEACEMAKER y
+  GHOST en línea, en su posición original),
+  `_try_level_interact_mid` (controles de la cámara),
+  `_extra_prompts_early` en el mismo orden (PEACEMAKER,
+  GHOST, control), `_can_hack`/`_on_hack_denied`
+  (denegación de nodos por reescritura o medida firmada),
+  `_can_open_final` (panel bloqueado sin la caída del
+  Tecnócrata), `_on_exit_opened_level` (caída del
+  Presidente por el código reconstruido),
+  `_on_node_completed_level` (trámite del nodo, refuerzo
+  Hunter con 2 nodos, Auditor al nodo),
+  `_handle_level_input` (disparo con V),
+  `_extra_objective_lines_early` armas + segmento vacío
+  que preserva el separador literal del original +
+  `_extra_objective_lines` CAMARA + `_extra_status` de
+  la cámara; el reporte de Auditor se renombró a
+  `_on_auditor_reported` (patrón 008/009/012). Suite
+  completa tras migrar: **135 aserciones + huella 18/18
+  idéntica + prioridad 125/125, VERDE, exit 0**.
+  Revertidos en el lote final: ninguno (la huella del
+  018 no cambió). Con el 018 quedan migrados los 18
+  bloques. **Siguiente paso: el CIERRE de la Tarea 4**
+  (sacar `_on_auditor_report` de la base, búsqueda de
+  las 28 funciones de la categoría (a), tabla final de
+  líneas y de ganchos, merge a main solo en verde, sin
+  tag) — NO hecho en esta sesión, por orden expresa.
+
 - **2026-12-18 22:10 AST (sesión continua, Fase 1.5 — Tarea 4
   Fase B, lote final 013–018, quinto nivel):** ✅ **BLOQUE 014
   THE CORE MIGRADO A BaseLevel** (rama `fase1-5/base-level`,
