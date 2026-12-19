@@ -132,6 +132,28 @@ else
 	printf "%-16s %10s %7s %7ss %s\n" "test_nav_detour" "$NAV_PASSES" "0" "$((NAV_END - NAV_START))" "OK"
 fi
 rm -f "$NAV_LOG"
+# Prueba de pared de drones (Tarea 6, migración Scout): el dron del
+# 001, lanzado contra el pilar de la columnata, ya no lo atraviesa
+# (cuerpo CharacterBody3D flotante, capa 4); el Hunter del 004
+# hereda el cuerpo y el dron incapacitado deja de bloquear.
+DRONE_LOG="$(mktemp)"
+DRONE_START=$(date +%s)
+timeout 120 "$GODOT" --headless --path . "res://tools/test_drone_wall.tscn" > "$DRONE_LOG" 2>&1
+DRONE_CODE=$?
+DRONE_END=$(date +%s)
+DRONE_PASSES=$(grep -c "^PASS " "$DRONE_LOG" || true)
+DRONE_FAILS=$(grep -c "^FAIL " "$DRONE_LOG" || true)
+DRONE_SCRIPTERR=$(grep -c "SCRIPT ERROR" "$DRONE_LOG" || true)
+DRONE_NAVERR=$(grep -c "before first map synchronization" "$DRONE_LOG" || true)
+if [ "$DRONE_CODE" -ne 0 ] || [ "$DRONE_FAILS" -ne 0 ] || [ "$DRONE_SCRIPTERR" -ne 0 ] || [ "$DRONE_NAVERR" -ne 0 ]; then
+	printf "%-16s %10s %7s %7ss %s\n" "test_drone_wall" "$((DRONE_PASSES + DRONE_FAILS))" "$DRONE_FAILS" "$((DRONE_END - DRONE_START))" "FALLA (exit=$DRONE_CODE fail=$DRONE_FAILS script_error=$DRONE_SCRIPTERR nav_error=$DRONE_NAVERR)"
+	cp "$DRONE_LOG" "/tmp/run_tests-drone_wall.log"
+	echo "  registro de la falla: /tmp/run_tests-drone_wall.log"
+	TOTAL_FAIL=1
+else
+	printf "%-16s %10s %7s %7ss %s\n" "test_drone_wall" "$DRONE_PASSES" "0" "$((DRONE_END - DRONE_START))" "OK"
+fi
+rm -f "$DRONE_LOG"
 if [ "$TOTAL_FAIL" -ne 0 ]; then
 	echo "SUITE: FALLO"
 	exit 1
