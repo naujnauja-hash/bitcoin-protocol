@@ -1130,6 +1130,28 @@ poder ser eliminado.
 
 ### Registro de construcción
 
+- **2026-12-19 02:00 AST (sesión continua, Fase 1.5 — verificación
+  en la puerta de la Tarea 5):** ⛔ **TAREA 5 SIGUE SIN EMPEZAR —
+  sigue sin haber OK de Sr. Stone al cierre de la Tarea 4
+  registrado en el proyecto ni en el chat**
+  (`ENTREGABLE-TAREA4-CIERRE.md`, §6). Las correcciones de las
+  01:37–01:40 AST (habilidades de los bosses e informe de
+  jugabilidad) no son ese OK. Sin ese OK, esta sesión no creó la
+  rama `fase1-5/fisica-navegacion` ni tocó código, builders ni
+  escenas. Verificación de estado sobre `main` (HEAD `19cb758`):
+  **suite completa VERDE, exit 0: 135 aserciones + huella dorada
+  18/18 + prioridad 125/125** — idéntica a la línea base del
+  cierre de la Tarea 4 — e **importación headless sin errores**
+  (solo el aviso preexistente de la carpeta `snapshots/`).
+  Respaldo a GitHub NO reintentado: sin cambios de código del
+  juego desde el último intento fallido (HTTP 422, remoto
+  parcial), un nuevo intento no aportaría evidencia nueva; la
+  sincronización remota sigue pendiente. Archivos sin rastrear
+  en `assets/concepto-final/`: 7 `.import` y 2 `.json` generados,
+  sin commitear. **Siguiente paso: con el OK de Sr. Stone al
+  cierre de la Tarea 4, la Tarea 5 (colisiones/navegación) en
+  su propia sesión y rama.**
+
 - **2026-12-19 01:37 AST (Sr. Stone, chat principal):** ✋
   **«YO DECIDO LAS HABILIDADES»** — corrección registrada en el
   GDD y en `LOS-7-REGISTRO-2026-12-19.md`: las habilidades de cada
