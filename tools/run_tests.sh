@@ -403,6 +403,26 @@ else
 	printf "%-16s %10s %7s %7ss %s\n" "test_zone_h" "$ZH_PASSES" "0" "$((ZH_END - ZH_START))" "OK"
 fi
 rm -f "$ZH_LOG"
+# Caminabilidad de la Zona I (Etapa 1 del Bloque 001): malla
+# estándar sin Cyclops, puertas H<->I, vano E<->I, cuarto de bombas,
+# muros que detienen en su cara y navmesh muelle->vaso.
+ZI_LOG="$(mktemp)"
+ZI_START=$(date +%s)
+timeout 300 "$GODOT" --headless --path . "res://tools/test_zone_i.tscn" > "$ZI_LOG" 2>&1
+ZI_CODE=$?
+ZI_END=$(date +%s)
+ZI_PASSES=$(grep -c "^PASS " "$ZI_LOG" || true)
+ZI_FAILS=$(grep -c "^FAIL " "$ZI_LOG" || true)
+ZI_SCRIPTERR=$(grep -c "SCRIPT ERROR" "$ZI_LOG" || true)
+if [ "$ZI_CODE" -ne 0 ] || [ "$ZI_FAILS" -ne 0 ] || [ "$ZI_SCRIPTERR" -ne 0 ]; then
+	printf "%-16s %10s %7s %7ss %s\n" "test_zone_i" "$((ZI_PASSES + ZI_FAILS))" "$ZI_FAILS" "$((ZI_END - ZI_START))" "FALLA (exit=$ZI_CODE fail=$ZI_FAILS script_error=$ZI_SCRIPTERR)"
+	cp "$ZI_LOG" "/tmp/run_tests-zone_i.log"
+	echo "  registro de la falla: /tmp/run_tests-zone_i.log"
+	TOTAL_FAIL=1
+else
+	printf "%-16s %10s %7s %7ss %s\n" "test_zone_i" "$ZI_PASSES" "0" "$((ZI_END - ZI_START))" "OK"
+fi
+rm -f "$ZI_LOG"
 # Flujo completo de la Tarea 7 (menú → 001 → pausa → transición
 # → 002 → menú → Continuar): cierra la suite porque recorre el
 # arranque real del juego de principio a fin.
