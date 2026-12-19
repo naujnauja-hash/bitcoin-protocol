@@ -1130,6 +1130,27 @@ poder ser eliminado.
 
 ### Registro de construcción
 
+- **2026-12-19 00:00 AST (sesión continua, Fase 1.5 — verificación
+  en la puerta de la Tarea 5):** ⛔ **TAREA 5 SIGUE SIN EMPEZAR —
+  no hay OK de Sr. Stone al cierre de la Tarea 4 registrado en el
+  proyecto ni en el chat** (`ENTREGABLE-TAREA4-CIERRE.md`, §6:
+  «Espera el OK de Sr. Stone a este reporte»). Sin ese OK, esta
+  sesión no creó la rama `fase1-5/fisica-navegacion` ni tocó
+  código, builders ni escenas. Verificación de estado sobre
+  `main` (HEAD `3ad459d`): **suite completa VERDE, exit 0: 135
+  aserciones + huella dorada 18/18 + prioridad 125/125** —
+  idéntica a la línea base del cierre de la Tarea 4; la suite
+  incluye la importación headless, que pasó sin errores.
+  Respaldo a GitHub NO reintentado en esta sesión: el código en
+  `main` no cambió desde el tercer intento fallido (HTTP 422,
+  remoto parcial, ver entrada de las 23:30), así que un cuarto
+  intento con el mismo contenido no aportaría evidencia nueva;
+  la sincronización remota sigue pendiente. Quedan los mismos
+  3 archivos `.import` sin rastrear en `assets/concepto-final/`
+  (generados por la importación; sin commitear). **Siguiente
+  paso: con el OK de Sr. Stone al cierre de la Tarea 4, la
+  Tarea 5 (colisiones/navegación) en su propia sesión y rama.**
+
 - **2026-12-18 23:30 AST (sesión continua, Fase 1.5 — verificación
   en la puerta de la Tarea 5):** ⛔ **TAREA 5 NO EMPEZADA — sigue
   esperando el OK de Sr. Stone al cierre de la Tarea 4**
