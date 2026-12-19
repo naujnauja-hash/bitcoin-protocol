@@ -1130,6 +1130,37 @@ poder ser eliminado.
 
 ### Registro de construcción
 
+- **2026-12-19 15:10 AST (sesión continua, Fase 1.5 — TAREA 6,
+  paso 2 HECHO: jefe del 012 con cuerpo físico — identidad
+  vigente THE TECHNOCRAT):** en la rama `fase1-5/cuerpos`
+  (commits `b505cc2`, `3a804c2`, `5e00a5b`): el script del
+  jefe del 012 pasa de `Node3D` a **`CharacterBody3D` +
+  `NavigationAgent3D`** (capa 3 valor 4, máscara 3, cápsula
+  r=0.4 h=2.0, según `PROPUESTA-CUERPOS-TAREA6.md` §2.1), con
+  el patrón ya probado (ruta de navegación, `velocity` +
+  `move_and_slide()`, guarda de primera sincronización;
+  umbrales 0.15/1.2 y velocidad 3.6 × `speed_mult` conservados
+  sobre la distancia plana; `mark_defeated()` desactiva el
+  cuerpo). El **builder del 012** crea la raíz como
+  `CharacterBody3D` con su `BodyCollision` y su agente; el
+  nivel 012 se regeneró y la navmesh se rehorneó (conteo:
+  350 → 352 nodos). **Prueba nueva `tools/test_arms_broker_
+  wall.tscn` integrada en `tools/run_tests.sh` (10/10):** el
+  jefe del 012 **rodea** el pilar de la columnata (desvío
+  máximo x=1.66), nunca entra en él y **llega** al punto; el
+  cuerpo derrotado deja de bloquear. **Suite tras los
+  cambios, en la rama: VERDE, exit 0 — 135 + 18/18 + 125/125
+  + rodeo 9/9 + pared de drones 13/13 + Auditor 10/10 +
+  Sentence 10/10 + Bank Boss 10/10 + Broadcaster 10/10 + jefe
+  del 009 10/10 + jefe del 012 10/10, huella dorada
+  idéntica.** El código conserva el identificador viejo
+  (`ArmsBroker`) hasta el renombrado INC-1; la identidad
+  vigente del cuerpo es **THE TECHNOCRAT** (010–012), según la
+  correspondencia registrada en la entrada del 009. **La
+  Tarea 6 NO está cerrada:** faltan los cuerpos del 015 y los
+  dos del 018. Sin merge a `main` ni espejo a GitHub.
+  **Siguiente: migrar el cuerpo del 015 (THE MASON).**
+
 - **2026-12-19 15:05 AST (sesión continua, Fase 1.5 — TAREA 6,
   paso 2 HECHO: jefe del 009 con cuerpo físico — identidad
   vigente THE PRESIDENT):** línea base de la sesión (antes del
