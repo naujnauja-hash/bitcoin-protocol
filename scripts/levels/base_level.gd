@@ -19,7 +19,8 @@ extends Node3D
 ## _try_level_interact_last(), _can_hack(node_id), _can_exit(),
 ## _on_node_completed_level(node_id), _on_node_exploded_level(node_id),
 ## _on_exit_opened_level(), _extra_objective_lines(),
-## _extra_prompts(), _extra_status(), _handle_level_input(event),
+## _objective_suffix(), _extra_prompts(), _extra_status(),
+## _handle_level_input(event),
 ## _on_emp_level(pos), _on_hunter_flush(drone),
 ## _can_open_final(), _on_exit_blocked_level(),
 ## _on_exit_hiding_level(spot) y
@@ -850,11 +851,7 @@ func _update_objective() -> void:
 		var n = _find_node(key)
 		var got: bool = n != null and n.is_completed()
 		frags += " %s:%s" % [String(key).trim_prefix("Node"), _get_fragments()[key] if got else "--"]
-	var suffix := ""
-	if _code_ready and not _exit_open:
-		suffix = " - CODIGO: RECONSTRUYE EN LA PUERTA (ESTE)"
-	elif _exit_open:
-		suffix = " - SALIDA ABIERTA"
+	var suffix := _objective_suffix()
 	var flip := "LISTO (R)"
 	if _flipper:
 		var ally = _flipper.current_ally() if _flipper.has_method("current_ally") else null
@@ -1248,6 +1245,20 @@ func _on_node_exploded_level(_node_id: String) -> void:
 ## Efecto propio tras abrirse la salida.
 func _on_exit_opened_level() -> void:
 	pass
+
+
+## Sufijo de código/salida de la línea de objetivo (con su
+## separador « - » inicial, o "" si no aplica). Por defecto es
+## el sufijo estándar de los bloques 001–017; un bloque cuyo
+## original componía otro sufijo (el 018, según el estado de
+## su capítulo doble) lo sobrescribe devolviendo el suyo en
+## cada estado.
+func _objective_suffix() -> String:
+	if _code_ready and not _exit_open:
+		return " - CODIGO: RECONSTRUYE EN LA PUERTA (ESTE)"
+	if _exit_open:
+		return " - SALIDA ABIERTA"
+	return ""
 
 
 ## Líneas extra del objetivo propias del bloque (sin el separador).
