@@ -499,7 +499,11 @@ func _build_level() -> Node3D:
 	_box(world, Vector3(6, 12, 1), Vector3(-25, 6, 16.5), concrete)     # sur izq. oeste
 	_box(world, Vector3(14, 12, 1), Vector3(-11, 6, 16.5), concrete)    # sur izq. este
 	_box(world, Vector3(4, 8.8, 1), Vector3(-20, 7.6, 16.5), concrete)   # dintel C<->H
-	_box(world, Vector3(24, 12, 1), Vector3(16, 6, 16.5), concrete)     # sur der.
+	# Sur der.: segmentado en la sesión de la Zona I — vano abierto
+	# E<->I en x=+20 (4 m de ancho, 3,2 m de alto; DISENO-MAPA §3.5).
+	_box(world, Vector3(14, 12, 1), Vector3(11, 6, 16.5), concrete)     # sur der. oeste
+	_box(world, Vector3(6, 12, 1), Vector3(25, 6, 16.5), concrete)      # sur der. este
+	_box(world, Vector3(4, 8.8, 1), Vector3(20, 7.6, 16.5), concrete)   # dintel E<->I
 	_box(world, Vector3(1, 12, 16), Vector3(-4.5, 6, 24), concrete)     # corredor oeste
 	_box(world, Vector3(1, 12, 16), Vector3(4.5, 6, 24), concrete)      # corredor este
 	# Fondo del corredor: segmentado en la Etapa 1 — desembocadura
@@ -559,7 +563,7 @@ func _build_level() -> Node3D:
 	# Los 4 puntos del núcleo + el del muelle de H (DISENO §4.6: el
 	# Banco patrulla el muelle, NUNCA la sala de recepción). El punto
 	# de H va el último para no alterar el arranque de la patrulla.
-	for p in [Vector3(-20, 0, -24), Vector3(20, 0, -24), Vector3(20, 0, 10), Vector3(-20, 0, 10), Vector3(-20, 0, 38)]:
+	for p in [Vector3(-20, 0, -24), Vector3(20, 0, -24), Vector3(20, 0, 10), Vector3(-20, 0, 10), Vector3(-20, 0, 38), Vector3(28, 0, 30)]:
 		var mk := Marker3D.new()
 		mk.position = p
 		patrol_parent.add_child(mk)
@@ -786,6 +790,32 @@ func _build_level() -> Node3D:
 		hspot.position = lp
 		hspot.rotation_degrees = Vector3(-90, 0, 0)
 		level.add_child(hspot)
+		_visual_box(level, Vector3(4, 0.2, 4), Vector3(lp.x, 11.8, lp.z), panel_mat)
+
+	# --- Cáscara: Zona I · LA CISTERNA (Etapa 1) ----------------------
+	# Geometría construida con Cyclops 1.0.2 y convertida a malla
+	# estándar (tools/build_zone_i.gd + tools/convert_zone_i.gd).
+	var zone_i_ps: PackedScene = load("res://scenes/levels/zone_i.tscn")
+	var zone_i := zone_i_ps.instantiate()
+	zone_i.name = "ZoneI"
+	level.add_child(zone_i)
+
+	# Escondites de I (DISENO §4.2): armario del cuarto de bombas
+	# (+12, 19) y zona oscura bajo la pasarela (+30, 36).
+	level.add_child(_build_hiding_spot("HideLockerPumpRoom", "armario_bombas_i", "locker", Vector3(12, 0, 19)))
+	level.add_child(_build_hiding_spot("HideDarkCatwalk", "zona_oscura_pasarela_i", "dark_zone", Vector3(30, 0, 36)))
+
+	# Luces de la cisterna (DISENO §4.10): prácticos fríos sobre el
+	# vaso; el del este cuelga libre (la viga solo cubre z en [30,33]).
+	for lp in [Vector3(28, 11, 31.5), Vector3(42, 11, 42)]:
+		var ispot := SpotLight3D.new()
+		ispot.light_color = Color(0.75, 0.85, 1.0)
+		ispot.light_energy = 2.0
+		ispot.spot_range = 26.0
+		ispot.spot_angle = 55.0
+		ispot.position = lp
+		ispot.rotation_degrees = Vector3(-90, 0, 0)
+		level.add_child(ispot)
 		_visual_box(level, Vector3(4, 0.2, 4), Vector3(lp.x, 11.8, lp.z), panel_mat)
 
 	# HUD (nombres fijos: los lee level_01.gd)

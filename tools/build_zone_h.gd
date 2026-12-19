@@ -77,8 +77,14 @@ func _ready() -> void:
 	_block(root, "MuroOeste", AABB(Vector3(-53, 0, 16), Vector3(1, 12, 33)), _mat_concrete)
 	# Frontera con L (solida por ahora; el paso L<->H se abre con L).
 	_block(root, "MuroNorteL", AABB(Vector3(-52, 0, 16), Vector3(24, 12, 1)), _mat_concrete)
-	# Frontera con I (solida por ahora; las puertas H<->I se abren con I).
-	_block(root, "MuroEsteI", AABB(Vector3(5.5, 0, 16), Vector3(1, 12, 33)), _mat_concrete)
+	# Frontera con I: nacio solida en la sesion de H; la sesion de la
+	# Zona I la segmenta con las dos puertas del diseno (DISENO §3.5:
+	# galeria z~20 y muelle z~42, vanos de 4 m x 3,2 m con dintel).
+	_block(root, "MuroEsteINorte", AABB(Vector3(5.5, 0, 16), Vector3(1, 12, 2)), _mat_concrete)
+	_block(root, "DintelEsteIGaleria", AABB(Vector3(5.5, 3.2, 18), Vector3(1, 8.8, 4)), _mat_concrete)
+	_block(root, "MuroEsteICentro", AABB(Vector3(5.5, 0, 22), Vector3(1, 12, 18)), _mat_concrete)
+	_block(root, "DintelEsteIMuelle", AABB(Vector3(5.5, 3.2, 40), Vector3(1, 8.8, 4)), _mat_concrete)
+	_block(root, "MuroEsteISur", AABB(Vector3(5.5, 0, 44), Vector3(1, 12, 5)), _mat_concrete)
 
 	# Tabique del muelle (z=37): separa el muelle (sur) de la
 	# recepción y la galería (norte). Huecos: la puerta de

@@ -105,10 +105,10 @@ func _ready() -> void:
 	var zone_h: Node = level.get_node_or_null("ZoneH")
 	_assert.check(zone_h != null, "zona H: el nivel instancia ZoneH")
 	if zone_h:
-		_assert.check_eq(_count_class(zone_h, "MeshInstance3D"), 16,
-			"zona H: 16 MeshInstance3D estándar")
-		_assert.check_eq(_count_class(zone_h, "StaticBody3D"), 16,
-			"zona H: 16 StaticBody3D estándar")
+		_assert.check_eq(_count_class(zone_h, "MeshInstance3D"), 20,
+			"zona H: 20 MeshInstance3D estándar (16 + 4 de la segmentación H<->I)")
+		_assert.check_eq(_count_class(zone_h, "StaticBody3D"), 20,
+			"zona H: 20 StaticBody3D estándar")
 		var cyclops_left := 0
 		for n in zone_h.find_children("*", "", true, false):
 			if n is CyclopsBlock:
@@ -125,8 +125,8 @@ func _ready() -> void:
 		"zona H: el corredor sigue siendo la zona A")
 
 	# --- 5: piezas interactivas registradas --------------------------
-	_assert.check_eq(get_tree().get_nodes_in_group("hiding_spots").size(), 7,
-		"zona H: 7 escondites en el 001 (5 del núcleo + 2 de H)")
+	_assert.check_eq(get_tree().get_nodes_in_group("hiding_spots").size(), 9,
+		"zona H: 9 escondites en el 001 (5 del núcleo + 2 de H + 2 de I)")
 	_assert.check_eq(get_tree().get_nodes_in_group("chase_doors").size(), 3,
 		"zona H: 3 puertas de persecución en el 001 (2 del núcleo + 1 de H)")
 
@@ -151,9 +151,13 @@ func _ready() -> void:
 	var fin_oeste := await _push(Vector3(-48, 0.9, 30), Vector3(-1, 0, 0), 150)
 	_assert.check(fin_oeste.x >= -51.85 and fin_oeste.x <= -51.4,
 		"zona H: el muro oeste detiene al cuerpo en su cara (x=%.2f)" % fin_oeste.x)
-	var fin_este := await _push(Vector3(3, 0.9, 40), Vector3(1, 0, 0), 150)
+	# El muro este (H/I) se segmentó en la sesión de la Zona I con las
+	# dos puertas del diseño (z~20 y z~42): la solidez se verifica en
+	# el tramo central que sigue cerrado (z=30); las puertas las
+	# camina test_zone_i.
+	var fin_este := await _push(Vector3(3, 0.9, 35), Vector3(1, 0, 0), 150)
 	_assert.check(fin_este.x >= 5.05 and fin_este.x <= 5.35,
-		"zona H: el muro este (H/I) sigue sólido en su cara (x=%.2f)" % fin_este.x)
+		"zona H: el tramo central del muro este (H/I) sigue sólido en su cara (x=%.2f)" % fin_este.x)
 
 	# --- 9: navmesh horneada ------------------------------------------
 	var region: NavigationRegion3D = level.get_node("NavigationRegion3D")

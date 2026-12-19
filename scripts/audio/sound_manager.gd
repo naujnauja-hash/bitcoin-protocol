@@ -136,6 +136,9 @@ const ZONES := {
 	# H (Etapa 1): el ruido industrial del muelle tapa a ráfagas; en
 	# esta etapa se representa como cobertura constante 0,15.
 	"H": {"name": "EL MUELLE DE RECEPCIÓN", "rect": Rect2(-52.0, 16.5, 58.0, 31.5), "cover": 0.15, "echo": 1.0, "splash": false},
+	# I (Etapa 1): chapoteo en todo el vaso (splash) y las bombas que
+	# tapan a ritmo fijo representadas como cobertura constante 0,20.
+	"I": {"name": "LA CISTERNA", "rect": Rect2(6.0, 16.5, 46.0, 31.5), "cover": 0.2, "echo": 1.0, "splash": true},
 }
 
 ## Tono procedural por tipo: [frecuencia Hz, duración s, volumen 0..1].
