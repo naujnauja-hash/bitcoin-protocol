@@ -1,5 +1,5 @@
 class_name Broadcaster
-extends Node3D
+extends CharacterBody3D
 ## THE BROADCASTER — cuerpo fisico del killer del Bloque 006 (GDD §3K).
 ##
 ## No es el Banco Central: no usa su FSM y no captura al jugador.
@@ -9,6 +9,16 @@ extends Node3D
 ## quedar ATURDIDO por un EMP cercano (no se mueve mientras dura;
 ## nunca queda incapacitado por ello). Encerrado en la esclusa de
 ## mantenimiento queda incapacitado de forma permanente.
+##
+## Fase 1.5, Tarea 6: pasa de Node3D movido por codigo a
+## CharacterBody3D + NavigationAgent3D (capa 3, mascara 3, capsula
+## r=0.4 h=2.0 segun PROPUESTA-CUERPOS-TAREA6.md §2.1). El
+## desplazamiento va por la ruta de navegacion con velocity +
+## move_and_slide(), con la misma guarda de primera sincronizacion
+## del Banco, el Auditor, Sentence y el Bank Boss; los umbrales de
+## llegada (objetivo 0.15 / patrulla 1.2) y la velocidad
+## (4.0 x speed_mult) se conservan, evaluados sobre la distancia
+## plana al destino final.
 
 var target_position := Vector3.ZERO
 var has_target := false
@@ -21,9 +31,30 @@ var patrol_points: Array = []
 var _patrol_idx := 0
 var _wait := 0.0
 
+@onready var nav_agent: NavigationAgent3D = $NavigationAgent3D
+
+var _nav_synced := false
+
+
+func _ready() -> void:
+	NavigationServer3D.map_changed.connect(_on_nav_map_changed)
+	_nav_sync_fallback()
+
+
+func _nav_sync_fallback() -> void:
+	for i in 3:
+		await get_tree().physics_frame
+	_nav_synced = true
+
+
+func _on_nav_map_changed(_map: RID) -> void:
+	if nav_agent and _map == nav_agent.get_navigation_map():
+		_nav_synced = true
+
 
 func _physics_process(delta: float) -> void:
 	if defeated or stunned:
+		velocity = Vector3.ZERO
 		return
 	var dest := Vector3.ZERO
 	var moving := false
@@ -40,19 +71,33 @@ func _physics_process(delta: float) -> void:
 				_patrol_idx = (_patrol_idx + 1) % patrol_points.size()
 			moving = false
 	if not moving:
+		velocity = Vector3.ZERO
 		return
-	var to := Vector3(dest.x, global_position.y, dest.z)
-	var dir := to - global_position
-	var dist := dir.length()
-	if dist < 0.15:
+	var flat_dest := Vector3(dest.x, global_position.y, dest.z)
+	if global_position.distance_to(flat_dest) < 0.15:
+		velocity = Vector3.ZERO
 		if has_target:
 			has_target = false
 		return
-	dir = dir / dist
-	var step: float = minf(speed * speed_mult * delta, dist)
-	global_position += dir * step
-	if dist > 0.01:
-		look_at(global_position - dir, Vector3.UP)
+	if not _nav_synced or nav_agent == null:
+		velocity = Vector3.ZERO
+		return
+	nav_agent.target_position = dest
+	if nav_agent.is_navigation_finished():
+		velocity = Vector3.ZERO
+		return
+	var next_position := nav_agent.get_next_path_position()
+	var direction := next_position - global_position
+	direction.y = 0.0
+	if direction.length() < 0.05:
+		velocity = Vector3.ZERO
+		return
+	direction = direction.normalized()
+	var target_basis := Basis.looking_at(direction, Vector3.UP)
+	global_transform.basis = global_transform.basis.slerp(target_basis, 0.15)
+	velocity = direction * (speed * speed_mult)
+	velocity.y = 0.0
+	move_and_slide()
 
 
 func set_target(pos: Vector3, source: String) -> void:
@@ -73,3 +118,16 @@ func set_stunned(value: bool) -> void:
 func mark_defeated() -> void:
 	defeated = true
 	has_target = false
+	velocity = Vector3.ZERO
+	_disable_body_collision()
+
+
+## Tarea 6: un cuerpo caido no bloquea puertas ni rutas del jugador:
+## capa a 0 y forma desactivada en el mismo metodo que marca el estado.
+func _disable_body_collision() -> void:
+	collision_layer = 0
+	collision_mask = 0
+	for child in get_children():
+		var cs := child as CollisionShape3D
+		if cs:
+			cs.disabled = true
