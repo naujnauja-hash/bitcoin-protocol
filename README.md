@@ -1162,7 +1162,12 @@ poder ser eliminado.
   **Siguiente: Tarea 6 (cuerpos físicos) — su paso 1 es una PUERTA:
   entregar la propuesta de cuerpos y DETENERSE a esperar la
   aprobación expresa de Sr. Stone; no implementar la migración
-  sin ese OK.**
+  sin ese OK.** Respaldo a GitHub intentado tras el merge con HEAD
+  en `main`: **falló de nuevo con HTTP 422** (`tree.sha … is not a
+  valid blob` al crear el árbol remoto; el remoto sigue parcial
+  desde los intentos anteriores) — el `main` local está completo
+  y en verde; la sincronización remota sigue pendiente de reparar
+  el estado parcial del repo remoto.
 
 - **2026-12-19 (sesión continua, Fase 1.5 — TAREA 5, pasos 2 y 5
   HECHOS; commit `0924761` en `fase1-5/fisica-navegacion`):**
