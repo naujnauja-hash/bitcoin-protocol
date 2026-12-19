@@ -1130,6 +1130,56 @@ poder ser eliminado.
 
 ### Registro de construcción
 
+- **2026-12-19 15:00 AST (sesión continua, Fase 1.5 — TAREA 6,
+  paso 2, tipo 5 de 6 HECHO: Broadcaster con cuerpo físico):**
+  línea base antes de cambiar código: **suite VERDE, exit 0 —
+  135 aserciones + huella dorada 18/18 + prioridad 125/125 +
+  rodeo 9/9 + pared de drones 13/13 + rodeo del Auditor 10/10
+  + rodeo de Sentence 10/10 + rodeo del Bank Boss 10/10, 0
+  errores de NavigationServer**. En la rama `fase1-5/cuerpos`
+  (commits `3ef4410`, `c6f669d`, `9785e8f`): `broadcaster.gd`
+  pasa de `Node3D` a **`CharacterBody3D` +
+  `NavigationAgent3D`** (capa 3 valor 4, máscara 3, cápsula
+  r=0.4 h=2.0, según `PROPUESTA-CUERPOS-TAREA6.md` §2.1): el
+  desplazamiento va por la ruta de navegación con `velocity` +
+  `move_and_slide()` y la misma guarda de primera
+  sincronización del Banco, el Auditor, Sentence y el Bank
+  Boss; los umbrales de llegada (objetivo 0.15 / patrulla 1.2)
+  y la velocidad (4.0 × `speed_mult`) se conservan, evaluados
+  sobre la distancia plana al destino final; el aturdimiento
+  por EMP (`stunned`) ahora también deja la velocidad a cero;
+  al quedar derrotado, `mark_defeated()` llama a
+  `_disable_body_collision()` (capa/máscara 0 y forma
+  desactivada). El **builder del 006** crea la raíz como
+  `CharacterBody3D` con su `CollisionShape3D` (`BodyCollision`)
+  y su agente; el nivel 006 se regeneró y la navmesh se
+  rehorneó con `bake_navmeshes` (conteo en la escena: 350 →
+  352 nodos, solo crecen la forma y el agente del
+  Broadcaster). **Prueba nueva `tools/test_broadcaster_
+  wall.tscn` integrada en `tools/run_tests.sh` (10/10):** el
+  Broadcaster, con punto de patrulla al otro lado del pilar de
+  la columnata del 006, lo **rodea** por la ruta (desvío
+  máximo x=1.66 en la banda del pilar), nunca entra en él y
+  **llega** al punto; el cuerpo derrotado deja de bloquear.
+  **Nota de medición:** la caja rectangular de «nunca entra»
+  heredada de la prueba del Bank Boss (tolerancia pensada
+  para su cápsula r=0.55) daba falso positivo con la cápsula
+  r=0.4 al librar la esquina del pilar (origen medido a
+  0.448 de la esquina, sin contacto); la prueba del
+  Broadcaster mide la penetración con la distancia exacta del
+  origen a la caja del pilar contra su radio — la aserción es
+  la misma, la medición es la correcta para su radio (regla
+  del Prompt 0: se ajusta la medición, nunca la aserción).
+  **Suite tras los cambios, en la rama: VERDE, exit 0 — 135 +
+  18/18 + 125/125 + rodeo 9/9 + pared de drones 13/13 +
+  rodeo del Auditor 10/10 + rodeo de Sentence 10/10 + rodeo
+  del Bank Boss 10/10 + rodeo del Broadcaster 10/10, huella
+  dorada idéntica.** **La Tarea 6 NO está cerrada:** faltan
+  los jefes Oil King (009), Arms Broker (012), Harvest Lord
+  (015) y Technocrat/President (018). Sin merge a `main` ni
+  espejo a GitHub (la rama sigue abierta). **Siguiente:
+  migrar Oil King (009).**
+
 - **2026-12-19 14:30 AST (sesión continua, Fase 1.5 — TAREA 6,
   paso 2, tipo 4 de 6 HECHO: Bank Boss con cuerpo físico):** línea
   base antes de cambiar código: **suite VERDE, exit 0 — 135
