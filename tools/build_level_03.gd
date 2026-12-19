@@ -440,12 +440,29 @@ func _build_archive_control(ctl_name: String, ctl_id: String, kind: String, labe
 
 
 func _build_bank_boss(pos: Vector3, patrol: Array) -> Node3D:
-	var root := Node3D.new()
+	var root := CharacterBody3D.new()
+	root.collision_layer = 4  # Tarea 6: enemigos_cuerpo (capa 3)
+	root.collision_mask = 3  # Tarea 6: mundo_estatico(1)+jugador(2)
+	root.floor_snap_length = 0.3  # Tarea 6: mismo cuerpo que el Banco
 	root.name = "BankBoss"
 	root.add_to_group("bank_boss", true)
 	root.set_script(load("res://scripts/ai/bank_boss.gd"))
 	root.position = pos
 	root.set("patrol_points", patrol)
+	var boss_cs := CollisionShape3D.new()
+	boss_cs.name = "BodyCollision"
+	var boss_cap := CapsuleShape3D.new()
+	boss_cap.radius = 0.55  # Tarea 6: capsula ancha del jefe (propuesta §2.1)
+	boss_cap.height = 2.0
+	boss_cs.shape = boss_cap
+	boss_cs.position = Vector3(0, 1.0, 0)  # origen del cuerpo a ras de suelo
+	root.add_child(boss_cs)
+	var boss_nav := NavigationAgent3D.new()
+	boss_nav.name = "NavigationAgent3D"
+	boss_nav.path_desired_distance = 0.6
+	boss_nav.target_desired_distance = 0.8
+	boss_nav.max_speed = 6.0
+	root.add_child(boss_nav)
 	# El cliche del banquero (GDD §3K): cuerpo ancho, oro y puro.
 	var suit := _mat(Color(0.08, 0.06, 0.10), Color(0, 0, 0), 0.0, 0.3)
 	var gold := _mat(Color(0.35, 0.25, 0.05), Color(1.0, 0.75, 0.2), 1.2, 0.8)
