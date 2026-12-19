@@ -1130,6 +1130,88 @@ poder ser eliminado.
 
 ### Registro de construcción
 
+- **2026-12-18 22:10 AST (sesión continua, Fase 1.5 — Tarea 4
+  Fase B, lote final 013–018, quinto nivel):** ✅ **BLOQUE 014
+  THE CORE MIGRADO A BaseLevel** (rama `fase1-5/base-level`,
+  sin merge a main y sin sincronizar a GitHub, HEAD no es main).
+  Línea base de la sesión: suite VERDE (135 aserciones + huella
+  18/18 + prioridad 97/97). **Paso de prioridad en su propio
+  commit** (`96b0197`): `tools/test_priority.gd` crece de 97 a
+  **104 aserciones** con los casos del 014 — solo la
+  PEACEMAKER en after_pickups (pierde contra un pickup del
+  Arsenal, gana a la estación, sola se recoge); el 014 no
+  tiene control propio en mid. **Validación contra el
+  ORIGINAL:** worktree en el tag `v0.30` con solo los archivos
+  de la prueba copiados → **104/104 PASS, exit 0**; después en
+  la rama actual sin migrar todavía → **104/104 PASS, exit 0**.
+  **Mecanismo de etapa en su propio commit previo** (`d72c873`,
+  suite verde con ese commit solo: 135 + huella 18/18 +
+  prioridad 104/104): la variante de dos etapas va en
+  PuzzlePanel como PARÁMETRO DE ETAPA (orden de Sr. Stone),
+  no como copia — `PuzzlePanel.make_puzzle(nodo, etapa, …)`
+  elige entre los diccionarios de etapa 1 y de etapa 2 — más
+  los ganchos genéricos nuevos en BaseLevel `_puzzle_stage`,
+  `_on_hack_started_level` y `_on_puzzle_stage_solved`, todos
+  con comportamiento por defecto idéntico al anterior para
+  los demás niveles. **Migración en un commit** (`515cf1e`):
+  **014 THE CORE 1.263 → 353 líneas**; CoreSystem por los
+  ganchos de etapa (`_puzzle_stage` reporta la etapa del
+  CoreSystem; `_on_puzzle_stage_solved` registra la etapa:
+  la 1 se consume dejando el nodo a IDLE al 50% con su
+  sobrecarga, la 2 devuelve false y la base completa el
+  nodo), `_on_hack_started_level` (ruido `core_stage` al
+  hackear durante la sobrecarga), `_try_level_interact_after_pickups`
+  (PEACEMAKER en línea, entre pickups y estaciones),
+  `_extra_prompts_early` (PEACEMAKER en su posición original
+  exacta), `_node_denied_prompt` (prompt de nodo con su
+  etapa), `_handle_level_input` (disparo con V),
+  `_on_node_completed_level` (refuerzo Hunter con 2 nodos),
+  `_extra_objective_lines_early` PEACEMAKER + segmento vacío
+  que preserva el separador literal del original +
+  `_extra_objective_lines` NUCLEO + `_extra_status` del
+  núcleo. Suite completa tras migrar, verificada por la
+  sesión: **135 aserciones + huella 18/18 idéntica +
+  prioridad 104/104, VERDE, exit 0**. Revertidos en el lote
+  final hasta aquí: ninguno. Siguiente paso del lote final:
+  **018** (el último), con su FRENO: si necesita más de 3
+  ganchos nuevos, detenerse antes de migrarlo y entregar la
+  lista con su llamador común para el OK de Sr. Stone. Tras
+  el 018, el cierre de la Tarea 4 según la Condición 6 y el
+  punto 4 de la aprobación del lote final (sacar
+  `_on_auditor_report` de la base, búsqueda de las 28
+  funciones (a), tabla final de líneas, merge a main solo
+  en verde, sin tag). La Tarea 4 NO se cierra todavía.
+  (Este commit de registro incluye también la entrada de la
+  vitrina de las 22:00 y su cambio de preset a
+  `builds/v0.31-web/`, que habían quedado sin commitear.)
+
+- **2026-12-18 22:00 AST (sesión VITRINA diaria):** ✅ **Export Web
+  v0.31 generado y validado** en `builds/v0.31-web/` (index.html,
+  index.js, index.wasm e index.pck completos; preset actualizado desde
+  v0.9-web). El acumulado del día es la **Fase 1.5 — Tarea 4 (BaseLevel)**:
+  aprobados el lote 007–012 y la etapa A+, y ejecutado el lote final
+  013–018 en su orden (013, 016, 017 y 015 ya migrados a BaseLevel, cada
+  uno con su prueba de prioridad validada contra el original v0.30;
+  prioridad 97/97), más las decisiones de Sr. Stone del día: tercera
+  persona OFICIAL, LA FAMILIA solo junta en el penúltimo nivel (020),
+  personaje nuevo LA ANFITRIONA, rostro oficial de THE TECHNOCRAT e
+  imagen oficial de LA FAMILIA, y las decisiones de dirección de arte
+  (oro frío; rojo = señal de amenaza). Suite completa corrida en esta
+  sesión: **135 aserciones + huella 18/18 + prioridad 97/97, VERDE,
+  exit 0**. Evidencia fresca en `builds/evidencia-2026-12-18-noche/`:
+  7 capturas de la escena real (Bloque 001 con el Banco Central en
+  patrulla, Bloque 009 con THE OIL KING, Bloque 013 THE FREEZE y el
+  infiltrado en tercera persona en reposo y en postura de carga) y el
+  video `recorrido-tercera-persona-v0.31.mp4` (12 s, 1152×648, grabado
+  DESDE la cámara del jugador con `tools/capture_tp.tscn` conduciendo
+  con entradas simuladas; exposición de captura aumentada solo en
+  memoria, como siempre — la escena real no se toca; enemigos
+  congelados durante la grabación). Contenido jugable sin cambios:
+  18 de 21 bloques (v0.30); la rama sigue siendo `fase1-5/base-level`,
+  sin merge a main. **Pendiente:** migraciones 014 y 018 (el 018 con su
+  freno de 3 ganchos) y el cierre de la Tarea 4; después, Bloques
+  019–021 y el cooperativo.
+
 - **2026-12-18 21:44 AST (sesión continua, Fase 1.5 — Tarea 4
   Fase B, lote final 013–018, cuarto nivel):** ✅ **BLOQUE 015
   THE LEDGER MIGRADO A BaseLevel** (rama `fase1-5/base-level`,
