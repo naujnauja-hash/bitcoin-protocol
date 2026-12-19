@@ -359,6 +359,26 @@ else
 	printf "%-16s %10s %7s %7ss %s\n" "test_president_wall" "$PR_PASSES" "0" "$((PR_END - PR_START))" "OK"
 fi
 rm -f "$PR_LOG"
+# Flujo completo de la Tarea 7 (menú → 001 → pausa → transición
+# → 002 → menú → Continuar): cierra la suite porque recorre el
+# arranque real del juego de principio a fin.
+FL_LOG="$(mktemp)"
+FL_START=$(date +%s)
+timeout 300 "$GODOT" --headless --path . "res://tools/test_flow.tscn" > "$FL_LOG" 2>&1
+FL_CODE=$?
+FL_END=$(date +%s)
+FL_PASSES=$(grep -c "^PASS " "$FL_LOG" || true)
+FL_FAILS=$(grep -c "^FAIL " "$FL_LOG" || true)
+FL_SCRIPTERR=$(grep -c "SCRIPT ERROR" "$FL_LOG" || true)
+if [ "$FL_CODE" -ne 0 ] || [ "$FL_FAILS" -ne 0 ] || [ "$FL_SCRIPTERR" -ne 0 ]; then
+	printf "%-16s %10s %7s %7ss %s\n" "test_flow" "$((FL_PASSES + FL_FAILS))" "$FL_FAILS" "$((FL_END - FL_START))" "FALLA (exit=$FL_CODE fail=$FL_FAILS script_error=$FL_SCRIPTERR)"
+	cp "$FL_LOG" "/tmp/run_tests-flow.log"
+	echo "  registro de la falla: /tmp/run_tests-flow.log"
+	TOTAL_FAIL=1
+else
+	printf "%-16s %10s %7s %7ss %s\n" "test_flow" "$FL_PASSES" "0" "$((FL_END - FL_START))" "OK"
+fi
+rm -f "$FL_LOG"
 if [ "$TOTAL_FAIL" -ne 0 ]; then
 	echo "SUITE: FALLO"
 	exit 1
