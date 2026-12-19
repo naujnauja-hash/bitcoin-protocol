@@ -1130,6 +1130,40 @@ poder ser eliminado.
 
 ### Registro de construcción
 
+- **2026-12-19 12:19 AST (sesión continua, Fase 1.5 — ✅ TAREA 5
+  CERRADA y mergeada a `main`, merge `3fc7206`):** línea base de
+  la sesión: **suite VERDE, exit 0 — 135 aserciones + huella
+  dorada 18/18 + prioridad 125/125**. **Paso 3 HECHO** (commits
+  `79f1166`/`502f33f`/`5c758c1`): navmesh **horneada desde la
+  geometría real** en los 18 niveles con la herramienta nueva
+  `tools/bake_navmeshes.tscn`. El método costó tres sondas: el
+  horneado en el builder ya colgó en la sesión anterior,
+  `bake_navigation_mesh()` en tiempo de ejecución «terminó» con 0
+  vértices (no recogía geometría) y el parseo fuera del árbol no
+  recoge datos; la vía que funciona es instanciar el nivel dentro
+  del árbol con el proceso desactivado, parsear los colisionadores
+  estáticos (`STATIC_COLLIDERS`, máscara 1, cell 0.25, radio de
+  agente 0.4 = el del Banco) y hornear síncrono con
+  `bake_from_source_geometry_data`, aplicando la malla sobre una
+  instancia fuera del árbol para no empaquetar los nodos de UI que
+  el `_ready` crea (primer intento contaminó el 001 con 44 nodos
+  de UI; detectado por el conteo y revertido). Resultado: 218–308
+  vértices / 220–330 polígonos por nivel y **4 enlaces
+  NavigationLink3D** por nivel en la columnata (puertas ±4 coste
+  1.5; ventanas ±20 coste 10, para que el Banco prefiera los vanos
+  abiertos de ±12). **Paso 6 HECHO:** prueba de rodeo
+  `tools/test_nav_detour.tscn` integrada en la suite — en 001, 005
+  y 014 la ruta rodea el pilar de x=0 cruzando solo por los vanos
+  (**9/9**); contra la rejilla antigua la misma prueba fallaba
+  (ruta recta por el pilar). Suite tras el merge a `main`:
+  **VERDE, exit 0 — 135 + 18/18 + 125/125 + rodeo 9/9, con 0
+  errores de NavigationServer**. Con esto la Tarea 5 cumple su
+  criterio de aceptación completo (pasos 1–6 + docs/colisiones.md).
+  **Siguiente: Tarea 6 (cuerpos físicos) — su paso 1 es una PUERTA:
+  entregar la propuesta de cuerpos y DETENERSE a esperar la
+  aprobación expresa de Sr. Stone; no implementar la migración
+  sin ese OK.**
+
 - **2026-12-19 (sesión continua, Fase 1.5 — TAREA 5, pasos 2 y 5
   HECHOS; commit `0924761` en `fase1-5/fisica-navegacion`):**
   línea base antes de cambiar código: **suite VERDE, exit 0 —
