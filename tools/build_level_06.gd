@@ -836,9 +836,13 @@ func _build_level() -> Node3D:
 	ashape.position = Vector3(22.5, 1.6, -16.5)
 	ashape.disabled = true
 	airlock_body.add_child(ashape)
-	level.add_child(ashape.duplicate())
-	var ad = level.get_child(level.get_child_count() - 1)
-	ad.name = "AirlockDoorShape"
+	# La forma vive SOLO dentro de su cuerpo: el nivel la resuelve
+	# por la ruta "AirlockDoorBody/AirlockDoorShape". (Corrección
+	# 2026-12-19: antes se añadía un duplicado huérfano como hijo
+	# directo del nivel con el mismo nombre; el nivel resolvía el
+	# nombre al huérfano y activaba/desactivaba ESE, así que la
+	# forma real quedaba deshabilitada para siempre y la esclusa
+	# sellada se atravesaba andando.)
 
 	# Threat Director (registro de hábitos; decisiones en la siguiente fase)
 	var director := Node.new()
