@@ -1130,6 +1130,16 @@ poder ser eliminado.
 
 ### Registro de construcción
 
+- **2026-12-18 21:39 AST (Sr. Stone, chat principal):** ⚖️
+  **DECISIÓN DE ESCALERA: LA FAMILIA APARECE SOLO JUNTA, EN EL
+  PENÚLTIMO NIVEL (020 BLOCK ZERO).** Las cinco casas dejan de ser
+  los jefes individuales de los capítulos 003–015; sus mecánicas se
+  conservan en esos bloques, y queda pendiente su decisión sobre la
+  identidad de esos cinco encuentros (propuesta registrada: el
+  aparato / la mano derecha de cada casa; las personas, juntas en
+  el 020). Corrección fechada en la cabecera del GDD y detalle en
+  `LA-FAMILIA-REGISTRO-2026-12-18.md`. El 018 y el 021 no cambian.
+
 - **2026-12-18 21:19 AST (Sr. Stone, chat principal):** 👓
   **THE TECHNOCRAT TIENE ROSTRO OFICIAL** — retrato suministrado
   por Sr. Stone en `assets/concepto-final/the-technocrat-oficial.jpg`:

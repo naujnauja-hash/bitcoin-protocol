@@ -17,6 +17,18 @@ EXECUTOR**: es **WHO KNOWS WHO, el dueño del mundo** — una persona por
 (**THE TECHNOCRAT** → **THE PRESIDENT**) y **WHO KNOWS WHO** en el 021. Los
 seis ejecutores del Banco quedan retirados como jefes y se conservan como
 clases de secuaces de élite (§3K) (decisión de Sr. Stone).
+**Corrección 2026-12-18 (21:39 AST):** **THE FAMILY aparece SOLO JUNTA,
+en el penúltimo nivel (Bloque 020 BLOCK ZERO)** — las cinco casas reunidas
+como consejo, no repartidas como jefes individuales de los capítulos
+003/006/009/012/015 (decisión de Sr. Stone, que sustituye en ese punto a la
+reestructuración anterior). Las **mecánicas** de esos cinco capítulos (el
+archivo de papel, la señal, el racionamiento de energía, el expediente de
+guerra, el libro de raciones) se conservan; lo que queda **pendiente de su
+decisión** es la identidad de esos cinco encuentros — la propuesta
+registrada: en cada capítulo se enfrenta el aparato / la mano derecha de
+cada casa, y las personas de la Familia esperan juntas en el 020. Los
+textos del §3K y la tabla de jefes se armonizarán cuando él decida ese
+punto; el 018 (poder visible) y el 021 (WHO KNOWS WHO) no cambian.
 **Actualización 2026-12-17 (18:51 AST):** se escribe la **premisa central
 del mundo — LA GRAN PROHIBICIÓN** (§1B): los líderes mundiales declararon
 Bitcoin ilegal y es el símbolo de la resistencia; la élite lo prohíbe en
