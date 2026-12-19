@@ -57,6 +57,17 @@ extends Node
 ## en mid (su sistema, el núcleo de dos etapas, no usa la
 ## tecla E fuera de los nodos), así que solo se comprueba
 ## la posición de la PEACEMAKER en la cadena.
+##
+## Ampliación lote final (2026-12-18): caso para el 018 —
+## PEACEMAKER y GHOST EN LÍNEA en after_pickups, en ese
+## orden (primero la PEACEMAKER y después la GHOST, ambas
+## entre los pickups del Arsenal y las estaciones), y los
+## controles de la cámara de decisiones (DecisionChamber-
+## System) en mid (tras las estaciones, antes de las
+## puertas de persecución). El control de cegado
+## (blind_west) actúa de inmediato: channels_blinded del
+## sistema pasa a 1 al usarlo. Se comprueba también el
+## orden interno PEACEMAKER → GHOST con ambas en radio.
 
 var _assert: TestAssert
 
@@ -78,6 +89,7 @@ func _ready() -> void:
 	_run_017()
 	_run_015()
 	_run_014()
+	_run_018()
 	_assert.finish()
 
 
@@ -817,4 +829,147 @@ func _run_014() -> void:
 	level.call("_try_interact")
 	_assert.check(bool(pm.get("collected")),
 		tag + " prioridad: con solo la PEACEMAKER en radio se recoge")
+	_despawn(level)
+
+
+# --- 018: PEACEMAKER y GHOST (after_pickups) + camara (mid) ---
+## En el 018 la PEACEMAKER y la GHOST van EN LINEA entre los
+## pickups del Arsenal y las estaciones, en ese orden (la
+## PEACEMAKER primero), y los controles de la camara de
+## decisiones van en mid (tras las estaciones). El control
+## de cegado (blind_west) actua de inmediato: channels_blinded
+## del DecisionChamberSystem pasa a 1 al usarlo.
+
+func _run_018() -> void:
+	var tag := "018"
+	var groups := ["pickups", "workshop_stations", "peacemaker_pickup", "ghost_pickup", "decision_controls"]
+	# A) Pickup del Arsenal + PEACEMAKER: gana el pickup.
+	var level := _spawn(18)
+	var pickup := _first_pickup()
+	var pm := _in_group("peacemaker_pickup")
+	if not _assert.check(pickup != null and pm != null,
+			tag + " prioridad: pickup y PEACEMAKER localizados"):
+		_despawn(level)
+		return
+	_isolate([pickup, pm], groups)
+	pm.global_position = pickup.global_position + Vector3(1, 0, 0)
+	_place_player(pickup.global_position)
+	level.call("_try_interact")
+	_assert.check(bool(pickup.get("collected")),
+		tag + " prioridad: con pickup y PEACEMAKER en radio se recoge el pickup")
+	_assert.check(not bool(pm.get("collected")),
+		tag + " prioridad: la PEACEMAKER NO se recogió con el pickup en radio")
+	_despawn(level)
+	# B) PEACEMAKER + estación: gana la PEACEMAKER.
+	level = _spawn(18)
+	var station := _workshop_station()
+	pm = _in_group("peacemaker_pickup")
+	if not _assert.check(station != null and pm != null,
+			tag + " prioridad: estación y PEACEMAKER localizadas"):
+		_despawn(level)
+		return
+	_isolate([station, pm], groups)
+	pm.global_position = station.global_position + Vector3(1, 0, 0)
+	_place_player(station.global_position)
+	level.call("_try_interact")
+	_assert.check(bool(pm.get("collected")),
+		tag + " prioridad: con PEACEMAKER y estación en radio se recoge la PEACEMAKER")
+	_assert.check(_msg(level).begins_with("PEACEMAKER RECOGIDA"),
+		tag + " prioridad: la estación NO se usó con la PEACEMAKER en radio")
+	_despawn(level)
+	# C) Solo la PEACEMAKER: se recoge.
+	level = _spawn(18)
+	pm = _in_group("peacemaker_pickup")
+	_isolate([pm], groups)
+	_place_player(pm.global_position)
+	level.call("_try_interact")
+	_assert.check(bool(pm.get("collected")),
+		tag + " prioridad: con solo la PEACEMAKER en radio se recoge")
+	_despawn(level)
+	# D) Pickup del Arsenal + GHOST: gana el pickup.
+	level = _spawn(18)
+	pickup = _first_pickup()
+	var gh := _in_group("ghost_pickup")
+	if not _assert.check(pickup != null and gh != null,
+			tag + " prioridad: pickup y GHOST localizados"):
+		_despawn(level)
+		return
+	_isolate([pickup, gh], groups)
+	gh.global_position = pickup.global_position + Vector3(1, 0, 0)
+	_place_player(pickup.global_position)
+	level.call("_try_interact")
+	_assert.check(bool(pickup.get("collected")),
+		tag + " prioridad: con pickup y GHOST en radio se recoge el pickup")
+	_assert.check(not bool(gh.get("collected")),
+		tag + " prioridad: la GHOST NO se recogió con el pickup en radio")
+	_despawn(level)
+	# E) GHOST + estación: gana la GHOST.
+	level = _spawn(18)
+	station = _workshop_station()
+	gh = _in_group("ghost_pickup")
+	if not _assert.check(station != null and gh != null,
+			tag + " prioridad: estación y GHOST localizadas"):
+		_despawn(level)
+		return
+	_isolate([station, gh], groups)
+	gh.global_position = station.global_position + Vector3(1, 0, 0)
+	_place_player(station.global_position)
+	level.call("_try_interact")
+	_assert.check(bool(gh.get("collected")),
+		tag + " prioridad: con GHOST y estación en radio se recoge la GHOST")
+	_assert.check(_msg(level).begins_with("GHOST RECOGIDA"),
+		tag + " prioridad: la estación NO se usó con la GHOST en radio")
+	_despawn(level)
+	# F) Solo la GHOST: se recoge.
+	level = _spawn(18)
+	gh = _in_group("ghost_pickup")
+	_isolate([gh], groups)
+	_place_player(gh.global_position)
+	level.call("_try_interact")
+	_assert.check(bool(gh.get("collected")),
+		tag + " prioridad: con solo la GHOST en radio se recoge")
+	_despawn(level)
+	# G) Orden interno: PEACEMAKER + GHOST a la vez, sin
+	# pickup ni estación: se recoge la PEACEMAKER y la
+	# GHOST NO se recoge.
+	level = _spawn(18)
+	pm = _in_group("peacemaker_pickup")
+	gh = _in_group("ghost_pickup")
+	if not _assert.check(pm != null and gh != null,
+			tag + " prioridad: PEACEMAKER y GHOST localizadas"):
+		_despawn(level)
+		return
+	_isolate([pm, gh], groups)
+	gh.global_position = pm.global_position + Vector3(1, 0, 0)
+	_place_player(pm.global_position)
+	level.call("_try_interact")
+	_assert.check(bool(pm.get("collected")),
+		tag + " prioridad: PEACEMAKER y GHOST en radio: se recoge la PEACEMAKER")
+	_assert.check(not bool(gh.get("collected")),
+		tag + " prioridad: la GHOST NO se recogió tras recoger la PEACEMAKER")
+	_despawn(level)
+	# H) Estación + control de la camara (mid): gana la estación.
+	level = _spawn(18)
+	station = _workshop_station()
+	var ctl := _in_group("decision_controls", "blind_west")
+	if not _assert.check(station != null and ctl != null,
+			tag + " prioridad: estación y control de la camara localizados"):
+		_despawn(level)
+		return
+	_isolate([station, ctl], groups)
+	ctl.global_position = station.global_position + Vector3(1, 0, 0)
+	_place_player(station.global_position)
+	level.call("_try_interact")
+	_station_won(level, tag, "control de la camara")
+	_assert.check_eq(int(level.get("_dc_sys").get("channels_blinded")), 0,
+		tag + " prioridad: el canal NO se cegó con la estación en radio")
+	_despawn(level)
+	# I) Solo el control de la camara: se usa (canal cegado).
+	level = _spawn(18)
+	ctl = _in_group("decision_controls", "blind_west")
+	_isolate([ctl], groups)
+	_place_player(ctl.global_position)
+	level.call("_try_interact")
+	_assert.check_eq(int(level.get("_dc_sys").get("channels_blinded")), 1,
+		tag + " prioridad: con solo el control de la camara en radio se usa el control")
 	_despawn(level)
