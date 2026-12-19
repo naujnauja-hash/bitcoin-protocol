@@ -19,3 +19,7 @@ Sr. Stone recibió el paquete de su otra guía (la IA paralela) — `PLAN-BLOQUE
 ## Pendiente que la guía señaló y que sigue abierto
 
 - La guía advierte que el repositorio público contiene el final secreto completo y recomienda volverlo privado y sacar ese contenido del repositorio. **El repositorio seguía público al momento de esta adopción**; la decisión y el cambio de visibilidad son de Sr. Stone (la llave de Jarvis no tiene ese permiso).
+
+---
+
+**DECISIÓN 2026-12-19 (Sr. Stone, regla «resultado primero»):** la espera sobre el código quedó levantada por su orden de optimizar el método; vía escogida por Jarvis: reescribir los tres sistemas desde la especificación escrita. Detalle: `DECISION-CODIGO-GUIA-2026-12-19.md`.
