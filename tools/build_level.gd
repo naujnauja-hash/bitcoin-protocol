@@ -490,7 +490,17 @@ func _build_level() -> Node3D:
 	_box(world, Vector3(56, 1, 44), Vector3(0, -0.5, -6), floorm)
 	_box(world, Vector3(8, 1, 16), Vector3(0, -0.5, 24), floorm)
 	# Muros perimetrales
-	_box(world, Vector3(57, 12, 1), Vector3(0, 6, -28.5), concrete)     # norte
+	# Norte: segmentado en la sesión de la Zona J — arcos B<->J en
+	# x=-20 y D<->J en x=+20 y puerta sellable F<->J en x=0 (4 m de
+	# ancho, 3,2 m de alto cada vano; DISENO-MAPA §3.5). Es el
+	# tercer cambio que la cáscara hace sobre el núcleo.
+	_box(world, Vector3(6.5, 12, 1), Vector3(-25.25, 6, -28.5), concrete)  # norte oeste
+	_box(world, Vector3(16, 12, 1), Vector3(-10, 6, -28.5), concrete)      # norte centro-oeste
+	_box(world, Vector3(16, 12, 1), Vector3(10, 6, -28.5), concrete)       # norte centro-este
+	_box(world, Vector3(6.5, 12, 1), Vector3(25.25, 6, -28.5), concrete)   # norte este
+	_box(world, Vector3(4, 8.8, 1), Vector3(-20, 7.6, -28.5), concrete)     # dintel B<->J
+	_box(world, Vector3(4, 8.8, 1), Vector3(0, 7.6, -28.5), concrete)       # dintel F<->J
+	_box(world, Vector3(4, 8.8, 1), Vector3(20, 7.6, -28.5), concrete)      # dintel D<->J
 	_box(world, Vector3(1, 12, 44), Vector3(-28.5, 6, -6), concrete)    # oeste
 	_box(world, Vector3(1, 12, 44), Vector3(28.5, 6, -6), concrete)     # este
 	# Sur izq.: segmentado en la Etapa 1 — vano de galería C<->H en
@@ -560,10 +570,14 @@ func _build_level() -> Node3D:
 	patrol_parent.name = "PatrolPoints"
 	level.add_child(patrol_parent)
 	var markers: Array[Node3D] = []
-	# Los 4 puntos del núcleo + el del muelle de H (DISENO §4.6: el
-	# Banco patrulla el muelle, NUNCA la sala de recepción). El punto
-	# de H va el último para no alterar el arranque de la patrulla.
-	for p in [Vector3(-20, 0, -24), Vector3(20, 0, -24), Vector3(20, 0, 10), Vector3(-20, 0, 10), Vector3(-20, 0, 38), Vector3(28, 0, 30)]:
+	# Los 4 puntos del núcleo + los de la cáscara según se construye
+	# (H: el muelle, NUNCA la sala de recepción; I: las bombas; J: el
+	# Archivo — DISENO §4.6). Cada punto nuevo va el último para no
+	# alterar el arranque de la patrulla. SALVEDAD de J: el diseño
+	# pone el punto en (0, -38), que es exactamente donde §4.3
+	# coloca el rack R2; el punto queda en (0, -35.5), en el mismo
+	# callejón central, de frente al rack.
+	for p in [Vector3(-20, 0, -24), Vector3(20, 0, -24), Vector3(20, 0, 10), Vector3(-20, 0, 10), Vector3(-20, 0, 38), Vector3(28, 0, 30), Vector3(0, 0, -35.5)]:
 		var mk := Marker3D.new()
 		mk.position = p
 		patrol_parent.add_child(mk)
@@ -816,6 +830,86 @@ func _build_level() -> Node3D:
 		ispot.position = lp
 		ispot.rotation_degrees = Vector3(-90, 0, 0)
 		level.add_child(ispot)
+		_visual_box(level, Vector3(4, 0.2, 4), Vector3(lp.x, 11.8, lp.z), panel_mat)
+
+	# --- Cáscara: Zona J · EL ARCHIVO DE LA DEUDA (Etapa 1) ---------
+	# Geometría construida con Cyclops 1.0.2 y convertida a malla
+	# estándar (tools/build_zone_j.gd + tools/convert_zone_j.gd).
+	var zone_j_ps: PackedScene = load("res://scenes/levels/zone_j.tscn")
+	var zone_j := zone_j_ps.instantiate()
+	zone_j.name = "ZoneJ"
+	level.add_child(zone_j)
+
+	# Puerta sellable F<->J (DISENO §4.4/§6.5): corredera en el vano
+	# central del muro norte; nace abierta como las de persecución,
+	# pero el Banco tarda 4,0 s en forzarla (el valor de la clase
+	# sellable, no los 3,0 s de la clase de persecución).
+	var sealable_fj := _build_chase_door("SealableDoorFJ", "puerta_sellable_f_j", Vector3(0, 0, -28.5))
+	sealable_fj.set("bank_force_delay", 4.0)
+	level.add_child(sealable_fj)
+
+	# Rótulo BITCOIN de la puerta de bóveda del despacho (DISENO
+	# §4.8: la puerta rotulada de su imagen oficial), sobre el panel
+	# macizo que construye la zona.
+	var vault_label := Label3D.new()
+	vault_label.name = "VaultDoorLabel"
+	vault_label.text = "BITCOIN"
+	vault_label.font_size = 96
+	vault_label.modulate = Color(1.0, 0.5, 0.08)
+	vault_label.position = Vector3(0, 1.8, -41.7)
+	vault_label.scale = Vector3(0.003, 0.003, 0.003)
+	level.add_child(vault_label)
+
+	# Scout 3 (DISENO §4.6): el rectángulo del Archivo a 2,3 m.
+	# SALVEDAD registrada: el rectángulo literal del diseño
+	# (x ±40, z de -44 a -33) cruzaría el despacho sellado y las
+	# propias filas de estanterías; la ruta construida recorre los
+	# callejones — la franja del Ledger (z=-41,5) y el callejón
+	# central (z=-36,5) — cruzando las filas solo por sus huecos
+	# de x=±38: barre los callejones que las cámaras de J no ven
+	# fijos, que es su función en el diseño.
+	var d3_markers: Array[Node3D] = []
+	for p in [Vector3(-38, 2.3, -41.5), Vector3(38, 2.3, -41.5), Vector3(38, 2.3, -36.5), Vector3(-38, 2.3, -36.5)]:
+		var mk3 := Marker3D.new()
+		mk3.position = p
+		drone_parents.add_child(mk3)
+		d3_markers.append(mk3)
+	level.add_child(_build_drone("DroneScout3", Vector3(0, 2.3, -41.5), d3_markers))
+
+	# Rack R2 (DISENO §4.3): bloque físico en el callejón central
+	# del Archivo, adosado a la cara sur de la fila 2 (el diseño lo
+	# pone en (0, -38), el eje del callejón; el bloque queda a ras
+	# en (0, -37.8) para no interpenetrar la fila). La mecánica
+	# derribable entra con el sistema de racks (reescritura T3 de
+	# la guía); por ahora es el mueble del archivo cortando su
+	# callejón, con el mismo lenguaje visual que R4.
+	var rack_r2 := StaticBody3D.new()
+	rack_r2.collision_layer = 1  # mundo_estatico
+	rack_r2.collision_mask = 0
+	rack_r2.name = "RackR2"
+	level.add_child(rack_r2)
+	_box(rack_r2, Vector3(3.1, 2.6, 1.2), Vector3(0, 1.3, -37.8), rack_mat)
+	_visual_box(level, Vector3(0.9, 0.08, 0.05), Vector3(0, 2.0, -37.15), strip_mat)
+	_visual_box(level, Vector3(0.9, 0.08, 0.05), Vector3(0, 1.4, -37.15), strip_mat)
+
+	# Escondites de J (DISENO §4.2): los dos armarios del archivo,
+	# en los huecos de la fila norte, y la zona oscura del callejón
+	# sin luz.
+	level.add_child(_build_hiding_spot("HideLockerArchiveWest", "armario_archivo_oeste_j", "locker", Vector3(-34, 0, -44)))
+	level.add_child(_build_hiding_spot("HideLockerArchiveEast", "armario_archivo_este_j", "locker", Vector3(34, 0, -44)))
+	level.add_child(_build_hiding_spot("HideDarkArchive", "zona_oscura_archivo_j", "dark_zone", Vector3(-14, 0, -41)))
+
+	# Luces del Archivo (DISENO §4.10): haces fríos entre
+	# estanterías y la lámpara de la sala del Ledger.
+	for lp in [Vector3(-24, 11, -36.5), Vector3(24, 11, -36.5), Vector3(0, 11, -41.5)]:
+		var jspot := SpotLight3D.new()
+		jspot.light_color = Color(0.75, 0.85, 1.0)
+		jspot.light_energy = 2.0
+		jspot.spot_range = 26.0
+		jspot.spot_angle = 55.0
+		jspot.position = lp
+		jspot.rotation_degrees = Vector3(-90, 0, 0)
+		level.add_child(jspot)
 		_visual_box(level, Vector3(4, 0.2, 4), Vector3(lp.x, 11.8, lp.z), panel_mat)
 
 	# HUD (nombres fijos: los lee level_01.gd)

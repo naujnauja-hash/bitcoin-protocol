@@ -139,6 +139,11 @@ const ZONES := {
 	# I (Etapa 1): chapoteo en todo el vaso (splash) y las bombas que
 	# tapan a ritmo fijo representadas como cobertura constante 0,20.
 	"I": {"name": "LA CISTERNA", "rect": Rect2(6.0, 16.5, 46.0, 31.5), "cover": 0.2, "echo": 1.0, "splash": true},
+	# J (Etapa 1): papel y polvo — silenciosa, sin cobertura: dentro
+	# de los callejones cualquier sonido propio se recorta nítido
+	# (DISENO-SONIDO §5, zona J); lo que protege de lejos es la
+	# atenuación entre zonas, no una cobertura inventada.
+	"J": {"name": "EL ARCHIVO DE LA DEUDA", "rect": Rect2(-52.0, -48.0, 104.0, 19.5), "cover": 0.0, "echo": 1.0, "splash": false},
 }
 
 ## Tono procedural por tipo: [frecuencia Hz, duración s, volumen 0..1].
