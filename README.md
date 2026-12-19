@@ -1130,6 +1130,37 @@ poder ser eliminado.
 
 ### Registro de construcción
 
+- **2026-12-19 12:30 AST (sesión continua, Fase 1.5 — TAREA 6,
+  paso 1 HECHO: propuesta de cuerpos registrada):** línea base
+  sobre `main` antes de cambiar nada: **suite VERDE, exit 0 —
+  135 aserciones + huella dorada 18/18 + prioridad 125/125 +
+  rodeo 9/9, 0 errores de NavigationServer**. En la rama nueva
+  `fase1-5/cuerpos` se escribió y registró
+  **`PROPUESTA-CUERPOS-TAREA6.md`**: inventario auditado (solo
+  jugador y Banco Central son `CharacterBody3D`; 7 jefes, 2
+  secuaces y la base Scout de drones son `Node3D` movidos por
+  código, creados por los builders, no por escenas propias) y
+  decisión por tipo — **jefes y secuaces: `CharacterBody3D` +
+  `NavigationAgent3D`, capa 3, máscara 3, cápsula (Bank Boss
+  r=0.55, resto r=0.4)**; **drones: `CharacterBody3D` flotante
+  (`MOTION_MODE_FLOATING`), capa 4, máscara 3, esfera r=0.45,
+  sin agente de navegación** (vuelan sobre la geometría baja que
+  la navmesh de suelo recorta; la colisión la da
+  `move_and_slide()`), con el `Area3D` rechazado y justificado
+  (solo detecta solapes, no impide atravesar). Incluye reglas
+  comunes (cuerpo caído sin colisión, capturas por distancia sin
+  cambio, revisión de colocaciones de prueba), orden de
+  migración (Scout → Auditor → Sentence → jefes en bloques
+  003/006/009/012/015/018), riesgos y la prueba nueva de pared
+  para drones y de rodeo para un jefe y un secuaz. **Por la
+  AUTORIZACIÓN DE EJECUCIÓN de Sr. Stone (2026-12-19 12:24 AST)
+  la propuesta es una entrega con evidencia, no una puerta: no
+  se espera permiso.** Sin código tocado en esta sesión: la
+  suite tras la propuesta es la misma línea base (solo se añade
+  el documento). Sin merge a `main` ni espejo a GitHub (la rama
+  sigue abierta). **Siguiente: implementar la migración,
+  empezando por Scout, en la sesión siguiente sobre esta rama.**
+
 - **2026-12-19 12:19 AST (sesión continua, Fase 1.5 — ✅ TAREA 5
   CERRADA y mergeada a `main`, merge `3fc7206`):** línea base de
   la sesión: **suite VERDE, exit 0 — 135 aserciones + huella
