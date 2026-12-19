@@ -62,6 +62,21 @@ hasta dejarlo al 100 %** antes de pasar al siguiente (§5); **(5)**
 `NOTA-DIMENSIONES-ARMAS-2026-12-19.md`,
 `DECISION-ORDEN-POR-CAPITULOS-2026-12-19.md`,
 `PERSONAJE-LA-ANFITRIONA-2026-12-18.md`.
+**Reescritura 2026-12-19 (12:10–12:13 AST):** por orden de Sr. Stone, la
+**§3K queda reescrita** con el roster oficial de los 7, y se actualizan
+las marcas de killer de la §5 y la fila «Jefes» de la tabla de identidad
+— se cierra la parte documental de **INC-1/INC-3** (el renombre en la
+tabla de campaña del código queda para la capa de código). Dos
+correcciones suyas del mismo mediodía quedan aplicadas: **cada killer es
+dueño de un tramo de 3 niveles** (7 × 3 = 21; su dominio y su presencia
+recorren los tres niveles y el encuentro cierra en el tercero) y **THE
+TECHNOCRAT y THE PRESIDENT son dos killers por separado**, no un dúo en
+el 018. **Único tramo confirmado: 001–003 THE BANKER**; Sr. Stone
+dictará dónde va cada uno de los demás, así que las colocaciones
+anteriores (Watcher 006, Mason 015, Technocrat→President 018, Family
+020, Who Knows Who 021, aparatos dueños de 009/012) quedan **en
+suspenso** hasta su dictado, y las mecánicas construidas se conservan
+como andamiaje de sus bloques.
 **Corrección 2026-12-18 (21:39 AST):** **THE FAMILY aparece SOLO JUNTA,
 en el penúltimo nivel (Bloque 020 BLOCK ZERO)** — las cinco casas reunidas
 como consejo, no repartidas como jefes individuales de los capítulos
@@ -107,7 +122,7 @@ fondo); lo que sí vive en los niveles es lo de Bitcoin y la acumulación
 | Mecánica principal | Hackeo bajo presión |
 | Objetivo | Sobrevivir y escapar |
 | Campaña | 21 niveles (Bloques 001–021) en 5 actos |
-| Jefes | 7 **killers** en 7 capítulos, 8 figuras: **THE FAMILY** — cinco casas (003 THE BANK BOSS, 006 THE BROADCASTER, 009 THE OIL KING, 012 THE ARMS BROKER, 015 THE HARVEST LORD) —; el capítulo doble del poder visible en el 018 (**THE TECHNOCRAT** → **THE PRESIDENT**); y en el 021, **WHO KNOWS WHO**, el dueño del mundo, por encima del Banco (§3K) |
+| Jefes | 7 **killers**, cada uno dueño de un **tramo de 3 niveles** (7 × 3 = 21): **WHO KNOWS WHO · THE FAMILY · THE 33RD DEGREE MASON · THE PRESIDENT · THE TECHNOCRAT · THE BANKER · THE WATCHER** (§3K). Tramo confirmado: **001–003 THE BANKER**; los demás dueños, **pendientes de dictado de Sr. Stone (2026-12-19)**. El Banco Central nunca es un killer ni cae |
 | Multijugador | Cooperativo **online** 1–4 jugadores: requisito de diseño (se construye tras el núcleo en solitario, §7). La campaña en solitario es **offline** — **Actualización 2026-12-19: el máximo cooperativo pasa a 5 jugadores (§7)** |
 | Plataforma inicial | PC |
 | Motor | Godot 4.x |
@@ -786,365 +801,403 @@ ENVIRONMENTAL CONTROL, CIPHER PROTOCOL (§9), el hackeo de computadoras, el EMP,
 infiltración y el sigilo, y la exploración y recolección. El jugador elige entre
 esconderse, engañar, hackear, escapar o defenderse.
 
-### K. Los killers — THE FAMILY, el poder visible y el dueño del mundo (diseño de Juan, 2026-12-17; reestructurado 2026-12-17 18:44–18:45 AST)
+### K. Los killers — los 7, sus tramos y el dueño del mundo (roster oficial de Sr. Stone, 2026-12-19)
+
+> **Reescrita el 2026-12-19 por orden de Sr. Stone con el roster oficial
+> de los 7 — cierra la parte documental de INC-1/INC-3; el renombre en la
+> tabla de campaña del código queda para la capa de código.**
 
 El Banco Central es la máquina, pero la máquina tiene amos. Por encima del
-Banco hay una **escalera de personas** — el poder real — y cada peldaño que el
-jugador desarma es un **killer**. Arriba de todo está **WHO KNOWS WHO, el
-dueño del mundo**. Debajo de él, dos brazos de su poder: **THE FAMILY**, el
-poder oculto — cinco casas, cinco dinastías ficticias que se heredan y que
-hacen referencia a la teoría de las familias poderosas que controlan el mundo
-(ficción: nombres inventados, nunca familias reales) —, y el **poder
-visible**: **THE TECHNOCRAT**, que opera la máquina, y **THE PRESIDENT**, que
-la representa y la firma.
+Banco hay una **escalera de personas** — el poder real — y cada peldaño que
+el jugador desarma es un **killer**. Arriba de todo está **WHO KNOWS WHO, el
+dueño del mundo**. Debajo de él, el **poder oculto**: **THE FAMILY**, cinco
+casas que actúan como un solo killer. Y el **poder visible** en dos personas
+que **no forman dúo**: **THE TECHNOCRAT**, que opera la máquina, y **THE
+PRESIDENT**, que la representa y la firma — dos killers por separado, cada
+uno con su encuentro propio (corrección de Sr. Stone, 2026-12-19 12:12 AST:
+«El Tecnócrata y el Presidente no van juntos — son dos killers por
+separado»).
 
-**Siete capítulos, ocho figuras.** Los cinco primeros capítulos los cierran
-las cinco casas de THE FAMILY (Bloques 003, 006, 009, 012 y 015). El sexto
-capítulo lo cierra el **capítulo doble del poder visible** en el Bloque 018:
-primero THE TECHNOCRAT y después THE PRESIDENT. El séptimo capítulo (Bloque
-021) lo cierra WHO KNOWS WHO. La cadencia de capítulos vive en §5; su nivel
-es su arena, y terminar ese bloque exige enfrentarlos.
+**El roster oficial (orden de poder, dictado por Sr. Stone el 2026-12-19,
+00:29 AST; registro en `LOS-7-REGISTRO-2026-12-19.md`):**
+
+1. **WHO KNOWS WHO** — el dueño del mundo, por encima del Banco.
+2. **THE FAMILY** — el poder oculto: cinco casas, un solo killer.
+3. **THE 33RD DEGREE MASON** — el ritual hecho sistema.
+4. **THE PRESIDENT** — el poder visible que firma.
+5. **THE TECHNOCRAT** — el poder no electo que opera.
+6. **THE BANKER** — la deuda hecha persona.
+7. **THE WATCHER** — la vigilancia hecha persona.
+
+El orden de la lista es **de poder, no de aparición**.
+
+**La regla de los tramos (Sr. Stone, 2026-12-19 12:11–12:13 AST):** son
+**7 killers y cada uno tiene 3 niveles de dominio** — 7 × 3 = 21. Cada
+killer es **dueño de su tramo completo**: su dominio y su presencia temática
+recorren los tres niveles del tramo — no aparece solo en el bloque jefe — y
+el **encuentro que lo cierra está en el tercer nivel** del tramo. Sr. Stone
+dicta dónde va cada uno («Yo te digo dónde va cada uno»); a esta fecha solo
+hay **un tramo confirmado por él**:
+
+| Tramo | Dueño | Cierre |
+|---|---|---|
+| 001–003 | **THE BANKER** ✔ confirmado (2026-12-19) | Bloque 003 |
+| 004–006 | **PENDIENTE DE DICTADO DE SR. STONE (2026-12-19)** | Bloque 006 |
+| 007–009 | **PENDIENTE DE DICTADO DE SR. STONE (2026-12-19)** | Bloque 009 |
+| 010–012 | **PENDIENTE DE DICTADO DE SR. STONE (2026-12-19)** | Bloque 012 |
+| 013–015 | **PENDIENTE DE DICTADO DE SR. STONE (2026-12-19)** | Bloque 015 |
+| 016–018 | **PENDIENTE DE DICTADO DE SR. STONE (2026-12-19)** | Bloque 018 |
+| 019–021 | **PENDIENTE DE DICTADO DE SR. STONE (2026-12-19)** | Bloque 021 |
+
+Las colocaciones del mapa anterior — THE WATCHER en el 006, THE 33RD DEGREE
+MASON en el 015, THE TECHNOCRAT → THE PRESIDENT juntos en el 018, THE FAMILY
+en el 020, WHO KNOWS WHO en el 021, y los aparatos de las casas como dueños
+de los tramos del 009 y el 012 — quedan **en suspenso** hasta su dictado: no
+rigen. Las **mecánicas ya construidas** de esos bloques (el archivo de papel
+en el 003, la interceptación de señal en el 006, el racionamiento de energía
+en el 009, el expediente de autorización en el 012, el libro de raciones en
+el 015, la reescritura de sistemas y la firma de medidas en el 018) **se
+conservan todas**: son el andamiaje y la mecánica de sus bloques, bajo la
+figura o el aparato que corresponda cuando Sr. Stone dicte los tramos —
+nada construido se pierde ni se mueve por un cambio de nombre.
 
 **Regla de diseño (innegociable) — el killer cae; el Banco, nunca:**
 
 - Los killers **sí pueden ser derrotados e incapacitados de forma permanente**
-  dentro de su capítulo. Incapacitado queda incapacitado: no reaparece en
-  niveles posteriores. Si el jugador muere y reinicia el nivel, el killer sigue
-  activo — la derrota solo cuenta cuando el bloque se completa.
-- **Ningún killer es el Banco Central ni lo reemplaza.** Los patriarcas de
-  THE FAMILY no son secuaces del Banco: son sus amos por delegación del
-  dueño, y el Banco les sirve los sistemas de su pilar. El Banco sigue
+  dentro de su tramo. Incapacitado queda incapacitado: no reaparece en
+  niveles posteriores. Si el jugador muere y reinicia el nivel, el killer
+  sigue activo — la derrota solo cuenta cuando el bloque de cierre se
+  completa.
+- **Ningún killer es el Banco Central ni lo reemplaza.** El Banco sigue
   presente en los niveles de killer con su FSM normal (§3D) — patrulla,
-  investiga, persigue — y sus reglas no cambian: no puede morir, no puede ser
-  desactivado permanentemente. Lo que se pierde con cada killer caído no es
-  una pieza del Banco: es **un pilar de WHO KNOWS WHO** (ver «qué cambia» en
-  cada killer), y la instalación lo nota porque ese pilar sostenía uno de
-  sus sistemas. **Esto no cambia con WHO KNOWS WHO**: él tampoco es el
-  Banco — es la **persona por encima de la institución**. El Banco sigue
-  intocable exactamente igual: ninguna arma lo elimina y nunca cae, ni
-  siquiera en el bloque final. Lo que cierra la campaña no es la caída del
-  Banco: es el enfrentamiento con su dueño.
+  investiga, persigue — y sus reglas no cambian: no puede morir, no puede
+  ser desactivado permanentemente. Lo que se pierde con cada killer caído no
+  es una pieza del Banco: es **un pilar de WHO KNOWS WHO**, y la instalación
+  lo nota porque ese pilar sostenía uno de sus sistemas. **Esto no cambia
+  con WHO KNOWS WHO**: él tampoco es el Banco — es la **persona por encima
+  de la institución**. Ninguna arma elimina al Banco y el Banco nunca cae,
+  ni siquiera en el bloque final: lo que cierra la campaña no es la caída
+  del Banco, es el enfrentamiento con su dueño.
 - **Ningún killer conoce mágicamente la posición del jugador** — la misma
   regla innegociable del §3D. Cada killer detecta **por sus medios**: trazas
-  físicas, sensores de su dominio, registros con retardo, persecución visual y
-  sonora. Si un killer parece saber dónde estás, es porque su dominio se lo
-  contó, y el jugador puede aprender a no contárselo. **WHO KNOWS WHO no es la
-  excepción** (ver su entrada): lo suyo no es magia ni un radar en vivo — es
-  que su red lo sabe todo **de las personas** (quién es quién, quién hizo qué,
-  dónde estuvo), y ese saber llega por canales con retardo, con fuentes que se
-  pueden engañar, cegar o cortar. Sabe quién eres y lo que has hecho; **no**
-  tiene tu posición en directo. Por eso se le puede perder: si no, no habría
-  juego.
+  físicas, sensores de su dominio, registros con retardo, persecución visual
+  y sonora. Si un killer parece saber dónde estás, es porque su dominio se
+  lo contó, y el jugador puede aprender a no contárselo. **La única
+  excepción es la dictada por Sr. Stone para WHO KNOWS WHO** (ver su
+  entrada): sabe dónde estás **solo si estás quieto** — una excepción
+  declarada y específica del jefe final, con contra-juego claro, que manda
+  sobre cualquier redacción general anterior en este punto.
 - El **EMP no incapacita a un killer**: no es un dron (§3E). Las armas del
-  arsenal (§3J) sí pueden incapacitar a los patriarcas, al Tecnócrata y al
-  Presidente — son personas, no la institución — pero **siempre existe además
-  una ruta sistémica o ambiental** para derrotarlos: el combate directo es
-  una alternativa, nunca una obligación, también con los jefes. Los dos
-  primeros capítulos cierran **antes** de que el jugador tenga armas de fuego
-  (la GHOST aparece en el Bloque 008), así que su ruta principal es el entorno
-  y el sistema del propio nivel. **WHO KNOWS WHO no es un secuaz**: es el
-  final boss — el enfrentamiento que cierra la campaña — y su resolución es
-  la de su entrada del Bloque 021, no la regla general de secuaces.
-- Derrotar a un killer **cambia la campaña**: cada caída le quita a WHO
-  KNOWS WHO un pilar para el resto de la partida. La campaña recuerda quién
-  cayó — y qué dejó de responderle al dueño.
+  arsenal (§3J) sí pueden incapacitar a las personas — pero **siempre existe
+  además una ruta sistémica o ambiental** para derrotarlos: el combate
+  directo es una alternativa, nunca una obligación, también con los jefes.
+- **Cada killer tendrá sus habilidades Y sus cinemáticas** (requisito de
+  Sr. Stone, 2026-12-19). Las **habilidades las dicta él** («Yo decido las
+  habilidades», 2026-12-19 01:37 AST): en cada entrada se dice el estado de
+  la suya — **definitiva** (dictada por él o aprobada por él) o **descrita,
+  pendiente de su aprobación** — y ninguna habilidad descrita se presenta
+  como definitiva. Las cinemáticas de jefe **no existen aún en el código**
+  (INC-2): se producirán en la capa de personajes/cinemáticas, tras la
+  Fase 2.
 
-#### THE FAMILY — el poder oculto
+#### Las figuras — en orden de poder
 
-Cinco casas, cinco pilares: **la banca, la señal, la energía, las armas y la
-cosecha**. Nadie elige a sus patriarcas: se heredan. Cada casa manda en el
-territorio de su pilar dentro de la instalación, y cada patriarca es el
-primer killer de su capítulo.
-
-- **Bloque 003 — THE BANK BOSS** *(THE PAPER ARCHIVES).* La casa de la
-  **banca**, y su patriarca es el cliché hecho personaje: gordo, adinerado,
-  con poco pelo, oro en los dedos y en la sonrisa, un puro que nunca se
-  apaga — la sonrisa de quien ya te cobró. **Arena:** los pasillos de
-  estanterías del archivo en papel, a oscuras. El archivo es el registro
-  físico de **la deuda del mundo**: cada deuda que la humanidad tiene con su
-  casa está escrita ahí, en papel, porque el papel no se borra a distancia.
-  **Mecánica:** el papel manda — levanta tormentas de papel que ciegan la
-  línea de visión de ambos y hacen ruido; levanta barricadas de registros
-  compactados que cierran rutas de loop (Protocol Loop, §3I); y **lee las
-  trazas**: el papel removido, las huellas en el polvo y los estantes
-  tocados le cuentan por dónde pasaste — detecta por rastro físico, nunca
-  por magia. La búsqueda (SEARCH) prolongada del nivel es su cacería
-  personal: está buscando al deudor que no pagó. **Cómo cae:** el archivo es
-  también su prisión — al completar los nodos del nivel, el Transaction
-  Routing reordena el índice de la deuda y su mapa mental se desordena con
-  él (busca más lento, duda entre pasillos); la incapacitación final es
-  ambiental: **sellarlo dentro de la bóveda de registros ignífuga** usando la
-  propia seguridad del archivo. **Qué cambia:** la banca deja de responderle
-  a WHO KNOWS WHO — el registro de la deuda queda desordenado y sellado con
-  su dueño dentro: en niveles posteriores **nadie lee tu rastro físico**;
-  las búsquedas vuelven a ser solo del Banco y sus drones.
-
-- **Bloque 006 — THE BROADCASTER** *(THE PACKET HALL).* La casa de los
-  **medios y las comunicaciones**: controla lo que el mundo ve y lo que el
-  mundo oye. **Arena:** el centro de enrutamiento — el salón por el que pasa
-  la señal del mundo, porque cada emisión también es un paquete —, un
-  espacio abierto pensado para el Protocol Loop. **Mecánica:** el cazador
-  de la señal: no te persigue por detrás, **te corta el camino**. Cuando
-  empieza una persecución, corre a los **puntos de intercepción** — las
-  salidas probables — en vez de seguirte; y redirige las compuertas del
-  salón a mitad de la huida para embudarte: quien redirige la señal,
-  redirige tus rutas (bloqueos dinámicos personales, la versión menor y
-  personal de los del Banco). Es el aprendizaje de patrones del §3I hecho
-  persona: si repites una ventana o una puerta, la próxima vez ya está ahí.
-  Detecta por los sensores de flujo del salón: tus hackeos son paquetes, y
-  un patrón descuidado se puede rastrear. Los señuelos le venden rutas
-  falsas — son señales falsas, su propio idioma —; su visor sensorial es su
-  punto ciego breve tras un EMP cercano (aturdido segundos, nunca
-  incapacitado). **Cómo cae:** con los nodos completados, el salón se inunda
-  de tráfico y sus intercepciones empiezan a fallar; la incapacitación final
-  es su propia trampa devuelta — **encerrarlo en la esclusa de
-  mantenimiento** redirigiendo las compuertas durante una de sus carreras de
-  intercepción. **Qué cambia:** la señal deja de responderle a WHO KNOWS
-  WHO — las alertas **ya no se propagan entre sectores**: la capa digital
-  del Banco (cámaras y sensores) pierde su coordinación por emisión y cada
-  zona queda local, sin avisar a la siguiente; y su llave de enrutamiento
-  abre la capa profunda del Bloque 007.
-
-- **Bloque 009 — THE OIL KING** *(MONETARY CONTROL).* La casa de la
-  **energía**: detrás de cada billete hay un barril suyo, y la cámara de
-  compensación se mueve con su corriente. **Arena:** la cámara de
-  compensación, dividida en sectores. **Mecánica:** **congela sectores** a
-  voluntad — y congelar un sector es **racionarlo**: le corta la energía y
-  el sector se apaga (puertas selladas, nodos inaccesibles mientras dure el
-  corte), y si te quedas dentro de un sector que se está sellando, debes
-  salir por conductos o rutas secundarias antes del cierre total o es
-  contención. Él decide el ciclo de qué sectores reciben energía y cuáles
-  se quedan a oscuras — bloqueos dinámicos personales, adaptativos, suyos.
-  Detecta por los sensores de consumo: cada hackeo en un sector con energía
-  es un gasto visible, y viene a auditarlo en persona. Los rompecabezas
-  combinados del nivel (Hash + Routing) revelan su **calendario de
-  suministro** al jugador atento: su ciclo se puede leer, y lo leído se
-  puede usar. **Cómo cae:** atraerlo a un sector y **disparar su propio
-  corte desde la consola de liquidación** (el nodo final del nivel): el rey
-  del petróleo, apagado por su propio mecanismo, sellado en la reserva a
-  oscuras. **Qué cambia:** la energía deja de responderle a WHO KNOWS WHO —
-  los bloqueos dinámicos de zona **siguen existiendo** (son sistema del
-  Banco desde este bloque), pero la red pasa a modo manual: **ciclos fijos
-  y predecibles** para el resto de la campaña, porque ya nadie ajusta el
-  suministro en tiempo real.
-
-- **Bloque 012 — THE ARMS BROKER** *(THE BOARDROOM).* La casa de las
-  **armas**: la guerra no se declara en el campo de batalla — se firma en
-  su sala de juntas. **Arena:** el piso ceremonial de salas de juntas, con
-  Auditores en parejas bajo su mando: la fuerza que su casa financia.
-  **Mecánica:** su arma es **el expediente de autorización** — un dossier
-  que crece con cada alarma, cada ruido fuerte y cada avistamiento del
-  nivel (se alimenta de lo que el Threat Director registra). El expediente
-  le autoriza despliegues por niveles: expediente bajo, sus Auditores solo
-  patrullan; expediente medio, los Auditores pueden inspeccionar escondites
-  y detener; expediente alto, entra él en persona con control de luces,
-  sellos de puertas del piso y **refuerzos armados**. Su pelea no empieza
-  cuando lo ves: **empieza con el primer ruido que haces en el nivel** —
-  tu sigilo es su barra de vida al revés. Con la GHOST (008) y la
-  PEACEMAKER (011) ya en mano, el enfrentamiento directo existe, pero un
-  expediente alto lo convierte en un monstruo autorizado. **Cómo cae:**
-  incapacitarlo (arsenal, o el entorno ceremonial: la sala de juntas tiene
-  su propia sala de pánico sellable) antes de que el expediente lo corone —
-  o con el expediente ya alto, sobrevivirlo. **Qué cambia:** las armas
-  dejan de responderle a WHO KNOWS WHO — la fuerza de la instalación pierde
-  su cadena de autorización: los Auditores pierden coordinación y sistema
-  de expediente para el resto de la campaña, y **no vuelven a llegar
-  refuerzos armados autorizados**; su archivo del expediente queda como
-  registro narrativo legible.
-
-- **Bloque 015 — THE HARVEST LORD** *(THE LEDGER).* La casa de los
-  **alimentos y las medicinas**: quién come y quién se cura está escrito en
-  su libro. **Arena:** el archivo del gran libro contable, donde las
-  terminales del nivel registran tu paso de forma visible — el libro es el
-  registro de **raciones y remedios del mundo**: cada persona tiene una
-  entrada, y la entrada decide su mesa y su farmacia. **Mecánica:** es el
-  aprendizaje del Threat Director hecho jefe — despliega contramedidas
-  contra **tus patrones reales de la campaña**: si abusaste de los
-  armarios, los pre-inspecciona; si repetiste loops, se pre-posiciona; si
-  el EMP fue tu muleta, su escolta viene protegida. Respeta la regla de oro
-  del §3I: **nunca lo contrarresta todo ni gana automáticamente** — cubre
-  tus hábitos dominantes, y su registro **envejece**: si juegas contra tu
-  propio estilo, sus contramedidas fallan y debe volver a las terminales
-  del libro a consultarlo, vulnerable mientras lee. Detecta por el libro:
-  cada nodo, puerta y escondite escribe una entrada que él lee **con
-  retardo** — sabe dónde estuviste con precisión; jamás dónde estás. Los
-  señuelos escriben entradas falsas; hackear las terminales del libro
-  borra entradas (y las piezas del Private Key Fragment avanzado del nivel
-  son páginas de ese mismo libro). Con FRANKENSTEIN ya ensamblable (013),
-  el combate directo es plenamente viable. **Cómo cae:** destruir su
-  **libro maestro** a mitad de la pelea le borra todo el conocimiento de
-  patrones al instante; la incapacitación final llega con su registro
-  ardiendo. **Qué cambia:** la cosecha deja de responderle a WHO KNOWS
-  WHO — y es la caída con mayor premio sistémico: el Threat Director sigue
-  adaptándose **dentro** de cada nivel, pero su memoria de tus hábitos
-  **entre niveles** queda destruida — desde el Bloque 016, el Director
-  empieza cada nivel sabiendo mucho menos de ti — y las reservas de
-  raciones y medicinas de la instalación quedan **fuera de registro**: lo
-  que el libro no escribe, el sistema no lo vigila.
-
-#### El poder visible — el capítulo doble del Bloque 018
-
-En la cámara donde se firman las decisiones del mundo hay dos sillas, y
-ninguna es de THE FAMILY. **Uno redacta y el otro firma:** THE TECHNOCRAT
-escribe la decisión — la calcula, la redacta, la ejecuta en los sistemas —
-y THE PRESIDENT la firma y la presenta al mundo. Están **por encima de las
-casas y por debajo del dueño**: son los dos brazos, operativo y visible,
-del mismo poder. El Bloque 018 (THE DECISION CHAMBER) los trae en
-secuencia: cae el que redacta, y entonces entra el que firma.
-
-- **Bloque 018 (primero) — THE TECHNOCRAT.** El poder **no electo**: nadie
-  votó por él, y él es quien de verdad opera la máquina del mundo. Gris,
-  preciso, sin carisma a propósito — el anti-Presidente. Responde ante WHO
-  KNOWS WHO y sirve al mismo poder que THE PRESIDENT representa en público;
-  no pertenece a THE FAMILY. **Arena:** la cámara ceremonial de tasas,
-  compartida con el cuerpo físico del Banco guardando en persona (§5) y con
-  su guardia de élite: hay presión física en la sala, pero no es suya — él
-  nunca se ensucia las manos. **Mecánica:** su pelea es **con los sistemas
-  mismos** — no persigue con el cuerpo: **reescribe la cámara en directo**.
-  Recalcula los parámetros del rompecabezas del bloque mientras lo juegas,
-  re-sella puertas con el retardo de un trámite, reprograma los ciclos de
-  la cámara y mueve las prioridades de los nodos. Detecta por los sistemas
-  de la cámara: cada acción tuya es un trámite que pasa por su mesa — con
-  el retardo de todo trámite. El jugador lo **degrada cortando sus
-  canales**: cada terminal de gestión cegada es una orden suya que llega
-  tarde, una reescritura que no se aplica. **Cómo cae:** cuando sus canales
-  ya no le ejecutan nada, baja en persona a hacerlo él mismo — y ahí es
-  incapacitable (arsenal, o la ruta sistémica completa: dejarlo sin ningún
-  canal hasta que la cámara entera opera sin él y su silla queda vacía).
-  **Qué cambia:** WHO KNOWS WHO pierde a su **operador** — desde su caída,
-  los sistemas de la instalación **ya no se reescriben en directo**: ni en
-  el enfrentamiento con THE PRESIDENT ni en el Bloque 021 nadie recalcula
-  nada en tiempo real; todo corre con lo que quedó programado.
-
-- **Bloque 018 (después) — THE PRESIDENT.** El hombre de WHO KNOWS WHO en
-  el poder visible: un **magnate hecho presidente** — personaje ficticio,
-  de aspecto levemente evocador de Trump (el peinado barrido, el bronceado,
-  el traje impecable, la corbata larga) sin ser él —: oro, superlativos y
-  la firma como espectáculo. Entra a la cámara cuando el Tecnócrata ha
-  caído: lo suyo no es operar la máquina, es **firmarla**. **Mecánica:**
-  él no opera sistemas — los **autoriza**. A intervalos se sienta a firmar
-  decisiones, y **cada firma promulga una medida** de la cámara: sellado
-  progresivo de sectores, refuerzos, protocolos de contención. Una firma
-  interrumpida — ruido, un señuelo, llegar al nodo de promulgación antes de
-  que la pluma termine — anula la medida antes de que entre en vigor: su
-  pelea es una cuenta atrás de ceremonias. Detecta por su aparato: la
-  escolta, las cámaras de la cámara y los reportes que le llegan a la mesa
-  — todo con el retardo de lo ceremonial. Todo el arsenal está disponible
-  (FRANKENSTEIN con mejoras del 017, PEACEMAKER, GHOST) y la cámara misma
-  ofrece mecanismos ambientales. **Cómo cae:** incapacitarlo como a toda
-  persona — el más protegido de matar, el más satisfactorio de sobrevivir —
-  o completar el objetivo del bloque (el Private Key Fragment en su forma
-  final y la consola de tasas) **promulgando tu propia decisión** antes de
-  que su sellado se complete. **Qué cambia:** el poder visible cae — WHO
-  KNOWS WHO pierde a su **firmante**: en el Bloque 021 **nadie puede firmar
-  autorizaciones nuevas**; la instalación final corre solo con lo ya
-  firmado, y el dueño tiene que dar la cara él mismo.
-
-  *Nota de diseño (tensión resuelta, 2026-12-17):* el núcleo del antiguo
-  jefe de este bloque — el perseguidor físico pesado que rompe obstáculos —
-  **no se traslada** a ninguno de los dos jefes del 018: ni el Tecnócrata
-  (pelea con sistemas) ni el Presidente (pelea firmando) son brutos. Ese
-  núcleo sobrevive en la cámara como **secuaz de élite** (THE SENTENCE,
-  ver las clases retiradas, abajo): la presión física pesada del bloque la
-  aportan él y el cuerpo del Banco, mientras los jefes del capítulo son el
-  que redacta y el que firma.
-
-- **Bloque 021 — WHO KNOWS WHO, EL DUEÑO DEL MUNDO** *(THE LAST PROTOCOL).*
-  El final boss: no un ejecutor del Banco, sino el **dueño** al que el Banco
-  responde. El Banco Central administra el sistema financiero; **el mundo es
-  de él**. **Su nombre es su amenaza:** sabe quién es quién, quién hizo qué,
-  quién está dónde — el conocimiento total **sobre las personas**, no solo
-  sobre el dinero. Donde el Banco ve transacciones, él ve personas: nombres,
-  historias, culpas, deudas que no son de dinero. **Aspecto:** el de la figura
-  del keyframe del encuentro (referencia: `assets/concepto-final/`, el frame
-  del atrio) — abrigo largo, **sin rostro visible**, inmóvil bajo el haz de
-  luz mientras el infiltrado lo mira desde detrás de una columna. No corre,
-  no grita, no se apura: no le hace falta. **Arena:** la ruta de escape
-  final, durante la reconstrucción del código final en su forma definitiva
-  (§3H) bajo contención total. **Mecánica:** pelea con **lo que sabe de ti**:
-  conoce tu campaña — las casas que cayeron y cómo cayeron, al Tecnócrata sin
-  canales y al Presidente sin firmar, tus patrones que sobrevivieron a la
-  caída de THE HARVEST LORD, tu identidad dentro del sistema — y despliega lo
-  que queda en pie de su escalera con ese saber: cada decisión del jugador en
-  20 bloques se vuelve el guion de esta pelea.
-  **Cómo detecta (sin romper la regla de oro):** su omnisciencia es sobre el
-  **pasado y la identidad**, nunca un radar en vivo. Su red — registros,
-  sistemas que sobrevivieron, los ojos que quedan en la instalación — le
-  cuenta quién eres, qué has hecho y **dónde estuviste**, con el retardo y
-  los huecos de todo canal real. Durante el nivel, el jugador puede
-  **degradar ese saber en directo**: cegar fuentes, escribir entradas falsas
-  en lo que queda del libro, cortar canales — cada fuente muerta es algo que
-  él deja de saber a tiempo. Sabe más que nadie en el juego; **no lo sabe
-  todo al instante**, y en esa rendija vive la pelea. Si su saber fuera
-  perfecto y en directo, no habría juego: la tensión del bloque final es
-  exactamente esa — perder a quien mejor te conoce. **Cómo cae:** derrotarlo
-  en el encuentro final es la última barrera del nivel: **derrotarlo abre la
-  FINAL SEQUENCE (§11)**. **Qué cambia:** todo — tras él no queda nadie por
-  encima; el Banco sigue en pie, intocable como siempre, administrando un
-  sistema cuyo dueño ya no está.
+- **WHO KNOWS WHO — el dueño del mundo.** No un ejecutor del Banco, sino el
+  **dueño** al que el Banco responde. El Banco Central administra el sistema
+  financiero; **el mundo es de él**. **Su nombre es su amenaza:** sabe quién
+  es quién, quién hizo qué, quién está dónde — el conocimiento total **sobre
+  las personas**, no solo sobre el dinero. Donde el Banco ve transacciones,
+  él ve personas: nombres, historias, culpas, deudas que no son de dinero.
+  **Aspecto:** el de la figura del keyframe del encuentro (referencia:
+  `assets/concepto-final/`, el frame del atrio) — abrigo largo, **sin rostro
+  visible**, inmóvil bajo el haz de luz. No corre, no grita, no se apura: no
+  le hace falta. **Habilidad — DICTADA POR SR. STONE, DEFINITIVA
+  (2026-12-19 10:53 AST):** sabe dónde estás en todo momento **si estás
+  quieto** — con él no es esconderse: es ganar tiempo con tus herramientas
+  y seguir moviéndote, porque estar quieto te delata —; y tiene **todos los
+  ayudantes secundarios de los jefes anteriores** — desde los drones hasta
+  los zombies fichas de ajedrez y los robots, lo tiene todo — pero **solo
+  puede desplegar uno a la vez**, y puede deshacer el que ya desplegó para
+  desplegar otro. **Su pelea diseñada:** pelea con **lo que sabe de tu
+  campaña** — las casas que cayeron y cómo cayeron, tus patrones, tu
+  identidad dentro del sistema — y el jugador puede **degradar ese saber en
+  directo**: cegar fuentes, escribir entradas falsas, cortar canales; cada
+  fuente muerta es algo que él deja de saber a tiempo. Su arena diseñada es
+  la ruta de escape final, durante la reconstrucción del código final en su
+  forma definitiva (§3H) bajo contención total, y derrotarlo abre la FINAL
+  SEQUENCE (§11). **Colocación: pendiente de dictado** — su puesto anterior
+  (Bloque 021) queda en suspenso hasta que Sr. Stone dicte su tramo.
   **Pendiente de diseño (anotado 2026-12-17):** la **distinción visual**
-  entre la forma física del Banco Central y WHO KNOWS WHO. Hoy ambos son una
-  figura de abrigo largo sin rostro bajo la luz, y el jugador debe
-  distinguirlos **al instante** cuando aparezcan: hace falta un lenguaje
-  visual propio para cada uno (silueta, presencia, luz, sonido) que se
-  definirá antes de construir el Bloque 021.
-  *Nota opcional:* el material de **THE EXECUTOR** («la Mano del Banco»,
-  retirado como jefe del 021 en la corrección del 2026-12-17) puede
-  aprovecharse como título menor dentro de la corte de WHO KNOWS WHO o como
-  **fase previa** de su encuentro — lo que queda en pie de su escalera, con
-  las herramientas degradadas de los caídos como antesala — si al construir
-  el bloque suma más de lo que confunde. El jefe del 021 es WHO KNOWS WHO y
-  nadie más.
+  entre la forma física del Banco Central y WHO KNOWS WHO — hoy ambos son
+  una figura de abrigo largo sin rostro bajo la luz, y el jugador debe
+  distinguirlos **al instante** (INC-7): se definirá en la Biblia de Arte
+  antes de construir su bloque. *Nota opcional:* el material de **THE
+  EXECUTOR** («la Mano del Banco», retirado como jefe final en la
+  corrección del 2026-12-17) puede aprovecharse como título menor dentro de
+  la corte de WHO KNOWS WHO o como **fase previa** de su encuentro, si al
+  construirlo suma más de lo que confunde. El jefe es WHO KNOWS WHO y nadie
+  más.
+
+- **THE FAMILY — el poder oculto, un solo killer.** Cinco casas, cinco
+  pilares: **la banca, la señal, la energía, las armas y la cosecha**.
+  Dinastías ficticias que se heredan — referencia a la teoría de las
+  familias poderosas que controlan el mundo (ficción: nombres inventados,
+  nunca familias reales). Sus cinco personas son **THE BANK BOSS** (banca),
+  **THE BROADCASTER** (medios y comunicaciones), **THE OIL KING** (energía),
+  **THE ARMS BROKER** (armas) y **THE HARVEST LORD** (alimentos y
+  medicinas): ya **no son jefes individuales de capítulo** — son los cinco
+  miembros del consejo, y su imagen oficial de conjunto (las cinco figuras
+  enmascaradas) es su retrato. **Habilidad — DICTADA POR SR. STONE,
+  DEFINITIVA (2026-12-19 10:48 AST):** THE FAMILY es como **un solo
+  killer — siempre se mueven juntos**; tienen **cadenas que pueden lanzar y
+  acercarte a ellos, tipo Scorpion**; pueden **crear niebla que dificulta la
+  vista y se disipa muy lentamente**, así que pueden acumularla en varios
+  puntos estratégicos para jugar sucio: **el jugador no ve, pero ellos sí
+  ven a través de la niebla**; y **cuando falta solo una computadora, se
+  separan y te intentan cazar por separado**, haciéndolo muy difícil.
+  *Contraste de regla:* ver a través de su propia niebla es una ventaja
+  sensorial declarada **dentro de la niebla que ellos crearon**, no
+  conocimiento mágico de la posición en todo el mapa — pasa la regla así,
+  limitada a la niebla. **Qué cambia con su caída:** caen las cinco casas a
+  la vez — banca, señal, energía, armas y cosecha dejan de responderle al
+  dueño en un solo golpe. **Colocación: pendiente de dictado** — su puesto
+  anterior (Bloque 020, solo junta) queda en suspenso; lo que no cambia es
+  su naturaleza: aparecen y pelean **juntos**, como un solo killer. El
+  diseño fino de su encuentro conjunto se escribe cuando su tramo quede
+  dictado.
+
+- **THE 33RD DEGREE MASON — el ritual hecho sistema.** **Imagen oficial**
+  (suministrada por Sr. Stone, 2026-12-19): figura de traje de rayas con
+  **cabeza metálica dorada pulida** grabada con la escuadra y el compás y el
+  ojo que todo lo ve, **manos articuladas de metal dorado** unidas en gesto
+  de cálculo, alfiler y gemelos masónicos. No es un anciano de ceremonia: es
+  una máquina dorada con traje. **Habilidad — descrita, PENDIENTE de
+  aprobación de Sr. Stone:** dash con aura fantasmal + tableros de mate en
+  1 de 7 segundos ante golpes inevitables + enjambre lento de fichas
+  esclavas (piezas-zombie). *Ojo de regla:* los «golpes inevitables» chocan
+  con la regla de que el jugador debe perder por su error, nunca porque el
+  sistema gane automáticamente — a afinar con Sr. Stone antes de darla por
+  definitiva. **Andamiaje construido (Bloque 015 — THE LEDGER):** el libro
+  maestro de **raciones y remedios del mundo** — cada persona tiene una
+  entrada, y la entrada decide su mesa y su farmacia —, custodiado por el
+  aprendizaje del Threat Director hecho encuentro: contramedidas contra los
+  patrones reales de la campaña del jugador, con la regla de oro del §3I
+  intacta (**nunca lo contrarresta todo ni gana automáticamente**; su
+  registro envejece y debe volver a las terminales del libro a consultarlo,
+  vulnerable mientras lee). Detecta por el libro: cada nodo, puerta y
+  escondite escribe una entrada que se lee **con retardo** — sabe dónde
+  estuviste; jamás dónde estás. **Qué cambia (diseño del encuentro
+  construido):** al arder el libro maestro, el Threat Director pierde su
+  **memoria de hábitos entre niveles** — desde el Bloque 016 empieza cada
+  nivel sabiendo mucho menos del jugador — y las reservas de raciones y
+  medicinas quedan fuera de registro. **Colocación: pendiente de dictado.**
+
+- **THE PRESIDENT — el que firma.** El hombre de WHO KNOWS WHO en el poder
+  visible: un **magnate hecho presidente** — personaje ficticio, de aspecto
+  levemente evocador de Trump (el peinado barrido, el bronceado, el traje
+  impecable, la corbata larga) sin ser él —: oro, superlativos y la firma
+  como espectáculo. **Retrato oficial** suministrado por Sr. Stone
+  (2026-12-18). Es **un killer por separado**: no comparte encuentro ni
+  tramo con THE TECHNOCRAT (corrección 2026-12-19 12:12 AST). **Habilidad —
+  descrita, PENDIENTE de aprobación de Sr. Stone:** computadoras ilusión
+  que parecen reales y **se desvanecen al terminarlas**, para hacer perder
+  el tiempo al jugador. **Andamiaje construido (Bloque 018):** él no opera
+  sistemas — los **autoriza**: a intervalos se sienta a firmar decisiones y
+  **cada firma promulga una medida** de la cámara (sellado progresivo de
+  sectores, refuerzos, protocolos de contención); una firma interrumpida —
+  ruido, un señuelo, llegar al nodo de promulgación antes de que la pluma
+  termine — anula la medida antes de que entre en vigor. Detecta por su
+  aparato: la escolta, las cámaras y los reportes que le llegan a la mesa,
+  todo con el retardo de lo ceremonial. **Qué cambia con su caída:** WHO
+  KNOWS WHO pierde a su **firmante** — en lo que queda de campaña **nadie
+  puede firmar autorizaciones nuevas**; la instalación corre solo con lo ya
+  firmado. **Colocación: pendiente de dictado.**
+
+- **THE TECHNOCRAT — el que redacta y ejecuta.** El poder **no electo**:
+  nadie votó por él, y él es quien de verdad opera la máquina del mundo.
+  Gris, preciso, sin carisma a propósito — el anti-Presidente. Responde ante
+  WHO KNOWS WHO; no pertenece a THE FAMILY. **Retrato oficial** suministrado
+  por Sr. Stone (2026-12-18). Es **un killer por separado**: no comparte
+  encuentro ni tramo con THE PRESIDENT (corrección 2026-12-19 12:12 AST).
+  **Habilidad — descrita, PENDIENTE de aprobación de Sr. Stone:** candados
+  cibernéticos en las computadoras + él mismo no hace daño propio: pelea
+  con **3 robots** — uno de golpe fuerte, uno silencioso y otro de glitch
+  visual progresivo. **Andamiaje construido (Bloque 018):** su pelea es
+  **con los sistemas mismos** — **reescribe la cámara en directo**:
+  recalcula los parámetros del rompecabezas mientras se juega, re-sella
+  puertas con el retardo de un trámite, reprograma ciclos y mueve las
+  prioridades de los nodos. Detecta por los sistemas de la cámara: cada
+  acción del jugador es un trámite que pasa por su mesa, con retardo. El
+  jugador lo **degrada cortando sus canales**: cada terminal de gestión
+  cegada es una orden suya que llega tarde. Cuando sus canales ya no le
+  ejecutan nada, baja en persona — y ahí es incapacitable. **Qué cambia con
+  su caída:** WHO KNOWS WHO pierde a su **operador** — los sistemas de la
+  instalación **ya no se reescriben en directo** en lo que queda de campaña;
+  todo corre con lo que quedó programado. **Colocación: pendiente de
+  dictado.** *Nota sobre el Bloque 018 tal como está diseñado hoy:* las
+  mecánicas construidas del Tecnócrata y del Presidente conviven en ese
+  bloque porque así se diseñó antes de la corrección; **ya no forman un
+  capítulo doble ni un dúo** — son dos encuentros independientes cuya
+  colocación definitiva espera el dictado de tramos.
+
+- **THE BANKER — la deuda hecha persona.** El **único tramo confirmado**:
+  dueño de los **Bloques 001–003**, y su dominio — la banca y el archivo de
+  la deuda — **tiñe los tres niveles enteros**: el mundo de papel, deuda y
+  cobro se respira desde el 001, no solo en su arena. **Imagen oficial
+  propia** (suministrada por Sr. Stone, 2026-12-19): banquero obeso de
+  gafas y puro, reclinado entre fajos de billetes, tarjetas holográficas
+  **CBDC** en la mano y una puerta de bóveda rotulada **BITCOIN** detrás;
+  anillos y gemelos con el templo del banco. Es una **figura propia, con
+  rostro propio**: no es el Banco Central hecho persona ni el mismo hombre
+  que THE BANK BOSS — el Bank Boss es la persona de la casa bancaria dentro
+  de THE FAMILY, y espera con el consejo. **Habilidad — APROBADA POR
+  SR. STONE COMO DEFINITIVA (2026-12-19 11:26 AST):** golpes que **reducen
+  un 15 % la velocidad de reparar computadoras** + **trampas de bolsas de
+  monedas atadas a la pierna** del jugador hasta que las corta con una
+  cuchilla. **Andamiaje construido (Bloque 003 — THE PAPER ARCHIVES):** su
+  arena es el archivo en papel, a oscuras — el registro físico de **la deuda
+  del mundo**, porque el papel no se borra a distancia. El papel manda:
+  tormentas de papel que ciegan la línea de visión de ambos y hacen ruido,
+  barricadas de registros compactados que cierran rutas de loop (Protocol
+  Loop, §3I), y **lectura de trazas**: el papel removido, las huellas en el
+  polvo y los estantes tocados le cuentan por dónde pasó el jugador —
+  detecta por rastro físico, nunca por magia. La búsqueda (SEARCH)
+  prolongada del nivel es su cacería personal: está buscando al deudor que
+  no pagó. **Cómo cae (diseño construido):** al completar los nodos, el
+  Transaction Routing reordena el índice de la deuda y su mapa mental se
+  desordena con él; la incapacitación final es ambiental — **sellarlo dentro
+  de la bóveda de registros ignífuga** usando la propia seguridad del
+  archivo. **Qué cambia:** la banca deja de responderle a WHO KNOWS WHO — el
+  registro de la deuda queda desordenado y sellado, y en niveles posteriores
+  **nadie lee el rastro físico del jugador**: las búsquedas vuelven a ser
+  solo del Banco y sus drones.
+
+- **THE WATCHER — la vigilancia hecha persona.** La figura más joven del
+  roster: **aún no tiene imagen oficial de Sr. Stone** — la máscara pálida
+  de un solo lente de cámara que lleva en la hoja de conjunto es una
+  invención provisional de Jarvis, no su rostro. **Habilidad — descrita,
+  PENDIENTE de aprobación de Sr. Stone:** las cámaras del mapa solo lo ven
+  **estando él quieto** (su red de cámaras es su cuerpo extendido) + drones
+  de vigilancia que **marcan la ubicación del jugador en tiempo real**.
+  *Ojo de regla:* la marca en tiempo real solo puede valer cuando el dron o
+  la cámara realmente están viendo al jugador; si marcara siempre, rompería
+  la regla de que nadie sabe la posición por magia. **Andamiaje construido
+  (Bloque 006 — THE PACKET HALL):** el cazador de la señal — no persigue por
+  detrás, **corta el camino**: corre a los **puntos de intercepción** (las
+  salidas probables) y redirige las compuertas del salón a mitad de la huida
+  para embudar al jugador (bloqueos dinámicos personales). Es el aprendizaje
+  de patrones del §3I hecho encuentro: si el jugador repite una ventana o
+  una puerta, la próxima vez la ruta ya está cortada. Detecta por los
+  sensores de flujo del salón: los hackeos son paquetes, y un patrón
+  descuidado se puede rastrear. Los señuelos le venden rutas falsas — son
+  señales falsas, su propio idioma —; su visor sensorial es su punto ciego
+  breve tras un EMP cercano (aturdido segundos, nunca incapacitado).
+  **Cómo cae (diseño construido):** con los nodos completados, el salón se
+  inunda de tráfico y sus intercepciones empiezan a fallar; la
+  incapacitación final es su propia trampa devuelta — **encerrarlo en la
+  esclusa de mantenimiento** redirigiendo las compuertas durante una de sus
+  carreras de intercepción. **Qué cambia (diseño construido):** la señal
+  deja de responderle a WHO KNOWS WHO — las alertas **ya no se propagan
+  entre sectores** y cada zona queda local, sin avisar a la siguiente; y su
+  llave de enrutamiento abre la capa profunda del Bloque 007.
+  **Colocación: pendiente de dictado.**
+
+#### Mecánicas construidas sin figura de los 7 — los aparatos de las casas (Bloques 009 y 012)
+
+Dos bloques de cierre de tramo **no tienen figura de los 7 asociada**: lo
+que el jugador enfrenta ahí es el **aparato** de una casa de THE FAMILY — su
+sistema, no su persona (las personas esperan juntas en el consejo). Ya no
+son «dueños» de sus tramos: son mecánicas construidas de sus bloques, dentro
+del tramo que Sr. Stone dicte. La habilidad propia de estos encuentros está
+**pendiente** (puede dictarla él, como las de los killers).
+
+- **Bloque 009 — el aparato de la casa de la energía** *(MONETARY CONTROL).*
+  La cámara de compensación, dividida en sectores. **Mecánica construida:**
+  **racionamiento de energía** — el aparato congela sectores a voluntad:
+  le corta la energía y el sector se apaga (puertas selladas, nodos
+  inaccesibles mientras dure el corte), y si el jugador queda dentro de un
+  sector que se está sellando, debe salir por conductos o rutas secundarias
+  antes del cierre total o es contención. Los bloqueos dinámicos de zona de
+  la campaña **nacen aquí**, como arma del aparato. Detecta por los sensores
+  de consumo: cada hackeo en un sector con energía es un gasto visible. Los
+  rompecabezas combinados del nivel (Hash + Routing) revelan el
+  **calendario de suministro**: el ciclo se puede leer, y lo leído se puede
+  usar. **Cómo se resuelve (diseño construido):** atraer la atención del
+  aparato a un sector y **disparar su propio corte desde la consola de
+  liquidación** (el nodo final del nivel): el sistema, apagado por su propio
+  mecanismo. **Qué cambia:** la red pasa a modo manual — los bloqueos
+  dinámicos **siguen existiendo** (son sistema del Banco desde este bloque),
+  pero con **ciclos fijos y predecibles** para el resto de la campaña, porque
+  ya nadie ajusta el suministro en tiempo real.
+
+- **Bloque 012 — el aparato de la casa de las armas** *(THE BOARDROOM).* El
+  piso ceremonial de salas de juntas, con Auditores en parejas: la fuerza
+  que la casa financia. **Mecánica construida:** **el expediente de
+  autorización** — un dossier que crece con cada alarma, cada ruido fuerte y
+  cada avistamiento del nivel (se alimenta de lo que el Threat Director
+  registra) y que autoriza despliegues por niveles: expediente bajo, los
+  Auditores solo patrullan; expediente medio, pueden inspeccionar escondites
+  y detener; expediente alto, control de luces, sellos de puertas del piso y
+  **refuerzos armados**. La pelea no empieza cuando se ve el aparato:
+  **empieza con el primer ruido que el jugador hace en el nivel** — su
+  sigilo es la barra de vida al revés. Con la GHOST (008) y la PEACEMAKER
+  (011) ya en mano, el enfrentamiento directo existe, pero un expediente
+  alto lo convierte en un monstruo autorizado. **Cómo se resuelve (diseño
+  construido):** desactivar el aparato (arsenal, o el entorno ceremonial: la
+  sala de juntas tiene su propia sala de pánico sellable) antes de que el
+  expediente lo corone — o con el expediente ya alto, sobrevivirlo. **Qué
+  cambia:** la fuerza de la instalación pierde su cadena de autorización:
+  los Auditores pierden coordinación y sistema de expediente para el resto
+  de la campaña, y **no vuelven a llegar refuerzos armados autorizados**; el
+  archivo del expediente queda como registro narrativo legible.
 
 #### Las clases retiradas — secuaces de élite del Banco (ya no son jefes)
 
 Los seis ejecutores que cerraban capítulos en el diseño anterior (2026-12-17,
-retirados como jefes el mismo día por la reestructuración de THE FAMILY) **se
-conservan como las clases de secuaces de élite del Banco Central** — por
-encima de los Auditores (§5, Bloque 008), por debajo de cualquier killer. No
-cierran capítulos, no tienen arena de jefe ni incapacitación de campaña: son
-presencias de élite dentro de los bloques de su dominio, y su material queda
-aquí para no perder el trabajo:
+retirados como jefes el mismo día) **se conservan como las clases de secuaces
+de élite del Banco Central** — por encima de los Auditores (§5, Bloque 008),
+por debajo de cualquier killer. No cierran capítulos, no tienen arena de jefe
+ni incapacitación de campaña: son presencias de élite dentro de los bloques
+de su dominio, y su material queda aquí para no perder el trabajo:
 
 - **THE ARCHIVIST (clase).** El rastreador de trazas de las zonas de archivo:
   lee el papel removido, las huellas en el polvo y los estantes tocados. En
-  el Bloque 003 sirve en el territorio de THE BANK BOSS.
+  el Bloque 003 sirve en el territorio del archivo, dentro del tramo de
+  THE BANKER.
 - **THE INTERCEPTOR (clase).** La unidad de intercepción rápida: durante las
   persecuciones corre a las salidas probables y redirige compuertas menores.
-  La precisión de jefe era de THE BROADCASTER; la clase conserva la función.
+  Es la versión de clase de la interceptación construida en el Bloque 006.
 - **THE LIQUIDATOR (clase).** El operador de los ciclos de racionamiento:
-  ejecuta los cortes de energía por sectores — tras la caída de THE OIL KING
-  opera los ciclos fijos y predecibles.
+  ejecuta los cortes de energía por sectores del aparato del Bloque 009 —
+  y cuando ese encuentro se resuelve, opera los ciclos fijos y predecibles
+  que quedan.
 - **THE CHIEF AUDITOR (clase).** El comandante de parejas de Auditores, con
   expediente local por nivel: coordina inspecciones de escondites y
   detenciones dentro de su bloque.
 - **THE REGISTRAR (clase).** El lector del libro con retardo: pre-inspecciona
   escondites según los hábitos del jugador **dentro del nivel en curso** (la
-  memoria entre niveles muere con el libro maestro de THE HARVEST LORD).
+  memoria entre niveles muere con el libro maestro del Bloque 015).
 - **THE SENTENCE (clase).** La guardia personal del Banco: el perseguidor
   físico pesado — rompe obstáculos móviles y barricadas ligeras, y fuerza
   las puertas cerradas tras un retardo (cerrar puertas a mitad de persecución
-  contra él compra segundos, no salvación). En el Bloque 018 aporta la
-  presión física de la cámara junto al cuerpo del Banco, mientras los jefes
-  del capítulo son THE TECHNOCRAT y THE PRESIDENT. Se le oye venir: ese es
-  su precio.
+  contra él compra segundos, no salvación). En el Bloque 018, tal como está
+  construido hoy, aporta la presión física de la cámara junto al cuerpo del
+  Banco. Se le oye venir: ese es su precio. *(Su núcleo — el perseguidor
+  pesado que rompe obstáculos — es también la presión física que el diseño
+  anterior asignaba al jefe de ese bloque: ni THE TECHNOCRAT ni THE
+  PRESIDENT son brutos; la presión pesada es de esta clase y del Banco.)*
 
-**Los killers en cooperativo 1–4:** la resistencia base de cada killer es la
-misma para 1 o para 4 jugadores — **nada de barras de vida infladas**. Lo que
+**Los killers en cooperativo 1–5:** la resistencia base de cada killer es la
+misma para 1 o para 5 jugadores — **nada de barras de vida infladas**. Lo que
 escala es su **presión**: secuaces de apoyo adicionales (Auditores, drones de
-escolta), ciclos más rápidos (el racionamiento de THE OIL KING, las
-intercepciones de THE BROADCASTER), el expediente de THE ARMS BROKER creciendo
-con el ruido **total del equipo**, y más frentes simultáneos que atender. El
-capítulo doble del 018 trae a sus dos jefes **en secuencia** también en
-equipo: la presión se reparte entre el que redacta y el que firma. Cuatro
-jugadores dividen su atención; un jugador solo enfrenta a un killer con menos
-presión pero sin ayuda — y la regla madre del §7 se mantiene intacta: **en
-solitario, todo killer se puede derrotar**, por la ruta del arsenal o por la
-sistémica.
-
-**Actualización 2026-12-19:** el cooperativo de este párrafo pasa de
-1–4 a **1–5 jugadores** (§7); la regla se mantiene intacta: misma
-resistencia base de cada killer, lo que escala es su presión.
+escolta), ciclos más rápidos (el racionamiento del aparato del 009, las
+intercepciones construidas en el 006), el expediente del 012 creciendo con el
+ruido **total del equipo**, y más frentes simultáneos que atender. Cada
+killer se enfrenta igual en equipo que en solitario — su encuentro es suyo,
+no se reparte con otro jefe —. Cinco jugadores dividen su atención; un
+jugador solo enfrenta a un killer con menos presión pero sin ayuda — y la
+regla madre del §7 se mantiene intacta: **en solitario, todo killer se puede
+derrotar**, por la ruta del arsenal o por la sistémica.
 
 ### L. MISS BUNNY — la anfitriona de cada nivel (personaje de Sr. Stone, 2026-12-18; ficha cerrada 2026-12-19)
 
@@ -1254,22 +1307,25 @@ dificultad fija sube por acto y el Threat Director adapta dentro de cada nivel.
 **THE UNDERGROUND (Bloque 001) sigue siendo el vertical slice actual**: todo lo
 construido hasta la v0.7 vive en ese bloque.
 
-**Capítulos de 3 bloques y los killers (decisión de Sr. Stone, 2026-12-17).**
+**Tramos de 3 bloques y los killers (regla de Sr. Stone, 2026-12-19).**
 Sobre los actos se superpone un segundo ritmo: la campaña se lee también en
-**capítulos de 3 bloques** (001–003, 004–006, 007–009, 010–012, 013–015,
-016–018, 019–021), y **cada capítulo lo cierra un killer** (§3K) en los
-Bloques **003, 006, 009, 012, 015, 018 y 021**: los cinco primeros son los
-patriarcas de **THE FAMILY** — las casas de la banca, la señal, la energía,
-las armas y la cosecha —; el capítulo del 018 es el **capítulo doble del
-poder visible** (**THE TECHNOCRAT** primero, **THE PRESIDENT** después); y
-el último capítulo lo cierra **WHO KNOWS WHO, el dueño del mundo**, que está
-por encima del Banco y de las casas (reestructuración de Sr. Stone,
-2026-12-17 18:44–18:45 AST). Las dos estructuras no compiten: **los actos son los arcos de
-historia** (qué parte de la institución estás desarmando) y **los capítulos son
-el pulso de tensión** (cada cuánto el juego te pone un jefe delante). Por eso
-las fronteras no coinciden a propósito — un capítulo puede cerrar dentro de un
-acto o justo en su borde — y el jugador siente dos relojes a la vez: el arco
-largo del acto y la cuenta atrás corta hasta el próximo killer.
+**tramos de 3 bloques** (001–003, 004–006, 007–009, 010–012, 013–015,
+016–018, 019–021), y **cada tramo pertenece a uno de los 7 killers** (§3K):
+su dominio y su presencia temática recorren los tres niveles del tramo, y
+el **encuentro que lo cierra está en el tercer bloque** (003, 006, 009, 012,
+015, 018 y 021). **Único tramo confirmado por Sr. Stone: 001–003, de THE
+BANKER** — su mundo de banca y archivo de la deuda tiñe los tres niveles.
+Los demás dueños están **pendientes de su dictado (2026-12-19)**: las
+colocaciones anteriores quedan en suspenso, y **THE TECHNOCRAT y THE
+PRESIDENT son dos killers por separado**, cada uno con su tramo y su
+encuentro propios. Las mecánicas ya construidas de cada bloque se conservan
+como andamiaje, diga lo que diga el dictado. Las dos estructuras no
+compiten: **los actos son los arcos de historia** (qué parte de la
+institución estás desarmando) y **los tramos son el pulso de tensión**
+(cada cuánto el juego te pone un jefe delante). Por eso las fronteras no
+coinciden a propósito — un tramo puede cerrar dentro de un acto o justo en
+su borde — y el jugador siente dos relojes a la vez: el arco largo del acto
+y la cuenta atrás corta hasta el próximo killer.
 
 **Actualización 2026-12-19 (11:25–12:00 AST) — orden de producción por
 bloques:** el orden por capas queda sustituido, a partir del cierre de
@@ -1304,9 +1360,9 @@ sobrevivir.**
 - **Bloque 003 — THE PAPER ARCHIVES.** Zona: el archivo en papel anterior a la
   era digital, a oscuras. Novedad: primera búsqueda (SEARCH) prolongada del
   Banco; aparecen los señuelos como herramienta. Rompecabezas dominante:
-  **Transaction Routing** (introducción). **Killer: THE BANK BOSS** — la
-  casa de la banca de THE FAMILY; el archivo es el registro de la deuda del
-  mundo — cierra el capítulo en este bloque (§3K).
+  **Transaction Routing** (introducción). **Killer: THE BANKER** — dueño
+  del tramo 001–003: su dominio de banca y archivo de la deuda tiñe los
+  tres niveles, y su encuentro cierra el tramo en este bloque (§3K).
 - **Bloque 004 — THE ASCENT.** Zona: pozos de ascensores y conductos verticales
   hacia el piso de red. Novedad: verticalidad — escaleras, conductos y ventanas
   como rutas de loop; al final aparece el primer dron **Hunter**. Rompecabezas
@@ -1322,9 +1378,10 @@ El sistema nervioso de la institución: servidores, datos y comunicaciones.
   aprieta. Rompecabezas dominante: **Hash Puzzle** (con menos tiempo).
 - **Bloque 006 — THE PACKET HALL.** Zona: el centro de enrutamiento de datos.
   Novedad: densidad de drones — cada EMP se vuelve una decisión. Rompecabezas
-  dominante: **Transaction Routing** (ramificado). **Killer: THE
-  BROADCASTER** — la casa de los medios y las comunicaciones de THE FAMILY —
-  cierra el capítulo en este bloque (§3K).
+  dominante: **Transaction Routing** (ramificado). **Cierre de tramo en
+  este bloque** (§3K): la mecánica construida es la interceptación de
+  señal; el dueño del tramo 004–006 está **pendiente de dictado de
+  Sr. Stone (2026-12-19)**.
 - **Bloque 007 — THE WIRETAP.** Zona: el centro de escucha y vigilancia.
   Novedad: la capa digital del Banco (cámaras y sensores) entra en juego pleno,
   y el jugador puede alimentarla con señales falsas. Rompecabezas dominante:
@@ -1342,9 +1399,10 @@ poder. **Objetivo del acto: sobrevivir a la adaptación.**
 - **Bloque 009 — MONETARY CONTROL.** Zona: la cámara de compensación. Novedad:
   comienzan los bloqueos dinámicos de zonas y el Threat Director se expresa
   completo. Rompecabezas dominantes: **combinados** (Hash + Routing).
-  **Killer: THE OIL KING** — la casa de la energía de THE FAMILY — cierra
-  el capítulo en este bloque (§3K): los bloqueos dinámicos nacen como su
-  arma personal, el racionamiento de sectores.
+  **Cierre de tramo en este bloque** (§3K): la mecánica construida es el
+  **aparato de la casa de la energía** — los bloqueos dinámicos nacen como
+  su arma, el racionamiento de sectores —; el dueño del tramo 007–009 está
+  **pendiente de dictado de Sr. Stone (2026-12-19)**.
 - **Bloque 010 — THE SETTLEMENT VAULT.** Zona: bóvedas de liquidación.
   Novedad: drones **Guardian** protegen los nodos; aparecen los primeros
   componentes de FRANKENSTEIN (bobina de cobre, placa electrónica). Rompecabezas
@@ -1356,9 +1414,11 @@ poder. **Objetivo del acto: sobrevivir a la adaptación.**
 - **Bloque 012 — THE BOARDROOM.** Zona: las salas ceremoniales donde decide la
   cara humana del poder (línea de arte §12c). Novedad: secuaces en parejas y
   control ambiental (luces) como arma de sigilo. Rompecabezas dominante:
-  **Transaction Routing** en varios pasos. **Killer: THE ARMS BROKER** —
-  la casa de las armas de THE FAMILY; la guerra se firma en su sala de
-  juntas — cierra el capítulo en este bloque (§3K).
+  **Transaction Routing** en varios pasos. **Cierre de tramo en este
+  bloque** (§3K): la mecánica construida es el **aparato de la casa de las
+  armas** — el expediente de autorización que crece con el ruido del
+  nivel —; el dueño del tramo 010–012 está **pendiente de dictado de
+  Sr. Stone (2026-12-19)**.
 - **Bloque 013 — THE FREEZE.** Zona: la reserva de liquidez. Novedad: oleadas
   de bloqueo recorren el nivel por sectores; hay un taller completo —
   **FRANKENSTEIN puede ensamblarse aquí** si se reunieron sus componentes.
@@ -1374,10 +1434,11 @@ La infraestructura principal: máxima vigilancia y persecución constante.
   dominantes: **combinados**.
 - **Bloque 015 — THE LEDGER.** Zona: el archivo del gran libro contable.
   Novedad: Guardianes en pareja sobre los nodos clave. Rompecabezas dominante:
-  **Private Key Fragment** (avanzado, en varias partes). **Killer: THE
-  HARVEST LORD** — la casa de los alimentos y las medicinas de THE FAMILY;
-  quién come y quién se cura está escrito en su libro — cierra el capítulo
-  en este bloque (§3K).
+  **Private Key Fragment** (avanzado, en varias partes). **Cierre de tramo
+  en este bloque** (§3K): la mecánica construida es el libro maestro de
+  raciones y remedios — al arder, el Threat Director pierde su memoria de
+  hábitos entre niveles desde el Bloque 016 —; el dueño del tramo 013–015
+  está **pendiente de dictado de Sr. Stone (2026-12-19)**.
 - **Bloque 016 — PROOF OF WORK.** Zona: las calderas de hash de la propia
   instalación. Novedad: ruido extremo y constante — cobertura sonora y peligro
   a la vez — con temporizadores al límite. Rompecabezas dominante: **Hash
@@ -1389,10 +1450,12 @@ La infraestructura principal: máxima vigilancia y persecución constante.
 - **Bloque 018 — THE DECISION CHAMBER.** Zona: la cámara ceremonial donde se
   fijan las tasas. Novedad: el cuerpo físico del Banco Central guarda en
   persona; guantelete de contención previo al acto final. Rompecabezas
-  dominante: **Private Key Fragment** (forma final). **Capítulo doble del
-  poder visible:** primero **THE TECHNOCRAT** — el poder no electo que
-  redacta y ejecuta — y después **THE PRESIDENT**, que entra a firmar;
-  entre ambos cierran el capítulo en este bloque (§3K). El cuerpo del Banco
+  dominante: **Private Key Fragment** (forma final). **Cierre de tramo en
+  este bloque** (§3K): en el diseño construido hoy conviven las mecánicas
+  de **THE TECHNOCRAT** (reescribe los sistemas de la cámara) y de **THE
+  PRESIDENT** (firma medidas), pero son **dos killers por separado**, cada
+  uno con su encuentro y su tramo propios — su colocación definitiva está
+  **pendiente de dictado de Sr. Stone (2026-12-19)**. El cuerpo del Banco
   y su guardia de élite (clase THE SENTENCE) aportan la presión física de
   la cámara.
 
@@ -1409,19 +1472,22 @@ acto: completar la misión.**
 - **Bloque 020 — BLOCK ZERO.** Zona: la bóveda del bloque génesis. Novedad: la
   cadena de rompecabezas más dura de la campaña — **los cinco tipos
   encadenados** — con el Threat Director al máximo. Rompecabezas dominante: la
-  cadena completa.
+  cadena completa. Está dentro del **último tramo (019–021)**, cuyo dueño
+  está **pendiente de dictado de Sr. Stone (2026-12-19)** — la colocación
+  anterior de THE FAMILY en este bloque queda en suspenso (§3K).
 - **Bloque 021 — THE LAST PROTOCOL.** Zona: la ruta de escape final. Novedad:
   la reconstrucción del código final (§3H) en su forma definitiva, bajo
-  contención total. Rompecabezas dominante: **el código final**. **Killer:
-  WHO KNOWS WHO, EL DUEÑO DEL MUNDO** — por encima del Banco Central, no un
-  ejecutor suyo —, cierra el último capítulo y la campaña (§3K; corrección
-  de Sr. Stone, 2026-12-17: sustituye a THE EXECUTOR, retirado).
+  contención total. Rompecabezas dominante: **el código final**. **Cierre
+  del último tramo y de la campaña** (§3K): el dueño del tramo 019–021 está
+  **pendiente de dictado de Sr. Stone (2026-12-19)** — la colocación
+  anterior de WHO KNOWS WHO en este bloque queda en suspenso hasta su
+  dictado.
 
 **Nota — menú principal:** cuando se implemente, la cadena de bloques del menú
 principal pasa de **5 a 21 bloques** (uno por nivel, en el orden de la campaña),
-con los cinco actos como agrupaciones de la cadena. Los **bloques de killer
-(003, 006, 009, 012, 015, 018 y 021) se marcarán como bloques sellados con
-jefe** dentro de esa misma cadena — sin rediseñar el menú aprobado: es una
+con los cinco actos como agrupaciones de la cadena. Los **bloques de cierre
+de tramo (003, 006, 009, 012, 015, 018 y 021) se marcarán como bloques
+sellados con jefe** dentro de esa misma cadena — sin rediseñar el menú aprobado: es una
 marca sobre los bloques que ya existen en él.
 
 ### Progresión del jugador
@@ -1565,13 +1631,12 @@ añade paralelismo, opciones y presión compartida — nunca requisitos.
   obligatorios extra: la dificultad escala por presión, no por contenido
   bloqueado.
 - **Killers en equipo (§3K):** la resistencia base de cada killer es la misma
-  para 1 o para 4 jugadores — sin barras de vida infladas. Lo que escala es
+  para 1 o para 5 jugadores — sin barras de vida infladas. Lo que escala es
   su **presión**: secuaces de apoyo adicionales, ciclos más rápidos (el
-  racionamiento de THE OIL KING, las intercepciones de THE BROADCASTER) y
-  el expediente de THE ARMS BROKER creciendo con el ruido total del equipo;
-  el capítulo doble del 018 trae a THE TECHNOCRAT y a THE PRESIDENT en
-  secuencia también en equipo. En solitario, todo killer se puede derrotar:
-  la regla madre no se toca.
+  racionamiento del aparato del 009, las intercepciones construidas en el
+  006) y el expediente del 012 creciendo con el ruido total del equipo.
+  Cada killer se enfrenta por separado también en equipo. En solitario,
+  todo killer se puede derrotar: la regla madre no se toca.
 - **Threat Director de equipo:** perfila al equipo y a cada jugador. El cuerpo
   físico del Banco persigue a **un objetivo a la vez** — normalmente el más
   expuesto o el más ruidoso — mientras su capa digital (cámaras, puertas,
