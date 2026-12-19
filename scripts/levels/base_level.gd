@@ -23,7 +23,8 @@ extends Node3D
 ## _handle_level_input(event),
 ## _on_emp_level(pos), _on_hunter_flush(drone),
 ## _can_open_final(), _on_exit_blocked_level(),
-## _on_exit_hiding_level(spot) y
+## _on_exit_hiding_level(spot),
+## _on_noise_emitted(tipo, pos, intensidad) y
 ## _on_auditor_report(...) — todos vacíos o neutros por defecto, así
 ## que un nivel sin sistema propio se comporta como el 001 original.
 ##
@@ -248,6 +249,7 @@ func _emit_noise(noise_type: String, pos: Vector3, fallback_intensity: float) ->
 		_sound.emit_noise(noise_type, pos)
 	elif _bank and _bank.has_method("receive_sound"):
 		_bank.receive_sound(pos, fallback_intensity)
+	_on_noise_emitted(noise_type, pos, fallback_intensity)
 
 
 ## Protocol Loop fase 4 (GDD §3I): aplica a jugador y Banco Central
@@ -1291,6 +1293,16 @@ func _handle_level_input(_event: InputEvent) -> void:
 
 ## Efecto propio de un EMP recién activado en `pos`.
 func _on_emp_level(_pos: Vector3) -> void:
+	pass
+
+
+## Reacción propia a CADA ruido emitido por el nivel (la base
+## lo llama al final de _emit_noise, tras entregarlo al Sound
+## Manager o al Banco): un sistema de bloque puede reaccionar
+## al ruido en sí (p. ej. en el 018 un ruido fuerte cerca del
+## Presidente mientras firma interrumpe la firma). Por
+## defecto, ninguna.
+func _on_noise_emitted(_noise_type: String, _pos: Vector3, _fallback_intensity: float) -> void:
 	pass
 
 
