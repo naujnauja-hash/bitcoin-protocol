@@ -17,6 +17,7 @@
 - El borrador de la IA paralela `ART-BIBLE-BITCOIN-PROTOCOL-BORRADOR.md` — **pendiente de que Sr. Stone lo pase**; sin ese archivo, el contraste se hace solo contra la v1 y queda anotado
 - `GDD.md`, `DIRECTIVA-ELEVACION-CALIDAD-2026-12-18.md`, `DECISIONES-DIRECCION-DE-ARTE-2026-12-18.md`
 - Imágenes oficiales de los 7 y de La Anfitriona en `assets/concepto-final/`; menú oficial y portada oficial en `assets/ui/`
+- Referencias de mapas en `assets/referencias/` — las 10 originales **más las 2 nuevas de Sr. Stone (2026-12-19)**: la sala de espejos de monolitos (inspiración directa para 017 THE MIRROR VAULT) y el umbral a la niebla con el dron esférico (transiciones y silueta de dron); lectura completa en `REFERENCIAS-MAPAS-2026-12-19.md`
 - Habilidades ya fijadas: las dictadas por Sr. Stone (The Family, Who Knows Who) y las 5 descritas pendientes de su aprobación — la Art Bible no inventa habilidades
 
 **Trabajo:** contrastar sección por sección (las 11 del brief); marcar cada punto como *conforme / en conflicto / supuesto sin decidir*; resolver conflictos a favor del GDD y de las decisiones fechadas de Sr. Stone; los supuestos que necesiten su decisión se le presentan en una lista corta, no se resuelven solos.
