@@ -17,3 +17,7 @@ El orden por capas de la Directiva (visual de un bloque → replicar a los 18 �
 - **La Fase 1.5 se cierra como va** (Tareas 5–7, tag v0.31): esta decisión no interrumpe la Tarea 5 en curso y entra en vigor al arrancar la Fase 2.
 - **La habilidad de THE BANKER debe quedar definitiva antes de construir su encuentro.** Hoy está descrita, pendiente de la aprobación de Sr. Stone (su regla: «Yo decido las habilidades»). Sin habilidad definitiva no se construye la pelea.
 - Lo demás de la Directiva sigue vigente: Art Bible antes de producir arte, red de seguridad (suite + huella + prioridad) tras cada cambio, presupuesto de la Alienware de entrada, y juicio de Sr. Stone sobre el capítulo cerrado antes de pasar al siguiente.
+
+## ACLARACIÓN DE TÉRMINO (Sr. Stone, 2026-12-19 11:32 AST)
+
+«Lo de los bloques — yo digo capítulo por decir algo»: la unidad de trabajo y de cierre es **el bloque (el mapa)**. «Capítulo» es solo su manera de hablar del grupo de bloques que cierra un killer. En la práctica: se termina **un mapa completo a la vez** — el 001 entero primero — y el killer se completa en su bloque jefe (THE BANKER, en el 003), con todo lo suyo. La secuencia adoptada no cambia; cambia el nombre de la unidad: bloque, no capítulo.
