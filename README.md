@@ -1130,6 +1130,17 @@ poder ser eliminado.
 
 ### Registro de construcción
 
+- **2026-12-19 00:35 AST (Sr. Stone, chat principal):** 🖼️
+  **PRIMERA IMAGEN DE LOS 7, GENERADA COMO PROPUESTA** a su
+  pregunta «¿Tienes la imagen de los 7?»: el consejo completo en
+  sala brutalista, en `assets/concepto-final/` (hoja de conjunto
+  `media-generation-…group-0-17cd7630….webp`). President,
+  Technocrat y la Familia salen de sus imágenes oficiales; el
+  Watcher (máscara de un solo lente) y el Mason (mandil masónico)
+  son invención de Jarvis y el Banker usa el retrato del Bank Boss
+  — todo sustituible por sus versiones. Detalle en
+  `LOS-7-REGISTRO-2026-12-19.md`.
+
 - **2026-12-19 00:30 AST (sesión continua, Fase 1.5 — verificación
   en la puerta de la Tarea 5):** ⛔ **TAREA 5 SIGUE SIN EMPEZAR —
   no hay OK de Sr. Stone al cierre de la Tarea 4 registrado en el
