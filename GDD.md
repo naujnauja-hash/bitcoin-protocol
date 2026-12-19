@@ -77,6 +77,18 @@ anteriores (Watcher 006, Mason 015, Technocrat→President 018, Family
 020, Who Knows Who 021, aparatos dueños de 009/012) quedan **en
 suspenso** hasta su dictado, y las mecánicas construidas se conservan
 como andamiaje de sus bloques.
+**Dictado de tramos 2026-12-19 (12:17 AST):** Sr. Stone dictó el
+reparto completo, y la suspensión anterior queda **superada**: **001–003
+THE BANKER · 004–006 THE WATCHER · 007–009 THE PRESIDENT · 010–012 THE
+TECHNOCRAT · 013–015 THE 33RD DEGREE MASON · 016–018 THE FAMILY junta ·
+019–021 WHO KNOWS WHO**, con el encuentro de cada killer en el tercer
+bloque de su tramo. Cambios frente al mapa anterior: el Presidente domina
+007–009 (ya no está en el 018), el Tecnócrata domina 010–012 (ya no
+comparte el 018), La Familia domina 016–018 y su encuentro conjunto es en
+el 018 (sustituye su colocación anterior del 020, que queda superada), y
+Who Knows Who domina el tramo final con el encuentro en el 021. Las
+mecánicas construidas de cada bloque quedan como mecánicas del tramo de
+su dueño según este reparto (§3K, §5).
 **Corrección 2026-12-18 (21:39 AST):** **THE FAMILY aparece SOLO JUNTA,
 en el penúltimo nivel (Bloque 020 BLOCK ZERO)** — las cinco casas reunidas
 como consejo, no repartidas como jefes individuales de los capítulos
@@ -122,7 +134,7 @@ fondo); lo que sí vive en los niveles es lo de Bitcoin y la acumulación
 | Mecánica principal | Hackeo bajo presión |
 | Objetivo | Sobrevivir y escapar |
 | Campaña | 21 niveles (Bloques 001–021) en 5 actos |
-| Jefes | 7 **killers**, cada uno dueño de un **tramo de 3 niveles** (7 × 3 = 21): **WHO KNOWS WHO · THE FAMILY · THE 33RD DEGREE MASON · THE PRESIDENT · THE TECHNOCRAT · THE BANKER · THE WATCHER** (§3K). Tramo confirmado: **001–003 THE BANKER**; los demás dueños, **pendientes de dictado de Sr. Stone (2026-12-19)**. El Banco Central nunca es un killer ni cae |
+| Jefes | 7 **killers**, cada uno dueño de un **tramo de 3 niveles** (7 × 3 = 21), dictado por Sr. Stone (2026-12-19): **001–003 THE BANKER · 004–006 THE WATCHER · 007–009 THE PRESIDENT · 010–012 THE TECHNOCRAT · 013–015 THE 33RD DEGREE MASON · 016–018 THE FAMILY (junta, un solo killer) · 019–021 WHO KNOWS WHO** (§3K). El Banco Central nunca es un killer ni cae |
 | Multijugador | Cooperativo **online** 1–4 jugadores: requisito de diseño (se construye tras el núcleo en solitario, §7). La campaña en solitario es **offline** — **Actualización 2026-12-19: el máximo cooperativo pasa a 5 jugadores (§7)** |
 | Plataforma inicial | PC |
 | Motor | Godot 4.x |
@@ -835,31 +847,32 @@ El orden de la lista es **de poder, no de aparición**.
 **7 killers y cada uno tiene 3 niveles de dominio** — 7 × 3 = 21. Cada
 killer es **dueño de su tramo completo**: su dominio y su presencia temática
 recorren los tres niveles del tramo — no aparece solo en el bloque jefe — y
-el **encuentro que lo cierra está en el tercer nivel** del tramo. Sr. Stone
-dicta dónde va cada uno («Yo te digo dónde va cada uno»); a esta fecha solo
-hay **un tramo confirmado por él**:
+el **encuentro que lo cierra está en el tercer nivel** del tramo. **El
+reparto lo dictó Sr. Stone el 2026-12-19 (12:17 AST)** — «Yo te digo dónde
+va cada uno» — y es este:
 
 | Tramo | Dueño | Cierre |
 |---|---|---|
-| 001–003 | **THE BANKER** ✔ confirmado (2026-12-19) | Bloque 003 |
-| 004–006 | **PENDIENTE DE DICTADO DE SR. STONE (2026-12-19)** | Bloque 006 |
-| 007–009 | **PENDIENTE DE DICTADO DE SR. STONE (2026-12-19)** | Bloque 009 |
-| 010–012 | **PENDIENTE DE DICTADO DE SR. STONE (2026-12-19)** | Bloque 012 |
-| 013–015 | **PENDIENTE DE DICTADO DE SR. STONE (2026-12-19)** | Bloque 015 |
-| 016–018 | **PENDIENTE DE DICTADO DE SR. STONE (2026-12-19)** | Bloque 018 |
-| 019–021 | **PENDIENTE DE DICTADO DE SR. STONE (2026-12-19)** | Bloque 021 |
+| 001–003 | **THE BANKER** | Bloque 003 |
+| 004–006 | **THE WATCHER** | Bloque 006 |
+| 007–009 | **THE PRESIDENT** | Bloque 009 |
+| 010–012 | **THE TECHNOCRAT** | Bloque 012 |
+| 013–015 | **THE 33RD DEGREE MASON** | Bloque 015 |
+| 016–018 | **THE FAMILY** (junta, un solo killer) | Bloque 018 |
+| 019–021 | **WHO KNOWS WHO** | Bloque 021 |
 
-Las colocaciones del mapa anterior — THE WATCHER en el 006, THE 33RD DEGREE
-MASON en el 015, THE TECHNOCRAT → THE PRESIDENT juntos en el 018, THE FAMILY
-en el 020, WHO KNOWS WHO en el 021, y los aparatos de las casas como dueños
-de los tramos del 009 y el 012 — quedan **en suspenso** hasta su dictado: no
-rigen. Las **mecánicas ya construidas** de esos bloques (el archivo de papel
-en el 003, la interceptación de señal en el 006, el racionamiento de energía
-en el 009, el expediente de autorización en el 012, el libro de raciones en
-el 015, la reescritura de sistemas y la firma de medidas en el 018) **se
-conservan todas**: son el andamiaje y la mecánica de sus bloques, bajo la
-figura o el aparato que corresponda cuando Sr. Stone dicte los tramos —
-nada construido se pierde ni se mueve por un cambio de nombre.
+Este dictado **supera** las colocaciones del mapa anterior: el Presidente
+domina 007–009 (ya no está en el 018), el Tecnócrata domina 010–012 (ya no
+comparte el 018), La Familia domina 016–018 y su encuentro conjunto es en
+el 018 (su colocación anterior del 020 queda superada), y Who Knows Who
+domina el tramo final con el encuentro en el 021. Las **mecánicas ya
+construidas** de cada bloque (el archivo de papel en el 003, la
+interceptación de señal en el 006, el racionamiento de energía en el 009,
+el expediente de autorización en el 012, el libro de raciones en el 015, la
+reescritura de sistemas y la firma de medidas en el 018) **se conservan
+todas**: quedan como **mecánicas del tramo de su dueño** según este
+reparto — el campo de batalla sobre el que cada killer cierra su tramo —
+y nada construido se pierde ni se mueve por un cambio de nombre.
 
 **Regla de diseño (innegociable) — el killer cae; el Banco, nunca:**
 
@@ -919,14 +932,14 @@ nada construido se pierde ni se mueve por un cambio de nombre.
   los zombies fichas de ajedrez y los robots, lo tiene todo — pero **solo
   puede desplegar uno a la vez**, y puede deshacer el que ya desplegó para
   desplegar otro. **Su pelea diseñada:** pelea con **lo que sabe de tu
-  campaña** — las casas que cayeron y cómo cayeron, tus patrones, tu
+  campaña** — los tramos que cayeron y cómo cayeron, tus patrones, tu
   identidad dentro del sistema — y el jugador puede **degradar ese saber en
   directo**: cegar fuentes, escribir entradas falsas, cortar canales; cada
   fuente muerta es algo que él deja de saber a tiempo. Su arena diseñada es
   la ruta de escape final, durante la reconstrucción del código final en su
   forma definitiva (§3H) bajo contención total, y derrotarlo abre la FINAL
-  SEQUENCE (§11). **Colocación: pendiente de dictado** — su puesto anterior
-  (Bloque 021) queda en suspenso hasta que Sr. Stone dicte su tramo.
+  SEQUENCE (§11). **Tramo: 019–021** — su dominio recorre los tres niveles
+  finales y su encuentro cierra el tramo y la campaña en el **Bloque 021**.
   **Pendiente de diseño (anotado 2026-12-17):** la **distinción visual**
   entre la forma física del Banco Central y WHO KNOWS WHO — hoy ambos son
   una figura de abrigo largo sin rostro bajo la luz, y el jugador debe
@@ -960,11 +973,12 @@ nada construido se pierde ni se mueve por un cambio de nombre.
   conocimiento mágico de la posición en todo el mapa — pasa la regla así,
   limitada a la niebla. **Qué cambia con su caída:** caen las cinco casas a
   la vez — banca, señal, energía, armas y cosecha dejan de responderle al
-  dueño en un solo golpe. **Colocación: pendiente de dictado** — su puesto
-  anterior (Bloque 020, solo junta) queda en suspenso; lo que no cambia es
-  su naturaleza: aparecen y pelean **juntos**, como un solo killer. El
-  diseño fino de su encuentro conjunto se escribe cuando su tramo quede
-  dictado.
+  dueño en un solo golpe. **Tramo: 016–018** — su dominio recorre los tres
+  niveles y su **encuentro conjunto es en el Bloque 018**: este dictado
+  (2026-12-19 12:17 AST) **sustituye** su colocación anterior del Bloque
+  020, que queda superada. Lo que no cambia es su naturaleza: aparecen y
+  pelean **juntos**, como un solo killer. El diseño fino de su encuentro
+  conjunto en la cámara del 018 se escribe en su capa de producción.
 
 - **THE 33RD DEGREE MASON — el ritual hecho sistema.** **Imagen oficial**
   (suministrada por Sr. Stone, 2026-12-19): figura de traje de rayas con
@@ -990,7 +1004,8 @@ nada construido se pierde ni se mueve por un cambio de nombre.
   construido):** al arder el libro maestro, el Threat Director pierde su
   **memoria de hábitos entre niveles** — desde el Bloque 016 empieza cada
   nivel sabiendo mucho menos del jugador — y las reservas de raciones y
-  medicinas quedan fuera de registro. **Colocación: pendiente de dictado.**
+  medicinas quedan fuera de registro. **Tramo: 013–015** — su encuentro
+  cierra el tramo en el **Bloque 015**, sobre el libro construido.
 
 - **THE PRESIDENT — el que firma.** El hombre de WHO KNOWS WHO en el poder
   visible: un **magnate hecho presidente** — personaje ficticio, de aspecto
@@ -1001,17 +1016,24 @@ nada construido se pierde ni se mueve por un cambio de nombre.
   tramo con THE TECHNOCRAT (corrección 2026-12-19 12:12 AST). **Habilidad —
   descrita, PENDIENTE de aprobación de Sr. Stone:** computadoras ilusión
   que parecen reales y **se desvanecen al terminarlas**, para hacer perder
-  el tiempo al jugador. **Andamiaje construido (Bloque 018):** él no opera
-  sistemas — los **autoriza**: a intervalos se sienta a firmar decisiones y
-  **cada firma promulga una medida** de la cámara (sellado progresivo de
-  sectores, refuerzos, protocolos de contención); una firma interrumpida —
-  ruido, un señuelo, llegar al nodo de promulgación antes de que la pluma
-  termine — anula la medida antes de que entre en vigor. Detecta por su
-  aparato: la escolta, las cámaras y los reportes que le llegan a la mesa,
-  todo con el retardo de lo ceremonial. **Qué cambia con su caída:** WHO
-  KNOWS WHO pierde a su **firmante** — en lo que queda de campaña **nadie
-  puede firmar autorizaciones nuevas**; la instalación corre solo con lo ya
-  firmado. **Colocación: pendiente de dictado.**
+  el tiempo al jugador. **Tramo: 007–009** — su encuentro cierra el tramo
+  en el **Bloque 009**. **Mecánicas construidas de su tramo:** las del
+  Bloque 009 — el aparato de la casa de la energía (racionamiento y
+  congelación de sectores; ver «Los aparatos de las casas», abajo): la
+  cámara de compensación es el campo sobre el que manda su tramo. **Su
+  mecánica de firma** — él no opera sistemas, los **autoriza**: a
+  intervalos se sienta a firmar decisiones y **cada firma promulga una
+  medida** (sellado progresivo de sectores, refuerzos, protocolos de
+  contención); una firma interrumpida — ruido, un señuelo, llegar al nodo
+  de promulgación antes de que la pluma termine — anula la medida antes de
+  que entre en vigor — fue diseñada para el Bloque 018 y **queda en ese
+  bloque**, que por el dictado de tramos pertenece hoy al tramo de THE
+  FAMILY; el diseño fino de su encuentro en el 009 se escribe en su capa
+  de producción. Detecta por su aparato: la escolta, las cámaras y los
+  reportes que le llegan a la mesa, todo con el retardo de lo ceremonial.
+  **Qué cambia con su caída:** WHO KNOWS WHO pierde a su **firmante** — en
+  lo que queda de campaña **nadie puede firmar autorizaciones nuevas**; la
+  instalación corre solo con lo ya firmado.
 
 - **THE TECHNOCRAT — el que redacta y ejecuta.** El poder **no electo**:
   nadie votó por él, y él es quien de verdad opera la máquina del mundo.
@@ -1022,26 +1044,29 @@ nada construido se pierde ni se mueve por un cambio de nombre.
   **Habilidad — descrita, PENDIENTE de aprobación de Sr. Stone:** candados
   cibernéticos en las computadoras + él mismo no hace daño propio: pelea
   con **3 robots** — uno de golpe fuerte, uno silencioso y otro de glitch
-  visual progresivo. **Andamiaje construido (Bloque 018):** su pelea es
-  **con los sistemas mismos** — **reescribe la cámara en directo**:
+  visual progresivo. **Tramo: 010–012** — su encuentro cierra el tramo en
+  el **Bloque 012**. **Mecánicas construidas de su tramo:** las del Bloque
+  012 — el aparato de la casa de las armas (el expediente de autorización;
+  ver «Los aparatos de las casas», abajo). **Su mecánica propia** es la
+  pelea **con los sistemas mismos** — **reescribe la cámara en directo**:
   recalcula los parámetros del rompecabezas mientras se juega, re-sella
   puertas con el retardo de un trámite, reprograma ciclos y mueve las
-  prioridades de los nodos. Detecta por los sistemas de la cámara: cada
-  acción del jugador es un trámite que pasa por su mesa, con retardo. El
-  jugador lo **degrada cortando sus canales**: cada terminal de gestión
-  cegada es una orden suya que llega tarde. Cuando sus canales ya no le
-  ejecutan nada, baja en persona — y ahí es incapacitable. **Qué cambia con
-  su caída:** WHO KNOWS WHO pierde a su **operador** — los sistemas de la
-  instalación **ya no se reescriben en directo** en lo que queda de campaña;
-  todo corre con lo que quedó programado. **Colocación: pendiente de
-  dictado.** *Nota sobre el Bloque 018 tal como está diseñado hoy:* las
-  mecánicas construidas del Tecnócrata y del Presidente conviven en ese
-  bloque porque así se diseñó antes de la corrección; **ya no forman un
-  capítulo doble ni un dúo** — son dos encuentros independientes cuya
-  colocación definitiva espera el dictado de tramos.
+  prioridades de los nodos — fue diseñada para el Bloque 018 y **queda en
+  ese bloque**, hoy dentro del tramo de THE FAMILY; el diseño fino de su
+  encuentro en el 012 se escribe en su capa de producción. Detecta por los
+  sistemas de la cámara: cada acción del jugador es un trámite que pasa por
+  su mesa, con retardo. El jugador lo **degrada cortando sus canales**: cada
+  terminal de gestión cegada es una orden suya que llega tarde. Cuando sus
+  canales ya no le ejecutan nada, baja en persona — y ahí es incapacitable.
+  **Qué cambia con su caída:** WHO KNOWS WHO pierde a su **operador** — los
+  sistemas de la instalación **ya no se reescriben en directo** en lo que
+  queda de campaña; todo corre con lo que quedó programado. *Nota:* el
+  Bloque 018 ya no es «el capítulo doble» de nadie: por el dictado de
+  tramos es el cierre del tramo de THE FAMILY, y el Tecnócrata y el
+  Presidente tienen cada uno su tramo y su encuentro propios.
 
-- **THE BANKER — la deuda hecha persona.** El **único tramo confirmado**:
-  dueño de los **Bloques 001–003**, y su dominio — la banca y el archivo de
+- **THE BANKER — la deuda hecha persona.** El **primer tramo del reparto
+  dictado**: dueño de los **Bloques 001–003**, y su dominio — la banca y el archivo de
   la deuda — **tiñe los tres niveles enteros**: el mundo de papel, deuda y
   cobro se respira desde el 001, no solo en su arena. **Imagen oficial
   propia** (suministrada por Sr. Stone, 2026-12-19): banquero obeso de
@@ -1100,18 +1125,24 @@ nada construido se pierde ni se mueve por un cambio de nombre.
   deja de responderle a WHO KNOWS WHO — las alertas **ya no se propagan
   entre sectores** y cada zona queda local, sin avisar a la siguiente; y su
   llave de enrutamiento abre la capa profunda del Bloque 007.
-  **Colocación: pendiente de dictado.**
+  **Tramo: 004–006** — su dominio de vigilancia recorre los tres niveles y
+  su encuentro cierra el tramo en el **Bloque 006**, sobre la interceptación
+  construida.
 
-#### Mecánicas construidas sin figura de los 7 — los aparatos de las casas (Bloques 009 y 012)
+#### Los aparatos de las casas — las mecánicas construidas del 009 y el 012
 
-Dos bloques de cierre de tramo **no tienen figura de los 7 asociada**: lo
-que el jugador enfrenta ahí es el **aparato** de una casa de THE FAMILY — su
-sistema, no su persona (las personas esperan juntas en el consejo). Ya no
-son «dueños» de sus tramos: son mecánicas construidas de sus bloques, dentro
-del tramo que Sr. Stone dicte. La habilidad propia de estos encuentros está
-**pendiente** (puede dictarla él, como las de los killers).
+Dos bloques de cierre de tramo guardan, como mecánica construida, el
+**aparato** de una casa de THE FAMILY — su sistema, no su persona (las
+personas esperan juntas en el consejo, en el 018). Por el dictado de
+tramos, esos aparatos **trabajan dentro de los tramos de otros killers**:
+el de la energía, en el tramo de **THE PRESIDENT** (007–009), y el de las
+armas, en el tramo de **THE TECHNOCRAT** (010–012) — son las mecánicas
+construidas de esos tramos, el campo sobre el que sus dueños cierran. Los
+aparatos no son killers ni tienen habilidad propia dictada: son sistemas
+del Banco al servicio de su casa.
 
-- **Bloque 009 — el aparato de la casa de la energía** *(MONETARY CONTROL).*
+- **Bloque 009 — el aparato de la casa de la energía** *(MONETARY CONTROL;
+  tramo de THE PRESIDENT).*
   La cámara de compensación, dividida en sectores. **Mecánica construida:**
   **racionamiento de energía** — el aparato congela sectores a voluntad:
   le corta la energía y el sector se apaga (puertas selladas, nodos
@@ -1130,7 +1161,8 @@ del tramo que Sr. Stone dicte. La habilidad propia de estos encuentros está
   pero con **ciclos fijos y predecibles** para el resto de la campaña, porque
   ya nadie ajusta el suministro en tiempo real.
 
-- **Bloque 012 — el aparato de la casa de las armas** *(THE BOARDROOM).* El
+- **Bloque 012 — el aparato de la casa de las armas** *(THE BOARDROOM;
+  tramo de THE TECHNOCRAT).* El
   piso ceremonial de salas de juntas, con Auditores en parejas: la fuerza
   que la casa financia. **Mecánica construida:** **el expediente de
   autorización** — un dossier que crece con cada alarma, cada ruido fuerte y
@@ -1313,13 +1345,13 @@ Sobre los actos se superpone un segundo ritmo: la campaña se lee también en
 016–018, 019–021), y **cada tramo pertenece a uno de los 7 killers** (§3K):
 su dominio y su presencia temática recorren los tres niveles del tramo, y
 el **encuentro que lo cierra está en el tercer bloque** (003, 006, 009, 012,
-015, 018 y 021). **Único tramo confirmado por Sr. Stone: 001–003, de THE
-BANKER** — su mundo de banca y archivo de la deuda tiñe los tres niveles.
-Los demás dueños están **pendientes de su dictado (2026-12-19)**: las
-colocaciones anteriores quedan en suspenso, y **THE TECHNOCRAT y THE
-PRESIDENT son dos killers por separado**, cada uno con su tramo y su
-encuentro propios. Las mecánicas ya construidas de cada bloque se conservan
-como andamiaje, diga lo que diga el dictado. Las dos estructuras no
+015, 018 y 021). **El reparto lo dictó Sr. Stone el 2026-12-19 (12:17
+AST): 001–003 THE BANKER · 004–006 THE WATCHER · 007–009 THE PRESIDENT ·
+010–012 THE TECHNOCRAT · 013–015 THE 33RD DEGREE MASON · 016–018 THE
+FAMILY junta · 019–021 WHO KNOWS WHO.** El Presidente y el Tecnócrata son
+dos killers por separado, cada uno con su tramo; La Familia cierra su
+tramo junta en el 018. Las mecánicas ya construidas de cada bloque quedan
+como mecánicas del tramo de su dueño. Las dos estructuras no
 compiten: **los actos son los arcos de historia** (qué parte de la
 institución estás desarmando) y **los tramos son el pulso de tensión**
 (cada cuánto el juego te pone un jefe delante). Por eso las fronteras no
@@ -1378,10 +1410,10 @@ El sistema nervioso de la institución: servidores, datos y comunicaciones.
   aprieta. Rompecabezas dominante: **Hash Puzzle** (con menos tiempo).
 - **Bloque 006 — THE PACKET HALL.** Zona: el centro de enrutamiento de datos.
   Novedad: densidad de drones — cada EMP se vuelve una decisión. Rompecabezas
-  dominante: **Transaction Routing** (ramificado). **Cierre de tramo en
-  este bloque** (§3K): la mecánica construida es la interceptación de
-  señal; el dueño del tramo 004–006 está **pendiente de dictado de
-  Sr. Stone (2026-12-19)**.
+  dominante: **Transaction Routing** (ramificado). **Killer: THE
+  WATCHER** — dueño del tramo 004–006; la mecánica construida del bloque
+  es la interceptación de señal, y su encuentro cierra el tramo aquí
+  (§3K).
 - **Bloque 007 — THE WIRETAP.** Zona: el centro de escucha y vigilancia.
   Novedad: la capa digital del Banco (cámaras y sensores) entra en juego pleno,
   y el jugador puede alimentarla con señales falsas. Rompecabezas dominante:
@@ -1399,10 +1431,10 @@ poder. **Objetivo del acto: sobrevivir a la adaptación.**
 - **Bloque 009 — MONETARY CONTROL.** Zona: la cámara de compensación. Novedad:
   comienzan los bloqueos dinámicos de zonas y el Threat Director se expresa
   completo. Rompecabezas dominantes: **combinados** (Hash + Routing).
-  **Cierre de tramo en este bloque** (§3K): la mecánica construida es el
-  **aparato de la casa de la energía** — los bloqueos dinámicos nacen como
-  su arma, el racionamiento de sectores —; el dueño del tramo 007–009 está
-  **pendiente de dictado de Sr. Stone (2026-12-19)**.
+  **Killer: THE PRESIDENT** — dueño del tramo 007–009; la mecánica
+  construida del bloque es el **aparato de la casa de la energía** — los
+  bloqueos dinámicos nacen como su arma, el racionamiento de sectores — y
+  su encuentro cierra el tramo aquí (§3K).
 - **Bloque 010 — THE SETTLEMENT VAULT.** Zona: bóvedas de liquidación.
   Novedad: drones **Guardian** protegen los nodos; aparecen los primeros
   componentes de FRANKENSTEIN (bobina de cobre, placa electrónica). Rompecabezas
@@ -1414,11 +1446,11 @@ poder. **Objetivo del acto: sobrevivir a la adaptación.**
 - **Bloque 012 — THE BOARDROOM.** Zona: las salas ceremoniales donde decide la
   cara humana del poder (línea de arte §12c). Novedad: secuaces en parejas y
   control ambiental (luces) como arma de sigilo. Rompecabezas dominante:
-  **Transaction Routing** en varios pasos. **Cierre de tramo en este
-  bloque** (§3K): la mecánica construida es el **aparato de la casa de las
-  armas** — el expediente de autorización que crece con el ruido del
-  nivel —; el dueño del tramo 010–012 está **pendiente de dictado de
-  Sr. Stone (2026-12-19)**.
+  **Transaction Routing** en varios pasos. **Killer: THE TECHNOCRAT** —
+  dueño del tramo 010–012; la mecánica construida del bloque es el
+  **aparato de la casa de las armas** — el expediente de autorización que
+  crece con el ruido del nivel — y su encuentro cierra el tramo aquí
+  (§3K).
 - **Bloque 013 — THE FREEZE.** Zona: la reserva de liquidez. Novedad: oleadas
   de bloqueo recorren el nivel por sectores; hay un taller completo —
   **FRANKENSTEIN puede ensamblarse aquí** si se reunieron sus componentes.
@@ -1434,11 +1466,11 @@ La infraestructura principal: máxima vigilancia y persecución constante.
   dominantes: **combinados**.
 - **Bloque 015 — THE LEDGER.** Zona: el archivo del gran libro contable.
   Novedad: Guardianes en pareja sobre los nodos clave. Rompecabezas dominante:
-  **Private Key Fragment** (avanzado, en varias partes). **Cierre de tramo
-  en este bloque** (§3K): la mecánica construida es el libro maestro de
-  raciones y remedios — al arder, el Threat Director pierde su memoria de
-  hábitos entre niveles desde el Bloque 016 —; el dueño del tramo 013–015
-  está **pendiente de dictado de Sr. Stone (2026-12-19)**.
+  **Private Key Fragment** (avanzado, en varias partes). **Killer: THE
+  33RD DEGREE MASON** — dueño del tramo 013–015; la mecánica construida
+  del bloque es el libro maestro de raciones y remedios — al arder, el
+  Threat Director pierde su memoria de hábitos entre niveles desde el
+  Bloque 016 — y su encuentro cierra el tramo aquí (§3K).
 - **Bloque 016 — PROOF OF WORK.** Zona: las calderas de hash de la propia
   instalación. Novedad: ruido extremo y constante — cobertura sonora y peligro
   a la vez — con temporizadores al límite. Rompecabezas dominante: **Hash
@@ -1450,12 +1482,12 @@ La infraestructura principal: máxima vigilancia y persecución constante.
 - **Bloque 018 — THE DECISION CHAMBER.** Zona: la cámara ceremonial donde se
   fijan las tasas. Novedad: el cuerpo físico del Banco Central guarda en
   persona; guantelete de contención previo al acto final. Rompecabezas
-  dominante: **Private Key Fragment** (forma final). **Cierre de tramo en
-  este bloque** (§3K): en el diseño construido hoy conviven las mecánicas
-  de **THE TECHNOCRAT** (reescribe los sistemas de la cámara) y de **THE
-  PRESIDENT** (firma medidas), pero son **dos killers por separado**, cada
-  uno con su encuentro y su tramo propios — su colocación definitiva está
-  **pendiente de dictado de Sr. Stone (2026-12-19)**. El cuerpo del Banco
+  dominante: **Private Key Fragment** (forma final). **Killer: THE
+  FAMILY, junta como un solo killer** — dueña del tramo 016–018; su
+  encuentro conjunto cierra el tramo en este bloque (§3K). Las mecánicas
+  construidas de la cámara (la reescritura de sistemas y la firma de
+  medidas, diseñadas en su día para el poder visible) quedan en el bloque
+  como los sistemas de la cámara. El cuerpo del Banco
   y su guardia de élite (clase THE SENTENCE) aportan la presión física de
   la cámara.
 
@@ -1472,16 +1504,13 @@ acto: completar la misión.**
 - **Bloque 020 — BLOCK ZERO.** Zona: la bóveda del bloque génesis. Novedad: la
   cadena de rompecabezas más dura de la campaña — **los cinco tipos
   encadenados** — con el Threat Director al máximo. Rompecabezas dominante: la
-  cadena completa. Está dentro del **último tramo (019–021)**, cuyo dueño
-  está **pendiente de dictado de Sr. Stone (2026-12-19)** — la colocación
-  anterior de THE FAMILY en este bloque queda en suspenso (§3K).
+  cadena completa. Está dentro del **tramo final (019–021), de WHO KNOWS
+  WHO**: su encuentro de cierre es en el Bloque 021 (§3K).
 - **Bloque 021 — THE LAST PROTOCOL.** Zona: la ruta de escape final. Novedad:
   la reconstrucción del código final (§3H) en su forma definitiva, bajo
-  contención total. Rompecabezas dominante: **el código final**. **Cierre
-  del último tramo y de la campaña** (§3K): el dueño del tramo 019–021 está
-  **pendiente de dictado de Sr. Stone (2026-12-19)** — la colocación
-  anterior de WHO KNOWS WHO en este bloque queda en suspenso hasta su
-  dictado.
+  contención total. Rompecabezas dominante: **el código final**. **Killer:
+  WHO KNOWS WHO, EL DUEÑO DEL MUNDO** — dueño del tramo final 019–021; su
+  encuentro cierra el tramo y la campaña en este bloque (§3K).
 
 **Nota — menú principal:** cuando se implemente, la cadena de bloques del menú
 principal pasa de **5 a 21 bloques** (uno por nivel, en el orden de la campaña),
