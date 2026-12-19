@@ -21,7 +21,8 @@ extends Node3D
 ## _on_exit_opened_level(), _extra_objective_lines(),
 ## _extra_prompts(), _extra_status(), _handle_level_input(event),
 ## _on_emp_level(pos), _on_hunter_flush(drone),
-## _can_open_final(), _on_exit_blocked_level() y
+## _can_open_final(), _on_exit_blocked_level(),
+## _on_exit_hiding_level(spot) y
 ## _on_auditor_report(...) — todos vacíos o neutros por defecto, así
 ## que un nivel sin sistema propio se comporta como el 001 original.
 ##
@@ -309,6 +310,7 @@ func _exit_hiding() -> void:
 	_current_spot = null
 	if _director and _director.has_method("register_hiding"):
 		_director.register_hiding(String(spot.get("spot_id")), _hide_duration)
+	_on_exit_hiding_level(spot)
 	_show_message("Saliste del escondite.", 2.0)
 
 
@@ -1246,6 +1248,15 @@ func _on_hunter_flush() -> void:
 ## sistemas de bloque aprenden de las rutas repetidas (p. ej. el
 ## Broadcaster del 006 registra cada ruta en su sistema).
 func _on_chase_route_used(_route_id: String) -> void:
+	pass
+
+
+## Efecto propio tras salir de un escondite (el registro común
+## en el Director ya se hizo y el jugador ya fue repuesto):
+## algunos sistemas de bloque registran el escondite usado
+## (p. ej. el gran libro del 015 escribe una entrada y
+## alimenta el hábito que el Lord contrarresta).
+func _on_exit_hiding_level(_spot: Node3D) -> void:
 	pass
 
 
