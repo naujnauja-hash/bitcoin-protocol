@@ -25,3 +25,8 @@ Sr. Stone la recordó expresamente hoy — «la que te da la bienvenida a cada n
 - **Su nombre es MISS BUNNY.** «La Anfitriona» queda como su papel, no su nombre.
 - **Sus líneas SÍ dejan información real: un consejo o algo así.** Entre el coqueteo siniestro, Miss Bunny suelta un dato verdadero y útil para el nivel que empieza — la bienvenida no es solo ambiente: es también la pista amable del régimen, dicha por su cara más dulce. La información es real (no una pista falsa plantada).
 - Pregunta que sigue abierta: si recibe en persona (umbral físico) o a través de las pantallas del régimen, o en persona solo en ciertos bloques.
+
+## PRESENCIA Y TRATO — DECIDIDOS (Sr. Stone, 2026-12-19 11:37 AST)
+
+- **Recibe EN PERSONA**, en la puerta de cada nivel — no por pantallas. Con esto, sus tres preguntas de diseño quedan CERRADAS (nombre: Miss Bunny; líneas: consejo real; presencia: en persona).
+- **Su trato con el jugador:** siempre lo **toquetea un poco** como parte de su coqueteo — un roce, una mano que se demora — sexy pero **ligeramente tenebroso**; puede incluir **susurros sexys** y gestos de ese tipo. La recepción es una escena corta en persona en la entrada de cada bloque: dulce por fuera, con la amenaza respirando debajo.
