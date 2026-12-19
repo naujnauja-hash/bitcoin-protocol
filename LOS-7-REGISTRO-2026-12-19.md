@@ -85,3 +85,21 @@ Sr. Stone aprobó como **definitiva** la habilidad descrita de THE BANKER: golpe
 - **Tecnócrata y Presidente son dos killers por separado**, cada uno dueño de su propio tramo (corrección 12:12 AST).
 - **Único tramo confirmado por Sr. Stone hoy: 001–003 = THE BANKER.**
 - **El reparto completo de tramos queda PENDIENTE DE SU DICTADO.** Las colocaciones anteriores (Watcher 006, Mason 015, Familia solo junta en 020, Who Knows Who 021, Tecnócrata→Presidente en 018) quedan EN SUSPENSO hasta que él dicte dónde va cada uno — no se dan por vigentes ni se reasignan por cuenta de Jarvis.
+
+---
+
+## REPARTO DE TRAMOS — DICTADO POR SR. STONE (2026-12-19 12:17 AST)
+
+Sr. Stone dictó el reparto completo, en orden. **Este dictado manda y sustituye todas las colocaciones anteriores que estaban en suspenso:**
+
+| Tramo | Killer dueño | Encuentro |
+|---|---|---|
+| 001–003 | THE BANKER | 003 |
+| 004–006 | THE WATCHER | 006 |
+| 007–009 | THE PRESIDENT | 009 |
+| 010–012 | THE TECHNOCRAT | 012 |
+| 013–015 | THE 33RD DEGREE MASON | 015 |
+| 016–018 | THE FAMILY (junta, un solo killer) | 018 |
+| 019–021 | WHO KNOWS WHO | 021 |
+
+Cambios que este dictado establece frente al mapa anterior: el Presidente domina 007–009 (ya no cierra el 018); el Tecnócrata domina 010–012 (ya no comparte el 018 con nadie); La Familia domina 016–018 y su encuentro conjunto es en el 018 (sustituye su colocación anterior en el 020); Who Knows Who domina el tramo final entero 019–021. Las mecánicas construidas de cada bloque (racionamiento/congelación en el 009, expediente de autorización en el 012, etc.) pasan a ser mecánicas del tramo de su dueño según esta tabla.
