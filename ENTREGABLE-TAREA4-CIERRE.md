@@ -168,3 +168,9 @@ Comando exacto: `cd ~/workspace/bitcoin-protocol && ./tools/run_tests.sh`
 **⛔ DETENCIÓN:** cierre de la Tarea 4 entregado. La Tarea 5
 (colisiones/navegación) NO se empieza en esta sesión: una tarea por
 sesión. Espera el OK de Sr. Stone a este reporte.
+
+---
+
+## ADDENDA — OK DE SR. STONE (2026-12-19 10:58 AST)
+
+Sr. Stone dio su OK expreso a este cierre en el chat principal («Doy mi OK a la Tarea 4 y prepara la Fase 2 en paralelo desde ya»). **La Tarea 5 queda autorizada a arrancar** en la próxima sesión de construcción, en su rama `fase1-5/fisica-navegacion`. Registro: `OK-CIERRE-TAREA4-2026-12-19.md`. La preparación de la Fase 2 corre en paralelo como documento (`PROMPTS-FASE-2-PREPARADOS-2026-12-19.md`); su producción sigue esperando el tag v0.31 al cierre de la Tarea 7.
