@@ -16,8 +16,14 @@ extends Node3D
 @export var cross_distance := 3.4
 ## Coste de resistencia del salto (GDD §3I: anti-loop infinito).
 @export var stamina_cost := 15.0
-## Semiancho útil del vano: la x del jugador se limita a este rango.
+## Semiancho útil del vano: la coordenada del jugador a lo largo
+## del muro se limita a este rango.
 @export var half_width := 2.2
+## Eje de cruce: "z" = la ventana corre a lo largo de X y se
+## cruza en Z (las dos de la columnata, el comportamiento de
+## siempre); "x" = la ventana corre a lo largo de Z y se cruza
+## en X (la E<->K de la cáscara, en el muro este).
+@export var cross_axis := "z"
 
 
 func _ready() -> void:
@@ -27,8 +33,17 @@ func _ready() -> void:
 
 
 ## Posición de aterrizaje al cruzar desde `from_pos`: el lado opuesto
-## de la barrera, misma altura, x limitada al vano de la ventana.
+## de la barrera, misma altura, la coordenada a lo largo del muro
+## limitada al vano de la ventana.
 func cross_position(from_pos: Vector3) -> Vector3:
+	if cross_axis == "x":
+		var side_x := signf(from_pos.x - global_position.x)
+		if side_x == 0.0:
+			side_x = 1.0
+		return Vector3(
+			global_position.x - side_x * cross_distance,
+			from_pos.y,
+			clampf(from_pos.z, global_position.z - half_width, global_position.z + half_width))
 	var side := signf(from_pos.z - global_position.z)
 	if side == 0.0:
 		side = 1.0

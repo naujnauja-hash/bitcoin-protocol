@@ -144,6 +144,12 @@ const ZONES := {
 	# (DISENO-SONIDO §5, zona J); lo que protege de lejos es la
 	# atenuación entre zonas, no una cobertura inventada.
 	"J": {"name": "EL ARCHIVO DE LA DEUDA", "rect": Rect2(-52.0, -48.0, 104.0, 19.5), "cover": 0.0, "echo": 1.0, "splash": false},
+	# K (Etapa 1): la zona más «banco moderno» del piso — la
+	# tesorería no tapa pasos y su climatización solo arropa el
+	# movimiento agachado junto a las consolas (DISENO-SONIDO §5,
+	# zona K): sin cobertura constante, como J; en K, si te oyen,
+	# te oyeron a ti.
+	"K": {"name": "LA TESORERÍA Y LA ESCLUSA", "rect": Rect2(28.5, -28.5, 23.5, 45.0), "cover": 0.0, "echo": 1.0, "splash": false},
 }
 
 ## Tono procedural por tipo: [frecuencia Hz, duración s, volumen 0..1].
