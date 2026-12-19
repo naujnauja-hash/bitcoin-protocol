@@ -45,6 +45,8 @@ Este paquete deja el Capítulo 1 listo para producirse: qué se construye, en qu
 4. THE BANKER: modelo → animaciones → encuentro del 003 (§3) → cinemáticas
 5. Paquete de vitrina del capítulo cerrado → juicio de Sr. Stone → Capítulo 2
 
-## 5. La puerta (decisión de Sr. Stone)
+## 5. La puerta — DECIDIDA (2026-12-19 11:29 AST)
 
-La Fase 1.5 está en la Tarea 5, cuyo paso 2 **regenera las escenas de los 18 niveles desde los builders**. Si la transformación visual del 001 empezara hoy en el motor, esa regeneración chocaría con el trabajo visual (la misma escena tocada por dos lados). Por eso el plan aprobado esta mañana mantiene la producción visual tras el cierre de los cimientos (Tarea 7, tag v0.31). La preparación — este paquete, la Art Bible y el catálogo — no choca y ya corre en paralelo.
+Sr. Stone pidió la recomendación de Jarvis para la perfección y ordenó ejecutarla («Haz eso entonces»): **la puerta se mantiene.** La producción visual dentro del motor arranca al cerrar los cimientos (Tarea 7, tag v0.31); toda la preparación corre desde ya en paralelo.
+
+Motivo técnico registrado: la Tarea 5, en su paso 2, **regenera las escenas de los 18 niveles desde los builders** — empezar la transformación visual del 001 hoy chocaría con esa regeneración (la misma escena tocada por dos lados) y obligaría a rehacer trabajo. La preparación — este paquete, el contraste de la Art Bible y el catálogo de assets — no choca y avanza desde hoy.
