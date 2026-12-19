@@ -19,18 +19,17 @@
 
 El bloque ya tiene nombre oficial en el GDD y en el menú aprobado: **BLOQUE 001 — THE UNDERGROUND**. Lo que este diseño propone es el **nombre completo de la instalación** dentro del mundo — el nombre que el Banco Central le da a este piso y el que la resistencia susurra:
 
-> **PROPUESTA PRINCIPAL — «LA CRIPTA DE LA DEUDA»**
-> *Nivel de Custodia y Archivo del Banco Central — THE UNDERGROUND.*
-> **Justificación:** una cripta es a la vez bóveda y tumba, y eso es exactamente este piso: la bóveda donde duerme el registro físico de la deuda del mundo, y la tumba donde esa deuda entierra a los vivos que la deben. Es el dominio de THE BANKER antes de ser su arena: su imperio no empieza en el 003, empieza aquí, en el papel y el agua. El nombre además separa sin confundir: THE UNDERGROUND dice *dónde* estás (el vientre de la institución); LA CRIPTA DE LA DEUDA dice *de quién* es y *qué* guarda.
+> **NOMBRE DECIDIDO POR SR. STONE (2026-12-19 14:20 AST) — «LA BÓVEDA DE LOS DEUDORES»**
+> *Nivel de Custodia y Archivo del Banco Central — THE UNDERGROUND (Acto I).*
+> **Justificación (la de la propuesta elegida):** pone el acento en las personas: la bóveda no guarda el dinero del Banco, guarda a los que deben. Más humana y más cruel; pierde el archivo y gana el cementerio. Es el dominio de THE BANKER antes de ser su arena: su imperio no empieza en el 003, empieza aquí, en el papel y el agua.
 
-> **PROPUESTA — Alternativa 1: «EL REGISTRO SUMERGIDO».** Pone el acento en el Ledger: el libro mayor del mundo, hundido bajo el agua para que nadie lo lea. Más fría y más sistémica; menos funeraria.
-> **PROPUESTA — Alternativa 2: «LA BÓVEDA DE LOS DEUDORES».** Pone el acento en las personas: la bóveda no guarda el dinero del Banco, guarda a los que deben. Más humana y más cruel; pierde el archivo y gana el cementerio.
+> Propuestas no elegidas: «LA CRIPTA DE LA DEUDA» (la principal de Jarvis: la cripta como bóveda y tumba donde duerme el registro físico de la deuda) y «EL REGISTRO SUMERGIDO» (el acento en el Ledger hundido). Quedan registradas como historia de la decisión.
 
-Los tres nombres quedan **PROPUESTA**: los nombres los decide Sr. Stone. Mientras no decida, los documentos siguen usando **THE UNDERGROUND**.
+**THE UNDERGROUND** queda como nombre del **Acto I** (Bloques 001–004); el mapa del Bloque 001 se llama desde hoy **LA BÓVEDA DE LOS DEUDORES** en todos los documentos.
 
 ### 1.2 En qué se basa (su identidad dentro del universo)
 
-LA CRIPTA es el **nivel de custodia inundado del Banco Central**: el piso que el poder monumental de arriba (Art Bible v2, capa 1) esconde debajo (capa 2, «el vientre podrido»). En él conviven cuatro cosas que en el mundo real viven separadas y aquí son una sola instalación:
+LA BÓVEDA DE LOS DEUDORES es el **nivel de custodia inundado del Banco Central**: el piso que el poder monumental de arriba (Art Bible v2, capa 1) esconde debajo (capa 2, «el vientre podrido»). En él conviven cuatro cosas que en el mundo real viven separadas y aquí son una sola instalación:
 
 1. **Una bóveda de custodia** — donde el Banco guarda lo que el pueblo tiene prohibido tocar: las reservas, las claves frías, el ₿ encendido de la pared norte como único punto cálido.
 2. **El archivo físico de la deuda** — el registro en papel y en terminales de quién debe qué: el papel no se borra a distancia, y por eso el archivo baja al agua y a la oscuridad.
@@ -62,7 +61,7 @@ El primer capítulo (001–003) pertenece a **THE BANKER** (tramo dictado por Sr
 
 | Bloque | Nombre | Papel en el capítulo |
 |---|---|---|
-| 001 | THE UNDERGROUND — «LA CRIPTA DE LA DEUDA» (nombre completo PROPUESTA) | Apertura: enseña el juego entero en el dominio del Banquero; este documento |
+| 001 | LA BÓVEDA DE LOS DEUDORES (nombre decidido por Sr. Stone, 2026-12-19) | Apertura: enseña el juego entero en el dominio del Banquero; este documento |
 | 002 | THE FLOODGATES | El agua como arma: compuertas, bombas y canales; el ruido de la maquinaria tapa pasos y el chapoteo delata |
 | 003 | THE PAPER ARCHIVES | Cierre: el archivo en papel a oscuras; primera búsqueda (SEARCH) prolongada; **encuentro con THE BANKER** y su caída (sellado en su bóveda de registros) |
 
@@ -601,7 +600,7 @@ Para cada decisión: la lección del estudio, su sección, y la reconversión cy
 
 ## 9. Puntos abiertos para Sr. Stone
 
-1. **El nombre completo del mapa** (§1.1): PROPUESTA PRINCIPAL «LA CRIPTA DE LA DEUDA» y dos alternativas. Los nombres los decide usted.
+1. **El nombre completo del mapa** (§1.1): **DECIDIDO por Sr. Stone el 2026-12-19 — «LA BÓVEDA DE LOS DEUDORES»**. Cerrado.
 2. **Cómo se manifiesta THE BANKER en el 001** (§2.3): dominio ambiental y sistemas, o también un primer cara a cara. Se le presentará **en imagen** antes de construir su parte, como manda la orden del Nivel 1 al 100 %. El mapa ya reserva su despacho; ninguna otra pieza del diseño depende de esta decisión.
 3. **La fusión de componentes de LA HALVIN-GUN** (5 → 4, «kit industrial de conexión»): pendiente de su visto bueno desde la Art Bible v2 §8. Este diseño registra los 5 actuales y no la da por hecha.
 4. **El código de la guía** (percepción, telemetría, racks): el plan y las mecánicas están adoptados y este diseño los asume; el *paquete de código* sigue **sin ejecutar ni integrar** por la alerta de seguridad — la vía recomendada sigue siendo que las sesiones reescriban los tres sistemas desde la especificación escrita. Las marcas ○ de §5 que dependen de esos sistemas (percepción unificada, telemetría, racks) entrarán por esa vía.

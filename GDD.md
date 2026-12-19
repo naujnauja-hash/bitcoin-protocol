@@ -372,7 +372,7 @@ en paredes.
 
 **Latidos de la premisa por nivel (ejemplos, no lista cerrada):**
 
-- **001 THE UNDERGROUND:** frases semilla escritas en las paredes inundadas;
+- **001 LA BÓVEDA DE LOS DEUDORES:** frases semilla escritas en las paredes inundadas;
   un cartel de la prohibición pudriéndose bajo el agua.
 - **003 THE PAPER ARCHIVES:** tras el archivo de la deuda, la bóveda de
   acumulación del BANK BOSS; órdenes de confiscación firmadas «por su
@@ -1345,7 +1345,7 @@ cada bloque.
 **Regla de diseño para los 21:** cada nivel introduce una novedad (de zona, de
 enemigo o de rompecabezas) y ningún nivel repite la combinación del anterior. La
 dificultad fija sube por acto y el Threat Director adapta dentro de cada nivel.
-**THE UNDERGROUND (Bloque 001) sigue siendo el vertical slice actual**: todo lo
+**LA BÓVEDA DE LOS DEUDORES (Bloque 001) sigue siendo el vertical slice actual**: todo lo
 construido hasta la v0.7 vive en ese bloque.
 
 **Tramos de 3 bloques y los killers (regla de Sr. Stone, 2026-12-19).**
@@ -1390,7 +1390,7 @@ El vientre inundado de la institución: mantenimiento, agua y oscuridad, lo que 
 poder monumental de arriba esconde debajo. **Objetivo del acto: aprender a
 sobrevivir.**
 
-- **Bloque 001 — THE UNDERGROUND.** Zona: el nivel de mantenimiento inundado
+- **Bloque 001 — LA BÓVEDA DE LOS DEUDORES** (nombre decidido por Sr. Stone el 2026-12-19; THE UNDERGROUND queda como nombre del Acto I)**.** Zona: el nivel de mantenimiento inundado
   (zonas A–G del vertical slice). Novedad: tutorial de sigilo, hackeo y EMP;
   solo drones Scout; el Banco Central empieza a investigar. Rompecabezas
   dominante: **Hash Puzzle**.
@@ -1582,7 +1582,7 @@ Referencia visual oficial: `assets/ui/menu-principal-oficial.png`. El menú no e
 una pantalla muerta sobre el juego: es la instalación misma, vista antes de
 entrar.
 
-**Fondo vivo.** La bóveda inundada de THE UNDERGROUND, en movimiento lento:
+**Fondo vivo.** La bóveda inundada de LA BÓVEDA DE LOS DEUDORES, en movimiento lento:
 el agua quieta con sus reflejos, la niebla entre las columnas, los drones
 patrullando el salón. Al fondo, inmóvil bajo el haz de luz, el Banco Central
 espera — nunca se mueve en el menú. En el primer plano, de espaldas al
@@ -1922,7 +1922,7 @@ Referencias: `brutalismo-atrio-vegetacion.jpg`, `brutalismo-atrio-piramide-rojo.
 
 Los niveles inferiores de la institución están sumergidos e inundados: tonos
 verde-teal, moho, vegetación acuática y luz roja de emergencia. Es la casa
-natural de **THE UNDERGROUND** (Nivel 1): lo que el poder monumental de arriba
+natural de **LA BÓVEDA DE LOS DEUDORES** (Nivel 1): lo que el poder monumental de arriba
 esconde debajo.
 
 Referencias: `decadencia-inundado-verde.jpg`, `decadencia-tunel-sumergido.jpg`.
@@ -2012,7 +2012,7 @@ inteligencia artificial predictiva extremadamente sofisticada. Primero hay que d
 que el Banco Central puede perseguirte de manera convincente mientras intentas completar
 las computadoras.
 
-### Primer entregable jugable: Vertical Slice — THE UNDERGROUND
+### Primer entregable jugable: Vertical Slice — LA BÓVEDA DE LOS DEUDORES
 
 Un nivel funcional de ~10–15 minutos que demuestre todas las mecánicas esenciales:
 1 mapa industrial, 3 computadoras, 2 drones, 2 cargas EMP, Banco Central con IA de
