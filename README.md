@@ -1130,6 +1130,7 @@ poder ser eliminado.
 
 ### Registro de construcción
 
+- **2026-12-19 (estudio de diseño):** se registró **`ESTUDIO-DEAD-BY-DAYLIGHT-2026-12-19.md`** — estudio profundo de las decisiones, mecánicas y sistemas de reglas de Dead by Daylight (tiles y tamaños de mapa, colocación de generadores/pallets/ventanas/ganchos/escotilla, anti-3-gen, Bloodlust, Entity Blocker, Endgame Collapse, anti-face-camp, gran revisión de perks 6.1.0, objetivo de ~60 % de kill rate, MMR y casos de decisiones revertidas), con cada afirmación etiquetada OFICIAL / MEDICIÓN DE COMUNIDAD / INFERENCIA y lista expresa de lo no verificado. Su §8 aplica cada lección a BITCOIN PROTOCOL separando FUNCIÓN (transferible) de FORMA (folk de DbD, no transferible), con el ajuste propio y la **reconversión cypher** de cada mecánica a nuestro universo (confirmaciones contra la regresión, rastros de datos contra las scratch marks, señal de vigilancia contra el radio de terror, código final reconstruido contra la escotilla). Solo documentación; sin cambios de código.
 - **2026-12-19 12:19 AST (sesión continua, Fase 1.5 — ✅ TAREA 5
   CERRADA y mergeada a `main`, merge `3fc7206`):** línea base de
   la sesión: **suite VERDE, exit 0 — 135 aserciones + huella
