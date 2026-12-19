@@ -1130,6 +1130,52 @@ poder ser eliminado.
 
 ### Registro de construcción
 
+- **2026-12-19 ~12:44–12:53 AST (rama `controles/gamepad-ps5-xbox`,
+  worktree separado, SIN merge a `main` — orden directa de Sr. Stone
+  12:43 AST): CONTROLES PS5/XBOX + CORRECCIÓN DE ILUMINACIÓN.**
+  Línea base antes de tocar nada: **suite VERDE, exit 0 — 135
+  aserciones + huella dorada 18/18 + prioridad 125/125 + rodeo 9/9**.
+  **(1) Mandos:** bindings joypad añadidos a las 13 acciones
+  existentes sin quitar ningún binding de teclado (stick izquierdo
+  analógico en `move_*` vía `Input.get_vector`, que ya era la vía de
+  lectura; L3 correr, ○/B agacharse, ✕/A interactuar, □/X EMP,
+  △/Y Flipper, panel táctil/View inventario, Options/Menu pausa) y
+  gatillos analógicos: **L2/LT = `weapon_charge`** (la semántica del
+  código ya era pressed→cargar / released→descargar, así que
+  mantener carga y soltar descarga, igual que Q) y **R2/RT =
+  `weapon_fire`** (pressed, igual que V) — sin ajuste de código.
+  Cámara con stick derecho: acciones nuevas `look_*` aplicadas en
+  `_process` con `gamepad_sensitivity = 2.2`. Tabla completa en
+  `MAPA-CONTROLES-PS5-XBOX.md`. **Pendiente anotado:** los prompts
+  del HUD siguen diciendo «[E]» (~40 apariciones en 16 archivos,
+  bajo huella dorada); mostrar el botón según el último dispositivo
+  exige un helper propio y no se forzó.
+  **(2) Iluminación (añadido urgente 12:48 AST — Sr. Stone entró al
+  Bloque 001 y no se distinguía el nivel):** diagnóstico — el juego
+  se enviaba con el Environment en crudo de los builders (ambiente
+  Color(0.25, 0.3, 0.42) × 0.45, tonemap lineal, sin ajuste) y TODAS
+  las capturas de evidencia subían la exposición solo en memoria
+  (ambiente × 3.2, color (0.55, 0.62, 0.78), tonemap fílmico, ajuste
+  1.15/1.05/1.05): esa receta nunca llegó al juego. Corrección en el
+  punto común: la receta de las capturas pasa a ser el Environment
+  real, aplicada idéntica en los **18 builders**
+  (`tools/build_level*.gd`, para que sobreviva a una regeneración)
+  y en las **18 escenas** ya construidas (sin regenerar, para no
+  perder la navmesh horneada de la Tarea 5). Verificación con la
+  herramienta nueva `tools/capture_sin_truco.tscn`, que fotografía
+  la escena TAL CUAL (sin tocar el Environment ni materiales):
+  antes = casi negro, solo emisivos y HUD; después = salón y
+  corredor claramente legibles manteniendo el ambiente oscuro
+  (capturas en `builds/verificacion-luz-2026-12-19/`, carpeta
+  ignorada por git). **Suite tras ambos cambios: VERDE, exit 0 —
+  135 + 18/18 + 125/125 + rodeo 9/9, idéntica a la línea base.**
+  **Exportación web v2** con el preset «Web» en
+  `builds/pagina-jugable-v2/` (index.html 4,852 B · index.js
+  331,495 B · index.wasm 35,376,909 B · index.pck 53,625,856 B,
+  con `_headers` copiado del paquete v1): incluye mandos y luz
+  corregida. Commits `167f3d6`, `a1a2572`, `e076267` y el de este
+  registro. **Sin merge a `main`** (lo decide la sesión principal)
+  y sin espejo a GitHub.
 - **2026-12-19 12:19 AST (sesión continua, Fase 1.5 — ✅ TAREA 5
   CERRADA y mergeada a `main`, merge `3fc7206`):** línea base de
   la sesión: **suite VERDE, exit 0 — 135 aserciones + huella
