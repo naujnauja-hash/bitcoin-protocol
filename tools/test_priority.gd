@@ -50,6 +50,13 @@ extends Node
 ## el control de entrada falsa (false_west) actúa de
 ## inmediato: escribe la entrada falsa en el libro
 ## (false_entries_used pasa a 1).
+##
+## Ampliación lote final (2026-12-18): caso para el 014 —
+## PEACEMAKER en after_pickups (mismo patrón que
+## 011/012/013/015/016/017); el 014 no tiene control propio
+## en mid (su sistema, el núcleo de dos etapas, no usa la
+## tecla E fuera de los nodos), así que solo se comprueba
+## la posición de la PEACEMAKER en la cadena.
 
 var _assert: TestAssert
 
@@ -70,6 +77,7 @@ func _ready() -> void:
 	_run_016()
 	_run_017()
 	_run_015()
+	_run_014()
 	_assert.finish()
 
 
@@ -755,4 +763,58 @@ func _run_weapon_block(block: int) -> void:
 	level.call("_try_interact")
 	_assert.check_eq(int(level.get(sys_var).get(used_prop)), 1,
 		tag + " prioridad: con solo el control propio en radio se usa el control")
+	_despawn(level)
+
+
+# --- 014: la PEACEMAKER (after_pickups), sin control mid ---
+## En el 014 la PEACEMAKER va entre los pickups del Arsenal y
+## las estaciones (como en 011/012/013/015/016/017) y no hay
+## control propio en mid: su sistema (CoreSystem) no usa la
+## tecla E fuera de los nodos.
+
+func _run_014() -> void:
+	var tag := "014"
+	var groups := ["pickups", "workshop_stations", "peacemaker_pickup"]
+	# A) Pickup del Arsenal + PEACEMAKER: gana el pickup.
+	var level := _spawn(14)
+	var pickup := _first_pickup()
+	var pm := _in_group("peacemaker_pickup")
+	if not _assert.check(pickup != null and pm != null,
+			tag + " prioridad: pickup y PEACEMAKER localizados"):
+		_despawn(level)
+		return
+	_isolate([pickup, pm], groups)
+	pm.global_position = pickup.global_position + Vector3(1, 0, 0)
+	_place_player(pickup.global_position)
+	level.call("_try_interact")
+	_assert.check(bool(pickup.get("collected")),
+		tag + " prioridad: con pickup y PEACEMAKER en radio se recoge el pickup")
+	_assert.check(not bool(pm.get("collected")),
+		tag + " prioridad: la PEACEMAKER NO se recogió con el pickup en radio")
+	_despawn(level)
+	# B) PEACEMAKER + estación: gana la PEACEMAKER.
+	level = _spawn(14)
+	var station := _workshop_station()
+	pm = _in_group("peacemaker_pickup")
+	if not _assert.check(station != null and pm != null,
+			tag + " prioridad: estación y PEACEMAKER localizadas"):
+		_despawn(level)
+		return
+	_isolate([station, pm], groups)
+	pm.global_position = station.global_position + Vector3(1, 0, 0)
+	_place_player(station.global_position)
+	level.call("_try_interact")
+	_assert.check(bool(pm.get("collected")),
+		tag + " prioridad: con PEACEMAKER y estación en radio se recoge la PEACEMAKER")
+	_assert.check(_msg(level).begins_with("PEACEMAKER RECOGIDA"),
+		tag + " prioridad: la estación NO se usó con la PEACEMAKER en radio")
+	_despawn(level)
+	# C) Solo la PEACEMAKER: se recoge.
+	level = _spawn(14)
+	pm = _in_group("peacemaker_pickup")
+	_isolate([pm], groups)
+	_place_player(pm.global_position)
+	level.call("_try_interact")
+	_assert.check(bool(pm.get("collected")),
+		tag + " prioridad: con solo la PEACEMAKER en radio se recoge")
 	_despawn(level)
