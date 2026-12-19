@@ -1130,6 +1130,31 @@ poder ser eliminado.
 
 ### Registro de construcción
 
+- **2026-12-18 23:30 AST (sesión continua, Fase 1.5 — verificación
+  en la puerta de la Tarea 5):** ⛔ **TAREA 5 NO EMPEZADA — sigue
+  esperando el OK de Sr. Stone al cierre de la Tarea 4**
+  (`ENTREGABLE-TAREA4-CIERRE.md`, §6: «Espera el OK de Sr. Stone
+  a este reporte»). Sin ese OK registrado en el proyecto ni en el
+  chat, esta sesión no creó la rama `fase1-5/fisica-navegacion` ni
+  tocó código, builders ni escenas. Verificación de estado sobre
+  `main` (HEAD `0dd7f2e`): importación headless sin errores
+  (exit 0; único aviso: el `project.godot` duplicado de
+  `snapshots/2026-12-18-1100-v0.30-pre-P2`, ignorado por el
+  editor, preexistente) y **suite completa VERDE, exit 0: 135
+  aserciones + huella dorada 18/18 + prioridad 125/125** —
+  idéntica a la línea base del cierre de la Tarea 4. ⚠️
+  **Respaldo a GitHub reintentado una vez (HEAD = main) y
+  FALLIDO por tercera vez:** `git_mirror.py` espejó 8 commits y
+  abortó al crear un commit remoto con HTTP 422 («Tree SHA does
+  not exist», el mismo error del cierre); exit 1. El remoto
+  quedó **parcialmente espejado, NO sincronizado** con el `main`
+  local, que sigue completo y en verde; no se afirma lo
+  contrario y no se reintentó más en esta sesión. Quedan 3
+  archivos `.import` sin rastrear en `assets/concepto-final/`
+  (generados por la importación; sin commitear). **Siguiente
+  paso: con el OK de Sr. Stone al cierre de la Tarea 4, la
+  Tarea 5 (colisiones/navegación) en su propia sesión y rama.**
+
 - **2026-12-18 23:00 AST (sesión continua, Fase 1.5 — Tarea 4
   Fase B, CIERRE según Condición 6 y punto 4 de la aprobación
   del lote final):** ✅ **TAREA 4 CERRADA Y MERGEADA A MAIN**
