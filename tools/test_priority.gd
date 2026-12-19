@@ -37,6 +37,12 @@ extends Node
 ## y controles de caldera en mid; para que la ventilación
 ## actúe, los casos del control fijan el calor del
 ## ProofOfWorkSystem en 50 antes de pulsar E.
+##
+## Ampliación lote final (2026-12-18): caso para el 017 —
+## PEACEMAKER en after_pickups (mismo patrón que
+## 011/012/013/016) y controles de espejo en mid; el control
+## de anulación (mirror_west) actúa de inmediato (sin
+## enfriamiento inicial), así que basta pulsar E.
 
 var _assert: TestAssert
 
@@ -55,6 +61,7 @@ func _ready() -> void:
 	_run_weapon_block(12)
 	_run_013()
 	_run_016()
+	_run_017()
 	_assert.finish()
 
 
@@ -501,6 +508,86 @@ func _run_016() -> void:
 	level.call("_try_interact")
 	_assert.check_eq(int(level.get("_pow_sys").get("vents_used")), 1,
 		tag + " prioridad: con solo el control de caldera en radio se usa el control")
+	_despawn(level)
+
+
+# --- 017: la PEACEMAKER (after_pickups) + espejo (mid) -------
+## En el 017 la PEACEMAKER va entre los pickups del Arsenal y
+## las estaciones (como en 011/012/013/016) y los controles de
+## espejo van en mid (tras las estaciones). El control de
+## anulación (mirror_west, kind override) actúa de inmediato:
+## overrides_used pasa a 1 al usarlo.
+
+func _run_017() -> void:
+	var tag := "017"
+	var groups := ["pickups", "workshop_stations", "peacemaker_pickup", "mirror_controls"]
+	# A) Pickup del Arsenal + PEACEMAKER: gana el pickup.
+	var level := _spawn(17)
+	var pickup := _first_pickup()
+	var pm := _in_group("peacemaker_pickup")
+	if not _assert.check(pickup != null and pm != null,
+			tag + " prioridad: pickup y PEACEMAKER localizados"):
+		_despawn(level)
+		return
+	_isolate([pickup, pm], groups)
+	pm.global_position = pickup.global_position + Vector3(1, 0, 0)
+	_place_player(pickup.global_position)
+	level.call("_try_interact")
+	_assert.check(bool(pickup.get("collected")),
+		tag + " prioridad: con pickup y PEACEMAKER en radio se recoge el pickup")
+	_assert.check(not bool(pm.get("collected")),
+		tag + " prioridad: la PEACEMAKER NO se recogió con el pickup en radio")
+	_despawn(level)
+	# B) PEACEMAKER + estación: gana la PEACEMAKER.
+	level = _spawn(17)
+	var station := _workshop_station()
+	pm = _in_group("peacemaker_pickup")
+	if not _assert.check(station != null and pm != null,
+			tag + " prioridad: estación y PEACEMAKER localizadas"):
+		_despawn(level)
+		return
+	_isolate([station, pm], groups)
+	pm.global_position = station.global_position + Vector3(1, 0, 0)
+	_place_player(station.global_position)
+	level.call("_try_interact")
+	_assert.check(bool(pm.get("collected")),
+		tag + " prioridad: con PEACEMAKER y estación en radio se recoge la PEACEMAKER")
+	_assert.check(_msg(level).begins_with("PEACEMAKER RECOGIDA"),
+		tag + " prioridad: la estación NO se usó con la PEACEMAKER en radio")
+	_despawn(level)
+	# C) Solo la PEACEMAKER: se recoge.
+	level = _spawn(17)
+	pm = _in_group("peacemaker_pickup")
+	_isolate([pm], groups)
+	_place_player(pm.global_position)
+	level.call("_try_interact")
+	_assert.check(bool(pm.get("collected")),
+		tag + " prioridad: con solo la PEACEMAKER en radio se recoge")
+	_despawn(level)
+	# D) Estación + control de espejo: gana la estación.
+	level = _spawn(17)
+	station = _workshop_station()
+	var ctl := _in_group("mirror_controls", "mirror_west")
+	if not _assert.check(station != null and ctl != null,
+			tag + " prioridad: estación y control de espejo localizados"):
+		_despawn(level)
+		return
+	_isolate([station, ctl], groups)
+	ctl.global_position = station.global_position + Vector3(1, 0, 0)
+	_place_player(station.global_position)
+	level.call("_try_interact")
+	_station_won(level, tag, "control de espejo")
+	_assert.check_eq(int(level.get("_mirror_sys").get("overrides_used")), 0,
+		tag + " prioridad: la anulación NO se usó con la estación en radio")
+	_despawn(level)
+	# E) Solo el control de espejo: se usa.
+	level = _spawn(17)
+	ctl = _in_group("mirror_controls", "mirror_west")
+	_isolate([ctl], groups)
+	_place_player(ctl.global_position)
+	level.call("_try_interact")
+	_assert.check_eq(int(level.get("_mirror_sys").get("overrides_used")), 1,
+		tag + " prioridad: con solo el control de espejo en radio se usa el control")
 	_despawn(level)
 
 
