@@ -62,3 +62,29 @@ quién está en qué capa y quién choca con quién.
 - **2026-12-19 (sesión 11:30, paso 5 HECHO):** retirada la excepción
   del error de NavigationServer en `tools/run_tests.sh`: desde ahora
   «before first map synchronization» hace fallar la suite.
+- **2026-12-19 (sesión 12:00, pasos 3 y 6 HECHOS):** navmesh
+  HORNEADA desde la geometría real en los 18 niveles con la
+  herramienta `tools/bake_navmeshes.tscn` (flujo de construcción:
+  builders → esta herramienta; los builders siguen emitiendo la
+  rejilla como base y sin este paso la escena queda con la rejilla).
+  Método: el nivel se instancia dentro del árbol con el proceso
+  desactivado, se parsean los colisionadores estáticos
+  (`PARSED_GEOMETRY_STATIC_COLLIDERS`, `geometry_collision_mask = 1`
+  = mundo_estatico, raíz = el propio nivel) y se hornea síncrono con
+  `bake_from_source_geometry_data` (cell_size/cell_height 0.25,
+  agent_height 2.0, agent_radius 0.4 = radio del Banco). La malla se
+  aplica sobre una instancia fuera del árbol para no empaquetar los
+  nodos de UI que el `_ready` crea en tiempo de ejecución.
+  Resultado por nivel: 218–308 vértices y 220–330 polígonos (Recast
+  fusiona las zonas planas y talla muros, pilares, racks y
+  maquinaria). Enlaces `NavigationLink3D` del Protocol Loop en la
+  columnata norte (z=-16): puertas x=±4 con `travel_cost` 1.5 (el
+  Banco puede forzarlas) y ventanas x=±20 con `travel_cost` 10 (el
+  Banco no puede saltarlas: el coste alto hace que la ruta prefiera
+  los vanos abiertos de x=±12). Conteo de nodos verificado por nivel:
+  solo crece en los 4 enlaces. **Paso 6:** prueba nueva
+  `tools/test_nav_detour.tscn` integrada en `tools/run_tests.sh` —
+  en 001, 005 y 014 la ruta entre (0,0,-10) y (0,0,-22) rodea el
+  pilar de x=0 cruzando la columnata solo por los vanos (9/9
+  aserciones). Contra la rejilla antigua la misma prueba fallaba
+  (ruta recta por el pilar, largo 12.0 = distancia recta).
