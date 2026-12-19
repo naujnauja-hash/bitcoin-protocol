@@ -31,6 +31,12 @@ extends Node
 ## PEACEMAKER en after_pickups (mismo patrón que 011/012) y
 ## controles de deshielo en mid; para que el deshielo actúe,
 ## los casos del control avanzan la oleada a sector congelado.
+##
+## Ampliación lote final (2026-12-18): caso para el 016 —
+## PEACEMAKER en after_pickups (mismo patrón que 011/012/013)
+## y controles de caldera en mid; para que la ventilación
+## actúe, los casos del control fijan el calor del
+## ProofOfWorkSystem en 50 antes de pulsar E.
 
 var _assert: TestAssert
 
@@ -48,6 +54,7 @@ func _ready() -> void:
 	_run_weapon_block(11)
 	_run_weapon_block(12)
 	_run_013()
+	_run_016()
 	_assert.finish()
 
 
@@ -411,6 +418,89 @@ func _run_013() -> void:
 	level.call("_try_interact")
 	_assert.check_eq(int(level.get("_freeze_sys").get("thaws_used")), 1,
 		tag + " prioridad: con solo el control de deshielo en radio se usa el control")
+	_despawn(level)
+
+
+# --- 016: la PEACEMAKER (after_pickups) + caldera (mid) -------
+## En el 016 la PEACEMAKER va entre los pickups del Arsenal y
+## las estaciones (como en 011/012/013) y los controles de
+## caldera van en mid (tras las estaciones). El control solo
+## ventila con calor acumulado, asi que los casos D/E fijan
+## el calor del ProofOfWorkSystem en 50 antes de pulsar E
+## (ventilacion valida: -35 de calor, vents_used +1).
+
+func _run_016() -> void:
+	var tag := "016"
+	var groups := ["pickups", "workshop_stations", "peacemaker_pickup", "boiler_controls"]
+	# A) Pickup del Arsenal + PEACEMAKER: gana el pickup.
+	var level := _spawn(16)
+	var pickup := _first_pickup()
+	var pm := _in_group("peacemaker_pickup")
+	if not _assert.check(pickup != null and pm != null,
+			tag + " prioridad: pickup y PEACEMAKER localizados"):
+		_despawn(level)
+		return
+	_isolate([pickup, pm], groups)
+	pm.global_position = pickup.global_position + Vector3(1, 0, 0)
+	_place_player(pickup.global_position)
+	level.call("_try_interact")
+	_assert.check(bool(pickup.get("collected")),
+		tag + " prioridad: con pickup y PEACEMAKER en radio se recoge el pickup")
+	_assert.check(not bool(pm.get("collected")),
+		tag + " prioridad: la PEACEMAKER NO se recogió con el pickup en radio")
+	_despawn(level)
+	# B) PEACEMAKER + estación: gana la PEACEMAKER.
+	level = _spawn(16)
+	var station := _workshop_station()
+	pm = _in_group("peacemaker_pickup")
+	if not _assert.check(station != null and pm != null,
+			tag + " prioridad: estación y PEACEMAKER localizadas"):
+		_despawn(level)
+		return
+	_isolate([station, pm], groups)
+	pm.global_position = station.global_position + Vector3(1, 0, 0)
+	_place_player(station.global_position)
+	level.call("_try_interact")
+	_assert.check(bool(pm.get("collected")),
+		tag + " prioridad: con PEACEMAKER y estación en radio se recoge la PEACEMAKER")
+	_assert.check(_msg(level).begins_with("PEACEMAKER RECOGIDA"),
+		tag + " prioridad: la estación NO se usó con la PEACEMAKER en radio")
+	_despawn(level)
+	# C) Solo la PEACEMAKER: se recoge.
+	level = _spawn(16)
+	pm = _in_group("peacemaker_pickup")
+	_isolate([pm], groups)
+	_place_player(pm.global_position)
+	level.call("_try_interact")
+	_assert.check(bool(pm.get("collected")),
+		tag + " prioridad: con solo la PEACEMAKER en radio se recoge")
+	_despawn(level)
+	# D) Estación + control de caldera (con calor): gana la estación.
+	level = _spawn(16)
+	station = _workshop_station()
+	var ctl := _in_group("boiler_controls", "vent_west")
+	if not _assert.check(station != null and ctl != null,
+			tag + " prioridad: estación y control de caldera localizados"):
+		_despawn(level)
+		return
+	_isolate([station, ctl], groups)
+	level.get("_pow_sys").set("heat", 50.0)
+	ctl.global_position = station.global_position + Vector3(1, 0, 0)
+	_place_player(station.global_position)
+	level.call("_try_interact")
+	_station_won(level, tag, "control de caldera")
+	_assert.check_eq(int(level.get("_pow_sys").get("vents_used")), 0,
+		tag + " prioridad: la ventilación NO se usó con la estación en radio")
+	_despawn(level)
+	# E) Solo el control de caldera (con calor): se usa.
+	level = _spawn(16)
+	ctl = _in_group("boiler_controls", "vent_west")
+	_isolate([ctl], groups)
+	level.get("_pow_sys").set("heat", 50.0)
+	_place_player(ctl.global_position)
+	level.call("_try_interact")
+	_assert.check_eq(int(level.get("_pow_sys").get("vents_used")), 1,
+		tag + " prioridad: con solo el control de caldera en radio se usa el control")
 	_despawn(level)
 
 

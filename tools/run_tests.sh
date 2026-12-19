@@ -84,10 +84,12 @@ rm -f "$GOLD_LOG"
 # pierde contra un pickup del Arsenal y gana a la estación, y sus
 # controles mid siguen el mismo patrón que el resto; en el lote
 # final, el 013 suma su PEACEMAKER (after_pickups) y su control
-# de deshielo (mid, con la oleada avanzada a sector congelado).
+# de deshielo (mid, con la oleada avanzada a sector congelado),
+# y el 016 suma su PEACEMAKER (after_pickups) y su control de
+# caldera (mid, con el calor fijado en 50 para que ventile).
 # La prueba se validó contra el código original (worktree en el
-# tag v0.30: 64/64) antes de correr en la rama de migración
-# (64/64).
+# tag v0.30: 75/75) antes de correr en la rama de migración
+# (75/75).
 PRI_LOG="$(mktemp)"
 PRI_START=$(date +%s)
 timeout 120 "$GODOT" --headless --path . "res://tools/test_priority.tscn" > "$PRI_LOG" 2>&1
