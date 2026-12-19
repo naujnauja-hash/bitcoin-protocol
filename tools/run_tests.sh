@@ -82,9 +82,12 @@ rm -f "$GOLD_LOG"
 # usa cuando está solo; en 009 la GHOST gana al control de la
 # cámara (orden interno); en 011/012 la PEACEMAKER (after_pickups)
 # pierde contra un pickup del Arsenal y gana a la estación, y sus
-# controles mid siguen el mismo patrón que el resto. La prueba se
-# validó contra el código original (worktree en el tag v0.30:
-# 53/53) antes de correr en la rama de migración (53/53).
+# controles mid siguen el mismo patrón que el resto; en el lote
+# final, el 013 suma su PEACEMAKER (after_pickups) y su control
+# de deshielo (mid, con la oleada avanzada a sector congelado).
+# La prueba se validó contra el código original (worktree en el
+# tag v0.30: 64/64) antes de correr en la rama de migración
+# (64/64).
 PRI_LOG="$(mktemp)"
 PRI_START=$(date +%s)
 timeout 120 "$GODOT" --headless --path . "res://tools/test_priority.tscn" > "$PRI_LOG" 2>&1
