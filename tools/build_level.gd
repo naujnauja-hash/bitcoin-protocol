@@ -292,6 +292,64 @@ func _build_drone(drone_name: String, pos: Vector3, markers: Array) -> Node3D:
 	return root
 
 
+# --- Dron Guardian (el mismo constructor de los bloques con bóveda) -------------
+
+func _build_guardian(guard_name: String, node_id: String, pos: Vector3, markers: Array) -> Node3D:
+	var root := CharacterBody3D.new()
+	root.collision_layer = 8  # Tarea 6: drones (capa 4)
+	root.collision_mask = 3  # Tarea 6: mundo_estatico(1)+jugador(2)
+	root.motion_mode = CharacterBody3D.MOTION_MODE_FLOATING
+	root.name = guard_name
+	root.set_script(load("res://scripts/drones/guardian_drone.gd"))
+	root.position = pos
+	var drone_cs := CollisionShape3D.new()
+	var drone_sphere := SphereShape3D.new()
+	drone_sphere.radius = 0.45  # Tarea 6: esfera del cuerpo del dron
+	drone_cs.shape = drone_sphere
+	root.add_child(drone_cs)
+	root.set("guard_node_id", node_id)
+	root.set("patrol_points", markers)
+	root.set("patrol_speed", 1.6)
+	root.set("chase_speed", 4.0)
+	root.set("view_distance", 13.0)
+	root.set("hover_height", 2.6)
+	var body_mat := _mat(Color(0.08, 0.07, 0.03), Color(0, 0, 0), 0.0, 0.7)
+	var body := MeshInstance3D.new()
+	var sm := SphereMesh.new()
+	sm.radius = 0.46
+	sm.height = 0.6
+	sm.material = body_mat
+	body.mesh = sm
+	body.scale = Vector3(1.15, 1.0, 1.15)  # coraza ancha de protector
+	root.add_child(body)
+	var eye := MeshInstance3D.new()
+	eye.name = "Eye"
+	var em := SphereMesh.new()
+	em.radius = 0.12
+	em.height = 0.24
+	em.material = _mat(Color(0.2, 0.14, 0.0), Color(1.0, 0.8, 0.25), 4.0)
+	eye.mesh = em
+	eye.position = Vector3(0, 0.02, -0.4)
+	root.add_child(eye)
+	for rx in [-0.55, 0.55]:
+		_visual_box(root, Vector3(0.3, 0.05, 0.3), Vector3(rx, 0.24, 0), body_mat)
+	var light := OmniLight3D.new()
+	light.name = "EyeLight"
+	light.light_color = Color(1.0, 0.8, 0.25)
+	light.light_energy = 0.9
+	light.omni_range = 5.0
+	root.add_child(light)
+	var tag := Label3D.new()
+	tag.text = "GUARDIAN"
+	tag.font_size = 56
+	tag.modulate = Color(1.0, 0.85, 0.4)
+	tag.position = Vector3(0, 0.7, 0)
+	tag.scale = Vector3(0.004, 0.004, 0.004)
+	tag.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	root.add_child(tag)
+	return root
+
+
 # --- Escena del Banco Central ---------------------------------------------------
 
 func _build_bank() -> Node3D:
@@ -502,7 +560,18 @@ func _build_level() -> Node3D:
 	_box(world, Vector3(4, 8.8, 1), Vector3(0, 7.6, -28.5), concrete)       # dintel F<->J
 	_box(world, Vector3(4, 8.8, 1), Vector3(20, 7.6, -28.5), concrete)      # dintel D<->J
 	_box(world, Vector3(1, 12, 44), Vector3(-28.5, 6, -6), concrete)    # oeste
-	_box(world, Vector3(1, 12, 44), Vector3(28.5, 6, -6), concrete)     # este
+	# Este: segmentado en la sesión de la Zona K — arco D<->K en
+	# z=-20, ventana saltable E<->K en z=-8 y puerta sellable
+	# E<->K en z=+12 (4 m de ancho cada vano; DISENO-MAPA §3.5).
+	# El tramo del portal (z=0) queda como estaba: la puerta del
+	# este es intocable y ahora desemboca en la esclusa.
+	_box(world, Vector3(1, 12, 6), Vector3(28.5, 6, -25), concrete)      # este norte
+	_box(world, Vector3(1, 8.8, 4), Vector3(28.5, 7.6, -20), concrete)   # dintel D<->K
+	_box(world, Vector3(1, 12, 8), Vector3(28.5, 6, -14), concrete)      # este centro-norte
+	_box(world, Vector3(1, 10.87, 4), Vector3(28.5, 6.56, -8), concrete) # sobre la ventana E<->K
+	_box(world, Vector3(1, 12, 16), Vector3(28.5, 6, 2), concrete)       # este centro (portal)
+	_box(world, Vector3(1, 8.8, 4), Vector3(28.5, 7.6, 12), concrete)    # dintel E<->K
+	_box(world, Vector3(1, 12, 2), Vector3(28.5, 6, 15), concrete)       # este sur
 	# Sur izq.: segmentado en la Etapa 1 — vano de galería C<->H en
 	# x=-20 (4 m de ancho, 3,2 m de alto; DISENO-MAPA §3.5). Es uno
 	# de los dos únicos cambios que la cáscara hace sobre el núcleo.
@@ -572,12 +641,12 @@ func _build_level() -> Node3D:
 	var markers: Array[Node3D] = []
 	# Los 4 puntos del núcleo + los de la cáscara según se construye
 	# (H: el muelle, NUNCA la sala de recepción; I: las bombas; J: el
-	# Archivo — DISENO §4.6). Cada punto nuevo va el último para no
+	# Archivo; K: la tesorería — DISENO §4.6). Cada punto nuevo va el último para no
 	# alterar el arranque de la patrulla. SALVEDAD de J: el diseño
 	# pone el punto en (0, -38), que es exactamente donde §4.3
 	# coloca el rack R2; el punto queda en (0, -35.5), en el mismo
 	# callejón central, de frente al rack.
-	for p in [Vector3(-20, 0, -24), Vector3(20, 0, -24), Vector3(20, 0, 10), Vector3(-20, 0, 10), Vector3(-20, 0, 38), Vector3(28, 0, 30), Vector3(0, 0, -35.5)]:
+	for p in [Vector3(-20, 0, -24), Vector3(20, 0, -24), Vector3(20, 0, 10), Vector3(-20, 0, 10), Vector3(-20, 0, 38), Vector3(28, 0, 30), Vector3(0, 0, -35.5), Vector3(40, 0, -18)]:
 		var mk := Marker3D.new()
 		mk.position = p
 		patrol_parent.add_child(mk)
@@ -910,6 +979,155 @@ func _build_level() -> Node3D:
 		jspot.position = lp
 		jspot.rotation_degrees = Vector3(-90, 0, 0)
 		level.add_child(jspot)
+		_visual_box(level, Vector3(4, 0.2, 4), Vector3(lp.x, 11.8, lp.z), panel_mat)
+
+	# --- Cáscara: Zona K · LA TESORERÍA Y LA ESCLUSA (Etapa 1) -----
+	# Geometría construida con Cyclops 1.0.2 y convertida a malla
+	# estándar (tools/build_zone_k.gd + tools/convert_zone_k.gd).
+	var zone_k_ps: PackedScene = load("res://scenes/levels/zone_k.tscn")
+	var zone_k := zone_k_ps.instantiate()
+	zone_k.name = "ZoneK"
+	level.add_child(zone_k)
+
+	# Ventana saltable E<->K (DISENO §4.4): barrera baja en el vano
+	# z=-8 del muro este, girada 90° para correr a lo largo de Z;
+	# su cruce va en X (cross_axis), con la caída dentro de la
+	# esclusa por el hueco oeste de su tabique norte.
+	var win_ek := _build_vault_window("VaultWindowEastK", "ventana_este_k", Vector3(28.5, 0, -8))
+	win_ek.rotation_degrees = Vector3(0, 90, 0)
+	win_ek.set("cross_axis", "x")
+	level.add_child(win_ek)
+
+	# Puerta sellable E<->K (DISENO §4.4): corredera en el vano
+	# z=+12 del muro este, girada 90°; nace abierta y el Banco
+	# tarda 4,0 s en forzarla (clase sellable).
+	var sealable_ek := _build_chase_door("SealableDoorEK", "puerta_sellable_e_k", Vector3(28.5, 0, 12))
+	sealable_ek.rotation_degrees = Vector3(0, 90, 0)
+	sealable_ek.set("bank_force_delay", 4.0)
+	level.add_child(sealable_ek)
+
+	# Marco del portal en su cara de la esclusa: la puerta del
+	# este, vista desde K — dos jambas y el dintel sobre el muro
+	# (visual: el muro ya es macizo detrás).
+	_visual_box(level, Vector3(0.5, 5.2, 0.6), Vector3(29.3, 2.6, -1.9), pillar)
+	_visual_box(level, Vector3(0.5, 5.2, 0.6), Vector3(29.3, 2.6, 1.9), pillar)
+	_visual_box(level, Vector3(0.5, 0.7, 4.4), Vector3(29.3, 5.2, 0), concrete)
+
+	# Punto de extracción (DISENO §4.9): la puerta de la esclusa
+	# en el muro exterior este (+50, 0), construida con el mismo
+	# lenguaje que el portal — marco, panel macizo, luz y zona.
+	# Su ACTIVACIÓN (solo con el código reconstruido) y la fase
+	# de presión son lógica de la fase final del bloque (Etapa
+	# 2); el punto, su puerta y su zona existen desde esta etapa
+	# y la esclusa se puede visitar antes, patrullada.
+	var extraction := Node3D.new()
+	extraction.name = "ExtractionPoint"
+	extraction.position = Vector3(51.5, 0, 0)
+	extraction.rotation_degrees = Vector3(0, -90, 0)
+	level.add_child(extraction)
+	var ebody := StaticBody3D.new()
+	ebody.collision_layer = 1  # Tarea 5: mundo_estatico
+	ebody.collision_mask = 0
+	extraction.add_child(ebody)
+	_box(ebody, Vector3(0.7, 5.2, 0.6), Vector3(-1.9, 2.6, 0), pillar)
+	_box(ebody, Vector3(0.7, 5.2, 0.6), Vector3(1.9, 2.6, 0), pillar)
+	_box(ebody, Vector3(4.5, 0.7, 0.6), Vector3(0, 5.2, 0), concrete)
+	var edoor_body := StaticBody3D.new()
+	edoor_body.collision_layer = 1  # Tarea 5: mundo_estatico
+	edoor_body.collision_mask = 0
+	edoor_body.name = "ExtractionDoorBody"
+	extraction.add_child(edoor_body)
+	var edshape := CollisionShape3D.new()
+	edshape.name = "ExtractionDoorShape"
+	var edbox := BoxShape3D.new()
+	edbox.size = Vector3(3.1, 4.8, 0.35)
+	edshape.shape = edbox
+	edshape.position = Vector3(0, 2.4, 0)
+	edoor_body.add_child(edshape)
+	var epanel := _visual_box(extraction, Vector3(3.1, 4.8, 0.3), Vector3(0, 2.4, 0),
+		_mat(Color(0.1, 0.1, 0.12), Color(0, 0, 0), 0.0, 0.5))
+	epanel.name = "ExtractionPanel"
+	var eglow := _visual_box(extraction, Vector3(3.0, 4.6, 0.1), Vector3(0, 2.3, -0.25),
+		_mat(Color(0.2, 0.08, 0.0), Color(1.0, 0.5, 0.08), 2.5))
+	eglow.name = "ExtractionGlow"
+	eglow.visible = false
+	var elight := OmniLight3D.new()
+	elight.name = "ExtractionLight"
+	elight.light_color = Color(0.75, 0.85, 1.0)
+	elight.light_energy = 1.2
+	elight.omni_range = 9.0
+	elight.position = Vector3(0, 3.4, 1.8)
+	extraction.add_child(elight)
+	var ezone := Area3D.new()
+	ezone.name = "ExtractionZone"
+	var ezshape := CollisionShape3D.new()
+	var ezbox := BoxShape3D.new()
+	ezbox.size = Vector3(3.4, 3.0, 2.4)
+	ezshape.shape = ezbox
+	ezshape.position = Vector3(0, 1.5, 0.4)
+	ezone.add_child(ezshape)
+	extraction.add_child(ezone)
+	var elabel := Label3D.new()
+	elabel.name = "ExtractionLabel"
+	elabel.text = "EXTRACCIÓN"
+	elabel.font_size = 96
+	elabel.modulate = Color(1.0, 0.5, 0.08)
+	elabel.position = Vector3(0, 5.9, 0.35)
+	elabel.scale = Vector3(0.003, 0.003, 0.003)
+	extraction.add_child(elabel)
+
+	# El Guardian de la esclusa (DISENO §4.6): ruta corta K —
+	# tesorería (+40,-22) <-> esclusa (+40,-2) a 3,6 m/s, la
+	# velocidad de su clase en el diseño; vuela a 2,3 m como
+	# todos los drones del mapa. Su cobertura ROTATIVA (20 s en
+	# cada sala) exige espera en los puntos de patrulla, un
+	# mecanismo que el cuerpo de dron compartido aún no tiene:
+	# queda para la Etapa 2 con el resto de sus sistemas (las
+	# cámaras K-1/K-2, el sensor de la aproximación y su consola,
+	# la bolsa 6 y el terminal del Ledger de la tesorería).
+	# guard_node_id vacío: en el 001 no guarda un nodo — guarda
+	# la extracción, que es su puesto en el diseño.
+	var g_markers: Array[Node3D] = []
+	for p in [Vector3(40, 2.3, -22), Vector3(40, 2.3, -2)]:
+		var gmk := Marker3D.new()
+		gmk.position = p
+		drone_parents.add_child(gmk)
+		g_markers.append(gmk)
+	var guardian := _build_guardian("DroneGuardianK", "", Vector3(40, 2.3, -22), g_markers)
+	guardian.set("patrol_speed", 3.6)
+	guardian.set("hover_height", 2.3)
+	level.add_child(guardian)
+
+	# Rack R3 (DISENO §4.3): bloque físico en el pasillo principal
+	# de la tesorería (+40, -12), con el mismo lenguaje que R2 y
+	# R4. La mecánica derribable entra con el sistema de racks.
+	var rack_r3 := StaticBody3D.new()
+	rack_r3.collision_layer = 1  # mundo_estatico
+	rack_r3.collision_mask = 0
+	rack_r3.name = "RackR3"
+	level.add_child(rack_r3)
+	_box(rack_r3, Vector3(1.2, 2.6, 3.1), Vector3(40, 1.3, -12), rack_mat)
+	_visual_box(level, Vector3(0.05, 0.08, 0.9), Vector3(39.35, 2.0, -12), strip_mat)
+	_visual_box(level, Vector3(0.05, 0.08, 0.9), Vector3(39.35, 1.4, -12), strip_mat)
+
+	# Escondites de K (DISENO §4.2): el armario de la tesorería
+	# (+48, -24) y la mesa-consola de la esclusa (+36, +4) — el
+	# rincón que la cámara K-2 no ve, cuando exista.
+	level.add_child(_build_hiding_spot("HideLockerTreasury", "armario_tesoreria_k", "locker", Vector3(48, 0, -24)))
+	level.add_child(_build_hiding_spot("HideDeskAirlock", "consola_esclusa_k", "desk", Vector3(36, 0, 4)))
+
+	# Luces de K (DISENO §4.10): la luz fría de tesorería, la más
+	# «oficina» del piso — un práctico por sala, colgando de la
+	# viga de la banda.
+	for lp in [Vector3(40.5, 11, -20), Vector3(40.5, 11, 0), Vector3(40.5, 11, 12)]:
+		var kspot := SpotLight3D.new()
+		kspot.light_color = Color(0.75, 0.85, 1.0)
+		kspot.light_energy = 2.0
+		kspot.spot_range = 26.0
+		kspot.spot_angle = 55.0
+		kspot.position = lp
+		kspot.rotation_degrees = Vector3(-90, 0, 0)
+		level.add_child(kspot)
 		_visual_box(level, Vector3(4, 0.2, 4), Vector3(lp.x, 11.8, lp.z), panel_mat)
 
 	# HUD (nombres fijos: los lee level_01.gd)
