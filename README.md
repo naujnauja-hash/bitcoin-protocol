@@ -1130,6 +1130,55 @@ poder ser eliminado.
 
 ### Registro de construcción
 
+- **2026-12-18 20:16 AST (sesión continua, Fase 1.5 — Tarea 4
+  Fase B, lote final 013–018, primer nivel):** ✅ **BLOQUE 013
+  THE FREEZE MIGRADO A BaseLevel** (rama `fase1-5/base-level`,
+  sin merge a main y sin sincronizar a GitHub, HEAD no es
+  main). Línea base de la sesión (corrida por el agente padre):
+  suite VERDE (135 aserciones + huella 18/18 + prioridad 53/53).
+  **Paso de prioridad en su propio commit** (`b46a31c`):
+  `tools/test_priority.gd` crece de 53 a **64 aserciones** con
+  los casos del 013 — PEACEMAKER en after_pickups (pierde
+  contra un pickup del Arsenal, gana a la estación, sola se
+  recoge) y control de deshielo en mid (gana la estación con
+  ambos en radio; solo, se usa), con la oleada avanzada a
+  sector congelado con `tick(5.0)` para que el deshielo actúe.
+  **Validación contra el ORIGINAL:** worktree en el tag
+  `v0.30` con solo los archivos de la prueba copiados
+  (`test_priority.gd`, `test_priority.tscn` y `test_assert.gd`,
+  que en v0.30 aún no existía) → **64/64 PASS, exit 0**;
+  después en la rama actual sin migrar todavía → **64/64 PASS,
+  exit 0**. Ningún caso pasa en el original y falla en la
+  rama. **Gancho nuevo en su propio commit previo** (`f1a113a`,
+  suite verde con ese commit solo: 135 + huella 18/18 +
+  prioridad 64/64): `_extra_room_concealment()` en BaseLevel —
+  ocultación extra de sala del jugador sumada en
+  `_apply_chase_rooms`; por defecto 0.0, sin cambio para
+  001–012; lo necesita el 013, cuyo original sumaba el bono
+  del frío (+0.10) sobre el bono de sala tras aplicar las
+  habitaciones y la base sobrescribe ese bono en su
+  `_apply_chase_rooms` después del tick del nivel.
+  **Migración en un commit** (`26355bd`): **013 THE FREEZE
+  1.322 → 390 líneas**; FreezeSystem por ganchos reutilizados
+  `_try_level_interact_after_pickups` (PEACEMAKER en línea,
+  entre pickups y estaciones), `_try_level_interact_mid`
+  (controles de deshielo), `_extra_prompts_early` en el mismo
+  orden (PEACEMAKER, luego control), `_can_hack`/
+  `_on_hack_denied` (nodo del sector congelado, ruido
+  `freeze_denied`) y `_node_denied_prompt`,
+  `_handle_level_input` (disparo con V),
+  `_on_node_completed_level` (registro en la reserva y
+  refuerzo Hunter), `_extra_objective_lines_early`
+  PEACEMAKER + segmento vacío que preserva el separador
+  literal del original + `_extra_objective_lines` RESERVA +
+  `_extra_status` de oleada, y el gancho nuevo
+  `_extra_room_concealment` para el bono del frío. Suite
+  completa tras migrar: **135 aserciones + huella 18/18
+  idéntica + prioridad 64/64, VERDE, exit 0**. Revertidos en
+  el lote final hasta aquí: ninguno. Siguiente paso del lote
+  final (orden de Sr. Stone): **016** (luego 017 → 015 → 014
+  → 018). La Tarea 4 NO se cierra todavía.
+
 - **2026-12-18 19:30 AST (sesión continua, Fase 1.5 — Tarea 4,
   paso previo al lote final ordenado por Sr. Stone):** ✅
   **PRUEBA DE PRIORIDAD AMPLIADA A 007–012 Y VALIDADA CONTRA EL
