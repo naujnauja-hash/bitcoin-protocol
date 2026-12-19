@@ -1130,6 +1130,17 @@ poder ser eliminado.
 
 ### Registro de construcción
 
+- **2026-12-19 00:29 AST (Sr. Stone, chat principal):** 👑
+  **LOS 7 TIENEN NOMBRE — LOS DICTÓ ÉL:** WHO KNOWS WHO · THE
+  FAMILY · **THE 33RD DEGREE MASON** · THE PRESIDENT · THE
+  TECHNOCRAT · **THE BANKER** · **THE WATCHER**. Registro completo
+  en **`LOS-7-REGISTRO-2026-12-19.md`** y nota en la cabecera del
+  GDD. La Familia cuenta como uno de los 7 (en el 020). Nuevos sin
+  diseño: el Mason y el Watcher; The Banker por fijar contra el
+  Bank Boss y el Banco Central. El orden de su lista es de poder,
+  no de aparición: el mapa de niveles queda pendiente de su
+  aprobación (Jarvis traerá propuesta).
+
 - **2026-12-19 00:00 AST (sesión continua, Fase 1.5 — verificación
   en la puerta de la Tarea 5):** ⛔ **TAREA 5 SIGUE SIN EMPEZAR —
   no hay OK de Sr. Stone al cierre de la Tarea 4 registrado en el

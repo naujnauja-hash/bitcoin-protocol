@@ -17,6 +17,15 @@ EXECUTOR**: es **WHO KNOWS WHO, el dueño del mundo** — una persona por
 (**THE TECHNOCRAT** → **THE PRESIDENT**) y **WHO KNOWS WHO** en el 021. Los
 seis ejecutores del Banco quedan retirados como jefes y se conservan como
 clases de secuaces de élite (§3K) (decisión de Sr. Stone).
+**Roster oficial 2026-12-19 (00:29 AST):** Sr. Stone nombró él mismo a
+**los 7 personajes jefe**: **WHO KNOWS WHO · THE FAMILY · THE 33RD DEGREE
+MASON · THE PRESIDENT · THE TECHNOCRAT · THE BANKER · THE WATCHER**
+(registro en `LOS-7-REGISTRO-2026-12-19.md`). THE FAMILY cuenta como uno
+de los 7 (en el 020, según la corrección anterior). Figuras nuevas sin
+diseño aún: THE 33RD DEGREE MASON y THE WATCHER; THE BANKER queda por
+fijar contra THE BANK BOSS y el Banco Central. El orden de su lista es de
+poder, no de aparición: la asignación de nivel por personaje queda
+pendiente de su aprobación, y el §3K se armonizará entonces.
 **Corrección 2026-12-18 (21:39 AST):** **THE FAMILY aparece SOLO JUNTA,
 en el penúltimo nivel (Bloque 020 BLOCK ZERO)** — las cinco casas reunidas
 como consejo, no repartidas como jefes individuales de los capítulos
