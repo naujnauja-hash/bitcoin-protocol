@@ -509,11 +509,28 @@ func _build_decision_control(ctl_name: String, ctl_id: String, kind: String, lab
 
 
 func _build_technocrat(pos: Vector3, patrol: Array) -> Node3D:
-	var root := Node3D.new()
+	var root := CharacterBody3D.new()
+	root.collision_layer = 4  # Tarea 6: enemigos_cuerpo (capa 3)
+	root.collision_mask = 3  # Tarea 6: mundo_estatico(1)+jugador(2)
+	root.floor_snap_length = 0.3  # Tarea 6: mismo cuerpo que el Banco
 	root.name = "Technocrat"
 	root.set_script(load("res://scripts/ai/technocrat.gd"))
 	root.position = pos
 	root.set("patrol_points", patrol)
+	var boss_cs := CollisionShape3D.new()
+	boss_cs.name = "BodyCollision"
+	var boss_cap := CapsuleShape3D.new()
+	boss_cap.radius = 0.4  # Tarea 6: capsula de jefe (propuesta §2.1)
+	boss_cap.height = 2.0
+	boss_cs.shape = boss_cap
+	boss_cs.position = Vector3(0, 1.0, 0)  # origen del cuerpo a ras de suelo
+	root.add_child(boss_cs)
+	var boss_nav := NavigationAgent3D.new()
+	boss_nav.name = "NavigationAgent3D"
+	boss_nav.path_desired_distance = 0.6
+	boss_nav.target_desired_distance = 0.8
+	boss_nav.max_speed = 6.0
+	root.add_child(boss_nav)
 	# El anti-Presidente: gris, preciso, sin carisma — traje
 	# gris exacto, sin adornos, tableta de operador.
 	var grey := _mat(Color(0.16, 0.16, 0.17), Color(0, 0, 0), 0.0, 0.3)
@@ -548,11 +565,28 @@ func _build_technocrat(pos: Vector3, patrol: Array) -> Node3D:
 
 
 func _build_president(pos: Vector3, patrol: Array) -> Node3D:
-	var root := Node3D.new()
+	var root := CharacterBody3D.new()
+	root.collision_layer = 4  # Tarea 6: enemigos_cuerpo (capa 3)
+	root.collision_mask = 3  # Tarea 6: mundo_estatico(1)+jugador(2)
+	root.floor_snap_length = 0.3  # Tarea 6: mismo cuerpo que el Banco
 	root.name = "President"
 	root.set_script(load("res://scripts/ai/president.gd"))
 	root.position = pos
 	root.set("patrol_points", patrol)
+	var boss_cs := CollisionShape3D.new()
+	boss_cs.name = "BodyCollision"
+	var boss_cap := CapsuleShape3D.new()
+	boss_cap.radius = 0.4  # Tarea 6: capsula de jefe (propuesta §2.1)
+	boss_cap.height = 2.0
+	boss_cs.shape = boss_cap
+	boss_cs.position = Vector3(0, 1.0, 0)  # origen del cuerpo a ras de suelo
+	root.add_child(boss_cs)
+	var boss_nav := NavigationAgent3D.new()
+	boss_nav.name = "NavigationAgent3D"
+	boss_nav.path_desired_distance = 0.6
+	boss_nav.target_desired_distance = 0.8
+	boss_nav.max_speed = 6.0
+	root.add_child(boss_nav)
 	# Magnate ficticio hecho presidente: personaje inventado,
 	# levemente evocador — traje impecable oscuro, corbata
 	# larga roja y pelo barrido claro. Sin nombre real.
