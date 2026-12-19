@@ -1130,6 +1130,49 @@ poder ser eliminado.
 
 ### Registro de construcción
 
+- **2026-12-19 13:30 AST (sesión continua, Fase 1.5 — TAREA 6,
+  paso 2, tipo 2 de 6 HECHO: Auditor con cuerpo físico):** línea
+  base antes de cambiar código: **suite VERDE, exit 0 — 135
+  aserciones + huella dorada 18/18 + prioridad 125/125 + rodeo
+  9/9 + pared de drones 13/13, 0 errores de NavigationServer**.
+  En la rama `fase1-5/cuerpos` (commits `a322cfb`, `493120d`,
+  `39b9c67`): `auditor.gd` pasa de `Node3D` a
+  **`CharacterBody3D` + `NavigationAgent3D`** (capa 3 valor 4,
+  máscara 3, cápsula r=0.4 h=2.0, según `PROPUESTA-CUERPOS-
+  TAREA6.md` §2.1): el desplazamiento va por la ruta de
+  navegación con `velocity` + `move_and_slide()` y la misma
+  guarda de primera sincronización del Banco; los umbrales de
+  llegada (1.2/0.15) se evalúan sobre la distancia plana al
+  destino final, sin cambio; al quedar incapacitado,
+  `_disable_body_collision()` pone capa/máscara 0 y desactiva
+  la forma (el EMP conserva la colisión, como manda la
+  propuesta). Los **4 builders con Auditor (008/009/012/018)**
+  crean la raíz como `CharacterBody3D` con su `CollisionShape3D`
+  (`BodyCollision`) y su agente; los 4 niveles se regeneraron
+  y la navmesh se rehorneó con `bake_navmeshes` (flujo builders
+  → horneado; conteo por nivel: solo crecen los 4 nodos nuevos
+  de los 2 Auditores — forma y agente — y vuelven los
+  `NavigationLink3D` de la Tarea 5; los demás niveles solo
+  re-serializan su navmesh, conjuntos de nodos idénticos).
+  **Incidencia:** `tools/builder9.tscn` venía mal cableado
+  desde v0.30 (apuntaba a `build_level_10.gd`, duplicado del
+  builder10): corregido a `build_level_09.gd`; la regeneración
+  errónea del 010 que produjo la primera corrida se revirtió
+  íntegra antes de commit. **Prueba nueva
+  `tools/test_auditor_wall.tscn` integrada en
+  `tools/run_tests.sh` (10/10):** el Auditor del 008, con
+  objetivo de auditoría al otro lado del pilar de la columnata,
+  lo **rodea** por la ruta (desvío máximo x=1.67 en la banda
+  del pilar), nunca entra en él y **llega** al objetivo; el
+  cuerpo incapacitado deja de bloquear. **Suite tras los
+  cambios, en la rama: VERDE, exit 0 — 135 + 18/18 + 125/125
+  + rodeo 9/9 + pared de drones 13/13 + rodeo del Auditor
+  10/10, huella dorada idéntica.** **La Tarea 6 NO está
+  cerrada:** faltan Sentence y los jefes (003/006/009/012/
+  015/018), un tipo por sesión. Sin merge a `main` ni espejo
+  a GitHub (la rama sigue abierta). **Siguiente: migrar
+  Sentence (018).**
+
 - **2026-12-19 13:10 AST (sesión continua, Fase 1.5 — TAREA 6,
   paso 2, tipo 1 de 6 HECHO: drones Scout/Hunter/Guardian con
   cuerpo físico):** línea base antes de cambiar código: **suite
