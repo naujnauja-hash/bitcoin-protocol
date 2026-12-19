@@ -1130,6 +1130,22 @@ poder ser eliminado.
 
 ### Registro de construcción
 
+- **2026-12-19 01:40 AST (Sr. Stone, chat principal):** 🎮
+  **PRUEBA DE JUGABILIDAD + INCONGRUENCIAS — INFORME ENTREGADO:**
+  `INFORME-PRUEBA-JUGABILIDAD-2026-12-19.md`. Suite completa
+  corrida esta noche: **VERDE** (135 aserciones, huella 18/18,
+  prioridad 125/125); el bucle de los 18 bloques completa sin
+  errores. **INC-1:** las identidades en código y en la tabla de
+  campaña siguen siendo las del escalafón anterior (bank_boss,
+  broadcaster…) contra el mapa aprobado — las mecánicas son las
+  correctas, los nombres no. **INC-2:** cinemáticas de jefe =
+  cero en el código. Requisito suyo registrado en el GDD: **cada
+  boss tendrá sus habilidades y sus cinemáticas** (habilidades:
+  núcleo mecánico por encuentro, hecho; cinemáticas: capa de
+  producción tras la Fase 2). INC-3 a INC-7 en el informe (texto
+  §3K, bienvenida del 015, HUD 010–012, excepción GHOST,
+  distinción Banco/WKW).
+
 - **2026-12-19 01:30 AST (sesión continua, Fase 1.5 — verificación
   en la puerta de la Tarea 5):** ⛔ **TAREA 5 SIGUE SIN EMPEZAR —
   sigue sin haber OK de Sr. Stone al cierre de la Tarea 4

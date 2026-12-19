@@ -33,6 +33,14 @@ WHO**. THE BANKER rige por su imagen oficial propia (suministrada por
 Sr. Stone el 2026-12-19), figura propia distinta del BANK BOSS. Tabla y
 consecuencias en `LOS-7-REGISTRO-2026-12-19.md`; la armonización del
 texto del §3K con este mapa es el paso documental siguiente.
+**Requisito 2026-12-19 (01:32 AST):** **cada boss tendrá sus habilidades
+y sus cinemáticas** — habilidades propias ya existen como núcleo mecánico
+por encuentro; las cinemáticas de jefe no existen aún en el código y se
+producirán en la capa de personajes/cinemáticas (tras la Fase 2). Prueba
+de jugabilidad e incongruencias detectadas:
+`INFORME-PRUEBA-JUGABILIDAD-2026-12-19.md` (suite verde: 135 aserciones
++ huella 18/18 + prioridad 125/125; INC-1: las identidades en código y
+en la tabla de campaña siguen siendo las del escalafón anterior).
 **Corrección 2026-12-18 (21:39 AST):** **THE FAMILY aparece SOLO JUNTA,
 en el penúltimo nivel (Bloque 020 BLOCK ZERO)** — las cinco casas reunidas
 como consejo, no repartidas como jefes individuales de los capítulos
