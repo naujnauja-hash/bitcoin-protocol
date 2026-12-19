@@ -1,0 +1,21 @@
+# NOTA DE DISEÑO — ARMAS Y DIMENSIONES DE LOS MAPAS (Sr. Stone, 2026-12-19 11:42 AST)
+
+Dictado de Sr. Stone: «Recuerda que el arma que se construye no debe de ser muy fácil hacerlo y además hay otras armas que hay que ver cómo se obtendrán o si ya entrarán con ellas al juego y revisa bien las dimensiones y tamaños que deben de tener estos mapas ya que es de 1 jugador hasta 5 jugadores más hay killer más el killer tiene a veces secuaces como si fuese también un juego de zombie así que debe ser algo espacioso aunque no abismal tampoco como un mapa de zombie de Call of Duty, solo uno un poco más grande que el de Dead by Daylight».
+
+## 1. El arma que se construye (FRANKENSTEIN)
+
+- **No debe ser muy fácil de construir.** Construirla es un logro del nivel, no un trámite: componentes repartidos, estaciones de taller y procesamiento de combustible chatarra, con tiempo y riesgo reales mientras el sistema caza. Los parámetros concretos (cuántos componentes, dónde, cuánto tarda cada paso) van en la propuesta del informe (§4) para aprobación de Sr. Stone.
+
+## 2. Las demás armas (PEACEMAKER y GHOST)
+
+- **Decisión a revisar:** cómo se obtienen — ¿se encuentran en el mundo (diseño actual del GDD: GHOST aparece en el 008, PEACEMAKER en el 011) o el jugador **ya entra con ellas** al juego? Sr. Stone pide verlo; la propuesta fundamentada va en el informe (§4) y la decisión final es suya.
+
+## 3. Dimensiones de los mapas
+
+- **Ocupación de diseño:** de **1 jugador hasta 5 jugadores, más el killer, más los secuaces** que el killer tenga a veces (drones, robots, piezas-zombie) — el mapa debe respirar como un mapa con hordas puntuales, no como un pasillo.
+- **Tamaño objetivo:** **espacioso, pero no abismal** — NO como un mapa de zombies de Call of Duty; **un poco más grande que un mapa de Dead by Daylight**.
+- **Punto a confirmar:** el diseño vigente dice cooperativo de 1 a 4 jugadores; las palabras de hoy dicen hasta 5 jugadores más el killer. El informe dimensiona para el caso mayor y Sr. Stone confirma el número al verlo.
+
+## 4. Encargo
+
+Informe de dimensiones y armas: (a) medir los tamaños reales de los 18 bloques construidos desde los builders/escenas; (b) contrastar con la escala de referencia de los mapas de Dead by Daylight (fuentes citadas); (c) veredicto por bloque — cuáles cumplen la ocupación 1–5 + killer + secuaces y cuáles habría que ampliar, sin tocar el esqueleto funcional validado; (d) propuesta de dificultad de construcción del FRANKENSTEIN (parámetros concretos) y de obtención de PEACEMAKER/GHOST, para aprobación de Sr. Stone. Sin cambios de código: es papel, como manda la puerta de la Fase 1.5.
