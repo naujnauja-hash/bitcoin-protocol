@@ -176,6 +176,28 @@ else
 	printf "%-16s %10s %7s %7ss %s\n" "test_auditor_wall" "$AUD_PASSES" "0" "$((AUD_END - AUD_START))" "OK"
 fi
 rm -f "$AUD_LOG"
+# Prueba de rodeo de Sentence (Tarea 6, migración Sentence): el
+# Sentence del 018, con punto de patrulla al otro lado del pilar
+# de la columnata, lo rodea por la ruta de navegación y llega;
+# el cuerpo incapacitado deja de bloquear.
+SEN_LOG="$(mktemp)"
+SEN_START=$(date +%s)
+timeout 120 "$GODOT" --headless --path . "res://tools/test_sentence_wall.tscn" > "$SEN_LOG" 2>&1
+SEN_CODE=$?
+SEN_END=$(date +%s)
+SEN_PASSES=$(grep -c "^PASS " "$SEN_LOG" || true)
+SEN_FAILS=$(grep -c "^FAIL " "$SEN_LOG" || true)
+SEN_SCRIPTERR=$(grep -c "SCRIPT ERROR" "$SEN_LOG" || true)
+SEN_NAVERR=$(grep -c "before first map synchronization" "$SEN_LOG" || true)
+if [ "$SEN_CODE" -ne 0 ] || [ "$SEN_FAILS" -ne 0 ] || [ "$SEN_SCRIPTERR" -ne 0 ] || [ "$SEN_NAVERR" -ne 0 ]; then
+	printf "%-16s %10s %7s %7ss %s\n" "test_sentence_wall" "$((SEN_PASSES + SEN_FAILS))" "$SEN_FAILS" "$((SEN_END - SEN_START))" "FALLA (exit=$SEN_CODE fail=$SEN_FAILS script_error=$SEN_SCRIPTERR nav_error=$SEN_NAVERR)"
+	cp "$SEN_LOG" "/tmp/run_tests-sentence_wall.log"
+	echo "  registro de la falla: /tmp/run_tests-sentence_wall.log"
+	TOTAL_FAIL=1
+else
+	printf "%-16s %10s %7s %7ss %s\n" "test_sentence_wall" "$SEN_PASSES" "0" "$((SEN_END - SEN_START))" "OK"
+fi
+rm -f "$SEN_LOG"
 if [ "$TOTAL_FAIL" -ne 0 ]; then
 	echo "SUITE: FALLO"
 	exit 1
