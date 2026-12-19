@@ -1130,6 +1130,58 @@ poder ser eliminado.
 
 ### Registro de construcción
 
+- **2026-12-19 15:20 AST (sesión continua, Fase 1.5 — TAREA 6,
+  paso 2 HECHO: los dos cuerpos del 018 con cuerpo físico —
+  capítulo THE FAMILY — y con esto el paso 2 queda COMPLETO
+  para todos los tipos):** en la rama `fase1-5/cuerpos`
+  (commits `a125a50`, `4ff97e2`, `788d282`, `3b4bed0`): los
+  scripts de los dos jefes del 018 pasan de `Node3D` a
+  **`CharacterBody3D` + `NavigationAgent3D`** (capa 3 valor
+  4, máscara 3, cápsula r=0.4 h=2.0, según `PROPUESTA-
+  CUERPOS-TAREA6.md` §2.1), con el patrón ya probado (ruta de
+  navegación, `velocity` + `move_and_slide()`, guarda de
+  primera sincronización; umbrales y velocidades conservados
+  sobre la distancia plana — primer cuerpo: 0.15/1.2 y mesa
+  0.6, velocidad 3.0, con su descenso a la mesa intacto;
+  segundo cuerpo: 0.15/1.2 con espera de patrulla de 2.0 s,
+  velocidad 2.6, quieto sin entrar en la cámara o firmando,
+  como hasta ahora; `mark_defeated()` desactiva el cuerpo en
+  ambos). El **builder del 018** crea ambas raíces como
+  `CharacterBody3D` con su `BodyCollision` y su agente; el
+  nivel 018 se regeneró y la navmesh se rehorneó (conteo:
+  384 → 388 nodos, +2 por cuerpo). **Pruebas nuevas
+  `tools/test_technocrat_wall.tscn` y `tools/test_president_
+  wall.tscn` integradas en `tools/run_tests.sh` (10/10 cada
+  una):** cada cuerpo **rodea** el pilar de la columnata
+  (desvíos máximos x=1.67 y x=1.66), nunca entra en él y
+  **llega** al punto; el segundo se activa con su propio
+  `enter_chamber()`, como hace el nivel al caer el primero;
+  el cuerpo derrotado deja de bloquear en ambos. **Suite
+  tras los cambios, en la rama: VERDE, exit 0 — 135 + 18/18
+  + 125/125 + rodeo 9/9 + pared de drones 13/13 + Auditor
+  10/10 + Sentence 10/10 + Bank Boss 10/10 + Broadcaster
+  10/10 + jefe del 009 10/10 + jefe del 012 10/10 + jefe del
+  015 10/10 + jefes del 018 10/10 y 10/10, huella dorada
+  idéntica.** **Criterio de aceptación de la Tarea 6
+  verificado en la rama:** la búsqueda de `extends Node3D`
+  en `scripts/ai` y `scripts/drones` no devuelve ningún
+  enemigo sin cuerpo — todos los enemigos son ya
+  `CharacterBody3D` (los drones por herencia de Scout). Con
+  los tipos de las sesiones anteriores (drones, Auditor,
+  Sentence y los jefes del 003, 006, 009, 012 y 015), **no
+  queda ningún jefe por migrar**: el paso 2 de la Tarea 6
+  está completo y el paso 4 (EMP, Flipper, arsenal y
+  escondites) queda cubierto por las pruebas existentes de
+  la suite, en verde. Los códigos conservan los
+  identificadores viejos (`Technocrat`, `President`) hasta
+  el renombrado INC-1; la identidad vigente del capítulo
+  016–018 es **THE FAMILY**. La rama sigue abierta, sin
+  merge a `main` ni espejo a GitHub: el cierre formal de la
+  Tarea 6 (merge y tag) corresponde a la sesión que lo
+  ordene. **Siguiente en la Fase 1.5: Tarea 7 (flujo y
+  exportación), en su propia rama, cuando la Tarea 6 se
+  cierre.**
+
 - **2026-12-19 15:15 AST (sesión continua, Fase 1.5 — TAREA 6,
   paso 2 HECHO: jefe del 015 con cuerpo físico — identidad
   vigente THE MASON):** en la rama `fase1-5/cuerpos` (commits
