@@ -266,6 +266,30 @@ else
 	printf "%-16s %10s %7s %7ss %s\n" "test_oil_king_wall" "$OK_PASSES" "0" "$((OK_END - OK_START))" "OK"
 fi
 rm -f "$OK_LOG"
+# Prueba de rodeo del jefe del 012 (Tarea 6; identidad vigente:
+# THE TECHNOCRAT, encuentros 010–012 de LOS 7 — el código aún lo
+# nombra ArmsBroker hasta el renombrado INC-1): con punto de
+# patrulla al otro lado del pilar de la columnata, lo rodea por
+# la ruta de navegación y llega; el cuerpo derrotado deja de
+# bloquear.
+AB_LOG="$(mktemp)"
+AB_START=$(date +%s)
+timeout 120 "$GODOT" --headless --path . "res://tools/test_arms_broker_wall.tscn" > "$AB_LOG" 2>&1
+AB_CODE=$?
+AB_END=$(date +%s)
+AB_PASSES=$(grep -c "^PASS " "$AB_LOG" || true)
+AB_FAILS=$(grep -c "^FAIL " "$AB_LOG" || true)
+AB_SCRIPTERR=$(grep -c "SCRIPT ERROR" "$AB_LOG" || true)
+AB_NAVERR=$(grep -c "before first map synchronization" "$AB_LOG" || true)
+if [ "$AB_CODE" -ne 0 ] || [ "$AB_FAILS" -ne 0 ] || [ "$AB_SCRIPTERR" -ne 0 ] || [ "$AB_NAVERR" -ne 0 ]; then
+	printf "%-16s %10s %7s %7ss %s\n" "test_arms_broker_wall" "$((AB_PASSES + AB_FAILS))" "$AB_FAILS" "$((AB_END - AB_START))" "FALLA (exit=$AB_CODE fail=$AB_FAILS script_error=$AB_SCRIPTERR nav_error=$AB_NAVERR)"
+	cp "$AB_LOG" "/tmp/run_tests-arms_broker_wall.log"
+	echo "  registro de la falla: /tmp/run_tests-arms_broker_wall.log"
+	TOTAL_FAIL=1
+else
+	printf "%-16s %10s %7s %7ss %s\n" "test_arms_broker_wall" "$AB_PASSES" "0" "$((AB_END - AB_START))" "OK"
+fi
+rm -f "$AB_LOG"
 if [ "$TOTAL_FAIL" -ne 0 ]; then
 	echo "SUITE: FALLO"
 	exit 1
