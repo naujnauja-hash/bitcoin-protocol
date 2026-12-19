@@ -198,6 +198,28 @@ else
 	printf "%-16s %10s %7s %7ss %s\n" "test_sentence_wall" "$SEN_PASSES" "0" "$((SEN_END - SEN_START))" "OK"
 fi
 rm -f "$SEN_LOG"
+# Prueba de rodeo del Bank Boss (Tarea 6, migración Bank Boss): el
+# Bank Boss del 003, con punto de patrulla al otro lado del pilar
+# de la columnata, lo rodea por la ruta de navegación y llega;
+# el cuerpo derrotado deja de bloquear.
+BB_LOG="$(mktemp)"
+BB_START=$(date +%s)
+timeout 120 "$GODOT" --headless --path . "res://tools/test_bank_boss_wall.tscn" > "$BB_LOG" 2>&1
+BB_CODE=$?
+BB_END=$(date +%s)
+BB_PASSES=$(grep -c "^PASS " "$BB_LOG" || true)
+BB_FAILS=$(grep -c "^FAIL " "$BB_LOG" || true)
+BB_SCRIPTERR=$(grep -c "SCRIPT ERROR" "$BB_LOG" || true)
+BB_NAVERR=$(grep -c "before first map synchronization" "$BB_LOG" || true)
+if [ "$BB_CODE" -ne 0 ] || [ "$BB_FAILS" -ne 0 ] || [ "$BB_SCRIPTERR" -ne 0 ] || [ "$BB_NAVERR" -ne 0 ]; then
+	printf "%-16s %10s %7s %7ss %s\n" "test_bank_boss_wall" "$((BB_PASSES + BB_FAILS))" "$BB_FAILS" "$((BB_END - BB_START))" "FALLA (exit=$BB_CODE fail=$BB_FAILS script_error=$BB_SCRIPTERR nav_error=$BB_NAVERR)"
+	cp "$BB_LOG" "/tmp/run_tests-bank_boss_wall.log"
+	echo "  registro de la falla: /tmp/run_tests-bank_boss_wall.log"
+	TOTAL_FAIL=1
+else
+	printf "%-16s %10s %7s %7ss %s\n" "test_bank_boss_wall" "$BB_PASSES" "0" "$((BB_END - BB_START))" "OK"
+fi
+rm -f "$BB_LOG"
 if [ "$TOTAL_FAIL" -ne 0 ]; then
 	echo "SUITE: FALLO"
 	exit 1
