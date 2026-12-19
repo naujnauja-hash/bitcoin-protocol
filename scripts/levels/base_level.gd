@@ -246,7 +246,7 @@ func _apply_chase_rooms() -> void:
 	if _player:
 		var pz: String = _sound.zone_at(_player.global_position)
 		var pp := ChaseRooms.profile_for_zone(pz)
-		_player.set("room_concealment_bonus", float(pp["concealment_bonus"]))
+		_player.set("room_concealment_bonus", float(pp["concealment_bonus"]) + _extra_room_concealment())
 		_player.set("room_stamina_regen_mult", float(pp["stamina_regen_mult"]))
 	if _bank:
 		var bz: String = _sound.zone_at(_bank.global_position)
@@ -1130,6 +1130,15 @@ func _extra_status_early() -> String:
 ## el agua del 002 frena al Banco en su cuenca). 1.0 = sin cambio.
 func _bank_room_speed_mult() -> float:
 	return 1.0
+
+
+## Ocultación extra de sala del jugador, sumada al bono de la
+## habitación en _apply_chase_rooms (p. ej. el frío del sector
+## congelado del 013 tapa al jugador +0.10 en ese sector; en el
+## original ese bono se sumaba sobre el de sala tras aplicar las
+## habitaciones). 0.0 = sin cambio.
+func _extra_room_concealment() -> float:
+	return 0.0
 
 
 ## Prompt propio en la posición temprana de la cadena de prompts
