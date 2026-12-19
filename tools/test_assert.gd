@@ -22,6 +22,10 @@ func check(cond: bool, nombre: String) -> bool:
 	return cond
 
 
+func ok(cond: bool, nombre: String) -> bool:
+	return check(cond, nombre)
+
+
 func check_eq(actual: Variant, esperado: Variant, nombre: String) -> bool:
 	var ok: bool = actual == esperado
 	if ok:

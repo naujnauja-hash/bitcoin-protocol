@@ -262,10 +262,18 @@ func _build_node(node_name: String, pos: Vector3, puzzle: String) -> Node3D:
 # --- Dron Scout ------------------------------------------------------------------
 
 func _build_drone(drone_name: String, pos: Vector3, markers: Array) -> Node3D:
-	var root := Node3D.new()
+	var root := CharacterBody3D.new()
+	root.collision_layer = 8  # Tarea 6: drones (capa 4)
+	root.collision_mask = 3  # Tarea 6: mundo_estatico(1)+jugador(2)
+	root.motion_mode = CharacterBody3D.MOTION_MODE_FLOATING
 	root.name = drone_name
 	root.set_script(load("res://scripts/drones/scout_drone.gd"))
 	root.position = pos
+	var drone_cs := CollisionShape3D.new()
+	var drone_sphere := SphereShape3D.new()
+	drone_sphere.radius = 0.45  # Tarea 6: esfera del cuerpo del dron
+	drone_cs.shape = drone_sphere
+	root.add_child(drone_cs)
 	var body_mat := _mat(Color(0.05, 0.05, 0.07), Color(0, 0, 0), 0.0, 0.7)
 	var body := MeshInstance3D.new()
 	var sm := SphereMesh.new()
@@ -419,10 +427,18 @@ func _build_vault_window(win_name: String, win_id: String, pos: Vector3) -> Node
 # --- Dron Hunter (Bloque 004): dormido en su bahia hasta activarse -------------
 
 func _build_hunter(hunter_name: String, pos: Vector3, markers: Array) -> Node3D:
-	var root := Node3D.new()
+	var root := CharacterBody3D.new()
+	root.collision_layer = 8  # Tarea 6: drones (capa 4)
+	root.collision_mask = 3  # Tarea 6: mundo_estatico(1)+jugador(2)
+	root.motion_mode = CharacterBody3D.MOTION_MODE_FLOATING
 	root.name = hunter_name
 	root.set_script(load("res://scripts/drones/hunter_drone.gd"))
 	root.position = pos
+	var drone_cs := CollisionShape3D.new()
+	var drone_sphere := SphereShape3D.new()
+	drone_sphere.radius = 0.45  # Tarea 6: esfera del cuerpo del dron
+	drone_cs.shape = drone_sphere
+	root.add_child(drone_cs)
 	root.set("patrol_points", markers)
 	root.set("patrol_speed", 3.0)
 	root.set("chase_speed", 4.8)
@@ -493,11 +509,28 @@ func _build_decision_control(ctl_name: String, ctl_id: String, kind: String, lab
 
 
 func _build_technocrat(pos: Vector3, patrol: Array) -> Node3D:
-	var root := Node3D.new()
+	var root := CharacterBody3D.new()
+	root.collision_layer = 4  # Tarea 6: enemigos_cuerpo (capa 3)
+	root.collision_mask = 3  # Tarea 6: mundo_estatico(1)+jugador(2)
+	root.floor_snap_length = 0.3  # Tarea 6: mismo cuerpo que el Banco
 	root.name = "Technocrat"
 	root.set_script(load("res://scripts/ai/technocrat.gd"))
 	root.position = pos
 	root.set("patrol_points", patrol)
+	var boss_cs := CollisionShape3D.new()
+	boss_cs.name = "BodyCollision"
+	var boss_cap := CapsuleShape3D.new()
+	boss_cap.radius = 0.4  # Tarea 6: capsula de jefe (propuesta §2.1)
+	boss_cap.height = 2.0
+	boss_cs.shape = boss_cap
+	boss_cs.position = Vector3(0, 1.0, 0)  # origen del cuerpo a ras de suelo
+	root.add_child(boss_cs)
+	var boss_nav := NavigationAgent3D.new()
+	boss_nav.name = "NavigationAgent3D"
+	boss_nav.path_desired_distance = 0.6
+	boss_nav.target_desired_distance = 0.8
+	boss_nav.max_speed = 6.0
+	root.add_child(boss_nav)
 	# El anti-Presidente: gris, preciso, sin carisma — traje
 	# gris exacto, sin adornos, tableta de operador.
 	var grey := _mat(Color(0.16, 0.16, 0.17), Color(0, 0, 0), 0.0, 0.3)
@@ -532,11 +565,28 @@ func _build_technocrat(pos: Vector3, patrol: Array) -> Node3D:
 
 
 func _build_president(pos: Vector3, patrol: Array) -> Node3D:
-	var root := Node3D.new()
+	var root := CharacterBody3D.new()
+	root.collision_layer = 4  # Tarea 6: enemigos_cuerpo (capa 3)
+	root.collision_mask = 3  # Tarea 6: mundo_estatico(1)+jugador(2)
+	root.floor_snap_length = 0.3  # Tarea 6: mismo cuerpo que el Banco
 	root.name = "President"
 	root.set_script(load("res://scripts/ai/president.gd"))
 	root.position = pos
 	root.set("patrol_points", patrol)
+	var boss_cs := CollisionShape3D.new()
+	boss_cs.name = "BodyCollision"
+	var boss_cap := CapsuleShape3D.new()
+	boss_cap.radius = 0.4  # Tarea 6: capsula de jefe (propuesta §2.1)
+	boss_cap.height = 2.0
+	boss_cs.shape = boss_cap
+	boss_cs.position = Vector3(0, 1.0, 0)  # origen del cuerpo a ras de suelo
+	root.add_child(boss_cs)
+	var boss_nav := NavigationAgent3D.new()
+	boss_nav.name = "NavigationAgent3D"
+	boss_nav.path_desired_distance = 0.6
+	boss_nav.target_desired_distance = 0.8
+	boss_nav.max_speed = 6.0
+	root.add_child(boss_nav)
 	# Magnate ficticio hecho presidente: personaje inventado,
 	# levemente evocador — traje impecable oscuro, corbata
 	# larga roja y pelo barrido claro. Sin nombre real.
@@ -574,11 +624,28 @@ func _build_president(pos: Vector3, patrol: Array) -> Node3D:
 
 
 func _build_sentence(pos: Vector3, patrol: Array) -> Node3D:
-	var root := Node3D.new()
+	var root := CharacterBody3D.new()
+	root.collision_layer = 4  # Tarea 6: enemigos_cuerpo (capa 3)
+	root.collision_mask = 3  # Tarea 6: mundo_estatico(1)+jugador(2)
+	root.floor_snap_length = 0.3  # Tarea 6: mismo cuerpo que el Banco
 	root.name = "Sentence"
 	root.set_script(load("res://scripts/ai/sentence.gd"))
 	root.position = pos
 	root.set("patrol_points", patrol)
+	var sen_cs := CollisionShape3D.new()
+	sen_cs.name = "BodyCollision"
+	var sen_cap := CapsuleShape3D.new()
+	sen_cap.radius = 0.4  # Tarea 6: capsula del secuaz (propuesta §2.1)
+	sen_cap.height = 2.0
+	sen_cs.shape = sen_cap
+	sen_cs.position = Vector3(0, 1.0, 0)  # origen del cuerpo a ras de suelo
+	root.add_child(sen_cs)
+	var sen_nav := NavigationAgent3D.new()
+	sen_nav.name = "NavigationAgent3D"
+	sen_nav.path_desired_distance = 0.6
+	sen_nav.target_desired_distance = 0.8
+	sen_nav.max_speed = 6.0
+	root.add_child(sen_nav)
 	# La guardia pesada del Banco: armadura oscura voluminosa,
 	# ojo rojo — se le oye venir.
 	var armor := _mat(Color(0.04, 0.04, 0.06), Color(0, 0, 0), 0.0, 0.7)
@@ -612,12 +679,29 @@ func _build_sentence(pos: Vector3, patrol: Array) -> Node3D:
 
 
 func _build_auditor(aud_name: String, pos: Vector3, patrol: Array) -> Node3D:
-	var root := Node3D.new()
+	var root := CharacterBody3D.new()
+	root.collision_layer = 4  # Tarea 6: enemigos_cuerpo (capa 3)
+	root.collision_mask = 3  # Tarea 6: mundo_estatico(1)+jugador(2)
+	root.floor_snap_length = 0.3  # Tarea 6: mismo cuerpo que el Banco
 	root.name = aud_name
 	root.add_to_group("auditors", true)
 	root.set_script(load("res://scripts/ai/auditor.gd"))
 	root.position = pos
 	root.set("patrol_points", patrol)
+	var aud_cs := CollisionShape3D.new()
+	aud_cs.name = "BodyCollision"
+	var aud_cap := CapsuleShape3D.new()
+	aud_cap.radius = 0.4  # Tarea 6: capsula del secuaz (propuesta §2.1)
+	aud_cap.height = 2.0
+	aud_cs.shape = aud_cap
+	aud_cs.position = Vector3(0, 1.0, 0)  # origen del cuerpo a ras de suelo
+	root.add_child(aud_cs)
+	var aud_nav := NavigationAgent3D.new()
+	aud_nav.name = "NavigationAgent3D"
+	aud_nav.path_desired_distance = 0.6
+	aud_nav.target_desired_distance = 0.8
+	aud_nav.max_speed = 6.0
+	root.add_child(aud_nav)
 	var suit := _mat(Color(0.06, 0.06, 0.08), Color(0, 0, 0), 0.0, 0.3)
 	var body := MeshInstance3D.new()
 	var sm := SphereMesh.new()

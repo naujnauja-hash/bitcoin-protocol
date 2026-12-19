@@ -12,8 +12,13 @@ config_version=5
 
 config/name="BITCOIN PROTOCOL"
 config/version="0.31"
-run/main_scene="res://scenes/levels/level_01.tscn"
+run/main_scene="res://scenes/main/main.tscn"
 config/features=PackedStringArray("4.3", "Forward Plus")
+
+[display]
+
+window/size/viewport_width=1920
+window/size/viewport_height=1080
 
 [layer_names]
 

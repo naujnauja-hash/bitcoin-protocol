@@ -258,10 +258,18 @@ func _build_node(node_name: String, pos: Vector3, puzzle: String) -> Node3D:
 # --- Dron Scout ------------------------------------------------------------------
 
 func _build_drone(drone_name: String, pos: Vector3, markers: Array) -> Node3D:
-	var root := Node3D.new()
+	var root := CharacterBody3D.new()
+	root.collision_layer = 8  # Tarea 6: drones (capa 4)
+	root.collision_mask = 3  # Tarea 6: mundo_estatico(1)+jugador(2)
+	root.motion_mode = CharacterBody3D.MOTION_MODE_FLOATING
 	root.name = drone_name
 	root.set_script(load("res://scripts/drones/scout_drone.gd"))
 	root.position = pos
+	var drone_cs := CollisionShape3D.new()
+	var drone_sphere := SphereShape3D.new()
+	drone_sphere.radius = 0.45  # Tarea 6: esfera del cuerpo del dron
+	drone_cs.shape = drone_sphere
+	root.add_child(drone_cs)
 	var body_mat := _mat(Color(0.05, 0.05, 0.07), Color(0, 0, 0), 0.0, 0.7)
 	var body := MeshInstance3D.new()
 	var sm := SphereMesh.new()
@@ -415,10 +423,18 @@ func _build_vault_window(win_name: String, win_id: String, pos: Vector3) -> Node
 # --- Dron Hunter (Bloque 004): dormido en su bahia hasta activarse -------------
 
 func _build_hunter(hunter_name: String, pos: Vector3, markers: Array) -> Node3D:
-	var root := Node3D.new()
+	var root := CharacterBody3D.new()
+	root.collision_layer = 8  # Tarea 6: drones (capa 4)
+	root.collision_mask = 3  # Tarea 6: mundo_estatico(1)+jugador(2)
+	root.motion_mode = CharacterBody3D.MOTION_MODE_FLOATING
 	root.name = hunter_name
 	root.set_script(load("res://scripts/drones/hunter_drone.gd"))
 	root.position = pos
+	var drone_cs := CollisionShape3D.new()
+	var drone_sphere := SphereShape3D.new()
+	drone_sphere.radius = 0.45  # Tarea 6: esfera del cuerpo del dron
+	drone_cs.shape = drone_sphere
+	root.add_child(drone_cs)
 	root.set("patrol_points", markers)
 	root.set("patrol_speed", 3.0)
 	root.set("chase_speed", 4.8)
@@ -464,10 +480,18 @@ func _build_hunter(hunter_name: String, pos: Vector3, markers: Array) -> Node3D:
 # --- Guardianes (Bloque 010) y PEACEMAKER (Bloque 011) ------
 
 func _build_guardian(guard_name: String, node_id: String, pos: Vector3, markers: Array) -> Node3D:
-	var root := Node3D.new()
+	var root := CharacterBody3D.new()
+	root.collision_layer = 8  # Tarea 6: drones (capa 4)
+	root.collision_mask = 3  # Tarea 6: mundo_estatico(1)+jugador(2)
+	root.motion_mode = CharacterBody3D.MOTION_MODE_FLOATING
 	root.name = guard_name
 	root.set_script(load("res://scripts/drones/guardian_drone.gd"))
 	root.position = pos
+	var drone_cs := CollisionShape3D.new()
+	var drone_sphere := SphereShape3D.new()
+	drone_sphere.radius = 0.45  # Tarea 6: esfera del cuerpo del dron
+	drone_cs.shape = drone_sphere
+	root.add_child(drone_cs)
 	root.set("guard_node_id", node_id)
 	root.set("patrol_points", markers)
 	root.set("patrol_speed", 1.6)
@@ -537,11 +561,28 @@ func _build_ledger_control(ctl_name: String, ctl_id: String, kind: String, label
 
 
 func _build_harvest_lord(pos: Vector3, patrol: Array) -> Node3D:
-	var root := Node3D.new()
+	var root := CharacterBody3D.new()
+	root.collision_layer = 4  # Tarea 6: enemigos_cuerpo (capa 3)
+	root.collision_mask = 3  # Tarea 6: mundo_estatico(1)+jugador(2)
+	root.floor_snap_length = 0.3  # Tarea 6: mismo cuerpo que el Banco
 	root.name = "HarvestLord"
 	root.set_script(load("res://scripts/ai/harvest_lord.gd"))
 	root.position = pos
 	root.set("patrol_points", patrol)
+	var boss_cs := CollisionShape3D.new()
+	boss_cs.name = "BodyCollision"
+	var boss_cap := CapsuleShape3D.new()
+	boss_cap.radius = 0.4  # Tarea 6: capsula de jefe (propuesta §2.1)
+	boss_cap.height = 2.0
+	boss_cs.shape = boss_cap
+	boss_cs.position = Vector3(0, 1.0, 0)  # origen del cuerpo a ras de suelo
+	root.add_child(boss_cs)
+	var boss_nav := NavigationAgent3D.new()
+	boss_nav.name = "NavigationAgent3D"
+	boss_nav.path_desired_distance = 0.6
+	boss_nav.target_desired_distance = 0.8
+	boss_nav.max_speed = 6.0
+	root.add_child(boss_nav)
 	# El Harvest Lord: manto verde oscuro de archivo y
 	# cosecha, el gran libro de raciones bajo el brazo y la
 	# pluma-registro en la mano.

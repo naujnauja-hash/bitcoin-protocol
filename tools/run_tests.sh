@@ -132,6 +132,253 @@ else
 	printf "%-16s %10s %7s %7ss %s\n" "test_nav_detour" "$NAV_PASSES" "0" "$((NAV_END - NAV_START))" "OK"
 fi
 rm -f "$NAV_LOG"
+# Prueba de pared de drones (Tarea 6, migración Scout): el dron del
+# 001, lanzado contra el pilar de la columnata, ya no lo atraviesa
+# (cuerpo CharacterBody3D flotante, capa 4); el Hunter del 004
+# hereda el cuerpo y el dron incapacitado deja de bloquear.
+DRONE_LOG="$(mktemp)"
+DRONE_START=$(date +%s)
+timeout 120 "$GODOT" --headless --path . "res://tools/test_drone_wall.tscn" > "$DRONE_LOG" 2>&1
+DRONE_CODE=$?
+DRONE_END=$(date +%s)
+DRONE_PASSES=$(grep -c "^PASS " "$DRONE_LOG" || true)
+DRONE_FAILS=$(grep -c "^FAIL " "$DRONE_LOG" || true)
+DRONE_SCRIPTERR=$(grep -c "SCRIPT ERROR" "$DRONE_LOG" || true)
+DRONE_NAVERR=$(grep -c "before first map synchronization" "$DRONE_LOG" || true)
+if [ "$DRONE_CODE" -ne 0 ] || [ "$DRONE_FAILS" -ne 0 ] || [ "$DRONE_SCRIPTERR" -ne 0 ] || [ "$DRONE_NAVERR" -ne 0 ]; then
+	printf "%-16s %10s %7s %7ss %s\n" "test_drone_wall" "$((DRONE_PASSES + DRONE_FAILS))" "$DRONE_FAILS" "$((DRONE_END - DRONE_START))" "FALLA (exit=$DRONE_CODE fail=$DRONE_FAILS script_error=$DRONE_SCRIPTERR nav_error=$DRONE_NAVERR)"
+	cp "$DRONE_LOG" "/tmp/run_tests-drone_wall.log"
+	echo "  registro de la falla: /tmp/run_tests-drone_wall.log"
+	TOTAL_FAIL=1
+else
+	printf "%-16s %10s %7s %7ss %s\n" "test_drone_wall" "$DRONE_PASSES" "0" "$((DRONE_END - DRONE_START))" "OK"
+fi
+rm -f "$DRONE_LOG"
+# Prueba de rodeo del Auditor (Tarea 6, migración Auditor): el
+# Auditor del 008, con objetivo al otro lado del pilar de la
+# columnata, lo rodea por la ruta de navegación y llega; el
+# cuerpo incapacitado deja de bloquear.
+AUD_LOG="$(mktemp)"
+AUD_START=$(date +%s)
+timeout 120 "$GODOT" --headless --path . "res://tools/test_auditor_wall.tscn" > "$AUD_LOG" 2>&1
+AUD_CODE=$?
+AUD_END=$(date +%s)
+AUD_PASSES=$(grep -c "^PASS " "$AUD_LOG" || true)
+AUD_FAILS=$(grep -c "^FAIL " "$AUD_LOG" || true)
+AUD_SCRIPTERR=$(grep -c "SCRIPT ERROR" "$AUD_LOG" || true)
+AUD_NAVERR=$(grep -c "before first map synchronization" "$AUD_LOG" || true)
+if [ "$AUD_CODE" -ne 0 ] || [ "$AUD_FAILS" -ne 0 ] || [ "$AUD_SCRIPTERR" -ne 0 ] || [ "$AUD_NAVERR" -ne 0 ]; then
+	printf "%-16s %10s %7s %7ss %s\n" "test_auditor_wall" "$((AUD_PASSES + AUD_FAILS))" "$AUD_FAILS" "$((AUD_END - AUD_START))" "FALLA (exit=$AUD_CODE fail=$AUD_FAILS script_error=$AUD_SCRIPTERR nav_error=$AUD_NAVERR)"
+	cp "$AUD_LOG" "/tmp/run_tests-auditor_wall.log"
+	echo "  registro de la falla: /tmp/run_tests-auditor_wall.log"
+	TOTAL_FAIL=1
+else
+	printf "%-16s %10s %7s %7ss %s\n" "test_auditor_wall" "$AUD_PASSES" "0" "$((AUD_END - AUD_START))" "OK"
+fi
+rm -f "$AUD_LOG"
+# Prueba de rodeo de Sentence (Tarea 6, migración Sentence): el
+# Sentence del 018, con punto de patrulla al otro lado del pilar
+# de la columnata, lo rodea por la ruta de navegación y llega;
+# el cuerpo incapacitado deja de bloquear.
+SEN_LOG="$(mktemp)"
+SEN_START=$(date +%s)
+timeout 120 "$GODOT" --headless --path . "res://tools/test_sentence_wall.tscn" > "$SEN_LOG" 2>&1
+SEN_CODE=$?
+SEN_END=$(date +%s)
+SEN_PASSES=$(grep -c "^PASS " "$SEN_LOG" || true)
+SEN_FAILS=$(grep -c "^FAIL " "$SEN_LOG" || true)
+SEN_SCRIPTERR=$(grep -c "SCRIPT ERROR" "$SEN_LOG" || true)
+SEN_NAVERR=$(grep -c "before first map synchronization" "$SEN_LOG" || true)
+if [ "$SEN_CODE" -ne 0 ] || [ "$SEN_FAILS" -ne 0 ] || [ "$SEN_SCRIPTERR" -ne 0 ] || [ "$SEN_NAVERR" -ne 0 ]; then
+	printf "%-16s %10s %7s %7ss %s\n" "test_sentence_wall" "$((SEN_PASSES + SEN_FAILS))" "$SEN_FAILS" "$((SEN_END - SEN_START))" "FALLA (exit=$SEN_CODE fail=$SEN_FAILS script_error=$SEN_SCRIPTERR nav_error=$SEN_NAVERR)"
+	cp "$SEN_LOG" "/tmp/run_tests-sentence_wall.log"
+	echo "  registro de la falla: /tmp/run_tests-sentence_wall.log"
+	TOTAL_FAIL=1
+else
+	printf "%-16s %10s %7s %7ss %s\n" "test_sentence_wall" "$SEN_PASSES" "0" "$((SEN_END - SEN_START))" "OK"
+fi
+rm -f "$SEN_LOG"
+# Prueba de rodeo del Bank Boss (Tarea 6, migración Bank Boss): el
+# Bank Boss del 003, con punto de patrulla al otro lado del pilar
+# de la columnata, lo rodea por la ruta de navegación y llega;
+# el cuerpo derrotado deja de bloquear.
+BB_LOG="$(mktemp)"
+BB_START=$(date +%s)
+timeout 120 "$GODOT" --headless --path . "res://tools/test_bank_boss_wall.tscn" > "$BB_LOG" 2>&1
+BB_CODE=$?
+BB_END=$(date +%s)
+BB_PASSES=$(grep -c "^PASS " "$BB_LOG" || true)
+BB_FAILS=$(grep -c "^FAIL " "$BB_LOG" || true)
+BB_SCRIPTERR=$(grep -c "SCRIPT ERROR" "$BB_LOG" || true)
+BB_NAVERR=$(grep -c "before first map synchronization" "$BB_LOG" || true)
+if [ "$BB_CODE" -ne 0 ] || [ "$BB_FAILS" -ne 0 ] || [ "$BB_SCRIPTERR" -ne 0 ] || [ "$BB_NAVERR" -ne 0 ]; then
+	printf "%-16s %10s %7s %7ss %s\n" "test_bank_boss_wall" "$((BB_PASSES + BB_FAILS))" "$BB_FAILS" "$((BB_END - BB_START))" "FALLA (exit=$BB_CODE fail=$BB_FAILS script_error=$BB_SCRIPTERR nav_error=$BB_NAVERR)"
+	cp "$BB_LOG" "/tmp/run_tests-bank_boss_wall.log"
+	echo "  registro de la falla: /tmp/run_tests-bank_boss_wall.log"
+	TOTAL_FAIL=1
+else
+	printf "%-16s %10s %7s %7ss %s\n" "test_bank_boss_wall" "$BB_PASSES" "0" "$((BB_END - BB_START))" "OK"
+fi
+rm -f "$BB_LOG"
+# Prueba de rodeo del Broadcaster (Tarea 6, migración Broadcaster):
+# el Broadcaster del 006, con punto de patrulla al otro lado del
+# pilar de la columnata, lo rodea por la ruta de navegación y
+# llega; el cuerpo derrotado deja de bloquear.
+BC_LOG="$(mktemp)"
+BC_START=$(date +%s)
+timeout 120 "$GODOT" --headless --path . "res://tools/test_broadcaster_wall.tscn" > "$BC_LOG" 2>&1
+BC_CODE=$?
+BC_END=$(date +%s)
+BC_PASSES=$(grep -c "^PASS " "$BC_LOG" || true)
+BC_FAILS=$(grep -c "^FAIL " "$BC_LOG" || true)
+BC_SCRIPTERR=$(grep -c "SCRIPT ERROR" "$BC_LOG" || true)
+BC_NAVERR=$(grep -c "before first map synchronization" "$BC_LOG" || true)
+if [ "$BC_CODE" -ne 0 ] || [ "$BC_FAILS" -ne 0 ] || [ "$BC_SCRIPTERR" -ne 0 ] || [ "$BC_NAVERR" -ne 0 ]; then
+	printf "%-16s %10s %7s %7ss %s\n" "test_broadcaster_wall" "$((BC_PASSES + BC_FAILS))" "$BC_FAILS" "$((BC_END - BC_START))" "FALLA (exit=$BC_CODE fail=$BC_FAILS script_error=$BC_SCRIPTERR nav_error=$BC_NAVERR)"
+	cp "$BC_LOG" "/tmp/run_tests-broadcaster_wall.log"
+	echo "  registro de la falla: /tmp/run_tests-broadcaster_wall.log"
+	TOTAL_FAIL=1
+else
+	printf "%-16s %10s %7s %7ss %s\n" "test_broadcaster_wall" "$BC_PASSES" "0" "$((BC_END - BC_START))" "OK"
+fi
+rm -f "$BC_LOG"
+# Prueba de rodeo del jefe del 009 (Tarea 6; identidad vigente:
+# THE PRESIDENT, encuentros 007–009 de LOS 7 — el código aún lo
+# nombra OilKing hasta el renombrado INC-1): con punto de
+# patrulla al otro lado del pilar de la columnata, lo rodea por
+# la ruta de navegación y llega; el cuerpo derrotado deja de
+# bloquear.
+OK_LOG="$(mktemp)"
+OK_START=$(date +%s)
+timeout 120 "$GODOT" --headless --path . "res://tools/test_oil_king_wall.tscn" > "$OK_LOG" 2>&1
+OK_CODE=$?
+OK_END=$(date +%s)
+OK_PASSES=$(grep -c "^PASS " "$OK_LOG" || true)
+OK_FAILS=$(grep -c "^FAIL " "$OK_LOG" || true)
+OK_SCRIPTERR=$(grep -c "SCRIPT ERROR" "$OK_LOG" || true)
+OK_NAVERR=$(grep -c "before first map synchronization" "$OK_LOG" || true)
+if [ "$OK_CODE" -ne 0 ] || [ "$OK_FAILS" -ne 0 ] || [ "$OK_SCRIPTERR" -ne 0 ] || [ "$OK_NAVERR" -ne 0 ]; then
+	printf "%-16s %10s %7s %7ss %s\n" "test_oil_king_wall" "$((OK_PASSES + OK_FAILS))" "$OK_FAILS" "$((OK_END - OK_START))" "FALLA (exit=$OK_CODE fail=$OK_FAILS script_error=$OK_SCRIPTERR nav_error=$OK_NAVERR)"
+	cp "$OK_LOG" "/tmp/run_tests-oil_king_wall.log"
+	echo "  registro de la falla: /tmp/run_tests-oil_king_wall.log"
+	TOTAL_FAIL=1
+else
+	printf "%-16s %10s %7s %7ss %s\n" "test_oil_king_wall" "$OK_PASSES" "0" "$((OK_END - OK_START))" "OK"
+fi
+rm -f "$OK_LOG"
+# Prueba de rodeo del jefe del 012 (Tarea 6; identidad vigente:
+# THE TECHNOCRAT, encuentros 010–012 de LOS 7 — el código aún lo
+# nombra ArmsBroker hasta el renombrado INC-1): con punto de
+# patrulla al otro lado del pilar de la columnata, lo rodea por
+# la ruta de navegación y llega; el cuerpo derrotado deja de
+# bloquear.
+AB_LOG="$(mktemp)"
+AB_START=$(date +%s)
+timeout 120 "$GODOT" --headless --path . "res://tools/test_arms_broker_wall.tscn" > "$AB_LOG" 2>&1
+AB_CODE=$?
+AB_END=$(date +%s)
+AB_PASSES=$(grep -c "^PASS " "$AB_LOG" || true)
+AB_FAILS=$(grep -c "^FAIL " "$AB_LOG" || true)
+AB_SCRIPTERR=$(grep -c "SCRIPT ERROR" "$AB_LOG" || true)
+AB_NAVERR=$(grep -c "before first map synchronization" "$AB_LOG" || true)
+if [ "$AB_CODE" -ne 0 ] || [ "$AB_FAILS" -ne 0 ] || [ "$AB_SCRIPTERR" -ne 0 ] || [ "$AB_NAVERR" -ne 0 ]; then
+	printf "%-16s %10s %7s %7ss %s\n" "test_arms_broker_wall" "$((AB_PASSES + AB_FAILS))" "$AB_FAILS" "$((AB_END - AB_START))" "FALLA (exit=$AB_CODE fail=$AB_FAILS script_error=$AB_SCRIPTERR nav_error=$AB_NAVERR)"
+	cp "$AB_LOG" "/tmp/run_tests-arms_broker_wall.log"
+	echo "  registro de la falla: /tmp/run_tests-arms_broker_wall.log"
+	TOTAL_FAIL=1
+else
+	printf "%-16s %10s %7s %7ss %s\n" "test_arms_broker_wall" "$AB_PASSES" "0" "$((AB_END - AB_START))" "OK"
+fi
+rm -f "$AB_LOG"
+# Prueba de rodeo del jefe del 015 (Tarea 6; identidad vigente:
+# THE MASON, encuentros 013–015 de LOS 7 — el código aún lo
+# nombra HarvestLord hasta el renombrado INC-1): su nivel lo
+# dirige cada frame desde el sistema del libro, así que la
+# prueba lo envía tras el pilar con una entrada falsa legible
+# (el señuelo del propio juego); rodea el pilar por la ruta de
+# navegación y llega; el cuerpo derrotado deja de bloquear.
+HL_LOG="$(mktemp)"
+HL_START=$(date +%s)
+timeout 120 "$GODOT" --headless --path . "res://tools/test_harvest_lord_wall.tscn" > "$HL_LOG" 2>&1
+HL_CODE=$?
+HL_END=$(date +%s)
+HL_PASSES=$(grep -c "^PASS " "$HL_LOG" || true)
+HL_FAILS=$(grep -c "^FAIL " "$HL_LOG" || true)
+HL_SCRIPTERR=$(grep -c "SCRIPT ERROR" "$HL_LOG" || true)
+HL_NAVERR=$(grep -c "before first map synchronization" "$HL_LOG" || true)
+if [ "$HL_CODE" -ne 0 ] || [ "$HL_FAILS" -ne 0 ] || [ "$HL_SCRIPTERR" -ne 0 ] || [ "$HL_NAVERR" -ne 0 ]; then
+	printf "%-16s %10s %7s %7ss %s\n" "test_harvest_lord_wall" "$((HL_PASSES + HL_FAILS))" "$HL_FAILS" "$((HL_END - HL_START))" "FALLA (exit=$HL_CODE fail=$HL_FAILS script_error=$HL_SCRIPTERR nav_error=$HL_NAVERR)"
+	cp "$HL_LOG" "/tmp/run_tests-harvest_lord_wall.log"
+	echo "  registro de la falla: /tmp/run_tests-harvest_lord_wall.log"
+	TOTAL_FAIL=1
+else
+	printf "%-16s %10s %7s %7ss %s\n" "test_harvest_lord_wall" "$HL_PASSES" "0" "$((HL_END - HL_START))" "OK"
+fi
+rm -f "$HL_LOG"
+# Pruebas de rodeo de los dos jefes del 018 (Tarea 6; identidad
+# vigente del capítulo 016–018: THE FAMILY, de LOS 7 — el código
+# aún los nombra Technocrat y President hasta el renombrado
+# INC-1): cada uno, con punto de patrulla al otro lado del pilar
+# de la columnata, lo rodea por la ruta de navegación y llega;
+# el cuerpo derrotado deja de bloquear. El segundo cuerpo se
+# activa con su enter_chamber(), como hace el nivel al caer el
+# primero.
+TC_LOG="$(mktemp)"
+TC_START=$(date +%s)
+timeout 120 "$GODOT" --headless --path . "res://tools/test_technocrat_wall.tscn" > "$TC_LOG" 2>&1
+TC_CODE=$?
+TC_END=$(date +%s)
+TC_PASSES=$(grep -c "^PASS " "$TC_LOG" || true)
+TC_FAILS=$(grep -c "^FAIL " "$TC_LOG" || true)
+TC_SCRIPTERR=$(grep -c "SCRIPT ERROR" "$TC_LOG" || true)
+TC_NAVERR=$(grep -c "before first map synchronization" "$TC_LOG" || true)
+if [ "$TC_CODE" -ne 0 ] || [ "$TC_FAILS" -ne 0 ] || [ "$TC_SCRIPTERR" -ne 0 ] || [ "$TC_NAVERR" -ne 0 ]; then
+	printf "%-16s %10s %7s %7ss %s\n" "test_technocrat_wall" "$((TC_PASSES + TC_FAILS))" "$TC_FAILS" "$((TC_END - TC_START))" "FALLA (exit=$TC_CODE fail=$TC_FAILS script_error=$TC_SCRIPTERR nav_error=$TC_NAVERR)"
+	cp "$TC_LOG" "/tmp/run_tests-technocrat_wall.log"
+	echo "  registro de la falla: /tmp/run_tests-technocrat_wall.log"
+	TOTAL_FAIL=1
+else
+	printf "%-16s %10s %7s %7ss %s\n" "test_technocrat_wall" "$TC_PASSES" "0" "$((TC_END - TC_START))" "OK"
+fi
+rm -f "$TC_LOG"
+PR_LOG="$(mktemp)"
+PR_START=$(date +%s)
+timeout 120 "$GODOT" --headless --path . "res://tools/test_president_wall.tscn" > "$PR_LOG" 2>&1
+PR_CODE=$?
+PR_END=$(date +%s)
+PR_PASSES=$(grep -c "^PASS " "$PR_LOG" || true)
+PR_FAILS=$(grep -c "^FAIL " "$PR_LOG" || true)
+PR_SCRIPTERR=$(grep -c "SCRIPT ERROR" "$PR_LOG" || true)
+PR_NAVERR=$(grep -c "before first map synchronization" "$PR_LOG" || true)
+if [ "$PR_CODE" -ne 0 ] || [ "$PR_FAILS" -ne 0 ] || [ "$PR_SCRIPTERR" -ne 0 ] || [ "$PR_NAVERR" -ne 0 ]; then
+	printf "%-16s %10s %7s %7ss %s\n" "test_president_wall" "$((PR_PASSES + PR_FAILS))" "$PR_FAILS" "$((PR_END - PR_START))" "FALLA (exit=$PR_CODE fail=$PR_FAILS script_error=$PR_SCRIPTERR nav_error=$PR_NAVERR)"
+	cp "$PR_LOG" "/tmp/run_tests-president_wall.log"
+	echo "  registro de la falla: /tmp/run_tests-president_wall.log"
+	TOTAL_FAIL=1
+else
+	printf "%-16s %10s %7s %7ss %s\n" "test_president_wall" "$PR_PASSES" "0" "$((PR_END - PR_START))" "OK"
+fi
+rm -f "$PR_LOG"
+# Flujo completo de la Tarea 7 (menú → 001 → pausa → transición
+# → 002 → menú → Continuar): cierra la suite porque recorre el
+# arranque real del juego de principio a fin.
+FL_LOG="$(mktemp)"
+FL_START=$(date +%s)
+timeout 300 "$GODOT" --headless --path . "res://tools/test_flow.tscn" > "$FL_LOG" 2>&1
+FL_CODE=$?
+FL_END=$(date +%s)
+FL_PASSES=$(grep -c "^PASS " "$FL_LOG" || true)
+FL_FAILS=$(grep -c "^FAIL " "$FL_LOG" || true)
+FL_SCRIPTERR=$(grep -c "SCRIPT ERROR" "$FL_LOG" || true)
+if [ "$FL_CODE" -ne 0 ] || [ "$FL_FAILS" -ne 0 ] || [ "$FL_SCRIPTERR" -ne 0 ]; then
+	printf "%-16s %10s %7s %7ss %s\n" "test_flow" "$((FL_PASSES + FL_FAILS))" "$FL_FAILS" "$((FL_END - FL_START))" "FALLA (exit=$FL_CODE fail=$FL_FAILS script_error=$FL_SCRIPTERR)"
+	cp "$FL_LOG" "/tmp/run_tests-flow.log"
+	echo "  registro de la falla: /tmp/run_tests-flow.log"
+	TOTAL_FAIL=1
+else
+	printf "%-16s %10s %7s %7ss %s\n" "test_flow" "$FL_PASSES" "0" "$((FL_END - FL_START))" "OK"
+fi
+rm -f "$FL_LOG"
 if [ "$TOTAL_FAIL" -ne 0 ]; then
 	echo "SUITE: FALLO"
 	exit 1

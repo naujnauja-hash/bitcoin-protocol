@@ -1,5 +1,5 @@
 class_name Sentence
-extends Node3D
+extends CharacterBody3D
 ## THE SENTENCE (clase) — secuaz de elite del Banco en el
 ## Bloque 018 (GDD §3K, clases retiradas): la guardia personal
 ## del Banco, el perseguidor fisico pesado de la camara. NO es
@@ -40,9 +40,29 @@ var _wait := 0.0
 var _disable_left := 0.0
 var _lose_timer := 0.0
 
+@onready var nav_agent: NavigationAgent3D = $NavigationAgent3D
+
+## Misma guarda de primera sincronización que el Banco Central y el
+## Auditor (Fase 1.5, Tareas 5–6): sin ella, consultar rutas produce
+## el error de NavigationServer «before first map synchronization».
+var _nav_synced := false
+
 
 func _ready() -> void:
 	add_to_group("electronic_enemies")
+	NavigationServer3D.map_changed.connect(_on_nav_map_changed)
+	_nav_sync_fallback()
+
+
+func _nav_sync_fallback() -> void:
+	for i in 3:
+		await get_tree().physics_frame
+	_nav_synced = true
+
+
+func _on_nav_map_changed(_map: RID) -> void:
+	if nav_agent and _map == nav_agent.get_navigation_map():
+		_nav_synced = true
 
 
 func _physics_process(delta: float) -> void:
@@ -96,18 +116,35 @@ func _physics_process(delta: float) -> void:
 				_patrol_idx = (_patrol_idx + 1) % patrol_points.size()
 			moving = false
 	if not moving:
+		velocity = Vector3.ZERO
 		return
-	var to := Vector3(dest.x, global_position.y, dest.z)
-	var dir := to - global_position
-	var dist := dir.length()
-	if dist < 0.15:
+	# Distancia plana al destino FINAL (los umbrales de llegada de la
+	# clase no cambian con el cuerpo físico, Tarea 6): el desplazamiento
+	# en sí va por la ruta de navegación con move_and_slide().
+	var flat_dest := Vector3(dest.x, global_position.y, dest.z)
+	if global_position.distance_to(flat_dest) < 0.15:
+		velocity = Vector3.ZERO
 		return
-	dir = dir / dist
-	var step: float = minf(spd * delta, dist)
-	global_position += dir * step
+	if not _nav_synced or nav_agent == null:
+		velocity = Vector3.ZERO
+		return
+	nav_agent.target_position = dest
+	if nav_agent.is_navigation_finished():
+		velocity = Vector3.ZERO
+		return
+	var next_position := nav_agent.get_next_path_position()
+	var direction := next_position - global_position
+	direction.y = 0.0
+	if direction.length() < 0.05:
+		velocity = Vector3.ZERO
+		return
+	direction = direction.normalized()
+	var target_basis := Basis.looking_at(direction, Vector3.UP)
+	global_transform.basis = global_transform.basis.slerp(target_basis, 0.15)
+	velocity = direction * spd
+	velocity.y = 0.0
+	move_and_slide()
 	is_moving = true
-	if dist > 0.01:
-		look_at(global_position - dir, Vector3.UP)
 
 
 ## EMP (§3E): su armadura asistida se reinicia durante
@@ -128,7 +165,20 @@ func incapacitate() -> void:
 	incapacitated = true
 	disabled = true
 	has_last_known = false
+	velocity = Vector3.ZERO
+	_disable_body_collision()
 	remove_from_group("electronic_enemies")
 	var eye := get_node_or_null("Eye") as MeshInstance3D
 	if eye:
 		eye.visible = false
+
+
+## Tarea 6: un cuerpo caído no bloquea puertas ni rutas del jugador:
+## capa a 0 y forma desactivada en el mismo método que marca el estado.
+func _disable_body_collision() -> void:
+	collision_layer = 0
+	collision_mask = 0
+	for child in get_children():
+		var cs := child as CollisionShape3D
+		if cs:
+			cs.disabled = true

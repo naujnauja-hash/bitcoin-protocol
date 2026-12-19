@@ -254,10 +254,18 @@ func _build_node(node_name: String, pos: Vector3, puzzle: String) -> Node3D:
 # --- Dron Scout ------------------------------------------------------------------
 
 func _build_drone(drone_name: String, pos: Vector3, markers: Array) -> Node3D:
-	var root := Node3D.new()
+	var root := CharacterBody3D.new()
+	root.collision_layer = 8  # Tarea 6: drones (capa 4)
+	root.collision_mask = 3  # Tarea 6: mundo_estatico(1)+jugador(2)
+	root.motion_mode = CharacterBody3D.MOTION_MODE_FLOATING
 	root.name = drone_name
 	root.set_script(load("res://scripts/drones/scout_drone.gd"))
 	root.position = pos
+	var drone_cs := CollisionShape3D.new()
+	var drone_sphere := SphereShape3D.new()
+	drone_sphere.radius = 0.45  # Tarea 6: esfera del cuerpo del dron
+	drone_cs.shape = drone_sphere
+	root.add_child(drone_cs)
 	var body_mat := _mat(Color(0.05, 0.05, 0.07), Color(0, 0, 0), 0.0, 0.7)
 	var body := MeshInstance3D.new()
 	var sm := SphereMesh.new()
@@ -411,10 +419,18 @@ func _build_vault_window(win_name: String, win_id: String, pos: Vector3) -> Node
 # --- Dron Hunter (Bloque 004): dormido en su bahia hasta activarse -------------
 
 func _build_hunter(hunter_name: String, pos: Vector3, markers: Array) -> Node3D:
-	var root := Node3D.new()
+	var root := CharacterBody3D.new()
+	root.collision_layer = 8  # Tarea 6: drones (capa 4)
+	root.collision_mask = 3  # Tarea 6: mundo_estatico(1)+jugador(2)
+	root.motion_mode = CharacterBody3D.MOTION_MODE_FLOATING
 	root.name = hunter_name
 	root.set_script(load("res://scripts/drones/hunter_drone.gd"))
 	root.position = pos
+	var drone_cs := CollisionShape3D.new()
+	var drone_sphere := SphereShape3D.new()
+	drone_sphere.radius = 0.45  # Tarea 6: esfera del cuerpo del dron
+	drone_cs.shape = drone_sphere
+	root.add_child(drone_cs)
 	root.set("patrol_points", markers)
 	root.set("patrol_speed", 3.0)
 	root.set("chase_speed", 4.8)
@@ -460,12 +476,29 @@ func _build_hunter(hunter_name: String, pos: Vector3, markers: Array) -> Node3D:
 # --- Auditores, antena de subida y la GHOST (Bloque 008) ----------------------
 
 func _build_auditor(aud_name: String, pos: Vector3, patrol: Array) -> Node3D:
-	var root := Node3D.new()
+	var root := CharacterBody3D.new()
+	root.collision_layer = 4  # Tarea 6: enemigos_cuerpo (capa 3)
+	root.collision_mask = 3  # Tarea 6: mundo_estatico(1)+jugador(2)
+	root.floor_snap_length = 0.3  # Tarea 6: mismo cuerpo que el Banco
 	root.name = aud_name
 	root.add_to_group("auditors", true)
 	root.set_script(load("res://scripts/ai/auditor.gd"))
 	root.position = pos
 	root.set("patrol_points", patrol)
+	var aud_cs := CollisionShape3D.new()
+	aud_cs.name = "BodyCollision"
+	var aud_cap := CapsuleShape3D.new()
+	aud_cap.radius = 0.4  # Tarea 6: capsula del secuaz (propuesta §2.1)
+	aud_cap.height = 2.0
+	aud_cs.shape = aud_cap
+	aud_cs.position = Vector3(0, 1.0, 0)  # origen del cuerpo a ras de suelo
+	root.add_child(aud_cs)
+	var aud_nav := NavigationAgent3D.new()
+	aud_nav.name = "NavigationAgent3D"
+	aud_nav.path_desired_distance = 0.6
+	aud_nav.target_desired_distance = 0.8
+	aud_nav.max_speed = 6.0
+	root.add_child(aud_nav)
 	# El secuaz de elite: traje oscuro de auditoria, visor de
 	# vigilancia ambar y placa del Banco en el pecho.
 	var suit := _mat(Color(0.06, 0.06, 0.08), Color(0, 0, 0), 0.0, 0.3)

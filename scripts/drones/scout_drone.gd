@@ -1,8 +1,15 @@
-extends Node3D
+extends CharacterBody3D
 ## Dron Scout (GDD §3E): patrulla, detecta por visión real (distancia +
 ## línea de vista) y transmite la posición del jugador al Banco Central.
 ## El EMP lo desactiva temporalmente vía disable_for() (grupo
 ## "electronic_enemies"). Nunca conoce la posición del jugador sin verlo.
+##
+## Fase 1.5, Tarea 6: cuerpo físico CharacterBody3D flotante
+## (MOTION_MODE_FLOATING), capa 4 (drones, valor 8), máscara 3
+## (mundo_estatico + jugador), esfera r=0.45 creada por los builders.
+## El desplazamiento usa velocity + move_and_slide(): una pared alta
+## ya detiene/desliza al dron en vez de ser atravesada. Sin
+## NavigationAgent3D (ver PROPUESTA-CUERPOS-TAREA6.md §2.2).
 
 @export var patrol_points: Array[Node3D] = []
 @export var patrol_speed := 2.2
@@ -40,11 +47,42 @@ var _eye_mesh: MeshInstance3D
 
 
 func _ready() -> void:
+	motion_mode = CharacterBody3D.MOTION_MODE_FLOATING
+	collision_layer = 8  # capa 4: drones
+	collision_mask = 3  # mundo_estatico(1) + jugador(2)
 	add_to_group("electronic_enemies")
 	_player = get_tree().get_first_node_in_group("player") as Node3D
 	_bank = get_tree().get_first_node_in_group("central_bank") as Node3D
 	_eye_light = get_node_or_null("EyeLight") as OmniLight3D
 	_eye_mesh = get_node_or_null("Eye") as MeshInstance3D
+
+
+## Tarea 6: al caer (incapacitado o destruido) el cuerpo deja de
+## bloquear: forma desactivada y capa a 0 en el mismo método que
+## marca el estado.
+func _disable_body_collision() -> void:
+	collision_layer = 0
+	collision_mask = 0
+	velocity = Vector3.ZERO
+	for child in get_children():
+		if child is CollisionShape3D:
+			(child as CollisionShape3D).disabled = true
+
+
+## Tarea 6: desplazamiento flotante con colisión. Conserva la
+## precisión de llegada anterior (paso = min(velocidad*delta,
+## distancia restante)) pero la aplica como velocity +
+## move_and_slide(), así el motor resuelve choques y deslizamientos.
+func _fly_toward(dest: Vector3, speed: float, delta: float) -> void:
+	var dir := dest - global_position
+	if dir.length() <= 0.05 or delta <= 0.0:
+		velocity = Vector3.ZERO
+		return
+	velocity = dir.normalized() * (minf(speed * delta, dir.length()) / delta)
+	move_and_slide()
+	var flat := Vector3(dir.x, 0, dir.z)
+	if flat.length() > 0.1:
+		look_at(global_position + flat, Vector3.UP)
 
 
 ## Flipper: el jugador domina este dron. Pasa a ser aliado hasta que lo
@@ -75,6 +113,7 @@ func damage_ally(amount: int) -> void:
 		destroyed = true
 		flipped = false
 		detection = 0.0
+		_disable_body_collision()
 		remove_from_group("ally_drones")
 		if _eye_light:
 			_eye_light.visible = false
@@ -127,6 +166,7 @@ func incapacitate() -> void:
 	incapacitated = true
 	disabled = true
 	detection = 0.0
+	_disable_body_collision()
 	remove_from_group("electronic_enemies")
 	if _eye_light:
 		_eye_light.visible = false
@@ -209,12 +249,9 @@ func _physics_process(delta: float) -> void:
 
 	if target != Vector3.ZERO:
 		var dest := Vector3(target.x, hover_height + sin(_bob * 2.0) * 0.15, target.z)
-		var dir := dest - global_position
-		if dir.length() > 0.05:
-			global_position += dir.normalized() * minf(speed * delta, dir.length())
-			var flat := Vector3(dir.x, 0, dir.z)
-			if flat.length() > 0.1:
-				look_at(global_position + flat, Vector3.UP)
+		_fly_toward(dest, speed, delta)
+	else:
+		velocity = Vector3.ZERO
 
 
 ## Comportamiento aliado: sigue al jugador manteniendo ~2.4 m, intercepta
@@ -227,10 +264,9 @@ func _ally_process(delta: float) -> void:
 		var dest := Vector3(anchor.x, hover_height + sin(_bob * 2.0) * 0.15, anchor.z)
 		var dir := dest - global_position
 		if dir.length() > 0.15:
-			global_position += dir.normalized() * minf(chase_speed * delta, dir.length())
-			var flat := Vector3(dir.x, 0, dir.z)
-			if flat.length() > 0.1:
-				look_at(global_position + flat, Vector3.UP)
+			_fly_toward(dest, chase_speed, delta)
+		else:
+			velocity = Vector3.ZERO
 	if _jam_cooldown <= 0.0:
 		ally_try_jam()
 	if _bank and global_position.distance_to(_bank.global_position) <= 3.2:
@@ -265,6 +301,7 @@ func _update_detection(delta: float) -> bool:
 			global_position + Vector3(0, 0.1, 0),
 			_player.global_position + Vector3(0, 1.0, 0)
 		)
+		query.exclude = [get_rid()]  # Tarea 6: su propio cuerpo no tapa su visión
 		var hit := get_world_3d().direct_space_state.intersect_ray(query)
 		seen = hit.is_empty() or hit.get("collider") == _player
 	if seen:

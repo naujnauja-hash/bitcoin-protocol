@@ -1133,6 +1133,498 @@ poder ser eliminado.
 - **2026-12-19 (Etapa 1 de la orden de producción del Bloque 001 — diseño del mapa):** se registró **`DISENO-MAPA-BLOQUE-001-2026-12-19.md`** — el diseño completo, en papel y directamente construible, del mapa del Bloque 001 al 100 %: nombre completo de la instalación como PROPUESTA («LA CRIPTA DE LA DEUDA» + 2 alternativas; los nombres los decide Sr. Stone), el contenido del capítulo 001–003 derivado de THE BANKER (su habilidad aprobada y el dictado de hoy: los drones del capítulo son sus instrumentos), la planta entera de ≈10.012 m² (el núcleo validado de 2.592 m² intocable + una cáscara de 5 zonas nuevas — Archivo de la Deuda, Tesorería y Esclusa, Anillo de Mantenimiento, Muelle de Recepción, Cisterna — con la regla de las dos rutas verificada par a par), el inventario completo de elementos con posición y regla de colocación (3 nodos con dispersión estructural, 21 refugios, 4 racks con la regla de la guía verificada en distancias, cortadores presupuestados por zona en segundos del Banco, 6 cámaras y 5 zonas de sensor con huecos deliberados, rutas de drones y patrulla extendida, recepción de MISS BUNNY, campo de 8 trampas de bolsas, código final y esclusa como fase de presión sin temporizador, receta de iluminación verificada), las **reglas completas del capítulo consolidadas en un solo lugar** (GDD + «NUESTROS NÚMEROS» + este diseño) con marca honesta regla por regla de qué ya vive en el build v3 y qué entra con el mapa nuevo, la **tabla de variables** con valor y origen de cada cifra, la sección de arreglabilidad (qué se cambia tarde y qué es estructural) y las 6 decisiones de colocación con su lección DbD citada. Puntos abiertos registrados: el nombre, cómo se manifiesta THE BANKER en el 001 (se presentará en imagen; su despacho queda reservado) y la fusión de componentes de la Halvin-Gun. Solo documentación; sin cambios de código ni de escenas.
 - **2026-12-19 (estudio de diseño):** se registró **`ESTUDIO-DEAD-BY-DAYLIGHT-2026-12-19.md`** — estudio profundo de las decisiones, mecánicas y sistemas de reglas de Dead by Daylight (tiles y tamaños de mapa, colocación de generadores/pallets/ventanas/ganchos/escotilla, anti-3-gen, Bloodlust, Entity Blocker, Endgame Collapse, anti-face-camp, gran revisión de perks 6.1.0, objetivo de ~60 % de kill rate, MMR y casos de decisiones revertidas), con cada afirmación etiquetada OFICIAL / MEDICIÓN DE COMUNIDAD / INFERENCIA y lista expresa de lo no verificado. Su §8 aplica cada lección a BITCOIN PROTOCOL separando FUNCIÓN (transferible) de FORMA (folk de DbD, no transferible), con el ajuste propio y la **reconversión cypher** de cada mecánica a nuestro universo (confirmaciones contra la regresión, rastros de datos contra las scratch marks, señal de vigilancia contra el radio de terror, código final reconstruido contra la escotilla). Solo documentación; sin cambios de código.
 - **2026-12-19 (estudio de diseño, parte 2):** se registró **`ESTUDIO-DBD-NUMEROS-Y-SISTEMAS-2026-12-19.md`** — compañero de la parte 1 con la capa de cifras de los sistemas de contacto de DbD: velocidades y la brecha de 0,6 m/s, golpes y estados de salud (2 impactos, *Deep Wound*, *dying* al 95 %), rescates y segundas oportunidades (gancho, *wiggle*, *Endurance* basekit), el presagio (radio de terror, latido sin dirección, mancha roja), el inventario de escondites y los canales declarados de detección, y las trampas del Trapper y de la Hag — cada cifra con su razón y su adaptación cypher. Cierra con la tabla «NUESTROS NÚMEROS»: 30 valores **PROPUESTA** para BITCOIN PROTOCOL, pendientes de aprobación de Sr. Stone. Solo documentación; sin cambios de código.
+- **2026-12-19 15:30 AST (sesión continua, Fase 1.5 — TAREA 7
+  HECHA: flujo de juego real y exportación de escritorio —
+  con esto la Fase 1.5 queda completa en la rama):** en la
+  rama `fase1-5/flujo` (commits `497f27d`, `cfb9376`,
+  `ddd2c92`): **`scenes/main/main.tscn` es el menú principal
+  real** — la imagen oficial aprobada como fondo vivo y los
+  dos paneles funcionales (opciones a la izquierda y
+  CAMPAIGN CHAIN a la derecha con los datos de
+  `Campaign.chain_entries()`); captura de comparación en
+  `builds/evidencia-tarea7/menu-principal.png` (1920×1080,
+  render OpenGL bajo xvfb): coincide con el diseño oficial.
+  Opciones: **Continuar** (bloque en curso del guardado),
+  **Nueva partida**, **selección de bloque en la propia
+  cadena** (bloqueados visibles pero no elegibles; 019–021
+  como «PRÓXIMAMENTE») y **Salir**; CO-OP 1-5 y SETTINGS
+  quedan visibles y deshabilitados como «próximamente», sin
+  pantallas falsas. **Pantalla de transición** entre bloques
+  (`scenes/main/transition.tscn`): al escapar, `BaseLevel`
+  guarda con `Campaign`, registra el resultado en `GameFlow`
+  y la transición presenta el siguiente bloque y lo carga.
+  **Menú de pausa** en nivel (Esc: REANUDAR / VOLVER AL
+  MENÚ). `run/main_scene` apunta al menú y hay **presets
+  Windows y Linux**; la **build Linux de prueba se generó**
+  en `builds/v0.31-linux/` (fuera de git) y **arranca sin
+  errores de script** quedándose en el menú. **Bug real
+  encontrado y arreglado por la prueba de flujo:** el evento
+  que abría la pausa en `BaseLevel._input` seguía hasta el
+  `_unhandled_input` del menú de pausa y lo cerraba en el
+  mismo gesto — ahora el evento se marca como gestionado al
+  abrir. También se corrigió un `SCRIPT ERROR` del menú
+  (`border_color_bottom` no existe en `StyleBoxFlat` de
+  Godot 4.3; el sello de jefe se marca con el borde inferior
+  más grueso). **Prueba nueva `tools/test_flow.tscn`
+  integrada en `tools/run_tests.sh` (16/16):** menú sin
+  guardado → NEW CHAIN → 001 → pausa abre y la misma tecla
+  reanuda → 001 completado por la ruta de prueba →
+  transición que anuncia el 002 → 002 cargado y guardado
+  con el 001 completado → pausa → VOLVER AL MENÚ →
+  CONTINUE entra al 002. **Suite completa tras la Tarea 7:
+  VERDE, exit 0 — 135 aserciones + huella 18/18 + prioridad
+  125/125 + rodeo 9/9 + paredes/rodeos de la Tarea 6 (13 +
+  10×8) + flujo 16/16, 0 errores de NavigationServer.**
+  Nota de línea base de la sesión: el primer pase de la
+  suite marcó dos fallos intermitentes (escena 015 y rodeo
+  del jefe del 009) que no se reprodujeron ni en la
+  reejecución individual de ambas escenas ni en los dos
+  pases completos siguientes (ambos en verde); quedan
+  anotados como intermitencia a vigilar, sin cambios de
+  código por ello. **Criterio de aceptación de la Tarea 7
+  cumplido en la rama.** El cierre formal de la Fase 1.5
+  (merge de las ramas de las Tareas 6 y 7 a `main` — `main`
+  avanzó en paralelo con la documentación de diseño del
+  Bloque 001 — y el tag `v0.31` «cimientos») queda como
+  paso siguiente inmediato, a ejecutar con la suite en
+  verde sobre el merge resultante antes de darlo por
+  cerrado. **Siguiente: la producción del Bloque 001 por
+  las cinco etapas de la orden de Sr. Stone (mapa completo
+  → THE BANKER → jugador → hallazgos → aspecto final).**
+
+- **2026-12-19 15:20 AST (sesión continua, Fase 1.5 — TAREA 6,
+  paso 2 HECHO: los dos cuerpos del 018 con cuerpo físico —
+  capítulo THE FAMILY — y con esto el paso 2 queda COMPLETO
+  para todos los tipos):** en la rama `fase1-5/cuerpos`
+  (commits `a125a50`, `4ff97e2`, `788d282`, `3b4bed0`): los
+  scripts de los dos jefes del 018 pasan de `Node3D` a
+  **`CharacterBody3D` + `NavigationAgent3D`** (capa 3 valor
+  4, máscara 3, cápsula r=0.4 h=2.0, según `PROPUESTA-
+  CUERPOS-TAREA6.md` §2.1), con el patrón ya probado (ruta de
+  navegación, `velocity` + `move_and_slide()`, guarda de
+  primera sincronización; umbrales y velocidades conservados
+  sobre la distancia plana — primer cuerpo: 0.15/1.2 y mesa
+  0.6, velocidad 3.0, con su descenso a la mesa intacto;
+  segundo cuerpo: 0.15/1.2 con espera de patrulla de 2.0 s,
+  velocidad 2.6, quieto sin entrar en la cámara o firmando,
+  como hasta ahora; `mark_defeated()` desactiva el cuerpo en
+  ambos). El **builder del 018** crea ambas raíces como
+  `CharacterBody3D` con su `BodyCollision` y su agente; el
+  nivel 018 se regeneró y la navmesh se rehorneó (conteo:
+  384 → 388 nodos, +2 por cuerpo). **Pruebas nuevas
+  `tools/test_technocrat_wall.tscn` y `tools/test_president_
+  wall.tscn` integradas en `tools/run_tests.sh` (10/10 cada
+  una):** cada cuerpo **rodea** el pilar de la columnata
+  (desvíos máximos x=1.67 y x=1.66), nunca entra en él y
+  **llega** al punto; el segundo se activa con su propio
+  `enter_chamber()`, como hace el nivel al caer el primero;
+  el cuerpo derrotado deja de bloquear en ambos. **Suite
+  tras los cambios, en la rama: VERDE, exit 0 — 135 + 18/18
+  + 125/125 + rodeo 9/9 + pared de drones 13/13 + Auditor
+  10/10 + Sentence 10/10 + Bank Boss 10/10 + Broadcaster
+  10/10 + jefe del 009 10/10 + jefe del 012 10/10 + jefe del
+  015 10/10 + jefes del 018 10/10 y 10/10, huella dorada
+  idéntica.** **Criterio de aceptación de la Tarea 6
+  verificado en la rama:** la búsqueda de `extends Node3D`
+  en `scripts/ai` y `scripts/drones` no devuelve ningún
+  enemigo sin cuerpo — todos los enemigos son ya
+  `CharacterBody3D` (los drones por herencia de Scout). Con
+  los tipos de las sesiones anteriores (drones, Auditor,
+  Sentence y los jefes del 003, 006, 009, 012 y 015), **no
+  queda ningún jefe por migrar**: el paso 2 de la Tarea 6
+  está completo y el paso 4 (EMP, Flipper, arsenal y
+  escondites) queda cubierto por las pruebas existentes de
+  la suite, en verde. Los códigos conservan los
+  identificadores viejos (`Technocrat`, `President`) hasta
+  el renombrado INC-1; la identidad vigente del capítulo
+  016–018 es **THE FAMILY**. La rama sigue abierta, sin
+  merge a `main` ni espejo a GitHub: el cierre formal de la
+  Tarea 6 (merge y tag) corresponde a la sesión que lo
+  ordene. **Siguiente en la Fase 1.5: Tarea 7 (flujo y
+  exportación), en su propia rama, cuando la Tarea 6 se
+  cierre.**
+
+- **2026-12-19 15:15 AST (sesión continua, Fase 1.5 — TAREA 6,
+  paso 2 HECHO: jefe del 015 con cuerpo físico — identidad
+  vigente THE MASON):** en la rama `fase1-5/cuerpos` (commits
+  `8c93950`, `9540de5`, `9f1b1ee`): el script del jefe del 015
+  pasa de `Node3D` a **`CharacterBody3D` +
+  `NavigationAgent3D`** (capa 3 valor 4, máscara 3, cápsula
+  r=0.4 h=2.0, según `PROPUESTA-CUERPOS-TAREA6.md` §2.1), con
+  el patrón ya probado (ruta de navegación, `velocity` +
+  `move_and_slide()`, guarda de primera sincronización;
+  umbrales 0.15/1.2 y velocidad 3.8 × `speed_mult` conservados
+  sobre la distancia plana; el estado `reading` lo deja
+  quieto, como hasta ahora; `mark_defeated()` desactiva el
+  cuerpo). El **builder del 015** crea la raíz como
+  `CharacterBody3D` con su `BodyCollision` y su agente; el
+  nivel 015 se regeneró y la navmesh se rehorneó (conteo:
+  412 → 414 nodos). **Prueba nueva `tools/test_harvest_lord_
+  wall.tscn` integrada en `tools/run_tests.sh` (10/10):** el
+  jefe del 015 **rodea** el pilar de la columnata (desvío
+  máximo x=1.67), nunca entra en él y **llega** al punto; el
+  cuerpo derrotado deja de bloquear. **Nota de método:** este
+  nivel dirige a su jefe CADA frame desde el sistema del
+  libro (sin entradas legibles lo manda a leer a su terminal),
+  así que fijarle la patrulla no basta: la prueba lo envía
+  tras el pilar con una **entrada falsa ya legible en su
+  libro** — el señuelo que el propio juego usa — y el rodeo
+  se mide sobre ese camino real, sin tocar el sistema ni la
+  aserción. **Suite tras los cambios, en la rama: VERDE,
+  exit 0 — 135 + 18/18 + 125/125 + rodeo 9/9 + pared de
+  drones 13/13 + Auditor 10/10 + Sentence 10/10 + Bank Boss
+  10/10 + Broadcaster 10/10 + jefe del 009 10/10 + jefe del
+  012 10/10 + jefe del 015 10/10, huella dorada idéntica.**
+  El código conserva el identificador viejo (`HarvestLord`)
+  hasta el renombrado INC-1; la identidad vigente del cuerpo
+  es **THE MASON** (013–015). **La Tarea 6 NO está cerrada:**
+  faltan los dos cuerpos del 018 (THE FAMILY). Sin merge a
+  `main` ni espejo a GitHub. **Siguiente: migrar los cuerpos
+  del 018 (THE FAMILY).**
+
+- **2026-12-19 15:10 AST (sesión continua, Fase 1.5 — TAREA 6,
+  paso 2 HECHO: jefe del 012 con cuerpo físico — identidad
+  vigente THE TECHNOCRAT):** en la rama `fase1-5/cuerpos`
+  (commits `b505cc2`, `3a804c2`, `5e00a5b`): el script del
+  jefe del 012 pasa de `Node3D` a **`CharacterBody3D` +
+  `NavigationAgent3D`** (capa 3 valor 4, máscara 3, cápsula
+  r=0.4 h=2.0, según `PROPUESTA-CUERPOS-TAREA6.md` §2.1), con
+  el patrón ya probado (ruta de navegación, `velocity` +
+  `move_and_slide()`, guarda de primera sincronización;
+  umbrales 0.15/1.2 y velocidad 3.6 × `speed_mult` conservados
+  sobre la distancia plana; `mark_defeated()` desactiva el
+  cuerpo). El **builder del 012** crea la raíz como
+  `CharacterBody3D` con su `BodyCollision` y su agente; el
+  nivel 012 se regeneró y la navmesh se rehorneó (conteo:
+  350 → 352 nodos). **Prueba nueva `tools/test_arms_broker_
+  wall.tscn` integrada en `tools/run_tests.sh` (10/10):** el
+  jefe del 012 **rodea** el pilar de la columnata (desvío
+  máximo x=1.66), nunca entra en él y **llega** al punto; el
+  cuerpo derrotado deja de bloquear. **Suite tras los
+  cambios, en la rama: VERDE, exit 0 — 135 + 18/18 + 125/125
+  + rodeo 9/9 + pared de drones 13/13 + Auditor 10/10 +
+  Sentence 10/10 + Bank Boss 10/10 + Broadcaster 10/10 + jefe
+  del 009 10/10 + jefe del 012 10/10, huella dorada
+  idéntica.** El código conserva el identificador viejo
+  (`ArmsBroker`) hasta el renombrado INC-1; la identidad
+  vigente del cuerpo es **THE TECHNOCRAT** (010–012), según la
+  correspondencia registrada en la entrada del 009. **La
+  Tarea 6 NO está cerrada:** faltan los cuerpos del 015 y los
+  dos del 018. Sin merge a `main` ni espejo a GitHub.
+  **Siguiente: migrar el cuerpo del 015 (THE MASON).**
+
+- **2026-12-19 15:05 AST (sesión continua, Fase 1.5 — TAREA 6,
+  paso 2 HECHO: jefe del 009 con cuerpo físico — identidad
+  vigente THE PRESIDENT):** línea base de la sesión (antes del
+  Broadcaster): **suite VERDE, exit 0 — 135 aserciones +
+  huella dorada 18/18 + prioridad 125/125 + rodeo 9/9 + pared
+  de drones 13/13 + rodeo del Auditor 10/10 + rodeo de
+  Sentence 10/10 + rodeo del Bank Boss 10/10, 0 errores de
+  NavigationServer**. En la rama `fase1-5/cuerpos` (commits
+  `29893fc`, `0b6d810`, `8294628`): el script del jefe del 009
+  pasa de `Node3D` a **`CharacterBody3D` +
+  `NavigationAgent3D`** (capa 3 valor 4, máscara 3, cápsula
+  r=0.4 h=2.0, según `PROPUESTA-CUERPOS-TAREA6.md` §2.1), con
+  el patrón ya probado (ruta de navegación, `velocity` +
+  `move_and_slide()`, guarda de primera sincronización;
+  umbrales 0.15/1.2 y velocidad 3.8 × `speed_mult` conservados
+  sobre la distancia plana; `mark_defeated()` desactiva el
+  cuerpo). El **builder del 009** crea la raíz como
+  `CharacterBody3D` con su `BodyCollision` y su agente; el
+  nivel 009 se regeneró y la navmesh se rehorneó (conteo:
+  345 → 347 nodos). **Prueba nueva `tools/test_oil_king_
+  wall.tscn` integrada en `tools/run_tests.sh` (10/10):** el
+  jefe del 009 **rodea** el pilar de la columnata (desvío
+  máximo x=1.67), nunca entra en él (distancia exacta a la
+  caja contra su radio) y **llega** al punto; el cuerpo
+  derrotado deja de bloquear. **Suite tras los cambios, en la
+  rama: VERDE, exit 0 — 135 + 18/18 + 125/125 + rodeo 9/9 +
+  pared de drones 13/13 + Auditor 10/10 + Sentence 10/10 +
+  Bank Boss 10/10 + Broadcaster 10/10 + jefe del 009 10/10,
+  huella dorada idéntica.**
+  **CORRECCIÓN DE IDENTIDAD (Sr. Stone, 2026-12-19 15:01
+  AST): «No hay ningún Oil King».** La escalera vieja de
+  jefes del prototipo (Bank Boss, Broadcaster, Oil King, Arms
+  Broker, Harvest Lord, Technocrat, President como nombres de
+  jefe) está **ANULADA**: los únicos jefes son **LOS 7**, con
+  el mapa de encuentros 001–003 THE BANKER · 004–006 THE
+  WATCHER · 007–009 THE PRESIDENT · 010–012 THE TECHNOCRAT ·
+  013–015 THE MASON · 016–018 THE FAMILY · 019–021 WHO KNOWS
+  WHO. **Correspondencia de los cuerpos de esta tarea con
+  LOS 7** (el trabajo de cuerpos es agnóstico al nombre; el
+  código conserva los identificadores viejos hasta la sesión
+  de renombrado **INC-1**, que va DESPUÉS de esta tarea y no
+  forma parte de ella): cuerpo del 003 (código `BankBoss`) =
+  **THE BANKER** · cuerpo del 006 (código `Broadcaster`,
+  migrado en la entrada anterior) = **THE WATCHER** · cuerpo
+  del 009 (código `OilKing`) = **THE PRESIDENT** · cuerpo del
+  012 (código `ArmsBroker`) = **THE TECHNOCRAT** · cuerpo del
+  015 (código `HarvestLord`) = **THE MASON** · cuerpos del
+  018 (códigos `Technocrat` y `President`, el capítulo doble
+  viejo) = **THE FAMILY** · WHO KNOWS WHO (019–021) aún no
+  tiene cuerpo: sus bloques no están construidos. **La Tarea
+  6 NO está cerrada:** faltan los cuerpos del 012, del 015 y
+  los dos del 018. Sin merge a `main` ni espejo a GitHub.
+  **Siguiente: migrar el cuerpo del 012 (THE TECHNOCRAT).**
+
+- **2026-12-19 15:00 AST (sesión continua, Fase 1.5 — TAREA 6,
+  paso 2, tipo 5 de 6 HECHO: Broadcaster con cuerpo físico):**
+  línea base antes de cambiar código: **suite VERDE, exit 0 —
+  135 aserciones + huella dorada 18/18 + prioridad 125/125 +
+  rodeo 9/9 + pared de drones 13/13 + rodeo del Auditor 10/10
+  + rodeo de Sentence 10/10 + rodeo del Bank Boss 10/10, 0
+  errores de NavigationServer**. En la rama `fase1-5/cuerpos`
+  (commits `3ef4410`, `c6f669d`, `9785e8f`): `broadcaster.gd`
+  pasa de `Node3D` a **`CharacterBody3D` +
+  `NavigationAgent3D`** (capa 3 valor 4, máscara 3, cápsula
+  r=0.4 h=2.0, según `PROPUESTA-CUERPOS-TAREA6.md` §2.1): el
+  desplazamiento va por la ruta de navegación con `velocity` +
+  `move_and_slide()` y la misma guarda de primera
+  sincronización del Banco, el Auditor, Sentence y el Bank
+  Boss; los umbrales de llegada (objetivo 0.15 / patrulla 1.2)
+  y la velocidad (4.0 × `speed_mult`) se conservan, evaluados
+  sobre la distancia plana al destino final; el aturdimiento
+  por EMP (`stunned`) ahora también deja la velocidad a cero;
+  al quedar derrotado, `mark_defeated()` llama a
+  `_disable_body_collision()` (capa/máscara 0 y forma
+  desactivada). El **builder del 006** crea la raíz como
+  `CharacterBody3D` con su `CollisionShape3D` (`BodyCollision`)
+  y su agente; el nivel 006 se regeneró y la navmesh se
+  rehorneó con `bake_navmeshes` (conteo en la escena: 350 →
+  352 nodos, solo crecen la forma y el agente del
+  Broadcaster). **Prueba nueva `tools/test_broadcaster_
+  wall.tscn` integrada en `tools/run_tests.sh` (10/10):** el
+  Broadcaster, con punto de patrulla al otro lado del pilar de
+  la columnata del 006, lo **rodea** por la ruta (desvío
+  máximo x=1.66 en la banda del pilar), nunca entra en él y
+  **llega** al punto; el cuerpo derrotado deja de bloquear.
+  **Nota de medición:** la caja rectangular de «nunca entra»
+  heredada de la prueba del Bank Boss (tolerancia pensada
+  para su cápsula r=0.55) daba falso positivo con la cápsula
+  r=0.4 al librar la esquina del pilar (origen medido a
+  0.448 de la esquina, sin contacto); la prueba del
+  Broadcaster mide la penetración con la distancia exacta del
+  origen a la caja del pilar contra su radio — la aserción es
+  la misma, la medición es la correcta para su radio (regla
+  del Prompt 0: se ajusta la medición, nunca la aserción).
+  **Suite tras los cambios, en la rama: VERDE, exit 0 — 135 +
+  18/18 + 125/125 + rodeo 9/9 + pared de drones 13/13 +
+  rodeo del Auditor 10/10 + rodeo de Sentence 10/10 + rodeo
+  del Bank Boss 10/10 + rodeo del Broadcaster 10/10, huella
+  dorada idéntica.** **La Tarea 6 NO está cerrada:** faltan
+  los jefes Oil King (009), Arms Broker (012), Harvest Lord
+  (015) y Technocrat/President (018). Sin merge a `main` ni
+  espejo a GitHub (la rama sigue abierta). **Siguiente:
+  migrar Oil King (009).**
+
+- **2026-12-19 14:30 AST (sesión continua, Fase 1.5 — TAREA 6,
+  paso 2, tipo 4 de 6 HECHO: Bank Boss con cuerpo físico):** línea
+  base antes de cambiar código: **suite VERDE, exit 0 — 135
+  aserciones + huella dorada 18/18 + prioridad 125/125 + rodeo
+  9/9 + pared de drones 13/13 + rodeo del Auditor 10/10 + rodeo
+  de Sentence 10/10, 0 errores de NavigationServer**. En la rama
+  `fase1-5/cuerpos` (commits `da3c515`, `f6a5f6e`, `1a0d075`):
+  `bank_boss.gd` pasa de `Node3D` a **`CharacterBody3D` +
+  `NavigationAgent3D`** (capa 3 valor 4, máscara 3, cápsula
+  ancha r=0.55 h=2.0, según `PROPUESTA-CUERPOS-TAREA6.md`
+  §2.1): el desplazamiento va por la ruta de navegación con
+  `velocity` + `move_and_slide()` y la misma guarda de primera
+  sincronización del Banco, el Auditor y Sentence; los umbrales
+  de llegada (objetivo 0.15 / patrulla 1.2) y la velocidad
+  (3.2 × `speed_mult`) se conservan, evaluados sobre la
+  distancia plana al destino final; al quedar derrotado,
+  `mark_defeated()` llama a `_disable_body_collision()` (capa/
+  máscara 0 y forma desactivada). El **builder del 003** crea
+  la raíz como `CharacterBody3D` con su `CollisionShape3D`
+  (`BodyCollision`) y su agente; el nivel 003 se regeneró y la
+  navmesh se rehorneó con `bake_navmeshes` (conteo en la
+  escena: 310 → 312 nodos, solo crecen la forma y el agente
+  del Bank Boss; los demás niveles solo re-serializan su
+  navmesh, conjuntos de nodos idénticos verificados).
+  **Prueba nueva `tools/test_bank_boss_wall.tscn` integrada
+  en `tools/run_tests.sh` (10/10):** el Bank Boss, con punto
+  de patrulla al otro lado del pilar de la columnata del 003,
+  lo **rodea** por la ruta (desvío máximo x=1.76 en la banda
+  del pilar), nunca entra en él y **llega** al punto; el
+  cuerpo derrotado deja de bloquear. **Suite tras los cambios,
+  en la rama: VERDE, exit 0 — 135 + 18/18 + 125/125 + rodeo
+  9/9 + pared de drones 13/13 + rodeo del Auditor 10/10 +
+  rodeo de Sentence 10/10 + rodeo del Bank Boss 10/10, huella
+  dorada idéntica.** **La Tarea 6 NO está cerrada:** faltan
+  los jefes Broadcaster (006), Oil King (009), Arms Broker
+  (012), Harvest Lord (015) y Technocrat/President (018), un
+  tipo por sesión. Sin merge a `main` ni espejo a GitHub (la
+  rama sigue abierta). Nota: los archivos
+  `ORDEN-PRODUCCION-BLOQUE-001-2026-12-19.md`,
+  `ADOPCION-PLAN-GUIA-2026-12-19.md`, `PLAN-BLOQUE-1-HOY.md`,
+  `INTEGRACION-JARVIS.md` y los dos estudios de Dead by
+  Daylight citados en la orden de la sesión no existen en el
+  proyecto a esta fecha; se trabajó con los documentos sí
+  presentes (Fase 1.5, Directiva, Nivel 1 al 100 %,
+  Autorización, propuesta de la Tarea 6 y el registro).
+  **Siguiente: migrar Broadcaster (006).**
+
+- **2026-12-19 14:00 AST (sesión continua, Fase 1.5 — TAREA 6,
+  paso 2, tipo 3 de 6 HECHO: Sentence con cuerpo físico):** línea
+  base antes de cambiar código: **suite VERDE, exit 0 — 135
+  aserciones + huella dorada 18/18 + prioridad 125/125 + rodeo
+  9/9 + pared de drones 13/13 + rodeo del Auditor 10/10, 0
+  errores de NavigationServer**. En la rama `fase1-5/cuerpos`
+  (commits `c004f2d`, `eab962f`, `e18a8db`): `sentence.gd` pasa
+  de `Node3D` a **`CharacterBody3D` + `NavigationAgent3D`**
+  (capa 3 valor 4, máscara 3, cápsula r=0.4 h=2.0, según
+  `PROPUESTA-CUERPOS-TAREA6.md` §2.1): el desplazamiento va
+  por la ruta de navegación con `velocity` + `move_and_slide()`
+  y la misma guarda de primera sincronización del Banco y del
+  Auditor; los umbrales de llegada (persecución 0.8 / patrulla
+  1.2) y las velocidades (patrulla 2.2 / persecución 4.2) se
+  conservan, evaluados sobre la distancia plana al destino
+  final; al quedar incapacitado, `_disable_body_collision()`
+  pone capa/máscara 0 y desactiva la forma (el EMP conserva la
+  colisión, como manda la propuesta). El **builder del 018**
+  crea la raíz como `CharacterBody3D` con su `CollisionShape3D`
+  (`BodyCollision`) y su agente; el nivel 018 se regeneró y la
+  navmesh se rehorneó con `bake_navmeshes` (flujo builders →
+  horneado; conteo en la escena: 382 → 384 nodos, solo crecen
+  la forma y el agente de Sentence, y vuelven los
+  `NavigationLink3D` de la Tarea 5). **Prueba nueva
+  `tools/test_sentence_wall.tscn` integrada en
+  `tools/run_tests.sh` (10/10):** Sentence, con punto de
+  patrulla al otro lado del pilar de la columnata del 018, lo
+  **rodea** por la ruta (desvío máximo x=1.66 en la banda del
+  pilar), nunca entra en él y **llega** al punto; el cuerpo
+  incapacitado deja de bloquear. **Suite tras los cambios, en
+  la rama: VERDE, exit 0 — 135 + 18/18 + 125/125 + rodeo 9/9
+  + pared de drones 13/13 + rodeo del Auditor 10/10 + rodeo
+  de Sentence 10/10, huella dorada idéntica.** **La Tarea 6
+  NO está cerrada:** faltan los jefes (003/006/009/012/015/
+  018), un tipo por sesión. Sin merge a `main` ni espejo a
+  GitHub (la rama sigue abierta). **Siguiente: migrar el
+  primer jefe — Bank Boss (003), con su cápsula ancha
+  r=0.55 de la propuesta.**
+
+- **2026-12-19 13:30 AST (sesión continua, Fase 1.5 — TAREA 6,
+  paso 2, tipo 2 de 6 HECHO: Auditor con cuerpo físico):** línea
+  base antes de cambiar código: **suite VERDE, exit 0 — 135
+  aserciones + huella dorada 18/18 + prioridad 125/125 + rodeo
+  9/9 + pared de drones 13/13, 0 errores de NavigationServer**.
+  En la rama `fase1-5/cuerpos` (commits `a322cfb`, `493120d`,
+  `39b9c67`): `auditor.gd` pasa de `Node3D` a
+  **`CharacterBody3D` + `NavigationAgent3D`** (capa 3 valor 4,
+  máscara 3, cápsula r=0.4 h=2.0, según `PROPUESTA-CUERPOS-
+  TAREA6.md` §2.1): el desplazamiento va por la ruta de
+  navegación con `velocity` + `move_and_slide()` y la misma
+  guarda de primera sincronización del Banco; los umbrales de
+  llegada (1.2/0.15) se evalúan sobre la distancia plana al
+  destino final, sin cambio; al quedar incapacitado,
+  `_disable_body_collision()` pone capa/máscara 0 y desactiva
+  la forma (el EMP conserva la colisión, como manda la
+  propuesta). Los **4 builders con Auditor (008/009/012/018)**
+  crean la raíz como `CharacterBody3D` con su `CollisionShape3D`
+  (`BodyCollision`) y su agente; los 4 niveles se regeneraron
+  y la navmesh se rehorneó con `bake_navmeshes` (flujo builders
+  → horneado; conteo por nivel: solo crecen los 4 nodos nuevos
+  de los 2 Auditores — forma y agente — y vuelven los
+  `NavigationLink3D` de la Tarea 5; los demás niveles solo
+  re-serializan su navmesh, conjuntos de nodos idénticos).
+  **Incidencia:** `tools/builder9.tscn` venía mal cableado
+  desde v0.30 (apuntaba a `build_level_10.gd`, duplicado del
+  builder10): corregido a `build_level_09.gd`; la regeneración
+  errónea del 010 que produjo la primera corrida se revirtió
+  íntegra antes de commit. **Prueba nueva
+  `tools/test_auditor_wall.tscn` integrada en
+  `tools/run_tests.sh` (10/10):** el Auditor del 008, con
+  objetivo de auditoría al otro lado del pilar de la columnata,
+  lo **rodea** por la ruta (desvío máximo x=1.67 en la banda
+  del pilar), nunca entra en él y **llega** al objetivo; el
+  cuerpo incapacitado deja de bloquear. **Suite tras los
+  cambios, en la rama: VERDE, exit 0 — 135 + 18/18 + 125/125
+  + rodeo 9/9 + pared de drones 13/13 + rodeo del Auditor
+  10/10, huella dorada idéntica.** **La Tarea 6 NO está
+  cerrada:** faltan Sentence y los jefes (003/006/009/012/
+  015/018), un tipo por sesión. Sin merge a `main` ni espejo
+  a GitHub (la rama sigue abierta). **Siguiente: migrar
+  Sentence (018).**
+
+- **2026-12-19 13:10 AST (sesión continua, Fase 1.5 — TAREA 6,
+  paso 2, tipo 1 de 6 HECHO: drones Scout/Hunter/Guardian con
+  cuerpo físico):** línea base antes de cambiar código: **suite
+  VERDE, exit 0 — 135 aserciones + huella dorada 18/18 +
+  prioridad 125/125 + rodeo 9/9, 0 errores de NavigationServer**.
+  En la rama `fase1-5/cuerpos` (commits `73cb930`, `90be127`,
+  `4094f09`): `scout_drone.gd` pasa de `Node3D` a
+  **`CharacterBody3D` flotante** (`MOTION_MODE_FLOATING`, capa 4
+  valor 8, máscara 3, según `PROPUESTA-CUERPOS-TAREA6.md` §2.2):
+  el desplazamiento y el modo aliado usan `velocity` +
+  `move_and_slide()` vía `_fly_toward()` con la misma precisión
+  de llegada anterior; el rayo de detección excluye su propio
+  cuerpo (`query.exclude`); al quedar incapacitado o destruido,
+  `_disable_body_collision()` pone capa 0 y desactiva la forma
+  (el EMP conserva la colisión, como manda la propuesta). Hunter
+  y Guardian heredan el cuerpo sin tocar su código. Los **36
+  constructores de drones de los 18 builders** (`_build_drone`,
+  `_build_hunter`, `_build_guardian`) crean ahora la raíz como
+  `CharacterBody3D` con su `CollisionShape3D` de esfera r=0.45;
+  los 18 niveles se regeneraron (conteo: solo crece en una forma
+  por dron: 001 254→256, 015 403→412, etc.) y la navmesh se
+  rehorneó con `bake_navmeshes` (flujo builders → horneado; los
+  cuerpos nuevos no entran en el parseo, máscara 1). **Prueba
+  nueva `tools/test_drone_wall.tscn` integrada en
+  `tools/run_tests.sh` (13/13):** el Scout del 001 lanzado contra
+  el pilar de la columnata (ruido al otro lado) se detiene en
+  z=-14.55 — la cara del pilar (-15) más su radio — sin entrar
+  nunca (tolerancia de contacto documentada: la primera versión
+  de la aserción falló por 0.0002 m en el borde exacto; se midió
+  la profundidad real y se fijó la tolerancia en 0.25 m), el
+  Hunter del 004 hereda el cuerpo y el dron incapacitado deja de
+  bloquear. **Suite tras los cambios, en la rama: VERDE, exit 0 —
+  135 + 18/18 + 125/125 + rodeo 9/9 + pared de drones 13/13,
+  huella dorada idéntica.** Incidencias de la sesión: (1) una
+  sesión concurrente movió el checkout compartido a `main` a
+  mitad de sesión y cometió en `fase1-5/cuerpos` (`c58ca96`);
+  los cambios de esta sesión se rescataron con un parche y se
+  aplicaron sobre la rama correcta — nada se cometió en `main`
+  por esta sesión; (2) `PROPUESTA-CUERPOS-TAREA6.md` quedó
+  **truncado en su última línea en el propio commit del paso 1**
+  (la línea 189 contiene el marcador de truncamiento; faltan las
+  secciones tras el §4 — el resumen del registro del paso 1
+  conserva su contenido: orden de migración, riesgos y pruebas
+  nuevas). **La Tarea 6 NO está cerrada:** faltan Auditor,
+  Sentence y los jefes (003/006/009/012/015/018), un tipo por
+  sesión. Sin merge a `main` ni espejo a GitHub (la rama sigue
+  abierta). **Siguiente: migrar Auditor (008/009/012/018).**
+
+- **2026-12-19 12:30 AST (sesión continua, Fase 1.5 — TAREA 6,
+  paso 1 HECHO: propuesta de cuerpos registrada):** línea base
+  sobre `main` antes de cambiar nada: **suite VERDE, exit 0 —
+  135 aserciones + huella dorada 18/18 + prioridad 125/125 +
+  rodeo 9/9, 0 errores de NavigationServer**. En la rama nueva
+  `fase1-5/cuerpos` se escribió y registró
+  **`PROPUESTA-CUERPOS-TAREA6.md`**: inventario auditado (solo
+  jugador y Banco Central son `CharacterBody3D`; 7 jefes, 2
+  secuaces y la base Scout de drones son `Node3D` movidos por
+  código, creados por los builders, no por escenas propias) y
+  decisión por tipo — **jefes y secuaces: `CharacterBody3D` +
+  `NavigationAgent3D`, capa 3, máscara 3, cápsula (Bank Boss
+  r=0.55, resto r=0.4)**; **drones: `CharacterBody3D` flotante
+  (`MOTION_MODE_FLOATING`), capa 4, máscara 3, esfera r=0.45,
+  sin agente de navegación** (vuelan sobre la geometría baja que
+  la navmesh de suelo recorta; la colisión la da
+  `move_and_slide()`), con el `Area3D` rechazado y justificado
+  (solo detecta solapes, no impide atravesar). Incluye reglas
+  comunes (cuerpo caído sin colisión, capturas por distancia sin
+  cambio, revisión de colocaciones de prueba), orden de
+  migración (Scout → Auditor → Sentence → jefes en bloques
+  003/006/009/012/015/018), riesgos y la prueba nueva de pared
+  para drones y de rodeo para un jefe y un secuaz. **Por la
+  AUTORIZACIÓN DE EJECUCIÓN de Sr. Stone (2026-12-19 12:24 AST)
+  la propuesta es una entrega con evidencia, no una puerta: no
+  se espera permiso.** Sin código tocado en esta sesión: la
+  suite tras la propuesta es la misma línea base (solo se añade
+  el documento). Sin merge a `main` ni espejo a GitHub (la rama
+  sigue abierta). **Siguiente: implementar la migración,
+  empezando por Scout, en la sesión siguiente sobre esta rama.**
+
 - **2026-12-19 12:19 AST (sesión continua, Fase 1.5 — ✅ TAREA 5
   CERRADA y mergeada a `main`, merge `3fc7206`):** línea base de
   la sesión: **suite VERDE, exit 0 — 135 aserciones + huella
