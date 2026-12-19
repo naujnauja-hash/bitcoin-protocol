@@ -23,3 +23,11 @@ Informe de dimensiones y armas: (a) medir los tamaños reales de los 18 bloques 
 ## TAMAÑO OBJETIVO — DECIDIDO (Sr. Stone, 2026-12-19 11:47 AST)
 
 **Objetivo: ~10.000 m² por bloque** — más grande que el mapa promedio de Dead by Daylight (~9.149 m² según la medición de comunidad citada en el informe). Hoy cada bloque tiene 2.592 m²: la ampliación es de casi 4×, por la vía del informe: **cáscara nueva (anillo perimetral) alrededor del núcleo validado**, sin tocar nodos, escondites ni rutas actuales. Este tamaño objetivo pasa a ser parte del estándar de producción de cada bloque (entra con la Art Bible v2 y con la producción bloque a bloque tras la Fase 1.5).
+
+## FRANKENSTEIN — 4 COMPONENTES (Sr. Stone, 2026-12-19 11:52 AST)
+
+Sr. Stone corrigió el número: el FRANKENSTEIN se construye con **4 componentes** (no 5, como decía el GDD y repetía la propuesta del informe) **más el combustible, que es basura** (SCRAP FUEL procesado de la basura del nivel) para que funcione.
+
+**El porqué del 4, en sus palabras:** las 4 piezas hacen alusión al **Halving de Bitcoin** — cada 4 años el halving vuelve a Bitcoin más fuerte porque lo hace más escaso. El arma insignia del juego lleva el número de la escasez programada: cuatro piezas, ni una más.
+
+**Ajuste pendiente de su visto bueno:** la lista actual de 5 (bobina de cobre, placa electrónica, estructura de madera, cables/conectores, piezas industriales) debe bajar a 4; la fusión natural propuesta es unir **cables/conectores + piezas industriales** en un solo componente («kit industrial de conexión»), dejando: bobina de cobre · placa electrónica · estructura de madera · kit industrial de conexión. La propuesta de dificultad del informe (reparto custodiado, ensamblaje en fases con ruido, combustible caro) se recalcula sobre 4 piezas cuando Sr. Stone confirme la fusión.
