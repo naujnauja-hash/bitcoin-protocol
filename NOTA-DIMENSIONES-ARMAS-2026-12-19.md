@@ -19,3 +19,7 @@ Dictado de Sr. Stone: «Recuerda que el arma que se construye no debe de ser muy
 ## 4. Encargo
 
 Informe de dimensiones y armas: (a) medir los tamaños reales de los 18 bloques construidos desde los builders/escenas; (b) contrastar con la escala de referencia de los mapas de Dead by Daylight (fuentes citadas); (c) veredicto por bloque — cuáles cumplen la ocupación 1–5 + killer + secuaces y cuáles habría que ampliar, sin tocar el esqueleto funcional validado; (d) propuesta de dificultad de construcción del FRANKENSTEIN (parámetros concretos) y de obtención de PEACEMAKER/GHOST, para aprobación de Sr. Stone. Sin cambios de código: es papel, como manda la puerta de la Fase 1.5.
+
+## TAMAÑO OBJETIVO — DECIDIDO (Sr. Stone, 2026-12-19 11:47 AST)
+
+**Objetivo: ~10.000 m² por bloque** — más grande que el mapa promedio de Dead by Daylight (~9.149 m² según la medición de comunidad citada en el informe). Hoy cada bloque tiene 2.592 m²: la ampliación es de casi 4×, por la vía del informe: **cáscara nueva (anillo perimetral) alrededor del núcleo validado**, sin tocar nodos, escondites ni rutas actuales. Este tamaño objetivo pasa a ser parte del estándar de producción de cada bloque (entra con la Art Bible v2 y con la producción bloque a bloque tras la Fase 1.5).

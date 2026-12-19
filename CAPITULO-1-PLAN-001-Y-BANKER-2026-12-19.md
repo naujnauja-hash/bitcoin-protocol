@@ -50,3 +50,7 @@ Este paquete deja el Capítulo 1 listo para producirse: qué se construye, en qu
 Sr. Stone pidió la recomendación de Jarvis para la perfección y ordenó ejecutarla («Haz eso entonces»): **la puerta se mantiene.** La producción visual dentro del motor arranca al cerrar los cimientos (Tarea 7, tag v0.31); toda la preparación corre desde ya en paralelo.
 
 Motivo técnico registrado: la Tarea 5, en su paso 2, **regenera las escenas de los 18 niveles desde los builders** — empezar la transformación visual del 001 hoy chocaría con esa regeneración (la misma escena tocada por dos lados) y obligaría a rehacer trabajo. La preparación — este paquete, el contraste de la Art Bible y el catálogo de assets — no choca y avanza desde hoy.
+
+## ADENDA — TAMAÑO OBJETIVO DEL BLOQUE (2026-12-19 11:47 AST)
+
+Sr. Stone fijó el tamaño objetivo en **~10.000 m² por bloque** (hoy el 001 tiene 2.592 m²). La transformación del 001 incluye por tanto una capa previa: la **ampliación por cáscara** — anillo perimetral nuevo alrededor del núcleo validado, que queda intacto (ver `INFORME-DIMENSIONES-ARMAS-2026-12-19.md`). El orden de capas del §1 se aplica sobre el mapa ya ampliado.
