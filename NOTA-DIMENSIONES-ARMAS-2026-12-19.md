@@ -14,7 +14,7 @@ Dictado de Sr. Stone: «Recuerda que el arma que se construye no debe de ser muy
 
 - **Ocupación de diseño:** de **1 jugador hasta 5 jugadores, más el killer, más los secuaces** que el killer tenga a veces (drones, robots, piezas-zombie) — el mapa debe respirar como un mapa con hordas puntuales, no como un pasillo.
 - **Tamaño objetivo:** **espacioso, pero no abismal** — NO como un mapa de zombies de Call of Duty; **un poco más grande que un mapa de Dead by Daylight**.
-- **Punto a confirmar:** el diseño vigente dice cooperativo de 1 a 4 jugadores; las palabras de hoy dicen hasta 5 jugadores más el killer. El informe dimensiona para el caso mayor y Sr. Stone confirma el número al verlo.
+- **DECIDIDO (2026-12-19 11:46 AST): máximo de 5 JUGADORES** — cooperativo de 1 a 5, más el killer y sus secuaces. Sustituye el «1 a 4» del diseño vigente: el GDD (§7 y la tabla de identidad) y el texto «CO-OP 1-4» del menú oficial aprobado deberán armonizarse a «1-5» en la capa documental/de implementación (la imagen del menú no se altera; el menú en el juego se construye con el número correcto).
 
 ## 4. Encargo
 
