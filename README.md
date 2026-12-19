@@ -1130,6 +1130,19 @@ poder ser eliminado.
 
 ### Registro de construcción
 
+- **2026-12-18 21:17 AST (Sr. Stone, chat principal):** 🐰
+  **PERSONAJE NUEVO — «LA ANFITRIONA»** (etiqueta de trabajo; el
+  nombre propio está pendiente): mujer sexy y misteriosa, con
+  máscara de conejo de porcelana agrietada y estética de cabaret,
+  que **recibe al jugador a la entrada de cada nuevo nivel y
+  coquetea con él de manera un poco siniestra; es parte del orden
+  mundial**. Imagen de concepto suministrada por Sr. Stone en
+  `assets/concepto-final/la-anfitriona-concepto.jpg`; registro
+  completo en **`PERSONAJE-LA-ANFITRIONA-2026-12-18.md`** con las
+  3 preguntas de diseño abiertas (nombre, presencia física o por
+  pantallas, y si sus frases cargan información real). Con sus
+  respuestas se integra al elenco del GDD y a la Art Bible.
+
 - **2026-12-18 21:06 AST (sesión continua, Fase 1.5 — Tarea 4
   Fase B, lote final 013–018, tercer nivel):** ✅ **BLOQUE 017
   THE MIRROR VAULT MIGRADO A BaseLevel** (rama
