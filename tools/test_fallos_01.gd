@@ -124,20 +124,25 @@ func _test_hiding_vision() -> void:
 func _test_wall_occlusion() -> void:
 	# Jugador SIN esconder, tras la pared norte (muro en z = -28),
 	# a 4,5 m del Banco: la pared debe bloquear la visión de ambos.
-	_player.global_position = Vector3(0, 0.95, -30.5)
-	_bank.global_position = Vector3(0, 0.0, -26.0)
-	_bank.look_at(Vector3(0, 0.0, -30.0), Vector3.UP)
+	# El carril es x=-10, un tramo SÓLIDO del muro: desde la
+	# sesión de la Zona J el eje x=0 es la puerta sellable F<->J
+	# (DISENO-MAPA §3.5), por donde la visión pasa legítimamente
+	# con la puerta abierta — la oclusión se verifica donde el
+	# muro sigue siendo muro, que es la intención de la prueba.
+	_player.global_position = Vector3(-10, 0.95, -30.5)
+	_bank.global_position = Vector3(-10, 0.0, -26.0)
+	_bank.look_at(Vector3(-10, 0.0, -30.0), Vector3.UP)
 	_assert.check(not _bank._can_see_player(),
 		"F2 001 oclusión: el Banco NO ve a través de la pared norte")
-	_scout.global_position = Vector3(0, 2.3, -26.0)
+	_scout.global_position = Vector3(-10, 2.3, -26.0)
 	_scout.set("detection", 0.0)
 	_scout.set("_detect_timer", 0.0)
 	_scout_ticks(6)
 	_assert.check(float(_scout.get("detection")) == 0.0,
 		"F2 001 oclusión: el dron NO detecta a través de la pared norte")
 	# Control: el mismo jugador a este lado de la pared SÍ es visto.
-	_player.global_position = Vector3(0, 0.95, -24.0)
-	_bank.look_at(Vector3(0, 0.0, -24.0), Vector3.UP)
+	_player.global_position = Vector3(-10, 0.95, -24.0)
+	_bank.look_at(Vector3(-10, 0.0, -24.0), Vector3.UP)
 	_assert.check(_bank._can_see_player(),
 		"F2 001 oclusión control: sin pared de por medio el Banco SÍ ve")
 	_scout.set("detection", 0.0)

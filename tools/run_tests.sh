@@ -423,6 +423,27 @@ else
 	printf "%-16s %10s %7s %7ss %s\n" "test_zone_i" "$ZI_PASSES" "0" "$((ZI_END - ZI_START))" "OK"
 fi
 rm -f "$ZI_LOG"
+# Caminabilidad de la Zona J (Etapa 1 del Bloque 001): malla
+# estándar sin Cyclops, arcos B<->J y D<->J, puerta sellable
+# F<->J, callejones del Archivo, despacho SELLADO, sellos de los
+# pasos J<->L y J<->K y navmesh muelle->Archivo.
+ZJ_LOG="$(mktemp)"
+ZJ_START=$(date +%s)
+timeout 300 "$GODOT" --headless --path . "res://tools/test_zone_j.tscn" > "$ZJ_LOG" 2>&1
+ZJ_CODE=$?
+ZJ_END=$(date +%s)
+ZJ_PASSES=$(grep -c "^PASS " "$ZJ_LOG" || true)
+ZJ_FAILS=$(grep -c "^FAIL " "$ZJ_LOG" || true)
+ZJ_SCRIPTERR=$(grep -c "SCRIPT ERROR" "$ZJ_LOG" || true)
+if [ "$ZJ_CODE" -ne 0 ] || [ "$ZJ_FAILS" -ne 0 ] || [ "$ZJ_SCRIPTERR" -ne 0 ]; then
+	printf "%-16s %10s %7s %7ss %s\n" "test_zone_j" "$((ZJ_PASSES + ZJ_FAILS))" "$ZJ_FAILS" "$((ZJ_END - ZJ_START))" "FALLA (exit=$ZJ_CODE fail=$ZJ_FAILS script_error=$ZJ_SCRIPTERR)"
+	cp "$ZJ_LOG" "/tmp/run_tests-zone_j.log"
+	echo "  registro de la falla: /tmp/run_tests-zone_j.log"
+	TOTAL_FAIL=1
+else
+	printf "%-16s %10s %7s %7ss %s\n" "test_zone_j" "$ZJ_PASSES" "0" "$((ZJ_END - ZJ_START))" "OK"
+fi
+rm -f "$ZJ_LOG"
 # Flujo completo de la Tarea 7 (menú → 001 → pausa → transición
 # → 002 → menú → Continuar): cierra la suite porque recorre el
 # arranque real del juego de principio a fin.
