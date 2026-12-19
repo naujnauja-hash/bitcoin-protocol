@@ -1130,6 +1130,62 @@ poder ser eliminado.
 
 ### Registro de construcción
 
+- **2026-12-18 21:44 AST (sesión continua, Fase 1.5 — Tarea 4
+  Fase B, lote final 013–018, cuarto nivel):** ✅ **BLOQUE 015
+  THE LEDGER MIGRADO A BaseLevel** (rama `fase1-5/base-level`,
+  sin merge a main y sin sincronizar a GitHub, HEAD no es main).
+  Línea base de la sesión: suite VERDE (135 aserciones + huella
+  18/18 + prioridad 86/86). **Paso de prioridad en su propio
+  commit** (`992270e`): `tools/test_priority.gd` crece de 86 a
+  **97 aserciones** con los casos del 015 — PEACEMAKER en
+  after_pickups (pierde contra un pickup del Arsenal, gana a la
+  estación, sola se recoge) y control del libro en mid (gana la
+  estación con ambos en radio; solo, se usa, con
+  `false_entries_used` del HarvestLordSystem como
+  comprobación). **Validación contra el ORIGINAL:** worktree en
+  el tag `v0.30` con solo los archivos de la prueba copiados →
+  **97/97 PASS, exit 0**; después en la rama actual sin migrar
+  todavía → **97/97 PASS, exit 0**. Ningún caso pasa en el
+  original y falla en la rama. **Gancho nuevo en su propio
+  commit previo** (`1a3a686`, suite verde con ese commit solo:
+  135 + huella 18/18 + prioridad 97/97): `_on_exit_hiding_level(spot)`
+  en BaseLevel — efecto propio tras salir de un escondite,
+  llamado en `_exit_hiding` tras el registro común en el
+  Director; por defecto vacío, sin cambio para los demás
+  niveles; lo necesita el 015, cuyo original registra el
+  escondite usado en el gran libro del Harvest Lord (hábito +
+  entrada). **Migración en un commit** (`d5e8799`): **015 THE
+  LEDGER 1.387 → 489 líneas**; HarvestLordSystem por ganchos
+  reutilizados `_try_level_interact_after_pickups`
+  (PEACEMAKER en línea, entre pickups y estaciones),
+  `_try_level_interact_mid` (controles del libro),
+  `_on_chase_route_used` (hábito de loop), `_on_emp_level`
+  (hábito de EMP), `_extra_prompts_early`,
+  `_handle_level_input` (disparo con V),
+  `_can_exit`/`_can_open_final`/`_on_exit_blocked_level`
+  (salida sellada con el Lord libre y el código resuelto),
+  `_on_node_completed_level` (entrada del nodo en el libro y
+  refuerzo Hunter), `_on_node_exploded_level` (entrada de la
+  explosión), `_extra_objective_lines_early` PEACEMAKER +
+  segmento vacío que preserva el separador literal del
+  original + `_extra_objective_lines` LIBRO +
+  `_extra_status` del libro, y el gancho nuevo
+  `_on_exit_hiding_level`. **Notas de fidelidad:** la
+  bienvenida del original mostraba por error de copiado el
+  texto del Bloque 014 — se preservó literal y queda anotada
+  para la Tarea 4.5; el prompt del control del libro iba en el
+  original antes que puertas/ventanas, pero la geometría de
+  la escena hace ese solape inalcanzable (mín. ~6,3 m entre
+  centros frente a 5,4 m de suma de radios), así que servirlo
+  desde `_extra_prompts_early` preserva todos los casos
+  alcanzables (documentado en el encabezado del nivel).
+  Suite completa tras migrar, verificada por la sesión:
+  **135 aserciones + huella 18/18 idéntica + prioridad
+  97/97, VERDE, exit 0**. Revertidos en el lote final hasta
+  aquí: ninguno. Siguiente paso del lote final (orden de
+  Sr. Stone): **014** (luego 018, este último con su freno
+  de 3 ganchos). La Tarea 4 NO se cierra todavía.
+
 - **2026-12-18 21:39 AST (Sr. Stone, chat principal):** ⚖️
   **DECISIÓN DE ESCALERA: LA FAMILIA APARECE SOLO JUNTA, EN EL
   PENÚLTIMO NIVEL (020 BLOCK ZERO).** Las cinco casas dejan de ser
