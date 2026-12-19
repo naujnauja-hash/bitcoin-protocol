@@ -1130,6 +1130,60 @@ poder ser eliminado.
 
 ### Registro de construcción
 
+- **2026-12-19 15:05 AST (sesión continua, Fase 1.5 — TAREA 6,
+  paso 2 HECHO: jefe del 009 con cuerpo físico — identidad
+  vigente THE PRESIDENT):** línea base de la sesión (antes del
+  Broadcaster): **suite VERDE, exit 0 — 135 aserciones +
+  huella dorada 18/18 + prioridad 125/125 + rodeo 9/9 + pared
+  de drones 13/13 + rodeo del Auditor 10/10 + rodeo de
+  Sentence 10/10 + rodeo del Bank Boss 10/10, 0 errores de
+  NavigationServer**. En la rama `fase1-5/cuerpos` (commits
+  `29893fc`, `0b6d810`, `8294628`): el script del jefe del 009
+  pasa de `Node3D` a **`CharacterBody3D` +
+  `NavigationAgent3D`** (capa 3 valor 4, máscara 3, cápsula
+  r=0.4 h=2.0, según `PROPUESTA-CUERPOS-TAREA6.md` §2.1), con
+  el patrón ya probado (ruta de navegación, `velocity` +
+  `move_and_slide()`, guarda de primera sincronización;
+  umbrales 0.15/1.2 y velocidad 3.8 × `speed_mult` conservados
+  sobre la distancia plana; `mark_defeated()` desactiva el
+  cuerpo). El **builder del 009** crea la raíz como
+  `CharacterBody3D` con su `BodyCollision` y su agente; el
+  nivel 009 se regeneró y la navmesh se rehorneó (conteo:
+  345 → 347 nodos). **Prueba nueva `tools/test_oil_king_
+  wall.tscn` integrada en `tools/run_tests.sh` (10/10):** el
+  jefe del 009 **rodea** el pilar de la columnata (desvío
+  máximo x=1.67), nunca entra en él (distancia exacta a la
+  caja contra su radio) y **llega** al punto; el cuerpo
+  derrotado deja de bloquear. **Suite tras los cambios, en la
+  rama: VERDE, exit 0 — 135 + 18/18 + 125/125 + rodeo 9/9 +
+  pared de drones 13/13 + Auditor 10/10 + Sentence 10/10 +
+  Bank Boss 10/10 + Broadcaster 10/10 + jefe del 009 10/10,
+  huella dorada idéntica.**
+  **CORRECCIÓN DE IDENTIDAD (Sr. Stone, 2026-12-19 15:01
+  AST): «No hay ningún Oil King».** La escalera vieja de
+  jefes del prototipo (Bank Boss, Broadcaster, Oil King, Arms
+  Broker, Harvest Lord, Technocrat, President como nombres de
+  jefe) está **ANULADA**: los únicos jefes son **LOS 7**, con
+  el mapa de encuentros 001–003 THE BANKER · 004–006 THE
+  WATCHER · 007–009 THE PRESIDENT · 010–012 THE TECHNOCRAT ·
+  013–015 THE MASON · 016–018 THE FAMILY · 019–021 WHO KNOWS
+  WHO. **Correspondencia de los cuerpos de esta tarea con
+  LOS 7** (el trabajo de cuerpos es agnóstico al nombre; el
+  código conserva los identificadores viejos hasta la sesión
+  de renombrado **INC-1**, que va DESPUÉS de esta tarea y no
+  forma parte de ella): cuerpo del 003 (código `BankBoss`) =
+  **THE BANKER** · cuerpo del 006 (código `Broadcaster`,
+  migrado en la entrada anterior) = **THE WATCHER** · cuerpo
+  del 009 (código `OilKing`) = **THE PRESIDENT** · cuerpo del
+  012 (código `ArmsBroker`) = **THE TECHNOCRAT** · cuerpo del
+  015 (código `HarvestLord`) = **THE MASON** · cuerpos del
+  018 (códigos `Technocrat` y `President`, el capítulo doble
+  viejo) = **THE FAMILY** · WHO KNOWS WHO (019–021) aún no
+  tiene cuerpo: sus bloques no están construidos. **La Tarea
+  6 NO está cerrada:** faltan los cuerpos del 012, del 015 y
+  los dos del 018. Sin merge a `main` ni espejo a GitHub.
+  **Siguiente: migrar el cuerpo del 012 (THE TECHNOCRAT).**
+
 - **2026-12-19 15:00 AST (sesión continua, Fase 1.5 — TAREA 6,
   paso 2, tipo 5 de 6 HECHO: Broadcaster con cuerpo físico):**
   línea base antes de cambiar código: **suite VERDE, exit 0 —
