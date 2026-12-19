@@ -628,12 +628,29 @@ func _build_sentence(pos: Vector3, patrol: Array) -> Node3D:
 
 
 func _build_auditor(aud_name: String, pos: Vector3, patrol: Array) -> Node3D:
-	var root := Node3D.new()
+	var root := CharacterBody3D.new()
+	root.collision_layer = 4  # Tarea 6: enemigos_cuerpo (capa 3)
+	root.collision_mask = 3  # Tarea 6: mundo_estatico(1)+jugador(2)
+	root.floor_snap_length = 0.3  # Tarea 6: mismo cuerpo que el Banco
 	root.name = aud_name
 	root.add_to_group("auditors", true)
 	root.set_script(load("res://scripts/ai/auditor.gd"))
 	root.position = pos
 	root.set("patrol_points", patrol)
+	var aud_cs := CollisionShape3D.new()
+	aud_cs.name = "BodyCollision"
+	var aud_cap := CapsuleShape3D.new()
+	aud_cap.radius = 0.4  # Tarea 6: capsula del secuaz (propuesta §2.1)
+	aud_cap.height = 2.0
+	aud_cs.shape = aud_cap
+	aud_cs.position = Vector3(0, 1.0, 0)  # origen del cuerpo a ras de suelo
+	root.add_child(aud_cs)
+	var aud_nav := NavigationAgent3D.new()
+	aud_nav.name = "NavigationAgent3D"
+	aud_nav.path_desired_distance = 0.6
+	aud_nav.target_desired_distance = 0.8
+	aud_nav.max_speed = 6.0
+	root.add_child(aud_nav)
 	var suit := _mat(Color(0.06, 0.06, 0.08), Color(0, 0, 0), 0.0, 0.3)
 	var body := MeshInstance3D.new()
 	var sm := SphereMesh.new()
