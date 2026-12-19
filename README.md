@@ -1130,6 +1130,15 @@ poder ser eliminado.
 
 ### Registro de construcción
 
+- **2026-12-19 01:31 AST (Sr. Stone, chat principal):** 🗺️
+  **MAPA DE NIVELES DE LOS 7 — APROBADO** con su «Sí»: Banker
+  003 · Watcher 006 · aparatos de casa en 009 y 012 · Mason 015 ·
+  Technocrat → President 018 · Familia junta 020 · Who Knows Who
+  021. Matiz: el Banker rige por su imagen oficial propia, no por
+  el retrato del Bank Boss. Registrado en la cabecera del GDD y en
+  `LOS-7-REGISTRO-2026-12-19.md`; la armonización del texto del
+  §3K es el paso documental siguiente.
+
 - **2026-12-19 01:29 AST (Sr. Stone, chat principal):** 🖼️
   **HOJA DE LOS 7 v2 — CON SUS ROSTROS OFICIALES:** regenerada a
   petición suya con el Banker y el Mason de sus imágenes oficiales

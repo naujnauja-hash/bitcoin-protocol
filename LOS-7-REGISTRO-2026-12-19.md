@@ -30,6 +30,25 @@ A petición de Sr. Stone («¿Tienes la imagen de los 7?»), Jarvis generó la p
 
 **Hoja de conjunto v2 — con los rostros oficiales (2026-12-19 01:29 AST):** regenerada a petición suya con las imágenes oficiales del BANKER y del MASON ya archivadas: `assets/concepto-final/media-generation-photorealistic-cinematic-group-0-454a94de-c9d6-49dc-9878-904993df0061.webp` — el consejo alrededor de una mesa de mármol: el Watcher a la izquierda, el Banker reclinado con su puro, el Technocrat, WHO KNOWS WHO encapuchado y sin rostro al centro elevado, el President, el Mason sentado al frente con su cabeza y manos de metal dorado, y la Familia como bloque a la derecha. De los 7, solo **THE WATCHER** sigue llevando un rostro inventado por Jarvis (la máscara de un solo lente), a la espera de su versión.
 
+## MAPA DE NIVELES — APROBADO (2026-12-19, 01:31 AST)
+
+Sr. Stone aprobó el mapa propuesto (`~/workspace/proactivity/los-7-mapa-de-niveles-propuesta.md`) con su «Sí» en el chat principal, con el matiz del Banker indicado abajo:
+
+| Nivel | Encuentro |
+|---|---|
+| **003 — THE PAPER ARCHIVES** | **THE BANKER** (hereda la mecánica del archivo de la deuda) |
+| **006 — THE PACKET HALL** | **THE WATCHER** (hereda la interceptación de señal) |
+| **009 — MONETARY CONTROL** | El aparato de la casa de la energía (mecánica del racionamiento, sin figura de los 7) |
+| **012 — THE BOARDROOM** | El aparato de la casa de las armas (mecánica del expediente de guerra, sin figura de los 7) |
+| **015 — THE LEDGER** | **THE 33RD DEGREE MASON** (hereda el libro de raciones y remedios; al arder su libro maestro, el Threat Director pierde la memoria de hábitos desde el 016) |
+| **018 — THE DECISION CHAMBER** | **THE TECHNOCRAT → THE PRESIDENT** (sin cambio) |
+| **020 — BLOCK ZERO** | **THE FAMILY** junta, como consejo (sin cambio) |
+| **021 — THE LAST PROTOCOL** | **WHO KNOWS WHO** (sin cambio) |
+
+Consecuencias para las personas de las casas: el BANK BOSS, el BROADCASTER, el OIL KING, el ARMS BROKER y el HARVEST LORD quedan como las cinco personas de la Familia, que aparecen juntas en el 020; sus mecánicas de capítulo ya construidas pasan a las figuras y aparatos de esta tabla. **Matiz del Banker:** rige su imagen oficial propia (01:28 AST) — figura propia con rostro propio, no el retrato del Bank Boss.
+
+Pendiente de ejecución documental: la armonización completa del texto del §3K del GDD con este mapa (las notas de cabecera ya lo registran). El diseño del encuentro conjunto de la Familia en el 020 sigue sin existir.
+
 ## Qué NO fija todavía
 
 - **El orden de la lista parece orden de poder, no de aparición:** WHO KNOWS WHO va primero en la lista y es el jefe final (021); LA FAMILIA va segunda y está fijada en el 020. Por tanto los niveles de cada uno **no se asignan por el orden de esta lista**: queda pendiente la asignación de nivel por personaje (la cadencia de la hoja: 003/006/009/012/015/018/021, con la Familia en el 020 como excepción ya decidida). Jarvis preparará una propuesta de mapa para su aprobación; ninguna sesión asigna puestos por su cuenta.
