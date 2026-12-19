@@ -30,3 +30,7 @@ Sr. Stone la recordó expresamente hoy — «la que te da la bienvenida a cada n
 
 - **Recibe EN PERSONA**, en la puerta de cada nivel — no por pantallas. Con esto, sus tres preguntas de diseño quedan CERRADAS (nombre: Miss Bunny; líneas: consejo real; presencia: en persona).
 - **Su trato con el jugador:** siempre lo **toquetea un poco** como parte de su coqueteo — un roce, una mano que se demora — sexy pero **ligeramente tenebroso**; puede incluir **susurros sexys** y gestos de ese tipo. La recepción es una escena corta en persona en la entrada de cada bloque: dulce por fuera, con la amenaza respirando debajo.
+
+## CORRECCIÓN DE TONO (Sr. Stone, 2026-12-19 11:38 AST)
+
+«Pero no es dulce — es sensual, es sexy, es provocativa, tenebrosa.» **Miss Bunny NO es dulce**: cualquier redacción anterior en este archivo que la pinte dulce o amable queda corregida. Su registro es **sensual, sexy y provocativa**, con lo **tenebroso** siempre presente — la atracción y la amenaza son la misma cosa en ella; no hay una cara amable encima de la oscura.
