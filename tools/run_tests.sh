@@ -242,6 +242,30 @@ else
 	printf "%-16s %10s %7s %7ss %s\n" "test_broadcaster_wall" "$BC_PASSES" "0" "$((BC_END - BC_START))" "OK"
 fi
 rm -f "$BC_LOG"
+# Prueba de rodeo del jefe del 009 (Tarea 6; identidad vigente:
+# THE PRESIDENT, encuentros 007–009 de LOS 7 — el código aún lo
+# nombra OilKing hasta el renombrado INC-1): con punto de
+# patrulla al otro lado del pilar de la columnata, lo rodea por
+# la ruta de navegación y llega; el cuerpo derrotado deja de
+# bloquear.
+OK_LOG="$(mktemp)"
+OK_START=$(date +%s)
+timeout 120 "$GODOT" --headless --path . "res://tools/test_oil_king_wall.tscn" > "$OK_LOG" 2>&1
+OK_CODE=$?
+OK_END=$(date +%s)
+OK_PASSES=$(grep -c "^PASS " "$OK_LOG" || true)
+OK_FAILS=$(grep -c "^FAIL " "$OK_LOG" || true)
+OK_SCRIPTERR=$(grep -c "SCRIPT ERROR" "$OK_LOG" || true)
+OK_NAVERR=$(grep -c "before first map synchronization" "$OK_LOG" || true)
+if [ "$OK_CODE" -ne 0 ] || [ "$OK_FAILS" -ne 0 ] || [ "$OK_SCRIPTERR" -ne 0 ] || [ "$OK_NAVERR" -ne 0 ]; then
+	printf "%-16s %10s %7s %7ss %s\n" "test_oil_king_wall" "$((OK_PASSES + OK_FAILS))" "$OK_FAILS" "$((OK_END - OK_START))" "FALLA (exit=$OK_CODE fail=$OK_FAILS script_error=$OK_SCRIPTERR nav_error=$OK_NAVERR)"
+	cp "$OK_LOG" "/tmp/run_tests-oil_king_wall.log"
+	echo "  registro de la falla: /tmp/run_tests-oil_king_wall.log"
+	TOTAL_FAIL=1
+else
+	printf "%-16s %10s %7s %7ss %s\n" "test_oil_king_wall" "$OK_PASSES" "0" "$((OK_END - OK_START))" "OK"
+fi
+rm -f "$OK_LOG"
 if [ "$TOTAL_FAIL" -ne 0 ]; then
 	echo "SUITE: FALLO"
 	exit 1
