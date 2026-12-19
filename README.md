@@ -1130,6 +1130,19 @@ poder ser eliminado.
 
 ### Registro de construcción
 
+- **2026-12-18 21:18 AST (Sr. Stone, chat principal):** 🎭
+  **LA FAMILIA TIENE IMAGEN OFICIAL** — suministrada por Sr. Stone
+  en `assets/concepto-final/la-familia-oficial.jpg`: las cinco
+  casas enmascaradas ante el estandarte del hexagrama (carnero
+  dorado, novia de la peste blanca, demonio rojo de dos caras,
+  doctor de la peste negro, máscara lisa dorada). El retrato
+  generado por Jarvis esta mañana queda como concepto de apoyo.
+  **Y una nota de diseño suya: «son los del penúltimo nivel».**
+  Registro en **`LA-FAMILIA-REGISTRO-2026-12-18.md`** con los dos
+  pendientes que abre: si el bloque 020 reúne al consejo completo
+  además de los capítulos individuales 003–015 (a confirmar por
+  él antes de tocar el §3K) y el mapa casa ↔ máscara.
+
 - **2026-12-18 21:17 AST (Sr. Stone, chat principal):** 🐰
   **PERSONAJE NUEVO — «LA ANFITRIONA»** (etiqueta de trabajo; el
   nombre propio está pendiente): mujer sexy y misteriosa, con

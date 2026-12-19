@@ -1,0 +1,9 @@
+# LA FAMILIA — imagen oficial y nota del penúltimo nivel (Sr. Stone, 2026-12-18)
+
+**Declaración de Sr. Stone (2026-12-18 21:18 AST):** «Estos son la familia de la que hablamos y son los del penúltimo nivel».
+
+**Imagen oficial de THE FAMILY:** `assets/concepto-final/la-familia-oficial.jpg` (suministrada por Sr. Stone, 1179×664) — cinco figuras enmascaradas ante un estandarte con hexagrama: (izquierda, de pie) máscara dorada de cráneo de carnero con cuernos, chaqueta roja de lentejuelas y cadena de oro; (centro, de pie) novia de blanco con velo de encaje y máscara blanca de pico (plague doctor), colgante de estrella; (derecha, de pie) máscara roja de demonio de dos caras, túnica clerical roja; (sentado, izquierda) doctor de la peste negro, traje oscuro; (sentada, derecha) máscara lisa dorada, vestido negro y oro. Cinco figuras = las cinco casas. Esta imagen pasa a ser LA referencia de la Familia; el retrato generado por Jarvis el mismo día (del atrio brutalista, con la matriarca de cabeza de ciervo) queda como concepto de apoyo.
+
+**Pendientes que esta declaración abre (registrados, sin resolver por inferencia):**
+1. **El penúltimo nivel:** en la escalera vigente (GDD §3K) cada casa cae en su propio capítulo (003 BANK BOSS, 006 BROADCASTER, 009 OIL KING, 012 ARMS BROKER, 015 HARVEST LORD), el 018 es el capítulo doble del poder visible y el 021 es WHO KNOWS WHO. El bloque penúltimo de la campaña es el **020 BLOCK ZERO**. La declaración de Sr. Stone coloca a la Familia en el penúltimo nivel: la lectura natural es que en el 020 la Familia aparece **reunida como consejo completo** (además de sus capítulos individuales), pero eso debe confirmarlo él antes de tocar el §3K: ¿el 020 reúne a las cinco casas juntas, o la declaración sustituye la distribución por capítulos?
+2. **El mapa casa ↔ máscara:** cuál de las cinco figuras es cada casa (Bank Boss, Broadcaster, Oil King, Arms Broker, Harvest Lord) no está especificado; no se asigna por inferencia.
