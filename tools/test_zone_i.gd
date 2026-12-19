@@ -4,17 +4,19 @@ extends Node
 ## LA CISTERNA (DISENO-MAPA-BLOQUE-001-2026-12-19 §3.4/§4.2) está
 ## construida con Cyclops 1.0.2 y convertida a malla estándar.
 ## Esta prueba verifica, sobre el nivel 001 ya integrado:
-##   1. la zona llega como malla estándar: 20 MeshInstance3D +
-##      20 StaticBody3D y NINGÚN nodo Cyclops;
+##   1. la zona llega como malla estándar: 19 MeshInstance3D +
+##      19 StaticBody3D y NINGÚN nodo Cyclops (20 en su sesión:
+##      la compuerta K<->I se retiró en la sesión de la Zona K);
 ##   2. el Sound Manager reconoce la zona I sin tocar H ni el núcleo;
 ##   3. los escondites del nivel son 9 (los 2 nuevos de I incluidos);
 ##   4. un cuerpo de prueba ENTRA desde el muelle de H por la puerta
 ##      del muelle (z~42) y llega al centro del vaso;
 ##   5. el mismo cuerpo cruza el vano E<->I (x=+20) en los dos
 ##      sentidos y entra al cuarto de bombas por su puerta;
-##   6. el cuerpo NO atraviesa el muro sur, el muro este, el tramo
-##      sólido del muro norte ni la compuerta K<->I (cerrada hasta
-##      que exista K: ningún vano al vacío, doctrina de la Zona H);
+##   6. el cuerpo NO atraviesa el muro sur, el muro este ni el
+##      tramo sólido del muro norte; el paso K<->I quedó ABIERTO
+##      en la sesión de la Zona K (compuerta retirada) y se cruza
+##      en los dos sentidos;
 ##   7. la navmesh horneada conecta el muelle con el vaso y el salón
 ##      este (E) con la zona oscura bajo la pasarela.
 
@@ -88,10 +90,10 @@ func _ready() -> void:
 	var zone_i: Node = level.get_node_or_null("ZoneI")
 	_assert.check(zone_i != null, "zona I: el nivel instancia ZoneI")
 	if zone_i:
-		_assert.check_eq(_count_class(zone_i, "MeshInstance3D"), 20,
-			"zona I: 20 MeshInstance3D estándar")
-		_assert.check_eq(_count_class(zone_i, "StaticBody3D"), 20,
-			"zona I: 20 StaticBody3D estándar")
+		_assert.check_eq(_count_class(zone_i, "MeshInstance3D"), 19,
+			"zona I: 19 MeshInstance3D estándar (la compuerta K<->I se retiró con la Zona K)")
+		_assert.check_eq(_count_class(zone_i, "StaticBody3D"), 19,
+			"zona I: 19 StaticBody3D estándar")
 		var cyclops_left := 0
 		for n in zone_i.find_children("*", "", true, false):
 			if n is CyclopsBlock:
@@ -110,8 +112,8 @@ func _ready() -> void:
 		"zona I: el salón este sigue siendo la zona E")
 
 	# --- 3: escondites --------------------------------------------------
-	_assert.check_eq(get_tree().get_nodes_in_group("hiding_spots").size(), 12,
-		"zona I: 12 escondites en el 001 (7 previos + 2 de I + 3 de J)")
+	_assert.check_eq(get_tree().get_nodes_in_group("hiding_spots").size(), 14,
+		"zona I: 14 escondites en el 001 (7 previos + 2 de I + 3 de J + 2 de K)")
 
 	# --- 4 a 6: caminatas con cuerpo de prueba --------------------------
 	_body = _make_body()
@@ -153,9 +155,12 @@ func _ready() -> void:
 	var fin_norte := await _push(Vector3(30, 0.9, 20), Vector3(0, 0, -1), 150)
 	_assert.check(fin_norte.z >= 17.15 and fin_norte.z <= 17.45,
 		"zona I: el tramo sólido del muro norte detiene al cuerpo en su cara (z=%.2f)" % fin_norte.z)
-	var fin_compuerta := await _push(Vector3(40, 0.9, 20), Vector3(0, 0, -1), 150)
-	_assert.check(fin_compuerta.z >= 17.15 and fin_compuerta.z <= 17.45,
-		"zona I: la compuerta K<->I detiene al cuerpo en su cara (z=%.2f)" % fin_compuerta.z)
+	_body.global_position = Vector3(40, 0.9, 20)
+	await get_tree().physics_frame
+	_assert.check(await _drive_to(Vector3(40, 0, 12), 300),
+		"zona I: el paso K<->I es transitable hacia la antesala (abierto con la Zona K)")
+	_assert.check(await _drive_to(Vector3(40, 0, 20), 300),
+		"zona I: el paso K<->I es transitable de vuelta al vaso")
 
 	# --- 7: navmesh horneada ---------------------------------------------
 	var region: NavigationRegion3D = level.get_node("NavigationRegion3D")

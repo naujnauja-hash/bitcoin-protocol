@@ -34,13 +34,15 @@ extends Node
 ##   núcleo en tools/build_level.gd — los únicos cambios sobre
 ##   el núcleo, como manda §3.5.
 ## - J<->L (paso NO, x~-40) y J<->K (paso NE, x~+40) quedan
-##   segmentados en el muro sur propio de J, con su dintel, pero
-##   SELLADOS por un bloque con nombre (SelloPasoJL/SelloPasoJK)
-##   mientras L y K no existan — la doctrina de la Zona I: ningún
-##   vano a una zona sin construir queda abierto al vacío. La
-##   sesión de L/K retira SOLO su bloque de sello y camina el
-##   paso. El suelo de J llega hasta z=-28 para que, al abrirse,
-##   los pasos no tengan hueco bajo el dintel.
+##   segmentados en el muro sur propio de J, con su dintel.
+##   Nacieron SELLADOS por un bloque con nombre
+##   (SelloPasoJL/SelloPasoJK) mientras L y K no existían — la
+##   doctrina de la Zona I: ningún vano a una zona sin construir
+##   queda abierto al vacío. La sesión de la Zona K retiró
+##   SelloPasoJK y el paso J<->K queda abierto y caminable; el
+##   SelloPasoJL sigue en su sitio hasta que exista L. El suelo
+##   de J llega hasta z=-28 para que los pasos no tengan hueco
+##   bajo el dintel.
 
 const OUT_PATH := "res://scenes/levels/zone_j_cyclops.tscn"
 
@@ -98,15 +100,15 @@ func _ready() -> void:
 	# Muro sur propio (|x| > 28,5; el tramo central es el muro
 	# norte del núcleo, que build_level.gd segmenta para los
 	# arcos y la puerta sellable): pasos J<->L (x en [-42, -38])
-	# y J<->K (x en [38, 42]) segmentados con su dintel y
-	# SELLADOS mientras L y K no existan.
+	# y J<->K (x en [38, 42]) segmentados con su dintel. El de L
+	# sigue SELLADO; el de K quedó abierto en la sesión de la
+	# Zona K (su sello se retiró).
 	_block(root, "MuroSurJOeste", AABB(Vector3(-52, 0, -29), Vector3(10, 12, 1)), _mat_concrete)
 	_block(root, "DintelPasoJL", AABB(Vector3(-42, 3.2, -29), Vector3(4, 8.8, 1)), _mat_concrete)
 	_block(root, "SelloPasoJL", AABB(Vector3(-42, 0, -29), Vector3(4, 3.2, 1)), _mat_concrete)
 	_block(root, "MuroSurJCentroOeste", AABB(Vector3(-38, 0, -29), Vector3(9.5, 12, 1)), _mat_concrete)
 	_block(root, "MuroSurJCentroEste", AABB(Vector3(28.5, 0, -29), Vector3(9.5, 12, 1)), _mat_concrete)
 	_block(root, "DintelPasoJK", AABB(Vector3(38, 3.2, -29), Vector3(4, 8.8, 1)), _mat_concrete)
-	_block(root, "SelloPasoJK", AABB(Vector3(38, 0, -29), Vector3(4, 3.2, 1)), _mat_concrete)
 	_block(root, "MuroSurJEste", AABB(Vector3(42, 0, -29), Vector3(10, 12, 1)), _mat_concrete)
 
 	# Las 3 filas de estanterías del Archivo (DISENO §3.4/§4.4):
