@@ -96,7 +96,7 @@ Fuentes:
 
 ### La vara de medir
 
-- **Ocupación de diseño (caso mayor, §F):** hasta **5 jugadores + el killer + el Banco Central (sistema y cuerpo físico) + secuaces puntuales** (drones Scout/Hunter/Guardian, robots, piezas-zombie según el killer). En el peor caso razonable conviven en el mapa **9–11 entidades móviles**.
+- **Ocupación de diseño (máximo DECIDIDO por Sr. Stone, §F):** hasta **5 jugadores + el killer + el Banco Central (sistema y cuerpo físico) + secuaces puntuales** (drones Scout/Hunter/Guardian, robots, piezas-zombie según el killer). En el peor caso razonable conviven en el mapa **9–11 entidades móviles**.
 - **Densidad resultante hoy:** 2.477 m² navegables ÷ 9–11 entidades ≈ **225–275 m² por entidad**. En Dead by Daylight: 5 entidades (4 supervivientes + 1 killer) en ~9.149 m² ≈ **1.830 m² por entidad**. Nuestra densidad de ocupación es del orden de **7 veces** la de DbD: el killer y el Banco están siempre «al lado», y no hay espacio para que 5 jugadores se repartan el mapa sin pisarse las rutas de persecución.
 - **Objetivo:** superficie tipo DbD (rango de la §B), «espacioso, no abismal».
 
@@ -190,12 +190,12 @@ Por tres razones de diseño:
 
 ---
 
-## F) PUNTO A CONFIRMAR POR SR. STONE — ¿4 O 5 JUGADORES?
+## F) NÚMERO DE JUGADORES — DECIDIDO POR SR. STONE: MÁXIMO 5
 
-- El **diseño vigente** dice cooperativo de **1 a 4 jugadores** (GDD §7, «Cooperativo 1–4 jugadores (diseño confirmado, 2026-12-17)»; también la tabla de identidad del GDD: «Cooperativo online 1–4 jugadores»).
-- El **dictado de hoy** (2026-12-19 11:42 AST) dice «es de 1 jugador **hasta 5 jugadores** más hay killer».
-- **Este informe ha dimensionado para el caso mayor: 5 jugadores + killer + Banco + secuaces.** Si Sr. Stone confirma 5, el GDD §7 y la tabla de identidad deben corregirse con una nota fechada (y el escalado del Threat Director, los rescates y la presión de los killers, que el §7 describe «para 4», deben revisarse para 5). Si confirma que son 4 y lo de hoy fue una forma de hablar, el dimensionado de este informe sigue siendo válido — queda del lado seguro.
-- **CONFIRMACIÓN PENDIENTE DE SR. STONE.** Hasta que la dé, el número oficial sigue siendo el del GDD: 1–4.
+- El **diseño anterior** decía cooperativo de **1 a 4 jugadores** (GDD §7, «Cooperativo 1–4 jugadores (diseño confirmado, 2026-12-17)»; también la tabla de identidad del GDD: «Cooperativo online 1–4 jugadores»).
+- El **dictado de hoy** (2026-12-19 11:42 AST) dijo «es de 1 jugador **hasta 5 jugadores** más hay killer», y Sr. Stone lo **DECIDIÓ expresamente hoy, 2026-12-19 11:46 AST**: **el máximo es de 5 JUGADORES — cooperativo 1–5, más el killer y sus secuaces.** Ya no es un punto pendiente de confirmación.
+- **Este informe dimensiona y juzga con ese máximo confirmado: 5 jugadores + killer + Banco + secuaces** (así se calculó la ocupación de la §C).
+- **Consecuencias documentales que quedan anotadas (no ejecutadas en este informe):** el GDD §7 y la tabla de identidad deben corregirse con una nota fechada que sustituya el «1–4» por «1–5», y el escalado que el §7 describe «para 4» (respuesta del Threat Director, temporizadores, rescates, presión de los killers) debe revisarse para 5 jugadores cuando se armonice el GDD. La regla madre del §7 no cambia: el jugador en solitario puede completarlo todo.
 
 ---
 
@@ -204,4 +204,4 @@ Por tres razones de diseño:
 1. **Dimensiones:** los 18 bloques miden lo mismo — 2.592 m² de suelo (40,5 sqT) — y quedan **cortos** frente a «un poco más grande que Dead by Daylight» (promedio DbD: 9.149 m² / 143 sqT, medido por la comunidad; no hay cifras oficiales). Ampliar es posible **sin tocar el esqueleto**: cáscara nueva (anillo perimetral) alrededor del salón validado, en la fase de producción.
 2. **FRANKENSTEIN (propuesta):** 5 componentes obligatorios repartidos entre el 010 y el 012, ensamblaje en 3 fases × 20 s en el taller del 013, SCRAP FUEL a 3 pilas → 1 unidad con 15 s de procesado ruidoso, consumo de 1 unidad por objetivo conectado.
 3. **PEACEMAKER y GHOST (propuesta):** mantenerlas **encontradas** (GHOST 008, PEACEMAKER 011), como ya dice el GDD.
-4. **A confirmar:** cooperativo de hasta 4 (GDD) o hasta 5 jugadores (dictado de hoy). Este informe dimensionó para 5.
+4. **Jugadores — DECIDIDO (2026-12-19 11:46 AST):** cooperativo **1–5 jugadores**, más el killer y sus secuaces. Este informe dimensionó con ese máximo; queda anotada la corrección pendiente del GDD §7 (de «1–4» a «1–5») para cuando se armonice el documento.
