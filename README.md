@@ -1130,6 +1130,54 @@ poder ser eliminado.
 
 ### Registro de construcción
 
+- **2026-12-19 13:10 AST (sesión continua, Fase 1.5 — TAREA 6,
+  paso 2, tipo 1 de 6 HECHO: drones Scout/Hunter/Guardian con
+  cuerpo físico):** línea base antes de cambiar código: **suite
+  VERDE, exit 0 — 135 aserciones + huella dorada 18/18 +
+  prioridad 125/125 + rodeo 9/9, 0 errores de NavigationServer**.
+  En la rama `fase1-5/cuerpos` (commits `73cb930`, `90be127`,
+  `4094f09`): `scout_drone.gd` pasa de `Node3D` a
+  **`CharacterBody3D` flotante** (`MOTION_MODE_FLOATING`, capa 4
+  valor 8, máscara 3, según `PROPUESTA-CUERPOS-TAREA6.md` §2.2):
+  el desplazamiento y el modo aliado usan `velocity` +
+  `move_and_slide()` vía `_fly_toward()` con la misma precisión
+  de llegada anterior; el rayo de detección excluye su propio
+  cuerpo (`query.exclude`); al quedar incapacitado o destruido,
+  `_disable_body_collision()` pone capa 0 y desactiva la forma
+  (el EMP conserva la colisión, como manda la propuesta). Hunter
+  y Guardian heredan el cuerpo sin tocar su código. Los **36
+  constructores de drones de los 18 builders** (`_build_drone`,
+  `_build_hunter`, `_build_guardian`) crean ahora la raíz como
+  `CharacterBody3D` con su `CollisionShape3D` de esfera r=0.45;
+  los 18 niveles se regeneraron (conteo: solo crece en una forma
+  por dron: 001 254→256, 015 403→412, etc.) y la navmesh se
+  rehorneó con `bake_navmeshes` (flujo builders → horneado; los
+  cuerpos nuevos no entran en el parseo, máscara 1). **Prueba
+  nueva `tools/test_drone_wall.tscn` integrada en
+  `tools/run_tests.sh` (13/13):** el Scout del 001 lanzado contra
+  el pilar de la columnata (ruido al otro lado) se detiene en
+  z=-14.55 — la cara del pilar (-15) más su radio — sin entrar
+  nunca (tolerancia de contacto documentada: la primera versión
+  de la aserción falló por 0.0002 m en el borde exacto; se midió
+  la profundidad real y se fijó la tolerancia en 0.25 m), el
+  Hunter del 004 hereda el cuerpo y el dron incapacitado deja de
+  bloquear. **Suite tras los cambios, en la rama: VERDE, exit 0 —
+  135 + 18/18 + 125/125 + rodeo 9/9 + pared de drones 13/13,
+  huella dorada idéntica.** Incidencias de la sesión: (1) una
+  sesión concurrente movió el checkout compartido a `main` a
+  mitad de sesión y cometió en `fase1-5/cuerpos` (`c58ca96`);
+  los cambios de esta sesión se rescataron con un parche y se
+  aplicaron sobre la rama correcta — nada se cometió en `main`
+  por esta sesión; (2) `PROPUESTA-CUERPOS-TAREA6.md` quedó
+  **truncado en su última línea en el propio commit del paso 1**
+  (la línea 189 contiene el marcador de truncamiento; faltan las
+  secciones tras el §4 — el resumen del registro del paso 1
+  conserva su contenido: orden de migración, riesgos y pruebas
+  nuevas). **La Tarea 6 NO está cerrada:** faltan Auditor,
+  Sentence y los jefes (003/006/009/012/015/018), un tipo por
+  sesión. Sin merge a `main` ni espejo a GitHub (la rama sigue
+  abierta). **Siguiente: migrar Auditor (008/009/012/018).**
+
 - **2026-12-19 12:30 AST (sesión continua, Fase 1.5 — TAREA 6,
   paso 1 HECHO: propuesta de cuerpos registrada):** línea base
   sobre `main` antes de cambiar nada: **suite VERDE, exit 0 —
