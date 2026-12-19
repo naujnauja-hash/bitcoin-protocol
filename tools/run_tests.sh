@@ -55,6 +55,58 @@ for s in $SCENES; do
 done
 echo "TOTAL: $TOTAL_ASSERT aserciones en 18 escenas"
 rm -rf "$OUT_DIR"
+# Huella dorada (Fase 1.5, Tarea 4 Fase B, paso 0 — Condición 2):
+# tras migrar un nivel, su huella debe salir IDÉNTICA a la guardada
+# en tools/golden/ (única diferencia permitida: la cadena de versión
+# del HUD, que la comparación de test_golden.gd normaliza).
+GOLD_LOG="$(mktemp)"
+GOLD_START=$(date +%s)
+timeout 300 "$GODOT" --headless --path . "res://tools/test_golden.tscn" -- --golden=check > "$GOLD_LOG" 2>&1
+GOLD_CODE=$?
+GOLD_END=$(date +%s)
+GOLD_FAILS=$(grep -c "^GOLDEN FAIL" "$GOLD_LOG" || true)
+GOLD_SCRIPTERR=$(grep -c "SCRIPT ERROR" "$GOLD_LOG" || true)
+if [ "$GOLD_CODE" -ne 0 ] || [ "$GOLD_FAILS" -ne 0 ] || [ "$GOLD_SCRIPTERR" -ne 0 ]; then
+	printf "%-16s %10s %7s %7ss %s\n" "test_golden" "-" "$GOLD_FAILS" "$((GOLD_END - GOLD_START))" "FALLA (exit=$GOLD_CODE fail=$GOLD_FAILS script_error=$GOLD_SCRIPTERR)"
+	cp "$GOLD_LOG" "/tmp/run_tests-golden.log"
+	echo "  registro de la falla: /tmp/run_tests-golden.log"
+	TOTAL_FAIL=1
+else
+	printf "%-16s %10s %7s %7ss %s\n" "test_golden" "18" "0" "$((GOLD_END - GOLD_START))" "OK"
+fi
+rm -f "$GOLD_LOG"
+# Prueba de prioridad en ejecución (Tarea 4, decisión A+ paso c
+# y ampliación ordenada el 2026-12-18 al aprobar el lote 007–012):
+# en 002/003/006/007/008/009/010 la estación del Arsenal gana a
+# su control propio cuando ambos están en radio, y el control se
+# usa cuando está solo; en 009 la GHOST gana al control de la
+# cámara (orden interno); en 011/012 la PEACEMAKER (after_pickups)
+# pierde contra un pickup del Arsenal y gana a la estación, y sus
+# controles mid siguen el mismo patrón que el resto; en el lote
+# final, el 013 suma su PEACEMAKER (after_pickups) y su control
+# de deshielo (mid, con la oleada avanzada a sector congelado),
+# y el 016 suma su PEACEMAKER (after_pickups) y su control de
+# caldera (mid, con el calor fijado en 50 para que ventile).
+# La prueba se validó contra el código original (worktree en el
+# tag v0.30: 75/75) antes de correr en la rama de migración
+# (75/75).
+PRI_LOG="$(mktemp)"
+PRI_START=$(date +%s)
+timeout 120 "$GODOT" --headless --path . "res://tools/test_priority.tscn" > "$PRI_LOG" 2>&1
+PRI_CODE=$?
+PRI_END=$(date +%s)
+PRI_PASSES=$(grep -c "^PASS " "$PRI_LOG" || true)
+PRI_FAILS=$(grep -c "^FAIL " "$PRI_LOG" || true)
+PRI_SCRIPTERR=$(grep -c "SCRIPT ERROR" "$PRI_LOG" || true)
+if [ "$PRI_CODE" -ne 0 ] || [ "$PRI_FAILS" -ne 0 ] || [ "$PRI_SCRIPTERR" -ne 0 ]; then
+	printf "%-16s %10s %7s %7ss %s\n" "test_priority" "$((PRI_PASSES + PRI_FAILS))" "$PRI_FAILS" "$((PRI_END - PRI_START))" "FALLA (exit=$PRI_CODE fail=$PRI_FAILS script_error=$PRI_SCRIPTERR)"
+	cp "$PRI_LOG" "/tmp/run_tests-priority.log"
+	echo "  registro de la falla: /tmp/run_tests-priority.log"
+	TOTAL_FAIL=1
+else
+	printf "%-16s %10s %7s %7ss %s\n" "test_priority" "$PRI_PASSES" "0" "$((PRI_END - PRI_START))" "OK"
+fi
+rm -f "$PRI_LOG"
 if [ "$TOTAL_FAIL" -ne 0 ]; then
 	echo "SUITE: FALLO"
 	exit 1

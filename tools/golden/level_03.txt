@@ -1,0 +1,33 @@
+# HUELLA DORADA — level_03 (tools/test_golden.gd)
+orden_try_interact: is_hiding>_nearest_pickup>_nearest_station>_nearest_archive_control>_nearest_barricade>_nearest_chase_door>_nearest_vault_window>_nearest_hiding_spot>_near_exit>nodos
+== E1_RECIEN_CARGADO ==
+objetivo: BITCOIN PROTOCOL v0.15 - BLOQUE 003 - NODOS 0/3 - FRAGMENTOS B:-- D:-- F:-- - EMP: 2 (F) - FLIPPER: LISTO (R) - FRANKENSTEIN: PIEZAS 0/5 - BASURA 0 - BOSS: TRAZAS 0 · TORMENTAS 0 · INDICE intacto · BOSS activo
+prompt: 
+estado: BANCO CENTRAL: VIGILANCIA  -  RESISTENCIA 100%
+fragments_collected: 0
+exit_open: false
+== E2_PRIMER_NODO ==
+objetivo: BITCOIN PROTOCOL v0.15 - BLOQUE 003 - NODOS 1/3 - FRAGMENTOS B:8A D:-- F:-- - EMP: 2 (F) - FLIPPER: LISTO (R) - FRANKENSTEIN: PIEZAS 0/5 - BASURA 0 - BOSS: TRAZAS 0 · TORMENTAS 0 · INDICE intacto · BOSS activo
+prompt: 
+estado: BANCO CENTRAL: VIGILANCIA  -  RESISTENCIA 100%
+fragments_collected: 1
+exit_open: false
+== E3_TODOS_LOS_FRAGMENTOS ==
+objetivo: BITCOIN PROTOCOL v0.15 - BLOQUE 003 - NODOS 3/3 - FRAGMENTOS B:8A D:C2 F:5F - EMP: 2 (F) - FLIPPER: LISTO (R) - FRANKENSTEIN: PIEZAS 0/5 - BASURA 0 - CODIGO: RECONSTRUYE EN LA PUERTA (ESTE) - BOSS: TRAZAS 0 · TORMENTAS 0 · INDICE REORDENADO · BOSS activo
+prompt: 
+estado: BANCO CENTRAL: SOSPECHA  -  RESISTENCIA 100%
+fragments_collected: 3
+exit_open: false
+== E4_SALIDA_ABIERTA ==
+objetivo: BITCOIN PROTOCOL v0.15 - BLOQUE 003 - NODOS 3/3 - FRAGMENTOS B:8A D:C2 F:5F - EMP: 2 (F) - FLIPPER: LISTO (R) - FRANKENSTEIN: PIEZAS 0/5 - BASURA 0 - SALIDA ABIERTA - BOSS: TRAZAS 0 · TORMENTAS 0 · INDICE REORDENADO · BOSS SELLADO EN LA BOVEDA
+prompt: [E] Usar: SELLO DE LA BOVEDA
+estado: BANCO CENTRAL: SOSPECHA  -  RESISTENCIA 100%
+fragments_collected: 3
+exit_open: true
+== E5_JEFE_DERROTADO ==
+objetivo: BITCOIN PROTOCOL v0.15 - BLOQUE 003 - NODOS 3/3 - FRAGMENTOS B:8A D:C2 F:5F - EMP: 2 (F) - FLIPPER: LISTO (R) - FRANKENSTEIN: PIEZAS 0/5 - BASURA 0 - SALIDA ABIERTA - BOSS: TRAZAS 0 · TORMENTAS 0 · INDICE REORDENADO · BOSS SELLADO EN LA BOVEDA
+prompt: [E] Usar: SELLO DE LA BOVEDA
+estado: BANCO CENTRAL: SOSPECHA  -  RESISTENCIA 100%
+fragments_collected: 3
+exit_open: true
+killers_derrotados_bloque: true

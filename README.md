@@ -1130,6 +1130,892 @@ poder ser eliminado.
 
 ### Registro de construcción
 
+- **2026-12-18 22:35 AST (sesión continua, Fase 1.5 — Tarea 4
+  Fase B, lote final 013–018, SEXTO Y ÚLTIMO nivel):** ✅
+  **BLOQUE 018 THE DECISION CHAMBER MIGRADO A BaseLevel**
+  (rama `fase1-5/base-level`, sin merge a main y sin
+  sincronizar a GitHub, HEAD no es main). Línea base de la
+  sesión, verificada antes de empezar: suite VERDE (135
+  aserciones + huella 18/18 + prioridad 104/104).
+  **Paso de prioridad en su propio commit** (`9aebd6f`):
+  `tools/test_priority.gd` crece de 104 a **125
+  aserciones** con los casos del 018 — PEACEMAKER y GHOST
+  en línea en after_pickups, en ese orden (la PEACEMAKER
+  pierde contra un pickup del Arsenal, gana a la estación
+  y sola se recoge; la GHOST igual; con ambas en radio
+  gana la PEACEMAKER, su orden interno) y controles de la
+  cámara en mid (gana la estación con ambos en radio;
+  solo, se usa, con `channels_blinded` del
+  DecisionChamberSystem como comprobación).
+  **Validación contra el ORIGINAL:** worktree en el tag
+  `v0.30` con solo los archivos de la prueba copiados →
+  **125/125 PASS, exit 0**; después en la rama actual sin
+  migrar todavía → **125/125 PASS, exit 0**. Ningún caso
+  pasa en el original y falla en la rama. **FRENO DEL
+  018: NO activado** — el análisis previo contó **2
+  ganchos nuevos** (de un máximo de 3), cada uno en su
+  propio commit previo con la suite en verde tras él
+  (135 + huella 18/18 + prioridad 125/125 en ambos):
+  `_objective_suffix` (`122c15a`, sufijo de código/salida
+  de la línea de objetivo, llamado por
+  `BaseLevel._update_objective()`; por defecto el sufijo
+  estándar de 001–017 — el 018 es el único bloque con
+  sufijo propio: «CODIGO LISTO: PRIMERO DEBE CAER EL
+  TECNOCRATA» / «…Y DERRIBA AL PRESIDENTE») y
+  `_on_noise_emitted` (`8688cb0`, reacción a cada ruido
+  emitido, llamado al final de `BaseLevel._emit_noise()`;
+  por defecto vacío — el 018 lo usa para interrumpir la
+  firma del Presidente ante un ruido fuerte cercano, como
+  hacía su `_emit_noise` original). Todo lo demás lo
+  cubren ganchos ya existentes. **Migración en un
+  commit** (`b13209c`): **018 THE DECISION CHAMBER
+  1.525 → 658 líneas**; DecisionChamberSystem por
+  `_try_level_interact_after_pickups` (PEACEMAKER y
+  GHOST en línea, en su posición original),
+  `_try_level_interact_mid` (controles de la cámara),
+  `_extra_prompts_early` en el mismo orden (PEACEMAKER,
+  GHOST, control), `_can_hack`/`_on_hack_denied`
+  (denegación de nodos por reescritura o medida firmada),
+  `_can_open_final` (panel bloqueado sin la caída del
+  Tecnócrata), `_on_exit_opened_level` (caída del
+  Presidente por el código reconstruido),
+  `_on_node_completed_level` (trámite del nodo, refuerzo
+  Hunter con 2 nodos, Auditor al nodo),
+  `_handle_level_input` (disparo con V),
+  `_extra_objective_lines_early` armas + segmento vacío
+  que preserva el separador literal del original +
+  `_extra_objective_lines` CAMARA + `_extra_status` de
+  la cámara; el reporte de Auditor se renombró a
+  `_on_auditor_reported` (patrón 008/009/012). Suite
+  completa tras migrar: **135 aserciones + huella 18/18
+  idéntica + prioridad 125/125, VERDE, exit 0**.
+  Revertidos en el lote final: ninguno (la huella del
+  018 no cambió). Con el 018 quedan migrados los 18
+  bloques. **Siguiente paso: el CIERRE de la Tarea 4**
+  (sacar `_on_auditor_report` de la base, búsqueda de
+  las 28 funciones de la categoría (a), tabla final de
+  líneas y de ganchos, merge a main solo en verde, sin
+  tag) — NO hecho en esta sesión, por orden expresa.
+
+- **2026-12-18 22:10 AST (sesión continua, Fase 1.5 — Tarea 4
+  Fase B, lote final 013–018, quinto nivel):** ✅ **BLOQUE 014
+  THE CORE MIGRADO A BaseLevel** (rama `fase1-5/base-level`,
+  sin merge a main y sin sincronizar a GitHub, HEAD no es main).
+  Línea base de la sesión: suite VERDE (135 aserciones + huella
+  18/18 + prioridad 97/97). **Paso de prioridad en su propio
+  commit** (`96b0197`): `tools/test_priority.gd` crece de 97 a
+  **104 aserciones** con los casos del 014 — solo la
+  PEACEMAKER en after_pickups (pierde contra un pickup del
+  Arsenal, gana a la estación, sola se recoge); el 014 no
+  tiene control propio en mid. **Validación contra el
+  ORIGINAL:** worktree en el tag `v0.30` con solo los archivos
+  de la prueba copiados → **104/104 PASS, exit 0**; después en
+  la rama actual sin migrar todavía → **104/104 PASS, exit 0**.
+  **Mecanismo de etapa en su propio commit previo** (`d72c873`,
+  suite verde con ese commit solo: 135 + huella 18/18 +
+  prioridad 104/104): la variante de dos etapas va en
+  PuzzlePanel como PARÁMETRO DE ETAPA (orden de Sr. Stone),
+  no como copia — `PuzzlePanel.make_puzzle(nodo, etapa, …)`
+  elige entre los diccionarios de etapa 1 y de etapa 2 — más
+  los ganchos genéricos nuevos en BaseLevel `_puzzle_stage`,
+  `_on_hack_started_level` y `_on_puzzle_stage_solved`, todos
+  con comportamiento por defecto idéntico al anterior para
+  los demás niveles. **Migración en un commit** (`515cf1e`):
+  **014 THE CORE 1.263 → 353 líneas**; CoreSystem por los
+  ganchos de etapa (`_puzzle_stage` reporta la etapa del
+  CoreSystem; `_on_puzzle_stage_solved` registra la etapa:
+  la 1 se consume dejando el nodo a IDLE al 50% con su
+  sobrecarga, la 2 devuelve false y la base completa el
+  nodo), `_on_hack_started_level` (ruido `core_stage` al
+  hackear durante la sobrecarga), `_try_level_interact_after_pickups`
+  (PEACEMAKER en línea, entre pickups y estaciones),
+  `_extra_prompts_early` (PEACEMAKER en su posición original
+  exacta), `_node_denied_prompt` (prompt de nodo con su
+  etapa), `_handle_level_input` (disparo con V),
+  `_on_node_completed_level` (refuerzo Hunter con 2 nodos),
+  `_extra_objective_lines_early` PEACEMAKER + segmento vacío
+  que preserva el separador literal del original +
+  `_extra_objective_lines` NUCLEO + `_extra_status` del
+  núcleo. Suite completa tras migrar, verificada por la
+  sesión: **135 aserciones + huella 18/18 idéntica +
+  prioridad 104/104, VERDE, exit 0**. Revertidos en el lote
+  final hasta aquí: ninguno. Siguiente paso del lote final:
+  **018** (el último), con su FRENO: si necesita más de 3
+  ganchos nuevos, detenerse antes de migrarlo y entregar la
+  lista con su llamador común para el OK de Sr. Stone. Tras
+  el 018, el cierre de la Tarea 4 según la Condición 6 y el
+  punto 4 de la aprobación del lote final (sacar
+  `_on_auditor_report` de la base, búsqueda de las 28
+  funciones (a), tabla final de líneas, merge a main solo
+  en verde, sin tag). La Tarea 4 NO se cierra todavía.
+  (Este commit de registro incluye también la entrada de la
+  vitrina de las 22:00 y su cambio de preset a
+  `builds/v0.31-web/`, que habían quedado sin commitear.)
+
+- **2026-12-18 22:00 AST (sesión VITRINA diaria):** ✅ **Export Web
+  v0.31 generado y validado** en `builds/v0.31-web/` (index.html,
+  index.js, index.wasm e index.pck completos; preset actualizado desde
+  v0.9-web). El acumulado del día es la **Fase 1.5 — Tarea 4 (BaseLevel)**:
+  aprobados el lote 007–012 y la etapa A+, y ejecutado el lote final
+  013–018 en su orden (013, 016, 017 y 015 ya migrados a BaseLevel, cada
+  uno con su prueba de prioridad validada contra el original v0.30;
+  prioridad 97/97), más las decisiones de Sr. Stone del día: tercera
+  persona OFICIAL, LA FAMILIA solo junta en el penúltimo nivel (020),
+  personaje nuevo LA ANFITRIONA, rostro oficial de THE TECHNOCRAT e
+  imagen oficial de LA FAMILIA, y las decisiones de dirección de arte
+  (oro frío; rojo = señal de amenaza). Suite completa corrida en esta
+  sesión: **135 aserciones + huella 18/18 + prioridad 97/97, VERDE,
+  exit 0**. Evidencia fresca en `builds/evidencia-2026-12-18-noche/`:
+  7 capturas de la escena real (Bloque 001 con el Banco Central en
+  patrulla, Bloque 009 con THE OIL KING, Bloque 013 THE FREEZE y el
+  infiltrado en tercera persona en reposo y en postura de carga) y el
+  video `recorrido-tercera-persona-v0.31.mp4` (12 s, 1152×648, grabado
+  DESDE la cámara del jugador con `tools/capture_tp.tscn` conduciendo
+  con entradas simuladas; exposición de captura aumentada solo en
+  memoria, como siempre — la escena real no se toca; enemigos
+  congelados durante la grabación). Contenido jugable sin cambios:
+  18 de 21 bloques (v0.30); la rama sigue siendo `fase1-5/base-level`,
+  sin merge a main. **Pendiente:** migraciones 014 y 018 (el 018 con su
+  freno de 3 ganchos) y el cierre de la Tarea 4; después, Bloques
+  019–021 y el cooperativo.
+
+- **2026-12-18 21:44 AST (sesión continua, Fase 1.5 — Tarea 4
+  Fase B, lote final 013–018, cuarto nivel):** ✅ **BLOQUE 015
+  THE LEDGER MIGRADO A BaseLevel** (rama `fase1-5/base-level`,
+  sin merge a main y sin sincronizar a GitHub, HEAD no es main).
+  Línea base de la sesión: suite VERDE (135 aserciones + huella
+  18/18 + prioridad 86/86). **Paso de prioridad en su propio
+  commit** (`992270e`): `tools/test_priority.gd` crece de 86 a
+  **97 aserciones** con los casos del 015 — PEACEMAKER en
+  after_pickups (pierde contra un pickup del Arsenal, gana a la
+  estación, sola se recoge) y control del libro en mid (gana la
+  estación con ambos en radio; solo, se usa, con
+  `false_entries_used` del HarvestLordSystem como
+  comprobación). **Validación contra el ORIGINAL:** worktree en
+  el tag `v0.30` con solo los archivos de la prueba copiados →
+  **97/97 PASS, exit 0**; después en la rama actual sin migrar
+  todavía → **97/97 PASS, exit 0**. Ningún caso pasa en el
+  original y falla en la rama. **Gancho nuevo en su propio
+  commit previo** (`1a3a686`, suite verde con ese commit solo:
+  135 + huella 18/18 + prioridad 97/97): `_on_exit_hiding_level(spot)`
+  en BaseLevel — efecto propio tras salir de un escondite,
+  llamado en `_exit_hiding` tras el registro común en el
+  Director; por defecto vacío, sin cambio para los demás
+  niveles; lo necesita el 015, cuyo original registra el
+  escondite usado en el gran libro del Harvest Lord (hábito +
+  entrada). **Migración en un commit** (`d5e8799`): **015 THE
+  LEDGER 1.387 → 489 líneas**; HarvestLordSystem por ganchos
+  reutilizados `_try_level_interact_after_pickups`
+  (PEACEMAKER en línea, entre pickups y estaciones),
+  `_try_level_interact_mid` (controles del libro),
+  `_on_chase_route_used` (hábito de loop), `_on_emp_level`
+  (hábito de EMP), `_extra_prompts_early`,
+  `_handle_level_input` (disparo con V),
+  `_can_exit`/`_can_open_final`/`_on_exit_blocked_level`
+  (salida sellada con el Lord libre y el código resuelto),
+  `_on_node_completed_level` (entrada del nodo en el libro y
+  refuerzo Hunter), `_on_node_exploded_level` (entrada de la
+  explosión), `_extra_objective_lines_early` PEACEMAKER +
+  segmento vacío que preserva el separador literal del
+  original + `_extra_objective_lines` LIBRO +
+  `_extra_status` del libro, y el gancho nuevo
+  `_on_exit_hiding_level`. **Notas de fidelidad:** la
+  bienvenida del original mostraba por error de copiado el
+  texto del Bloque 014 — se preservó literal y queda anotada
+  para la Tarea 4.5; el prompt del control del libro iba en el
+  original antes que puertas/ventanas, pero la geometría de
+  la escena hace ese solape inalcanzable (mín. ~6,3 m entre
+  centros frente a 5,4 m de suma de radios), así que servirlo
+  desde `_extra_prompts_early` preserva todos los casos
+  alcanzables (documentado en el encabezado del nivel).
+  Suite completa tras migrar, verificada por la sesión:
+  **135 aserciones + huella 18/18 idéntica + prioridad
+  97/97, VERDE, exit 0**. Revertidos en el lote final hasta
+  aquí: ninguno. Siguiente paso del lote final (orden de
+  Sr. Stone): **014** (luego 018, este último con su freno
+  de 3 ganchos). La Tarea 4 NO se cierra todavía.
+
+- **2026-12-18 21:39 AST (Sr. Stone, chat principal):** ⚖️
+  **DECISIÓN DE ESCALERA: LA FAMILIA APARECE SOLO JUNTA, EN EL
+  PENÚLTIMO NIVEL (020 BLOCK ZERO).** Las cinco casas dejan de ser
+  los jefes individuales de los capítulos 003–015; sus mecánicas se
+  conservan en esos bloques, y queda pendiente su decisión sobre la
+  identidad de esos cinco encuentros (propuesta registrada: el
+  aparato / la mano derecha de cada casa; las personas, juntas en
+  el 020). Corrección fechada en la cabecera del GDD y detalle en
+  `LA-FAMILIA-REGISTRO-2026-12-18.md`. El 018 y el 021 no cambian.
+
+- **2026-12-18 21:19 AST (Sr. Stone, chat principal):** 👓
+  **THE TECHNOCRAT TIENE ROSTRO OFICIAL** — retrato suministrado
+  por Sr. Stone en `assets/concepto-final/the-technocrat-oficial.jpg`:
+  hombre enjuto de gafas, traje de rayas, mirada fría y calculadora
+  desde arriba. Cierra el pendiente «THE TECHNOCRAT sin retrato»:
+  el poder visible del 018 ya tiene sus dos caras — el cálculo
+  frío del Technocrat y el carisma teatral de THE PRESIDENT.
+
+- **2026-12-18 21:18 AST (Sr. Stone, chat principal):** 🎭
+  **LA FAMILIA TIENE IMAGEN OFICIAL** — suministrada por Sr. Stone
+  en `assets/concepto-final/la-familia-oficial.jpg`: las cinco
+  casas enmascaradas ante el estandarte del hexagrama (carnero
+  dorado, novia de la peste blanca, demonio rojo de dos caras,
+  doctor de la peste negro, máscara lisa dorada). El retrato
+  generado por Jarvis esta mañana queda como concepto de apoyo.
+  **Y una nota de diseño suya: «son los del penúltimo nivel».**
+  Registro en **`LA-FAMILIA-REGISTRO-2026-12-18.md`** con los dos
+  pendientes que abre: si el bloque 020 reúne al consejo completo
+  además de los capítulos individuales 003–015 (a confirmar por
+  él antes de tocar el §3K) y el mapa casa ↔ máscara.
+
+- **2026-12-18 21:17 AST (Sr. Stone, chat principal):** 🐰
+  **PERSONAJE NUEVO — «LA ANFITRIONA»** (etiqueta de trabajo; el
+  nombre propio está pendiente): mujer sexy y misteriosa, con
+  máscara de conejo de porcelana agrietada y estética de cabaret,
+  que **recibe al jugador a la entrada de cada nuevo nivel y
+  coquetea con él de manera un poco siniestra; es parte del orden
+  mundial**. Imagen de concepto suministrada por Sr. Stone en
+  `assets/concepto-final/la-anfitriona-concepto.jpg`; registro
+  completo en **`PERSONAJE-LA-ANFITRIONA-2026-12-18.md`** con las
+  3 preguntas de diseño abiertas (nombre, presencia física o por
+  pantallas, y si sus frases cargan información real). Con sus
+  respuestas se integra al elenco del GDD y a la Art Bible.
+
+- **2026-12-18 21:06 AST (sesión continua, Fase 1.5 — Tarea 4
+  Fase B, lote final 013–018, tercer nivel):** ✅ **BLOQUE 017
+  THE MIRROR VAULT MIGRADO A BaseLevel** (rama
+  `fase1-5/base-level`, sin merge a main y sin sincronizar a
+  GitHub, HEAD no es main). Línea base de la sesión: suite
+  VERDE (135 aserciones + huella 18/18 + prioridad 75/75).
+  **Paso de prioridad en su propio commit** (`07c75db`):
+  `tools/test_priority.gd` crece de 75 a **86 aserciones** con
+  los casos del 017 — PEACEMAKER en after_pickups (pierde
+  contra un pickup del Arsenal, gana a la estación, sola se
+  recoge) y control de espejo en mid (gana la estación con
+  ambos en radio; solo, se usa, con `overrides_used` del
+  MirrorVaultSystem como comprobación). **Validación contra
+  el ORIGINAL:** worktree en el tag `v0.30` con solo los
+  archivos de la prueba copiados (`test_priority.gd`,
+  `test_priority.tscn` y `test_assert.gd`, que en v0.30 aún
+  no existía) → **86/86 PASS, exit 0**; después en la rama
+  actual sin migrar todavía → **86/86 PASS, exit 0**. Ningún
+  caso pasa en el original y falla en la rama. **Sin ganchos
+  nuevos:** todos los que el 017 necesita ya existían en la
+  base. **Migración en un commit** (`74243fe`): **017 THE
+  MIRROR VAULT 1.305 → 349 líneas**; MirrorVaultSystem por
+  ganchos reutilizados `_try_level_interact_after_pickups`
+  (PEACEMAKER en línea, entre pickups y estaciones),
+  `_try_level_interact_mid` (controles de espejo),
+  `_extra_prompts_early` en el mismo orden (PEACEMAKER,
+  luego control con su texto propio según sea el núcleo o
+  un control de anulación), `_handle_level_input` (disparo
+  con V), `_on_node_completed_level` (registro en la bóveda,
+  refuerzo Hunter con 2 nodos, aviso del núcleo accesible y
+  bóveda abierta), `_extra_objective_lines_early`
+  PEACEMAKER + segmento vacío que preserva el separador
+  literal del original + `_extra_objective_lines` ESPEJOS +
+  `_extra_status` de espejos. Suite completa tras migrar:
+  **135 aserciones + huella 18/18 idéntica + prioridad
+  86/86, VERDE, exit 0**. Revertidos en el lote final hasta
+  aquí: ninguno. Siguiente paso del lote final (orden de
+  Sr. Stone): **015** (luego 014 → 018, este último con su
+  freno de 3 ganchos). La Tarea 4 NO se cierra todavía.
+
+- **2026-12-18 20:44 AST (Sr. Stone, chat principal):** 🎨
+  **DECISIONES OFICIALES DE DIRECCIÓN DE ARTE** registradas en
+  **`DECISIONES-DIRECCION-DE-ARTE-2026-12-18.md`**: (1) metales
+  nobles en **ORO FRÍO** (pálido, oliva, saturación baja, nunca
+  emisivo) — la regla del naranja como único color cálido se
+  mantiene; (2) el rojo de drones y alarmas es categoría aparte
+  **«señal de amenaza»** (pequeño, emisivo, nunca ambiente). El
+  bloque de la vía 2 (catálogo de assets) quedó corregido con la
+  redacción nueva de metales. 📽️ Recibido además el **desglose de
+  producción de BLOQUE CERO** de la IA paralela (vía 3), guardado
+  en **`DESGLOSE-BLOQUE-CERO-BORRADOR-2026-12-18.md`**: 30 planos,
+  127 s coop / 122 s solo, los 9 beats del GDD sin cambios; es
+  planificación (la producción va tras la Fase 2; hoy no hay
+  modelos ni AnimationPlayer). Sus dos supuestos propios quedan
+  marcados en su §8. **Pendiente: el archivo del borrador de la
+  Art Bible (vía 1) aún no ha llegado al proyecto** — cuando
+  Sr. Stone lo pase, se contrasta contra el GDD y la Directiva.
+
+- **2026-12-18 20:38 AST (sesión continua, Fase 1.5 — Tarea 4
+  Fase B, lote final 013–018, segundo nivel):** ✅ **BLOQUE 016
+  PROOF OF WORK MIGRADO A BaseLevel** (rama `fase1-5/base-level`,
+  sin merge a main y sin sincronizar a GitHub, HEAD no es
+  main). Línea base de la sesión: suite VERDE (135 aserciones
+  + huella 18/18 + prioridad 64/64). **Paso de prioridad en
+  su propio commit** (`08c3d7c`): `tools/test_priority.gd`
+  crece de 64 a **75 aserciones** con los casos del 016 —
+  PEACEMAKER en after_pickups (pierde contra un pickup del
+  Arsenal, gana a la estación, sola se recoge) y control de
+  caldera en mid (gana la estación con ambos en radio; solo,
+  se usa), con el calor del ProofOfWorkSystem fijado en 50
+  para que la ventilación actúe. **Validación contra el
+  ORIGINAL:** worktree en el tag `v0.30` con solo los
+  archivos de la prueba copiados (`test_priority.gd`,
+  `test_priority.tscn` y `test_assert.gd`, que en v0.30 aún
+  no existía) → **75/75 PASS, exit 0**; después en la rama
+  actual sin migrar todavía → **75/75 PASS, exit 0**. Ningún
+  caso pasa en el original y falla en la rama. **Sin ganchos
+  nuevos:** todos los que el 016 necesita ya existían en la
+  base. **Migración en un commit** (`950985c`): **016 PROOF
+  OF WORK 1.315 → 397 líneas**; ProofOfWorkSystem por
+  ganchos reutilizados `_try_level_interact_after_pickups`
+  (PEACEMAKER en línea, entre pickups y estaciones),
+  `_try_level_interact_mid` (controles de caldera),
+  `_extra_prompts_early` en el mismo orden (PEACEMAKER,
+  luego control con su texto propio «Ventilar calderas
+  (-35 de calor)»), `_can_hack`/`_on_hack_denied` (nodo
+  durante la ventilación de emergencia, ruido `pow_denied`)
+  y `_node_denied_prompt` para su prompt,
+  `_handle_level_input` (disparo con V),
+  `_effective_player_noise` para la cobertura sonora del
+  rugido (ruido efectivo 0.0, como en el 011),
+  `_on_node_completed_level` (registro de calor y refuerzo
+  Hunter), `_on_node_exploded_level` (calor de la
+  explosión), `_extra_objective_lines_early` PEACEMAKER +
+  segmento vacío que preserva el separador literal del
+  original + `_extra_objective_lines` CALDERAS +
+  `_extra_status` de calderas. Suite completa tras migrar:
+  **135 aserciones + huella 18/18 idéntica + prioridad
+  75/75, VERDE, exit 0**. Revertidos en el lote final hasta
+  aquí: ninguno. Siguiente paso del lote final (orden de
+  Sr. Stone): **017** (luego 015 → 014 → 018). La Tarea 4
+  NO se cierra todavía.
+
+- **2026-12-18 20:16 AST (sesión continua, Fase 1.5 — Tarea 4
+  Fase B, lote final 013–018, primer nivel):** ✅ **BLOQUE 013
+  THE FREEZE MIGRADO A BaseLevel** (rama `fase1-5/base-level`,
+  sin merge a main y sin sincronizar a GitHub, HEAD no es
+  main). Línea base de la sesión (corrida por el agente padre):
+  suite VERDE (135 aserciones + huella 18/18 + prioridad 53/53).
+  **Paso de prioridad en su propio commit** (`b46a31c`):
+  `tools/test_priority.gd` crece de 53 a **64 aserciones** con
+  los casos del 013 — PEACEMAKER en after_pickups (pierde
+  contra un pickup del Arsenal, gana a la estación, sola se
+  recoge) y control de deshielo en mid (gana la estación con
+  ambos en radio; solo, se usa), con la oleada avanzada a
+  sector congelado con `tick(5.0)` para que el deshielo actúe.
+  **Validación contra el ORIGINAL:** worktree en el tag
+  `v0.30` con solo los archivos de la prueba copiados
+  (`test_priority.gd`, `test_priority.tscn` y `test_assert.gd`,
+  que en v0.30 aún no existía) → **64/64 PASS, exit 0**;
+  después en la rama actual sin migrar todavía → **64/64 PASS,
+  exit 0**. Ningún caso pasa en el original y falla en la
+  rama. **Gancho nuevo en su propio commit previo** (`f1a113a`,
+  suite verde con ese commit solo: 135 + huella 18/18 +
+  prioridad 64/64): `_extra_room_concealment()` en BaseLevel —
+  ocultación extra de sala del jugador sumada en
+  `_apply_chase_rooms`; por defecto 0.0, sin cambio para
+  001–012; lo necesita el 013, cuyo original sumaba el bono
+  del frío (+0.10) sobre el bono de sala tras aplicar las
+  habitaciones y la base sobrescribe ese bono en su
+  `_apply_chase_rooms` después del tick del nivel.
+  **Migración en un commit** (`26355bd`): **013 THE FREEZE
+  1.322 → 390 líneas**; FreezeSystem por ganchos reutilizados
+  `_try_level_interact_after_pickups` (PEACEMAKER en línea,
+  entre pickups y estaciones), `_try_level_interact_mid`
+  (controles de deshielo), `_extra_prompts_early` en el mismo
+  orden (PEACEMAKER, luego control), `_can_hack`/
+  `_on_hack_denied` (nodo del sector congelado, ruido
+  `freeze_denied`) y `_node_denied_prompt`,
+  `_handle_level_input` (disparo con V),
+  `_on_node_completed_level` (registro en la reserva y
+  refuerzo Hunter), `_extra_objective_lines_early`
+  PEACEMAKER + segmento vacío que preserva el separador
+  literal del original + `_extra_objective_lines` RESERVA +
+  `_extra_status` de oleada, y el gancho nuevo
+  `_extra_room_concealment` para el bono del frío. Suite
+  completa tras migrar: **135 aserciones + huella 18/18
+  idéntica + prioridad 64/64, VERDE, exit 0**. Revertidos en
+  el lote final hasta aquí: ninguno. Siguiente paso del lote
+  final (orden de Sr. Stone): **016** (luego 017 → 015 → 014
+  → 018). La Tarea 4 NO se cierra todavía.
+
+- **2026-12-18 19:30 AST (sesión continua, Fase 1.5 — Tarea 4,
+  paso previo al lote final ordenado por Sr. Stone):** ✅
+  **PRUEBA DE PRIORIDAD AMPLIADA A 007–012 Y VALIDADA CONTRA EL
+  ORIGINAL** (commit propio `b0b09b4`, rama `fase1-5/base-level`).
+  Línea base al abrir: suite VERDE (135 aserciones + huella 18/18
+  + prioridad 12/12). `tools/test_priority.gd` crece de 12 a
+  **53 aserciones**: mid de 007 (señal falsa), 008 (GHOST), 009
+  (controles de la cámara + orden interno GHOST→controles), 010
+  (señuelos de bóveda) y 011/012 completos (PEACEMAKER en
+  after_pickups: pierde contra un pickup del Arsenal, gana a la
+  estación, sola se recoge; y su control mid con el patrón
+  estación/control). Cada escenario usa instancia nueva y aísla
+  a los demás interactuables. **Validación contra el ORIGINAL:**
+  worktree en el tag `v0.30` con solo los archivos de la prueba
+  copiados → **53/53 PASS, exit 0**; después, en la rama actual →
+  **53/53 PASS, exit 0**. Ningún caso pasa en el original y falla
+  en el migrado: no hay error de migración que reportar y el lote
+  final queda desbloqueado. **Hallazgo registrado:** la escena
+  del 009 no trae nodo GhostPickup (la GHOST se trae del 008;
+  el constructor del 009 define `_build_ghost_pickup` pero nunca
+  lo llama), así que ese orden interno es código inerte en
+  original y migrado por igual; la prueba lo comprueba inyectando
+  un pickup y asignándolo a `_ghost_pickup`, la variable que la
+  cadena consulta en ambas versiones. Suite completa tras el
+  cambio: **135 + huella 18/18 + prioridad 53/53, VERDE**.
+  Siguiente paso del lote final (orden de Sr. Stone):
+  **013 → 016 → 017 → 015 → 014 → 018**, cada nivel con su caso
+  de prioridad validado contra el original antes de migrarlo si
+  tiene interacción propia en la cadena, y el 018 con su freno
+  de 3 ganchos. Sin merge a main (la Tarea 4 no ha cerrado) y
+  sin sincronizar a GitHub en esta sesión (HEAD no es main).
+
+- **2026-12-18 19:24 AST (Sr. Stone, chat principal):** ✅ **LOTE
+  007–012 Y ETAPA A+ APROBADOS; LOTE FINAL 013–018 AUTORIZADO con
+  orden propio** — texto íntegro en
+  **`APROBACION-LOTE-007-012-Y-ORDEN-LOTE-FINAL-2026-12-18.md`**.
+  Antes del lote final: **ampliar la prueba de prioridad** con
+  casos para 007–012 (mid y after_pickups; orden interno del 009),
+  validada contra el código ORIGINAL con git worktree en el tag
+  v0.30 y después en la rama actual; si un caso pasa en el original
+  y falla en la rama, reportar y NO seguir. Orden del lote final:
+  **013 → 016 → 017 → 015 → 014 → 018**; caso de prioridad validado
+  contra el original antes de migrar cada nivel con interacción
+  propia; gancho nuevo en commit propio con suite verde antes de
+  su nivel; 014 con la etapa de puzzle como parámetro de
+  PuzzlePanel; **018 con freno: más de 3 ganchos nuevos = detenerse
+  antes de migrarlo y entregar la lista con llamador común**.
+  Cierre de la Tarea 4: sacar `_on_auditor_report` de la base,
+  suite completa, búsqueda de las 28 funciones (a), tabla final de
+  líneas, lista final de ganchos, merge a main solo en verde, sin
+  tag, y reporte. La limpieza de textos del HUD y la fusión de
+  pares de ganchos queda ANOTADA como **«Deuda para la Tarea 4.5»**
+  en el reporte final — no se ejecuta todavía.
+
+- **2026-12-18 (sesión continua de las 19:00 AST, Fase 1.5 — Tarea 4 FASE B, verificación en la puerta del lote 007–012):**
+  Sesión de control en la rama `fase1-5/base-level`, sin cambios de
+  código. Se verificó de nuevo que NO existe en el proyecto ninguna
+  aprobación posterior de Sr. Stone a la entrega combinada
+  A+ + 007–012 (`ENTREGABLE-TAREA4-A-PLUS-Y-LOTE-007-012.md`), así
+  que la **DETENCIÓN de la Condición 4 sigue vigente**: no se migró
+  ningún nivel del lote 013–018 y no se pasó a ninguna tarea
+  siguiente. Verificación ejecutada: `./tools/run_tests.sh` →
+  **exit 0, 135 aserciones en 18 escenas, 18/18 OK, huella dorada
+  18/18 OK, prioridad 12/12 OK, SUITE: VERDE** (la importación del
+  proyecto va incluida en la propia suite y pasó). Sin merge a
+  main y sin sincronización a GitHub (HEAD no es main; la rama
+  sigue sin mergear, como manda la regla de respaldo).
+  Siguiente: esperar el OK expreso de Sr. Stone a la entrega
+  combinada; con su OK, lote 013–018, un nivel por commit, con
+  entrega al cerrar el lote y cierre de la Tarea 4 según la
+  Condición 6.
+
+- **2026-12-18 (sesión continua de las 18:30 AST, Fase 1.5 — Tarea 4 FASE B, verificación en la puerta del lote 007–012):**
+  Sesión de control en la rama `fase1-5/base-level`, sin cambios de
+  código. Se verificó de nuevo que NO existe en el proyecto ninguna
+  aprobación posterior de Sr. Stone a la entrega combinada
+  A+ + 007–012 (`ENTREGABLE-TAREA4-A-PLUS-Y-LOTE-007-012.md`), así
+  que la **DETENCIÓN de la Condición 4 sigue vigente**: no se migró
+  ningún nivel del lote 013–018 y no se pasó a ninguna tarea
+  siguiente. Verificación ejecutada: `./tools/run_tests.sh` →
+  **exit 0, 135 aserciones en 18 escenas, 18/18 OK, huella dorada
+  18/18 OK, prioridad 12/12 OK, SUITE: VERDE** (la importación del
+  proyecto va incluida en la propia suite y pasó). Sin merge a
+  main y sin sincronización a GitHub (HEAD no es main; la rama
+  sigue sin mergear, como manda la regla de respaldo).
+  Siguiente: esperar el OK expreso de Sr. Stone a la entrega
+  combinada; con su OK, lote 013–018, un nivel por commit, con
+  entrega al cerrar el lote y cierre de la Tarea 4 según la
+  Condición 6.
+
+- **2026-12-18 (sesión continua de las 18:00 AST, Fase 1.5 — Tarea 4 FASE B, verificación en la puerta del lote 007–012):**
+  Sesión de control en la rama `fase1-5/base-level`, sin cambios de
+  código. Se verificó que NO existe en el proyecto ninguna
+  aprobación posterior de Sr. Stone a la entrega combinada
+  A+ + 007–012 (`ENTREGABLE-TAREA4-A-PLUS-Y-LOTE-007-012.md`), así
+  que la **DETENCIÓN de la Condición 4 sigue vigente**: no se migró
+  ningún nivel del lote 013–018 y no se pasó a ninguna tarea
+  siguiente. Verificación ejecutada: `./tools/run_tests.sh` →
+  **exit 0, 135 aserciones, 18/18 OK, huella dorada 18/18 OK,
+  prioridad 12/12 OK, SUITE: VERDE**; árbol git limpio al abrir la
+  verificación. Sin merge a main y sin sincronización a GitHub
+  (HEAD no es main; la rama sigue sin mergear, como manda la regla
+  de respaldo). Siguiente: esperar el OK expreso de Sr. Stone a la
+  entrega combinada; con su OK, lote 013–018, un nivel por commit,
+  con entrega al cerrar el lote y cierre de la Tarea 4 según la
+  Condición 6.
+
+- **2026-12-18 (sesión continua de las 17:30 AST, Fase 1.5 — Tarea 4 FASE B, lote 007–012 CERRADO y DETENIDO en la puerta del lote):**
+  Línea base de la sesión: suite **135 aserciones + huella 18/18 +
+  prioridad 12/12, VERDE**. Gancho genérico nuevo en la base
+  (commit `3f12e20`, suite verde con ese commit solo):
+  `_on_frankenstein_discharged_level` — efecto propio tras la
+  descarga de FRANKENSTEIN, por defecto vacío —. Migrado, un
+  nivel por commit: **012 THE BOARDROOM** 1.400 → 490 líneas
+  (commit `6c7ddbd`; ArmsBrokerSystem por
+  `_try_level_interact_after_pickups` en su posición original
+  — recoger la PEACEMAKER en línea, entre pickups y
+  estaciones —, `_try_level_interact_mid` para los controles
+  de la sala, `_extra_prompts_early` en el mismo orden
+  (PEACEMAKER, luego control), `_handle_level_input` para el
+  disparo con V, `_on_node_completed_level` para el
+  expediente y la inspección de Auditores,
+  `_on_node_exploded_level` y
+  `_on_frankenstein_discharged_level` para el expediente por
+  explosiones y disparos, `_can_exit` con el Broker libre y
+  `_can_open_final`/`_on_exit_blocked_level` para el código
+  resuelto con la salida sellada del original,
+  `_extra_objective_lines_early` PEACEMAKER + segmento vacío
+  que preserva el separador literal « - » del original,
+  `_extra_objective_lines` JUNTA y `_extra_status` de
+  expediente; el reporte de Auditor queda como método propio
+  del nivel, `_on_auditor_reported`). Revertidos: ninguno.
+  Suite al cierre: **135 + huella 18/18 + prioridad 12/12,
+  VERDE**. Con el 012 queda **CERRADO el lote 007–012** y la
+  entrega combinada (A+ 002/003/006 + lote 007–012) está en
+  **`ENTREGABLE-TAREA4-A-PLUS-Y-LOTE-007-012.md`**, con la
+  lista viva de ganchos completa y la revisión de ganchos de
+  un solo nivel (cada uno con el código común de la base que
+  lo llama; `_on_auditor_report` sigue señalado como
+  candidato a salir de la base al cerrar los 18). Sin merge
+  a main ni sincronización a GitHub (HEAD es la rama
+  `fase1-5/base-level`). **⛔ DETENIDO: el lote 013–018
+  espera el OK de Sr. Stone a la entrega combinada.**
+
+- **2026-12-18 (sesión continua de las 17:00 AST, Fase 1.5 — Tarea 4 FASE B, lote 007–012 EN CURSO):**
+  Línea base de la sesión: suite **135 aserciones + huella 18/18 +
+  prioridad 12/12, VERDE**. Primero, ganchos genéricos nuevos en
+  la base (commit `6b195b5`, suite verde con ese commit solo):
+  `_try_level_interact_after_pickups()` — entre los pickups del
+  Arsenal y las estaciones — y `_effective_player_noise()` — el
+  ruido de pasos efectivo antes de emitirlo, por defecto sin
+  cambio —. Migrado, un nivel por commit: **011 THE TRADING
+  FLOOR** 1.290 → 342 líneas (commit `3740d5b`;
+  TradingFloorSystem por `_try_level_interact_after_pickups`
+  en su posición original — recoger la PEACEMAKER en línea,
+  entre pickups y estaciones —, `_try_level_interact_mid`
+  para las consolas de distracción, `_extra_prompts_early` en
+  el mismo orden (PEACEMAKER, luego control),
+  `_effective_player_noise` para el tapado de pasos del caos
+  sonoro, `_handle_level_input` para el disparo con V,
+  `_on_node_completed_level` para el registro en el piso y el
+  refuerzo de los Hunters con 2 nodos, `_extra_status` de
+  caos; el segmento PEACEMAKER del objetivo va en
+  `_extra_objective_lines_early` seguido de un segmento vacío
+  que preserva el separador literal « - » que el original
+  ponía antes del sufijo, y el segmento PISO en
+  `_extra_objective_lines`). Revertidos: ninguno. Suite al
+  cierre: **135 + huella 18/18 + prioridad 12/12, VERDE**. Sin
+  merge a main ni sincronización a GitHub (HEAD es la rama
+  `fase1-5/base-level`). **Siguiente: 012, el último del
+  lote**; al cerrar el 012, DETENERSE y entregar el reporte
+  combinado (`ENTREGABLE-TAREA4-A-PLUS-Y-LOTE-007-012.md`, ya
+  actualizado con el 011 y la lista viva de ganchos).
+
+- **2026-12-18 (sesión continua de las 16:30 AST, Fase 1.5 — Tarea 4 FASE B, lote 007–012 EN CURSO):**
+  Línea base de la sesión: suite **135 aserciones + huella 18/18 +
+  prioridad 12/12, VERDE**. Migrado, un nivel por commit:
+  **010 THE SETTLEMENT VAULT** 1.240 → 273 líneas (commit
+  `96b0a58`; SettlementVaultSystem por `_try_level_interact_mid`
+  en su posición original — controles de bóveda/señuelos que
+  sacan al Guardian de su puesto —, `_extra_prompts_early` en el
+  mismo orden, `_can_hack`/`_on_hack_denied` para el nodo
+  cubierto por el escudo del Guardian (ruido `guardian_shield`),
+  `_on_node_completed_level` para el registro en la bóveda y el
+  refuerzo de los Hunters con 2 nodos, `_extra_status` de
+  escudos activos; el segmento BOVEDA del objetivo va en
+  `_extra_objective_lines` y el separador literal « - » que el
+  original ponía antes del sufijo se preserva con un segmento
+  vacío en `_extra_objective_lines_early`, documentado en el
+  encabezado del nivel). Sin ganchos nuevos en la base.
+  Revertidos: ninguno. Suite al cierre: **135 + huella 18/18 +
+  prioridad 12/12, VERDE**. Sin merge a main ni sincronización a
+  GitHub (HEAD es la rama `fase1-5/base-level`). **Siguiente:
+  011–012 del mismo lote**, un nivel por commit; al cerrar el
+  012, DETENERSE y entregar el reporte combinado
+  (`ENTREGABLE-TAREA4-A-PLUS-Y-LOTE-007-012.md`, ya actualizado
+  con el 010 y la lista viva de ganchos).
+
+- **2026-12-18 (sesión continua de las 16:00 AST, Fase 1.5 — Tarea 4 FASE B, lote 007–012 EN CURSO):**
+  Línea base de la sesión: suite **135 aserciones + huella 18/18 +
+  prioridad 12/12, VERDE**. Migrado, un nivel por commit:
+  **009 MONETARY CONTROL (THE OIL KING)** 1.413 → 445 líneas
+  (commit `676b718`; OilKingSystem por `_try_level_interact_mid`
+  en su posición original — recogida de la GHOST en línea, inerte,
+  y controles de la cámara: picos de consumo falsos y consola de
+  liquidación —, `_can_hack`/`_on_hack_denied` para el nodo sin
+  energía, `_on_node_completed_level` para la auditoría del Rey a
+  la posición DEL NODO, `_extra_objective_lines` CAMARA/SALIDA
+  SELLADA y `_extra_status` de sector; el reporte de Auditor queda
+  como método propio del nivel, `_on_auditor_reported`).
+  Ganchos genéricos nuevos en la base (commit previo `6cc1762`):
+  `_can_open_final()` — por defecto devuelve `_can_exit()`, sin
+  cambio para 001–008 — y `_on_exit_blocked_level()` — por defecto
+  vacío —: el original del 009 abre el panel del código final con
+  el Rey libre y sella solo la salida dejando el código resuelto,
+  y la base bloqueaba el panel vía `_can_exit`; suite verde tras
+  ese commit solo, antes de migrar. Revertidos: ninguno. Suite al
+  cierre, verificada dos veces (migración y registro): **135 +
+  huella 18/18 + prioridad 12/12, VERDE**. Sin merge a main ni
+  sincronización a GitHub (HEAD es la rama `fase1-5/base-level`).
+  **Siguiente: 010–012 del mismo lote**, un nivel por commit; al
+  cerrar el 012, DETENERSE y entregar el reporte combinado
+  (`ENTREGABLE-TAREA4-A-PLUS-Y-LOTE-007-012.md`, ya actualizado
+  con el 009 y la lista viva de ganchos).
+
+- **2026-12-18 (sesión continua de las 15:30 AST, Fase 1.5 — Tarea 4 FASE B, lote 007–012 EN CURSO):**
+  Línea base de la sesión: suite **135 aserciones + huella 18/18 +
+  prioridad 12/12, VERDE**. Migrados, un nivel por commit, suite
+  completa tras cada uno: **007 THE WIRETAP** 1.270 → 267 líneas
+  (commit `28ca7e7`; WiretapSystem por `_try_level_interact_mid`
+  en su posición original — estaciones de señal falsa —,
+  `_extra_prompts_early`, `_on_emp_level` para el apagado de
+  cámaras, `_on_node_completed_level` y `_extra_objective_lines`
+  CAPA DIGITAL) y **008 THE UPLINK** 1.336 → 340 líneas (commit
+  `6c16f19`; la GHOST por `_try_level_interact_mid` con la
+  comprobación en línea del original, `_can_hack`/`_on_hack_denied`
+  para el NodeH sin ventana, `_handle_level_input` para el disparo
+  con V, `_extra_status` de ventana/haz; el reporte de Auditor
+  queda como método propio del nivel, `_on_auditor_reported`).
+  Gancho genérico nuevo en la base (commit `067ad1a`):
+  `_extra_objective_lines_early()` — líneas del objetivo antes del
+  sufijo de código; por defecto vacío, sin cambio para 001–007; lo
+  usa el segmento GHOST del 008, que en el original iba antes del
+  sufijo y con SUBIDA después. Revertidos: ninguno. Suite al
+  cierre: **135 + huella 18/18 + prioridad 12/12, VERDE**. Sin
+  merge a main ni sincronización a GitHub (HEAD es la rama
+  `fase1-5/base-level`). **Siguiente: 009–012 del mismo lote**, un
+  nivel por commit; al cerrar el 012, DETENERSE y entregar el
+  reporte combinado (`ENTREGABLE-TAREA4-A-PLUS-Y-LOTE-007-012.md`,
+  ya actualizado con 007/008 y la lista viva de ganchos, incluida
+  la revisión de ganchos de un solo nivel ordenada el 15:17).
+
+- **2026-12-18 15:20 AST (Sr. Stone, chat principal):** 🎬 **DIRECCIÓN
+  OFICIAL DE ANIMACIÓN recibida y archivada** en
+  **`DIRECCION-ANIMACION-2026-12-18.md`** (texto íntegro): identidad
+  *Cinematic Stylized Realism* — realismo cinematográfico +
+  estilización + terror/supervivencia, con captura de movimiento y
+  keyframes; referencias Fortnite / Dead by Daylight / The Last of
+  Us sin copiarlas. Cinco fases: auditoría del sistema actual,
+  protagonista completo, Central Bank y enemigos diferenciados,
+  cinemáticas híbridas (MoCap + facial + keyframe) y prueba de
+  calidad en un nivel. **Instrucción expresa: NO se ejecuta ahora**
+  — Sr. Stone solo adelanta las instrucciones. Le toca en la
+  **Prioridad 3** de la Directiva de Elevación de Calidad
+  (personajes/animaciones/físicas/cámaras), tras cerrar la Fase 1.5
+  y la Fase 2 visual. Ninguna sesión la adelanta sobre lo vigente.
+
+- **2026-12-18 15:17 AST (Sr. Stone, chat principal):** ✅ **RECIBIDA
+  Y APROBADA la etapa (A+)** — sabotaje, prueba de prioridad y
+  migraciones 002/003/006. Sigue el lote 007–012. **Instrucción para
+  el reporte combinado del 012:** para cada gancho que use un solo
+  nivel (empezando por `_on_chase_route_used`), indicar qué código
+  de BaseLevel lo llama; si solo lo llama el propio nivel, no es un
+  gancho — sacarlo de la base y dejarlo como método del nivel.
+  Texto íntegro en `DECISION-BLOQUEO-DE-ORDEN-2026-12-18.md`.
+
+- **2026-12-18 (sesión continua de las 15:00 AST, Fase 1.5 — Tarea 4 FASE B, decisión A+ pasos a–d EJECUTADOS; sigue el lote 007–012 sin OK nuevo):**
+  Línea base de la sesión: suite **135 aserciones + huella 18/18,
+  VERDE**. **(a)** El extractor de `tools/test_golden.gd` ahora
+  EXPANDE los ganchos first/mid/last con los candidatos reales de
+  la sobrescritura de cada nivel (sin sobrescritura el marcador
+  desaparece) y se eliminó la normalización de first/last: la
+  única diferencia permitida que queda es la versión del HUD
+  (commit `458aa00`; suite 135 + 18/18 en verde; las huellas
+  guardadas NO se regeneraron). **(c)** Prueba de prioridad en
+  ejecución NUEVA (`tools/test_priority.gd`, 12 aserciones,
+  integrada a `run_tests.sh`): en 002/003/006 la estación del
+  Arsenal gana al control propio con ambos en radio y el control
+  se usa cuando está solo — pasó con el código original, antes
+  de migrar (commit `16fe806`). **(d)** Migrados con el gancho
+  mid, un nivel por commit, suite completa tras cada uno:
+  **002** 1.196 → 195 (commit `c8920c3`), **003** 1.273 → 263
+  (commit `f431c52`; `_can_exit` con el BANK BOSS libre) y
+  **006** 1.324 → 320 (commit `72dee0b`; gancho genérico nuevo
+  en la base `_on_chase_route_used` para que las rutas de loop
+  sigan alimentando al Broadcaster, y su visor por
+  `_on_emp_level`). **(b) SABOTAJE DEMOSTRADO**: en la rama
+  temporal `sabotaje-a-plus-002` (descartada tras la prueba) el
+  002 con `_nearest_flood_control` en el gancho FIRST en vez de
+  MID hizo FALLAR la huella — salida: `GOLDEN FAIL level_02`,
+  orden actual `is_hiding>_nearest_flood_control>_nearest_pickup>…`
+  contra el guardado `…>_nearest_station>_nearest_flood_control>_nearest_chase_door>…`,
+  exit 1; los otros 17 PASS. Con esto el **Bloqueo de Orden
+  queda CERRADO**. Suite al cierre de esta sesión: **135
+  aserciones en 18 escenas + huella 18/18 + prioridad 12/12,
+  VERDE** (la suite ahora suma 147 comprobaciones con la prueba
+  de prioridad). Sin merge a main ni sincronización a GitHub
+  (HEAD es la rama `fase1-5/base-level`). **Siguiente (orden e
+  de la decisión A+, sin detenerse ni pedir OK): lote 007–012**,
+  un nivel por commit con suite + huella + prioridad tras cada
+  uno; al cerrar el 012, DETENERSE y entregar el reporte
+  combinado 002/003/006 + 007–012 con la lista viva de ganchos.
+
+- **2026-12-18 14:51 AST (Sr. Stone, chat principal):** ✅ **LOTE
+  002–006 APROBADO y BLOQUEO DE ORDEN resuelto con la opción (A+)**.
+  Sr. Stone aprobó lo hecho (004 y 005 migrados, ampliaciones
+  genéricas de la base, cambio de firma de `_on_hunter_flush`) y
+  rechazó la (A) por aflojar la huella y la (B) por cambiar la
+  prioridad real. La (A+): el extractor de `tools/test_golden.gd`
+  **expande** cada marcador de gancho (first/mid/last) con los
+  candidatos reales del nivel en su posición exacta — sin
+  diferencias permitidas nuevas y sin regenerar las huellas
+  guardadas. Orden de trabajo: (a) commit solo del extractor y
+  suite 18/18; (b) sabotaje en rama temporal (002 con el control en
+  FIRST) — la huella debe fallar, mostrar la salida y descartar la
+  rama; (c) prueba de prioridad en ejecución para 002/003/006
+  agregada ANTES de migrarlos, pasando con el código original;
+  (d) migrar 002/003/006 con el gancho mid, un nivel por commit;
+  (e) seguir al lote 007–012 sin detenerse y entregar el reporte
+  combinado al cerrar el 012, con **lista viva de ganchos** (qué
+  niveles usan cada uno y su orden de llamada). Texto íntegro en
+  **`DECISION-BLOQUEO-DE-ORDEN-2026-12-18.md`**. Sin merge a main
+  hasta cerrar los 18.
+
+- **2026-12-18 14:30 AST (sesión continua, Fase 1.5 — Tarea 4 FASE B, lote 002–006 EJECUTADO y DETENIDO en la puerta del lote):**
+  Con el OK de Sr. Stone al patrón del 001 (14:21), se ejecutó el
+  lote 002–006, un nivel por commit, suite + huella tras cada uno.
+  **Migrados y en verde: 004** (1.146 → 113 líneas, commit `8ee101d`)
+  **y 005** (1.134 → 124, commit `ffba630`). **002 REVERTIDO** y
+  **003/006 NO MIGRADOS** por el **Bloqueo de Orden**: sus controles
+  propios van en mitad de la cadena de `_try_interact` (tras
+  estaciones, antes de puertas) y la huella dorada extrae ese orden
+  desde `base_level.gd`, que no puede contener el nombre propio del
+  nivel (`_nearest_flood_control`, `_nearest_archive_control`,
+  `_nearest_packet_control`). Verificado con el 002: comportamiento
+  6/6 PASS con el gancho intermedio `_try_level_interact_mid()` en
+  la posición exacta, pero la huella difirió SOLO en esa línea de
+  orden; por la regla de nunca arreglar la prueba para que pase, se
+  revirtió (commit `2432306`) y la decisión (ampliar la
+  normalización de la huella con el marcador mid en su posición
+  exacta, opción recomendada, o mover los controles al gancho
+  first) queda para Sr. Stone en la entrega del lote:
+  **`ENTREGABLE-TAREA4-LOTE-002-006.md`**. Ampliaciones genéricas
+  de la base en este lote: código final con los fragmentos de cada
+  bloque, segmento «BLOQUE 0XX» en el objetivo, rama nonce en base
+  y PuzzlePanel, y ganchos `_show_welcome`, `_extra_status_early`,
+  `_on_hack_denied`, `_bank_room_speed_mult`,
+  `_extra_prompts_early`, `_node_denied_prompt`,
+  `_try_level_interact_mid`; `_on_hunter_flush` sin argumentos
+  (la señal del Hunter no lleva ninguno). Suite al cierre del
+  lote: **exit 0, 135 aserciones, 18/18 OK, huella 18/18, VERDE**
+  (línea base de la sesión: la misma). Sin merge a main ni
+  sincronización a GitHub (HEAD es la rama). Siguiente: OK de
+  Sr. Stone al lote + su decisión del Bloqueo de Orden; después,
+  lote 007–012 (y reintento de 002/003/006 si aprueba la opción A).
+
+- **2026-12-18 14:21 AST (Sr. Stone, chat principal):** ✅ **OK AL
+  PATRÓN DEL 001** — Sr. Stone revisó el paquete de la detención
+  (ENTREGABLE-TAREA4-001.md) y aprobó: «El patrón está bien, sigue
+  con el lote 002–006». Registrado en
+  `APROBACION-TAREA4-FASE-B-2026-12-18.md`. Sigue el lote **002–006**,
+  un nivel por commit, con entrega al cerrar el lote (migrados,
+  revertidos con motivo, líneas antes/después, suite y huella).
+
+- **2026-12-18 14:00 AST (sesión continua, Fase 1.5 — Tarea 4 FASE B, verificación en la puerta):**
+  Sesión de control en la rama `fase1-5/base-level`, sin cambios de
+  código. Se verificó que NO existe en el proyecto ninguna
+  aprobación posterior de Sr. Stone al patrón del 001 (la única
+  aprobación registrada sigue siendo la de las 6 condiciones), así
+  que la **DETENCIÓN de la Condición 4 sigue vigente**: no se migró
+  ningún nivel más y no se pasó a ninguna tarea siguiente.
+  Verificación ejecutada: `./tools/run_tests.sh` → **exit 0, 135
+  aserciones, 18/18 OK, huella dorada 18/18 OK, SUITE: VERDE**;
+  árbol git limpio al abrir la verificación. El entregable para
+  revisión sigue en **`ENTREGABLE-TAREA4-001.md`** (diff del 001:
+  1.073 → 49 líneas; `base_level.gd` 1.103 líneas;
+  `level_hud.gd` 69; `puzzle_panel.gd` 148; decisión Condición 1:
+  métodos virtuales, opción (a)). Sin merge a main y sin
+  sincronización a GitHub (HEAD no es main; la rama sigue sin
+  mergear, como manda la regla de respaldo). Siguiente: esperar el
+  OK expreso de Sr. Stone al patrón; con su OK, lote 002–006, un
+  nivel por commit, con entrega al cerrar el lote.
+
+- **2026-12-18 13:32 AST (sesión continua, Fase 1.5 — Tarea 4 FASE B, verificación en la puerta):**
+  Sesión de control en la rama `fase1-5/base-level`, sin cambios de
+  código. Se verificó que NO existe en el proyecto ninguna
+  aprobación posterior de Sr. Stone al patrón del 001 (la única
+  aprobación registrada sigue siendo la de las 6 condiciones), así
+  que la **DETENCIÓN de la Condición 4 sigue vigente**: no se migró
+  ningún nivel más y no se pasó a ninguna tarea siguiente.
+  Verificación ejecutada: `./tools/run_tests.sh` → **exit 0, 135
+  aserciones, 18/18 OK, huella dorada 18/18 OK, SUITE: VERDE**;
+  árbol git limpio al abrir y al cerrar la verificación. El
+  entregable para revisión sigue en **`ENTREGABLE-TAREA4-001.md`**
+  (diff del 001: 1.073 → 49 líneas; `base_level.gd` 1.103 líneas;
+  `level_hud.gd` 69; `puzzle_panel.gd` 148; decisión Condición 1:
+  métodos virtuales, opción (a)). Sin merge a main y sin
+  sincronización a GitHub (HEAD no es main; la rama sigue sin
+  mergear, como manda la regla de respaldo). Siguiente: esperar el
+  OK expreso de Sr. Stone al patrón; con su OK, lote 002–006, un
+  nivel por commit, con entrega al cerrar el lote.
+
+- **2026-12-18 13:00 AST (sesión continua, Fase 1.5 — Tarea 4 FASE B, paso 0 + SOLO el 001):**
+  Con la aprobación registrada abajo, en la rama `fase1-5/base-level`:
+  **paso 0 (commit 655abbb)** — huella dorada de los 18 niveles
+  (`tools/test_golden.gd` + `tools/golden/level_XX.txt`, integrada a
+  `run_tests.sh`): estados E1–E5 por la ruta de las pruebas, textos
+  exactos de HUD, fragmentos, salida y orden de `_try_interact` por
+  nivel; determinismo entre corridas verificado y sabotaje de una
+  huella demostrado (FAIL con la línea distinta, PASS al restaurar).
+  **Migración del 001 (commit 0037729)** — nuevos
+  `scripts/levels/base_level.gd` (1.103 líneas, 16 ganchos virtuales),
+  `scripts/ui/level_hud.gd` y `scripts/ui/puzzle_panel.gd`;
+  `level_01.gd` pasa de **1.073 a 49 líneas** (solo datos y los 6
+  métodos virtuales `_get_*()` de la Condición 1, opción (a));
+  versión única del HUD desde `application/config/version = "0.31"`
+  (fuera el literal «v0.12»). Sin tocar `*_system.gd`, builders ni
+  escenas. Suite antes: 135 aserciones, 18/18, huella 18/18. Suite
+  después: **135 aserciones, 18/18 OK y huella 18/18 idénticas**,
+  exit 0. Segunda diferencia permitida en la huella, documentada en
+  `test_golden.gd`: los marcadores de gancho de la Condición 3 en
+  sus posiciones exactas de la línea de orden. Entregable completo
+  para Sr. Stone en **`ENTREGABLE-TAREA4-001.md`**. **⛔ DETENIDO
+  tras el 001 (Condición 4): los lotes 002–006 / 007–012 / 013–018
+  esperan su OK al patrón.** Push a GitHub: no intentado (el remoto
+  HTTPS pide credenciales interactivas en este entorno, como en las
+  Tareas 2–3); commits en local en la rama.
+
+- **2026-12-18 13:00 AST (Sr. Stone, chat principal):** ✅ **APROBADA
+  la Tarea 4 Fase B (BaseLevel) CON 6 CONDICIONES OBLIGATORIAS**,
+  registradas íntegras en **`APROBACION-TAREA4-FASE-B-2026-12-18.md`**
+  (ese archivo manda sobre cualquier resumen). En síntesis: (1) los
+  datos del nivel llegan a BaseLevel por métodos virtuales
+  recomendados (`_get_fragments()` etc.) o variables asignadas en
+  `_init()` — la base NUNCA referencia constantes de la hija, y toda
+  variable que suba se borra del nivel; (2) **paso 0 obligatorio:
+  huella dorada** (`tools/test_golden.gd` + `tools/golden/level_XX.txt`
+  en 4–5 estados por nivel, integrada a `run_tests.sh`) ANTES de
+  migrar nada; (3) el orden de la cadena de `_try_interact` se
+  documenta por nivel y se preserva con dos ganchos
+  (`_try_level_interact_first/last`) si la posición varía; (4)
+  puntos de detención: paso 0 → migrar SOLO el 001 → **DETENERSE y
+  entregar a Sr. Stone el diff del 001, `base_level.gd`,
+  `level_hud.gd`, `puzzle_panel.gd` y la decisión de la Condición
+  1**; con su OK, lotes 002–006, 007–012, 013–018 con entrega al
+  cerrar cada lote; (5) no se tocan `*_system.gd`, builders ni
+  escenas — si la herencia lo exigiera, detenerse y preguntar; (6)
+  cierre con suite + 18 huellas idénticas + prueba de que las 28
+  funciones (a) salieron de los niveles; el tag v0.31 NO se crea
+  hasta cerrar la Tarea 7. **Empieza por el paso 0 (huella dorada).**
+
+- **2026-12-18 12:30 AST (sesión continua, Fase 1.5 — Tarea 4 FASE A):**
+  Análisis y propuesta de BaseLevel, en la rama `fase1-5/base-level`
+  (sin merge a main: la fase termina en puerta de detención). Línea
+  base antes: `./tools/run_tests.sh` exit 0, **135 aserciones,
+  18/18 OK**. NO se cambió código del juego. Comparación automática
+  de los 18 scripts de nivel (23.212 líneas): 114 nombres de función;
+  de las 57 compartidas por ≥2 niveles, **28 son idénticas**, **2
+  difieren solo en parámetros** y **27 son distintas** — de estas,
+  casi todas resultan «esqueleto común + gancho propio» (solo
+  `_on_hunter_flush` se propone que se quede en el nivel). Propuesta
+  completa con tabla función por función, estructura
+  (`base_level.gd` + `scripts/ui/level_hud.gd` +
+  `scripts/ui/puzzle_panel.gd`), ganchos virtuales, orden de
+  migración de un nivel por commit y riesgos en
+  **`PROPUESTA-BASELEVEL.md`**. Deriva confirmada: el HUD del 001
+  dice «v0.12» (literal en `level_01.gd:799`); la Fase B la corrige
+  desde `application/config/version`. **⛔ DETENIDO: la Fase B no se
+  implementa sin la aprobación expresa de Sr. Stone.** Push a
+  GitHub: no intentado (el remoto HTTPS ya pidió credenciales
+  interactivas en la Tarea 3); los commits quedan en local en la
+  rama, como permite el Prompt 0. Siguiente: esperar el OK de
+  Sr. Stone a la propuesta; con su OK, Tarea 4 Fase B desde el
+  Bloque 001, un nivel por commit.
+
 - **2026-12-18 12:00 AST (sesión continua, Fase 1.5 — Tarea 3):**
   IA coherente, en la rama `fase1-5/ia-coherencia`, mergeada a main
   (merge 0f41721) con la suite en verde. Línea base antes: 129
