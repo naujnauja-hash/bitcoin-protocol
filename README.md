@@ -1130,6 +1130,45 @@ poder ser eliminado.
 
 ### Registro de construcción
 
+- **2026-12-19 14:00 AST (sesión continua, Fase 1.5 — TAREA 6,
+  paso 2, tipo 3 de 6 HECHO: Sentence con cuerpo físico):** línea
+  base antes de cambiar código: **suite VERDE, exit 0 — 135
+  aserciones + huella dorada 18/18 + prioridad 125/125 + rodeo
+  9/9 + pared de drones 13/13 + rodeo del Auditor 10/10, 0
+  errores de NavigationServer**. En la rama `fase1-5/cuerpos`
+  (commits `c004f2d`, `eab962f`, `e18a8db`): `sentence.gd` pasa
+  de `Node3D` a **`CharacterBody3D` + `NavigationAgent3D`**
+  (capa 3 valor 4, máscara 3, cápsula r=0.4 h=2.0, según
+  `PROPUESTA-CUERPOS-TAREA6.md` §2.1): el desplazamiento va
+  por la ruta de navegación con `velocity` + `move_and_slide()`
+  y la misma guarda de primera sincronización del Banco y del
+  Auditor; los umbrales de llegada (persecución 0.8 / patrulla
+  1.2) y las velocidades (patrulla 2.2 / persecución 4.2) se
+  conservan, evaluados sobre la distancia plana al destino
+  final; al quedar incapacitado, `_disable_body_collision()`
+  pone capa/máscara 0 y desactiva la forma (el EMP conserva la
+  colisión, como manda la propuesta). El **builder del 018**
+  crea la raíz como `CharacterBody3D` con su `CollisionShape3D`
+  (`BodyCollision`) y su agente; el nivel 018 se regeneró y la
+  navmesh se rehorneó con `bake_navmeshes` (flujo builders →
+  horneado; conteo en la escena: 382 → 384 nodos, solo crecen
+  la forma y el agente de Sentence, y vuelven los
+  `NavigationLink3D` de la Tarea 5). **Prueba nueva
+  `tools/test_sentence_wall.tscn` integrada en
+  `tools/run_tests.sh` (10/10):** Sentence, con punto de
+  patrulla al otro lado del pilar de la columnata del 018, lo
+  **rodea** por la ruta (desvío máximo x=1.66 en la banda del
+  pilar), nunca entra en él y **llega** al punto; el cuerpo
+  incapacitado deja de bloquear. **Suite tras los cambios, en
+  la rama: VERDE, exit 0 — 135 + 18/18 + 125/125 + rodeo 9/9
+  + pared de drones 13/13 + rodeo del Auditor 10/10 + rodeo
+  de Sentence 10/10, huella dorada idéntica.** **La Tarea 6
+  NO está cerrada:** faltan los jefes (003/006/009/012/015/
+  018), un tipo por sesión. Sin merge a `main` ni espejo a
+  GitHub (la rama sigue abierta). **Siguiente: migrar el
+  primer jefe — Bank Boss (003), con su cápsula ancha
+  r=0.55 de la propuesta.**
+
 - **2026-12-19 13:30 AST (sesión continua, Fase 1.5 — TAREA 6,
   paso 2, tipo 2 de 6 HECHO: Auditor con cuerpo físico):** línea
   base antes de cambiar código: **suite VERDE, exit 0 — 135
