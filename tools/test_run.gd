@@ -1,6 +1,6 @@
 extends Node
 ## Prueba headless v0.2: instancia el nivel, deja correr la física y verifica:
-## patrulla del Banco Central, 3 nodos, 2 drones, hackeo completable,
+## patrulla del Banco Central, 3 nodos, 3 drones, hackeo completable,
 ## EMP que gasta carga y desactiva un dron en radio, y puerta presente.
 
 var _level: Node
@@ -39,7 +39,9 @@ func _physics_process(delta: float) -> void:
 		var drones := get_tree().get_nodes_in_group("electronic_enemies")
 		print("TEST nodes=", nodes.size(), " drones=", drones.size())
 		_assert.check_eq(nodes.size(), 3, "001 nodos")
-		_assert.check_eq(drones.size(), 2, "001 drones")
+		# 3 Scout desde la sesión de la Zona J: el Scout 3 patrulla
+		# el Archivo (DISENO-MAPA §4.6).
+		_assert.check_eq(drones.size(), 3, "001 drones")
 		# Hackeo: iniciar y completar el primer nodo.
 		if nodes.size() > 0:
 			var n = nodes[0]
