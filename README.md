@@ -1130,6 +1130,24 @@ poder ser eliminado.
 
 ### Registro de construcción
 
+- **2026-12-18 20:44 AST (Sr. Stone, chat principal):** 🎨
+  **DECISIONES OFICIALES DE DIRECCIÓN DE ARTE** registradas en
+  **`DECISIONES-DIRECCION-DE-ARTE-2026-12-18.md`**: (1) metales
+  nobles en **ORO FRÍO** (pálido, oliva, saturación baja, nunca
+  emisivo) — la regla del naranja como único color cálido se
+  mantiene; (2) el rojo de drones y alarmas es categoría aparte
+  **«señal de amenaza»** (pequeño, emisivo, nunca ambiente). El
+  bloque de la vía 2 (catálogo de assets) quedó corregido con la
+  redacción nueva de metales. 📽️ Recibido además el **desglose de
+  producción de BLOQUE CERO** de la IA paralela (vía 3), guardado
+  en **`DESGLOSE-BLOQUE-CERO-BORRADOR-2026-12-18.md`**: 30 planos,
+  127 s coop / 122 s solo, los 9 beats del GDD sin cambios; es
+  planificación (la producción va tras la Fase 2; hoy no hay
+  modelos ni AnimationPlayer). Sus dos supuestos propios quedan
+  marcados en su §8. **Pendiente: el archivo del borrador de la
+  Art Bible (vía 1) aún no ha llegado al proyecto** — cuando
+  Sr. Stone lo pase, se contrasta contra el GDD y la Directiva.
+
 - **2026-12-18 20:38 AST (sesión continua, Fase 1.5 — Tarea 4
   Fase B, lote final 013–018, segundo nivel):** ✅ **BLOQUE 016
   PROOF OF WORK MIGRADO A BaseLevel** (rama `fase1-5/base-level`,
