@@ -1130,6 +1130,14 @@ poder ser eliminado.
 
 ### Registro de construcción
 
+- **2026-12-18 21:19 AST (Sr. Stone, chat principal):** 👓
+  **THE TECHNOCRAT TIENE ROSTRO OFICIAL** — retrato suministrado
+  por Sr. Stone en `assets/concepto-final/the-technocrat-oficial.jpg`:
+  hombre enjuto de gafas, traje de rayas, mirada fría y calculadora
+  desde arriba. Cierra el pendiente «THE TECHNOCRAT sin retrato»:
+  el poder visible del 018 ya tiene sus dos caras — el cálculo
+  frío del Technocrat y el carisma teatral de THE PRESIDENT.
+
 - **2026-12-18 21:18 AST (Sr. Stone, chat principal):** 🎭
   **LA FAMILIA TIENE IMAGEN OFICIAL** — suministrada por Sr. Stone
   en `assets/concepto-final/la-familia-oficial.jpg`: las cinco
