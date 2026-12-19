@@ -49,6 +49,8 @@ Consecuencias para las personas de las casas: el BANK BOSS, el BROADCASTER, el O
 
 Pendiente de ejecución documental: la armonización completa del texto del §3K del GDD con este mapa (las notas de cabecera ya lo registran). El diseño del encuentro conjunto de la Familia en el 020 sigue sin existir.
 
+**HABILIDADES — LAS DECIDE SR. STONE (2026-12-19 01:37 AST: «Yo decido las habilidades»).** Los núcleos mecánicos actuales por encuentro son andamiaje provisional, no las habilidades definitivas de ningún boss. Hoja para dictarlas: `~/workspace/proactivity/los-7-habilidades-hoja.md`.
+
 ## Qué NO fija todavía
 
 - **El orden de la lista parece orden de poder, no de aparición:** WHO KNOWS WHO va primero en la lista y es el jefe final (021); LA FAMILIA va segunda y está fijada en el 020. Por tanto los niveles de cada uno **no se asignan por el orden de esta lista**: queda pendiente la asignación de nivel por personaje (la cadencia de la hoja: 003/006/009/012/015/018/021, con la Familia en el 020 como excepción ya decidida). Jarvis preparará una propuesta de mapa para su aprobación; ninguna sesión asigna puestos por su cuenta.

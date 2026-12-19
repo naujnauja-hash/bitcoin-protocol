@@ -1130,6 +1130,14 @@ poder ser eliminado.
 
 ### Registro de construcción
 
+- **2026-12-19 01:37 AST (Sr. Stone, chat principal):** ✋
+  **«YO DECIDO LAS HABILIDADES»** — corrección registrada en el
+  GDD y en `LOS-7-REGISTRO-2026-12-19.md`: las habilidades de cada
+  boss las dicta Sr. Stone; los núcleos mecánicos actuales quedan
+  como **andamiaje provisional**, ninguno es definitivo. Hoja para
+  dictarlas preparada:
+  `~/workspace/proactivity/los-7-habilidades-hoja.md`.
+
 - **2026-12-19 01:40 AST (Sr. Stone, chat principal):** 🎮
   **PRUEBA DE JUGABILIDAD + INCONGRUENCIAS — INFORME ENTREGADO:**
   `INFORME-PRUEBA-JUGABILIDAD-2026-12-19.md`. Suite completa

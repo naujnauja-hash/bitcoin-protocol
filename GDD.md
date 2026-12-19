@@ -34,9 +34,15 @@ Sr. Stone el 2026-12-19), figura propia distinta del BANK BOSS. Tabla y
 consecuencias en `LOS-7-REGISTRO-2026-12-19.md`; la armonización del
 texto del §3K con este mapa es el paso documental siguiente.
 **Requisito 2026-12-19 (01:32 AST):** **cada boss tendrá sus habilidades
-y sus cinemáticas** — habilidades propias ya existen como núcleo mecánico
-por encuentro; las cinemáticas de jefe no existen aún en el código y se
-producirán en la capa de personajes/cinemáticas (tras la Fase 2). Prueba
+y sus cinemáticas**. **Corrección 2026-12-19 (01:37 AST): «Yo decido las
+habilidades» — las habilidades de cada boss las dicta Sr. Stone.** Los
+núcleos mecánicos que hoy corren por encuentro quedan como **andamiaje
+provisional** (mantienen el juego jugable y la suite en verde); ninguno
+es la habilidad definitiva hasta que él dicte la suya, y ninguna sesión
+inventa ni presenta como final una habilidad no dictada por él. Hoja
+para dictarlas: `~/workspace/proactivity/los-7-habilidades-hoja.md`.
+Las cinemáticas de jefe no existen aún en el código y se producirán en
+la capa de personajes/cinemáticas (tras la Fase 2). Prueba
 de jugabilidad e incongruencias detectadas:
 `INFORME-PRUEBA-JUGABILIDAD-2026-12-19.md` (suite verde: 135 aserciones
 + huella 18/18 + prioridad 125/125; INC-1: las identidades en código y
