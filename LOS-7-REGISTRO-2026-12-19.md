@@ -68,3 +68,9 @@ Pendiente de ejecución documental: la armonización completa del texto del §3K
 ## HABILIDAD DE THE BANKER — APROBADA COMO DEFINITIVA (2026-12-19 11:26 AST)
 
 Sr. Stone aprobó como **definitiva** la habilidad descrita de THE BANKER: golpes que reducen un 15 % la velocidad de reparar computadoras + trampas de bolsas de monedas atadas a la pierna hasta cortarlas con una cuchilla. Con esto queda cumplida la condición previa del Capítulo 1 (orden por capítulos, `DECISION-ORDEN-POR-CAPITULOS-2026-12-19.md`): su encuentro del bloque 003 se construye sobre esta habilidad. Estado de habilidades: 3 definitivas (Banker aprobada; Family y Who Knows Who dictadas) y 4 descritas pendientes de aprobación (Watcher, Mason, Technocrat, President).
+
+---
+
+## CADA KILLER ES DUEÑO DE SU TRAMO DE 3 NIVELES (Sr. Stone, 2026-12-19 12:11 AST)
+
+«Cada 3 niveles está el mismo killer — o sea, nivel 1, 2, 3 es el banquero.» Cada killer domina su **tramo completo de 3 niveles**: su presencia y su tema recorren los tres bloques, no solo aparece en el bloque jefe; el encuentro y cierre siguen en el tercer nivel. Tramos: 001–003 THE BANKER (su dominio bancario y el archivo de la deuda tiñen los tres bloques, incluido el 001) · 004–006 THE WATCHER · 007–009 aparato de la energía · 010–012 aparato de las armas · 013–015 THE 33RD DEGREE MASON · 016–018 THE TECHNOCRAT → THE PRESIDENT · 019–021 THE FAMILY (020) y WHO KNOWS WHO (021). La §3K reescrita hoy incorpora esta regla.
