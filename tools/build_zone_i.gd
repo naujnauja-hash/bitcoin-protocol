@@ -23,12 +23,13 @@ extends Node
 ## - E<->I: el vano abierto x=+20 del muro sur del núcleo se abre
 ##   segmentando ese muro en tools/build_level.gd.
 ## - K<->I: el paso SE (x~+40) queda segmentado en el muro norte
-##   propio de I, con su dintel, pero SELLADO por la compuerta
-##   (DISENO §4.4) mientras K no exista — la doctrina de la sesión
-##   de H: ningún vano a una zona sin construir queda abierto al
-##   vacío. La sesión de K retira el bloque CompuertaKI y camina el
-##   paso. El suelo de I llega hasta z=16 para que, al abrirse, el
-##   paso no tenga hueco bajo el dintel.
+##   propio de I, con su dintel. Estuvo SELLADO por la compuerta
+##   (DISENO §4.4) mientras K no existía — la doctrina de la
+##   sesión de H: ningún vano a una zona sin construir queda
+##   abierto al vacío. La sesión de la Zona K retiró el bloque
+##   CompuertaKI y el paso queda abierto y caminable en los dos
+##   sentidos. El suelo de I llega hasta z=16 para que el paso no
+##   tenga hueco bajo el dintel.
 
 const OUT_PATH := "res://scenes/levels/zone_i_cyclops.tscn"
 
@@ -86,9 +87,9 @@ func _ready() -> void:
 	_block(root, "MuroNorteKOeste", AABB(Vector3(28.5, 0, 16), Vector3(9.5, 12, 1)), _mat_concrete)
 	_block(root, "MuroNorteKEste", AABB(Vector3(42, 0, 16), Vector3(10, 12, 1)), _mat_concrete)
 	_block(root, "DintelNorteK", AABB(Vector3(38, 3.2, 16), Vector3(4, 8.8, 1)), _mat_concrete)
-	# La compuerta de I (DISENO §4.4): sella el paso K<->I mientras
-	# K no existe. La sesión de K retira SOLO este bloque.
-	_block(root, "CompuertaKI", AABB(Vector3(38, 0, 16), Vector3(4, 3.2, 1)), _mat_concrete)
+	# La compuerta de I (DISENO §4.4) sellaba el paso K<->I
+	# mientras K no existía; la sesión de la Zona K la retiró y el
+	# paso queda abierto bajo su dintel.
 
 	# Cuarto de bombas (esquina noroeste): tabique sur en z=23.5 con
 	# puerta en x en [13, 15] y tabique este en x=17.5. Dentro va el

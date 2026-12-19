@@ -5,15 +5,16 @@ extends Node
 ## §3.4/§3.5/§4.2/§4.3/§4.6/§4.8) está construido con Cyclops
 ## 1.0.2 y convertido a malla estándar. Esta prueba verifica,
 ## sobre el nivel 001 ya integrado:
-##   1. la zona llega como malla estándar: 29 MeshInstance3D +
-##      29 StaticBody3D y NINGÚN nodo Cyclops;
+##   1. la zona llega como malla estándar: 28 MeshInstance3D +
+##      28 StaticBody3D y NINGÚN nodo Cyclops (29 en su sesión:
+##      el sello del paso J<->K se retiró en la sesión de la Zona K);
 ##   2. el Sound Manager reconoce la zona J sin tocar el núcleo
 ##      ni las zonas H/I;
-##   3. los escondites del nivel son 12 (los 3 nuevos de J) y las
-##      puertas de corredera 4 (la sellable F<->J incluida, con
-##      su retardo de forzado de 4,0 s);
+##   3. los escondites del nivel son 14 (los 3 nuevos de J y los
+##      2 de K) y las puertas de corredera 5 (la sellable F<->J
+##      incluida, con su retardo de forzado de 4,0 s);
 ##   4. el Scout 3 y el rack R2 existen, y la patrulla del Banco
-##      tiene 7 puntos (el de J, el último);
+##      tiene 8 puntos (el de J y el de la tesorería de K);
 ##   5. un cuerpo de prueba cruza los arcos B<->J y D<->J y la
 ##      puerta sellable F<->J en los dos sentidos, y recorre los
 ##      callejones del Archivo hasta la zona oscura;
@@ -21,9 +22,10 @@ extends Node
 ##      por su cara sur (panel de la bóveda y muro), ni por el
 ##      oeste, ni por el este — no hay vano practicable;
 ##   7. el cuerpo NO atraviesa el muro norte, el oeste, el este,
-##      el tramo sólido del muro sur ni los sellos de los pasos
-##      J<->L y J<->K (cerrados hasta que existan L y K: ningún
-##      vano al vacío, doctrina de las Zonas H e I);
+##      el tramo sólido del muro sur ni el sello del paso J<->L
+##      (cerrado hasta que exista L: ningún vano al vacío,
+##      doctrina de las Zonas H e I); el paso J<->K quedó ABIERTO
+##      en la sesión de la Zona K y se cruza;
 ##   8. la navmesh horneada conecta el muelle con la zona oscura
 ##      del Archivo, el Nodo F con el armario este y el Nodo B
 ##      con el punto de patrulla de J.
@@ -98,10 +100,10 @@ func _ready() -> void:
 	var zone_j: Node = level.get_node_or_null("ZoneJ")
 	_assert.check(zone_j != null, "zona J: el nivel instancia ZoneJ")
 	if zone_j:
-		_assert.check_eq(_count_class(zone_j, "MeshInstance3D"), 29,
-			"zona J: 29 MeshInstance3D estándar")
-		_assert.check_eq(_count_class(zone_j, "StaticBody3D"), 29,
-			"zona J: 29 StaticBody3D estándar")
+		_assert.check_eq(_count_class(zone_j, "MeshInstance3D"), 28,
+			"zona J: 28 MeshInstance3D estándar (el sello J<->K se retiró con la Zona K)")
+		_assert.check_eq(_count_class(zone_j, "StaticBody3D"), 28,
+			"zona J: 28 StaticBody3D estándar")
 		var cyclops_left := 0
 		for n in zone_j.find_children("*", "", true, false):
 			if n is CyclopsBlock:
@@ -120,10 +122,10 @@ func _ready() -> void:
 		"zona J: el muelle sigue siendo la zona H")
 
 	# --- 3 y 4: piezas registradas -------------------------------------
-	_assert.check_eq(get_tree().get_nodes_in_group("hiding_spots").size(), 12,
-		"zona J: 12 escondites en el 001 (9 previos + 3 de J)")
-	_assert.check_eq(get_tree().get_nodes_in_group("chase_doors").size(), 4,
-		"zona J: 4 puertas de corredera en el 001 (2 núcleo + muelle + sellable F<->J)")
+	_assert.check_eq(get_tree().get_nodes_in_group("hiding_spots").size(), 14,
+		"zona J: 14 escondites en el 001 (9 previos + 3 de J + 2 de K)")
+	_assert.check_eq(get_tree().get_nodes_in_group("chase_doors").size(), 5,
+		"zona J: 5 puertas de corredera en el 001 (2 núcleo + muelle + sellable F<->J + sellable E<->K)")
 	var sealable: Node = level.get_node_or_null("SealableDoorFJ")
 	_assert.check(sealable != null
 		and is_equal_approx(float(sealable.get("bank_force_delay")), 4.0),
@@ -134,9 +136,9 @@ func _ready() -> void:
 		"zona J: el rack R2 corta el callejón central")
 	var bank: Node = level.get_node("CentralBank")
 	var patrol: Array = bank.get("patrol_points")
-	_assert.check_eq(patrol.size(), 7,
-		"zona J: la patrulla del Banco tiene 7 puntos (el de J, el último)")
-	if patrol.size() == 7:
+	_assert.check_eq(patrol.size(), 8,
+		"zona J: la patrulla del Banco tiene 8 puntos (el de J y el de la tesorería)")
+	if patrol.size() == 8:
 		_assert.check((patrol[6] as Node3D).position.is_equal_approx(Vector3(0, 0, -35.5)),
 			"zona J: el punto de patrulla de J está de frente al R2 (0, -35.5)")
 
@@ -211,9 +213,10 @@ func _ready() -> void:
 	var fin_sello_l := await _push(Vector3(-40, 0.9, -31), Vector3(0, 0, 1), 150)
 	_assert.check(fin_sello_l.z >= -29.45 and fin_sello_l.z <= -29.15,
 		"zona J: el sello del paso J<->L detiene al cuerpo en su cara (z=%.2f)" % fin_sello_l.z)
-	var fin_sello_k := await _push(Vector3(40, 0.9, -31), Vector3(0, 0, 1), 150)
-	_assert.check(fin_sello_k.z >= -29.45 and fin_sello_k.z <= -29.15,
-		"zona J: el sello del paso J<->K detiene al cuerpo en su cara (z=%.2f)" % fin_sello_k.z)
+	_body.global_position = Vector3(40, 0.9, -31)
+	await get_tree().physics_frame
+	_assert.check(await _drive_to(Vector3(40, 0, -24), 300),
+		"zona J: el paso J<->K es transitable hacia la tesorería (abierto con la Zona K)")
 
 	# --- 8: navmesh horneada ----------------------------------------------
 	var region: NavigationRegion3D = level.get_node("NavigationRegion3D")
