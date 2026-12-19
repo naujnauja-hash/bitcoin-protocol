@@ -303,22 +303,6 @@ func _nearest_boiler_control() -> Node3D:
 
 ## Sector (nodo) más cercano a una posición: el rugido rota
 ## por sectores de nodo y la cobertura se juzga por ese sector.
-func _sector_at(pos: Vector3) -> String:
-	var best := ""
-	var best_dist := 1e9
-	for n in _nodes:
-		var d: float = pos.distance_to(n.global_position)
-		if d < best_dist:
-			best_dist = d
-			best = String(n.name)
-	return best
-
-
-func _node_by_id(node_id: String) -> Node3D:
-	for n in _nodes:
-		if String(n.name) == node_id:
-			return n
-	return null
 
 
 ## Usar un control de caldera: la ventilación manual baja el

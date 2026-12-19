@@ -24,8 +24,7 @@ extends Node3D
 ## _on_emp_level(pos), _on_hunter_flush(drone),
 ## _can_open_final(), _on_exit_blocked_level(),
 ## _on_exit_hiding_level(spot),
-## _on_noise_emitted(tipo, pos, intensidad) y
-## _on_auditor_report(...) — todos vacíos o neutros por defecto, así
+## _on_noise_emitted(tipo, pos, intensidad) — todos vacíos o neutros por defecto, así
 ## que un nivel sin sistema propio se comporta como el 001 original.
 ##
 ## La versión mostrada en el HUD sale de un solo lugar:
@@ -831,6 +830,29 @@ func _find_node(key: String):
 	return null
 
 
+## Ayudantes puros sobre _nodes (categoría (a) de la Fase A):
+## vivían idénticos solo en los niveles cuyo sistema propio los
+## usa (011/013/014/016); suben a la base en el cierre de la
+## Tarea 4 para que ningún level_XX defina funciones de la
+## categoría (a).
+func _node_by_id(node_id: String) -> Node3D:
+	for n in _nodes:
+		if String(n.name) == node_id:
+			return n
+	return null
+
+
+func _sector_at(pos: Vector3) -> String:
+	var best := ""
+	var best_dist := 1e9
+	for n in _nodes:
+		var d: float = pos.distance_to(n.global_position)
+		if d < best_dist:
+			best_dist = d
+			best = String(n.name)
+	return best
+
+
 func _set_screen(n: Node3D, color: Color) -> void:
 	var screen := n.get_node_or_null("Screen") as MeshInstance3D
 	if screen:
@@ -1327,11 +1349,6 @@ func _on_chase_route_used(_route_id: String) -> void:
 ## (p. ej. el gran libro del 015 escribe una entrada y
 ## alimenta el hábito que el Lord contrarresta).
 func _on_exit_hiding_level(_spot: Node3D) -> void:
-	pass
-
-
-## Reacción propia a un reporte de Auditor.
-func _on_auditor_report(_auditor: Node3D, _pos: Vector3) -> void:
 	pass
 
 

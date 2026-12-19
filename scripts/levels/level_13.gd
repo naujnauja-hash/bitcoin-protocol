@@ -294,22 +294,6 @@ func _nearest_freeze_control() -> Node3D:
 
 ## Sector (nodo) más cercano a una posición: la oleada congela
 ## por sectores de nodo y la ocultación se juzga por ese sector.
-func _sector_at(pos: Vector3) -> String:
-	var best := ""
-	var best_dist := 1e9
-	for n in _nodes:
-		var d: float = pos.distance_to(n.global_position)
-		if d < best_dist:
-			best_dist = d
-			best = String(n.name)
-	return best
-
-
-func _node_by_id(node_id: String) -> Node3D:
-	for n in _nodes:
-		if String(n.name) == node_id:
-			return n
-	return null
 
 
 ## Usar un control de deshielo: la ventilación descongela el

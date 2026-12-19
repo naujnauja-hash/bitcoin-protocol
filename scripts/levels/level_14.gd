@@ -289,13 +289,6 @@ func _on_hunter_flush() -> void:
 
 ## --- EL NUCLEO: dos etapas, sobrecarga y la PEACEMAKER ---
 
-func _node_by_id(node_id: String) -> Node3D:
-	for n in _nodes:
-		if String(n.name) == node_id:
-			return n
-	return null
-
-
 ## Ciclo del núcleo: temporizador de la sobrecarga del
 ## sistema puro y su evento (al dispararse, el ruido
 ## core_surge suena en la posición del nodo de la etapa 1 y
