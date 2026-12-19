@@ -1,844 +1,844 @@
 [gd_scene load_steps=280 format=3]
 
-[ext_resource type="Script" path="res://scripts/levels/level_13.gd" id="1_5sojl"]
-[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="2_q2nqx"]
-[ext_resource type="Script" path="res://scripts/player/player_controller.gd" id="3_mp0fj"]
-[ext_resource type="PackedScene" path="res://scenes/enemies/central_bank.tscn" id="4_x27h5"]
-[ext_resource type="Script" path="res://scripts/ai/central_bank.gd" id="5_ntqfl"]
-[ext_resource type="Script" path="res://scripts/computers/bitcoin_node.gd" id="6_xk4hv"]
-[ext_resource type="Script" path="res://scripts/drones/scout_drone.gd" id="7_0vkyf"]
-[ext_resource type="Script" path="res://scripts/items/chase_door.gd" id="8_6k2rn"]
-[ext_resource type="Script" path="res://scripts/items/vault_window.gd" id="9_wubgb"]
-[ext_resource type="Script" path="res://scripts/items/hiding_spot.gd" id="10_qt821"]
-[ext_resource type="Script" path="res://scripts/items/pickup_item.gd" id="11_s7gdi"]
-[ext_resource type="Script" path="res://scripts/items/workshop_station.gd" id="12_2evtq"]
-[ext_resource type="Script" path="res://scripts/drones/hunter_drone.gd" id="13_xwmaq"]
-[ext_resource type="Script" path="res://scripts/items/freeze_control.gd" id="14_qpgfg"]
-[ext_resource type="Script" path="res://scripts/items/peacemaker_pickup.gd" id="15_jjl5f"]
-[ext_resource type="Script" path="res://scripts/items/found_weapon.gd" id="16_40rch"]
-[ext_resource type="Script" path="res://scripts/managers/threat_director.gd" id="17_ux25j"]
-[ext_resource type="Script" path="res://scripts/audio/sound_manager.gd" id="18_yss0e"]
+[ext_resource type="Script" path="res://scripts/levels/level_13.gd" id="1_tuf48"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="2_0o7xq"]
+[ext_resource type="Script" path="res://scripts/player/player_controller.gd" id="3_ek6od"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/central_bank.tscn" id="4_ulxqg"]
+[ext_resource type="Script" path="res://scripts/ai/central_bank.gd" id="5_6hfy6"]
+[ext_resource type="Script" path="res://scripts/computers/bitcoin_node.gd" id="6_faj3e"]
+[ext_resource type="Script" path="res://scripts/drones/scout_drone.gd" id="7_1y88t"]
+[ext_resource type="Script" path="res://scripts/items/chase_door.gd" id="8_1up1s"]
+[ext_resource type="Script" path="res://scripts/items/vault_window.gd" id="9_2r5du"]
+[ext_resource type="Script" path="res://scripts/items/hiding_spot.gd" id="10_uting"]
+[ext_resource type="Script" path="res://scripts/items/pickup_item.gd" id="11_rf3t2"]
+[ext_resource type="Script" path="res://scripts/items/workshop_station.gd" id="12_2wtyo"]
+[ext_resource type="Script" path="res://scripts/drones/hunter_drone.gd" id="13_cqrw4"]
+[ext_resource type="Script" path="res://scripts/items/freeze_control.gd" id="14_oi0aj"]
+[ext_resource type="Script" path="res://scripts/items/peacemaker_pickup.gd" id="15_2t7lt"]
+[ext_resource type="Script" path="res://scripts/items/found_weapon.gd" id="16_g5unf"]
+[ext_resource type="Script" path="res://scripts/managers/threat_director.gd" id="17_ncwpu"]
+[ext_resource type="Script" path="res://scripts/audio/sound_manager.gd" id="18_sau7i"]
 
-[sub_resource type="Environment" id="Environment_0euld"]
+[sub_resource type="Environment" id="Environment_suhvu"]
 background_mode = 1
 background_color = Color(0.015, 0.015, 0.025, 1)
 ambient_light_source = 2
 ambient_light_color = Color(0.25, 0.3, 0.42, 1)
 ambient_light_energy = 0.45
 
-[sub_resource type="NavigationMesh" id="NavigationMesh_gma0r"]
+[sub_resource type="NavigationMesh" id="NavigationMesh_8ye8k"]
 vertices = PackedVector3Array(-28, 0.05, -28, -24, 0.05, -28, -24, 0.05, -24, -28, 0.05, -24, -28, 0.05, -24, -24, 0.05, -24, -24, 0.05, -20, -28, 0.05, -20, -28, 0.05, -20, -24, 0.05, -20, -24, 0.05, -16, -28, 0.05, -16, -28, 0.05, -16, -24, 0.05, -16, -24, 0.05, -12, -28, 0.05, -12, -28, 0.05, -12, -24, 0.05, -12, -24, 0.05, -8, -28, 0.05, -8, -28, 0.05, -8, -24, 0.05, -8, -24, 0.05, -4, -28, 0.05, -4, -28, 0.05, -4, -24, 0.05, -4, -24, 0.05, 0, -28, 0.05, 0, -28, 0.05, 0, -24, 0.05, 0, -24, 0.05, 4, -28, 0.05, 4, -28, 0.05, 4, -24, 0.05, 4, -24, 0.05, 8, -28, 0.05, 8, -28, 0.05, 8, -24, 0.05, 8, -24, 0.05, 12, -28, 0.05, 12, -28, 0.05, 12, -24, 0.05, 12, -24, 0.05, 16, -28, 0.05, 16, -24, 0.05, -28, -20, 0.05, -28, -20, 0.05, -24, -24, 0.05, -24, -24, 0.05, -24, -20, 0.05, -24, -20, 0.05, -20, -24, 0.05, -20, -24, 0.05, -20, -20, 0.05, -20, -20, 0.05, -16, -24, 0.05, -16, -24, 0.05, -16, -20, 0.05, -16, -20, 0.05, -12, -24, 0.05, -12, -24, 0.05, -12, -20, 0.05, -12, -20, 0.05, -8, -24, 0.05, -8, -24, 0.05, -8, -20, 0.05, -8, -20, 0.05, -4, -24, 0.05, -4, -24, 0.05, -4, -20, 0.05, -4, -20, 0.05, 0, -24, 0.05, 0, -24, 0.05, 0, -20, 0.05, 0, -20, 0.05, 4, -24, 0.05, 4, -24, 0.05, 4, -20, 0.05, 4, -20, 0.05, 8, -24, 0.05, 8, -24, 0.05, 8, -20, 0.05, 8, -20, 0.05, 12, -24, 0.05, 12, -24, 0.05, 12, -20, 0.05, 12, -20, 0.05, 16, -24, 0.05, 16, -20, 0.05, -28, -16, 0.05, -28, -16, 0.05, -24, -20, 0.05, -24, -20, 0.05, -24, -16, 0.05, -24, -16, 0.05, -20, -20, 0.05, -20, -20, 0.05, -20, -16, 0.05, -20, -16, 0.05, -16, -20, 0.05, -16, -20, 0.05, -16, -16, 0.05, -16, -16, 0.05, -12, -20, 0.05, -12, -20, 0.05, -12, -16, 0.05, -12, -16, 0.05, -8, -20, 0.05, -8, -20, 0.05, -8, -16, 0.05, -8, -16, 0.05, -4, -20, 0.05, -4, -20, 0.05, -4, -16, 0.05, -4, -16, 0.05, 0, -20, 0.05, 0, -20, 0.05, 0, -16, 0.05, 0, -16, 0.05, 4, -20, 0.05, 4, -20, 0.05, 4, -16, 0.05, 4, -16, 0.05, 8, -20, 0.05, 8, -20, 0.05, 8, -16, 0.05, 8, -16, 0.05, 12, -20, 0.05, 12, -20, 0.05, 12, -16, 0.05, 12, -16, 0.05, 16, -20, 0.05, 16, -16, 0.05, -28, -12, 0.05, -28, -12, 0.05, -24, -16, 0.05, -24, -16, 0.05, -24, -12, 0.05, -24, -12, 0.05, -20, -16, 0.05, -20, -16, 0.05, -20, -12, 0.05, -20, -12, 0.05, -16, -16, 0.05, -16, -16, 0.05, -16, -12, 0.05, -16, -12, 0.05, -12, -16, 0.05, -12, -16, 0.05, -12, -12, 0.05, -12, -12, 0.05, -8, -16, 0.05, -8, -16, 0.05, -8, -12, 0.05, -8, -12, 0.05, -4, -16, 0.05, -4, -16, 0.05, -4, -12, 0.05, -4, -12, 0.05, 0, -16, 0.05, 0, -16, 0.05, 0, -12, 0.05, 0, -12, 0.05, 4, -16, 0.05, 4, -16, 0.05, 4, -12, 0.05, 4, -12, 0.05, 8, -16, 0.05, 8, -16, 0.05, 8, -12, 0.05, 8, -12, 0.05, 12, -16, 0.05, 12, -16, 0.05, 12, -12, 0.05, 12, -12, 0.05, 16, -16, 0.05, 16, -12, 0.05, -28, -8, 0.05, -28, -8, 0.05, -24, -12, 0.05, -24, -12, 0.05, -24, -8, 0.05, -24, -8, 0.05, -20, -12, 0.05, -20, -12, 0.05, -20, -8, 0.05, -20, -8, 0.05, -16, -12, 0.05, -16, -12, 0.05, -16, -8, 0.05, -16, -8, 0.05, -12, -12, 0.05, -12, -12, 0.05, -12, -8, 0.05, -12, -8, 0.05, -8, -12, 0.05, -8, -12, 0.05, -8, -8, 0.05, -8, -8, 0.05, -4, -12, 0.05, -4, -12, 0.05, -4, -8, 0.05, -4, -8, 0.05, 0, -12, 0.05, 0, -12, 0.05, 0, -8, 0.05, 0, -8, 0.05, 4, -12, 0.05, 4, -12, 0.05, 4, -8, 0.05, 4, -8, 0.05, 8, -12, 0.05, 8, -12, 0.05, 8, -8, 0.05, 8, -8, 0.05, 12, -12, 0.05, 12, -12, 0.05, 12, -8, 0.05, 12, -8, 0.05, 16, -12, 0.05, 16, -8, 0.05, -28, -4, 0.05, -28, -4, 0.05, -24, -8, 0.05, -24, -8, 0.05, -24, -4, 0.05, -24, -4, 0.05, -20, -8, 0.05, -20, -8, 0.05, -20, -4, 0.05, -20, -4, 0.05, -16, -8, 0.05, -16, -8, 0.05, -16, -4, 0.05, -16, -4, 0.05, -12, -8, 0.05, -12, -8, 0.05, -12, -4, 0.05, -12, -4, 0.05, -8, -8, 0.05, -8, -8, 0.05, -8, -4, 0.05, -8, -4, 0.05, -4, -8, 0.05, -4, -8, 0.05, -4, -4, 0.05, -4, -4, 0.05, 0, -8, 0.05, 0, -8, 0.05, 0, -4, 0.05, 0, -4, 0.05, 4, -8, 0.05, 4, -8, 0.05, 4, -4, 0.05, 4, -4, 0.05, 8, -8, 0.05, 8, -8, 0.05, 8, -4, 0.05, 8, -4, 0.05, 12, -8, 0.05, 12, -8, 0.05, 12, -4, 0.05, 12, -4, 0.05, 16, -8, 0.05, 16, -4, 0.05, -28, 0, 0.05, -28, 0, 0.05, -24, -4, 0.05, -24, -4, 0.05, -24, 0, 0.05, -24, 0, 0.05, -20, -4, 0.05, -20, -4, 0.05, -20, 0, 0.05, -20, 0, 0.05, -16, -4, 0.05, -16, -4, 0.05, -16, 0, 0.05, -16, 0, 0.05, -12, -4, 0.05, -12, -4, 0.05, -12, 0, 0.05, -12, 0, 0.05, -8, -4, 0.05, -8, -4, 0.05, -8, 0, 0.05, -8, 0, 0.05, -4, -4, 0.05, -4, -4, 0.05, -4, 0, 0.05, -4, 0, 0.05, 0, -4, 0.05, 0, -4, 0.05, 0, 0, 0.05, 0, 0, 0.05, 4, -4, 0.05, 4, -4, 0.05, 4, 0, 0.05, 4, 0, 0.05, 8, -4, 0.05, 8, -4, 0.05, 8, 0, 0.05, 8, 0, 0.05, 12, -4, 0.05, 12, -4, 0.05, 12, 0, 0.05, 12, 0, 0.05, 16, -4, 0.05, 16, -4, 0.05, 16, 0, 0.05, 16, 0, 0.05, 20, -4, 0.05, 20, -4, 0.05, 20, 0, 0.05, 20, 0, 0.05, 24, -4, 0.05, 24, -4, 0.05, 24, 0, 0.05, 24, 0, 0.05, 28, -4, 0.05, 28, -4, 0.05, 28, 0, 0.05, 28, 0, 0.05, 32, -4, 0.05, 32, 0, 0.05, -28, 4, 0.05, -28, 4, 0.05, -24, 0, 0.05, -24, 0, 0.05, -24, 4, 0.05, -24, 4, 0.05, -20, 0, 0.05, -20, 0, 0.05, -20, 4, 0.05, -20, 4, 0.05, -16, 0, 0.05, -16, 0, 0.05, -16, 4, 0.05, -16, 4, 0.05, -12, 0, 0.05, -12, 0, 0.05, -12, 4, 0.05, -12, 4, 0.05, -8, 0, 0.05, -8, 0, 0.05, -8, 4, 0.05, -8, 4, 0.05, -4, 0, 0.05, -4, 0, 0.05, -4, 4, 0.05, -4, 4, 0.05, 0, 0, 0.05, 0, 0, 0.05, 0, 4, 0.05, 0, 4, 0.05, 4, 0, 0.05, 4, 0, 0.05, 4, 4, 0.05, 4, 4, 0.05, 8, 0, 0.05, 8, 0, 0.05, 8, 4, 0.05, 8, 4, 0.05, 12, 0, 0.05, 12, 0, 0.05, 12, 4, 0.05, 12, 4, 0.05, 16, 0, 0.05, 16, 0, 0.05, 16, 4, 0.05, 16, 4, 0.05, 20, 0, 0.05, 20, 0, 0.05, 20, 4, 0.05, 20, 4, 0.05, 24, 0, 0.05, 24, 0, 0.05, 24, 4, 0.05, 24, 4, 0.05, 28, 0, 0.05, 28, 0, 0.05, 28, 4, 0.05, 28, 4, 0.05, 32, 0, 0.05, 32, 4, 0.05, -28, 8, 0.05, -28, 8, 0.05, -24, 4, 0.05, -24, 4, 0.05, -24, 8, 0.05, -24, 8, 0.05, -20, 4, 0.05, -20, 4, 0.05, -20, 8, 0.05, -20, 8, 0.05, -16, 4, 0.05, -16, 4, 0.05, -16, 8, 0.05, -16, 8, 0.05, -12, 4, 0.05, -12, 4, 0.05, -12, 8, 0.05, -12, 8, 0.05, -8, 4, 0.05, -8, 4, 0.05, -8, 8, 0.05, -8, 8, 0.05, -4, 4, 0.05, -4, 4, 0.05, -4, 8, 0.05, -4, 8, 0.05, 0, 4, 0.05, 0, 4, 0.05, 0, 8, 0.05, 0, 8, 0.05, 4, 4, 0.05, 4, 4, 0.05, 4, 8, 0.05, 4, 8, 0.05, 8, 4, 0.05, 8, 4, 0.05, 8, 8, 0.05, 8, 8, 0.05, 12, 4, 0.05, 12, 4, 0.05, 12, 8, 0.05, 12, 8, 0.05, 16, 4, 0.05, 16, 8, 0.05, -28, 12, 0.05, -28, 12, 0.05, -24, 8, 0.05, -24, 8, 0.05, -24, 12, 0.05, -24, 12, 0.05, -20, 8, 0.05, -20, 8, 0.05, -20, 12, 0.05, -20, 12, 0.05, -16, 8, 0.05, -16, 8, 0.05, -16, 12, 0.05, -16, 12, 0.05, -12, 8, 0.05, -12, 8, 0.05, -12, 12, 0.05, -12, 12, 0.05, -8, 8, 0.05, -8, 8, 0.05, -8, 12, 0.05, -8, 12, 0.05, -4, 8, 0.05, -4, 8, 0.05, -4, 12, 0.05, -4, 12, 0.05, 0, 8, 0.05, 0, 8, 0.05, 0, 12, 0.05, 0, 12, 0.05, 4, 8, 0.05, 4, 8, 0.05, 4, 12, 0.05, 4, 12, 0.05, 8, 8, 0.05, 8, 8, 0.05, 8, 12, 0.05, 8, 12, 0.05, 12, 8, 0.05, 12, 8, 0.05, 12, 12, 0.05, 12, 12, 0.05, 16, 8, 0.05, 16, 12, 0.05, -28, 16, 0.05, -28, 16, 0.05, -24, 12, 0.05, -24, 12, 0.05, -24, 16, 0.05, -24, 16, 0.05, -20, 12, 0.05, -20, 12, 0.05, -20, 16, 0.05, -20, 16, 0.05, -16, 12, 0.05, -16, 12, 0.05, -16, 16, 0.05, -16, 16, 0.05, -12, 12, 0.05, -12, 12, 0.05, -12, 16, 0.05, -12, 16, 0.05, -8, 12, 0.05, -8, 12, 0.05, -8, 16, 0.05, -8, 16, 0.05, -4, 12, 0.05, -4, 12, 0.05, -4, 16, 0.05, -4, 16, 0.05, 0, 12, 0.05, 0, 12, 0.05, 0, 16, 0.05, 0, 16, 0.05, 4, 12, 0.05, 4, 12, 0.05, 4, 16, 0.05, 4, 16, 0.05, 8, 12, 0.05, 8, 12, 0.05, 8, 16, 0.05, 8, 16, 0.05, 12, 12, 0.05, 12, 12, 0.05, 12, 16, 0.05, 12, 16, 0.05, 16, 12, 0.05, 16, 16, 0.05, -28, 20, 0.05, -28, 20, 0.05, -24, 16, 0.05, -24, 16, 0.05, -24, 20, 0.05, -24, 20, 0.05, -20, 16, 0.05, -20, 16, 0.05, -20, 20, 0.05, -20, 20, 0.05, -16, 16, 0.05, -16, 16, 0.05, -16, 20, 0.05, -16, 20, 0.05, -12, 16, 0.05, -12, 16, 0.05, -12, 20, 0.05, -12, 20, 0.05, -8, 16, 0.05, -8, 16, 0.05, -8, 20, 0.05, -8, 20, 0.05, -4, 16, 0.05, -4, 16, 0.05, -4, 20, 0.05, -4, 20, 0.05, 0, 16, 0.05, 0, 16, 0.05, 0, 20, 0.05, 0, 20, 0.05, 4, 16, 0.05, 4, 16, 0.05, 4, 20, 0.05, 4, 20, 0.05, 8, 16, 0.05, 8, 16, 0.05, 8, 20, 0.05, 8, 20, 0.05, 12, 16, 0.05, 12, 16, 0.05, 12, 20, 0.05, 12, 20, 0.05, 16, 16, 0.05, 16, 20, 0.05, -28, 24, 0.05, -28, 24, 0.05, -24, 20, 0.05, -24, 20, 0.05, -24, 24, 0.05, -24, 24, 0.05, -20, 20, 0.05, -20, 20, 0.05, -20, 24, 0.05, -20, 24, 0.05, -16, 20, 0.05, -16, 20, 0.05, -16, 24, 0.05, -16, 24, 0.05, -12, 20, 0.05, -12, 20, 0.05, -12, 24, 0.05, -12, 24, 0.05, -8, 20, 0.05, -8, 20, 0.05, -8, 24, 0.05, -8, 24, 0.05, -4, 20, 0.05, -4, 20, 0.05, -4, 24, 0.05, -4, 24, 0.05, 0, 20, 0.05, 0, 20, 0.05, 0, 24, 0.05, 0, 24, 0.05, 4, 20, 0.05, 4, 20, 0.05, 4, 24, 0.05, 4, 24, 0.05, 8, 20, 0.05, 8, 20, 0.05, 8, 24, 0.05, 8, 24, 0.05, 12, 20, 0.05, 12, 20, 0.05, 12, 24, 0.05, 12, 24, 0.05, 16, 20, 0.05, 16, 24, 0.05, -28, 28, 0.05, -28, 28, 0.05, -24, 24, 0.05, -24, 24, 0.05, -24, 28, 0.05, -24, 28, 0.05, -20, 24, 0.05, -20, 24, 0.05, -20, 28, 0.05, -20, 28, 0.05, -16, 24, 0.05, -16, 24, 0.05, -16, 28, 0.05, -16, 28, 0.05, -12, 24, 0.05, -12, 24, 0.05, -12, 28, 0.05, -12, 28, 0.05, -8, 24, 0.05, -8, 24, 0.05, -8, 28, 0.05, -8, 28, 0.05, -4, 24, 0.05, -4, 24, 0.05, -4, 28, 0.05, -4, 28, 0.05, 0, 24, 0.05, 0, 24, 0.05, 0, 28, 0.05, 0, 28, 0.05, 4, 24, 0.05, 4, 24, 0.05, 4, 28, 0.05, 4, 28, 0.05, 8, 24, 0.05, 8, 24, 0.05, 8, 28, 0.05, 8, 28, 0.05, 12, 24, 0.05, 12, 24, 0.05, 12, 28, 0.05, 12, 28, 0.05, 16, 24, 0.05, 16)
 polygons = [PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 5, 6, 7), PackedInt32Array(8, 9, 10, 11), PackedInt32Array(12, 13, 14, 15), PackedInt32Array(16, 17, 18, 19), PackedInt32Array(20, 21, 22, 23), PackedInt32Array(24, 25, 26, 27), PackedInt32Array(28, 29, 30, 31), PackedInt32Array(32, 33, 34, 35), PackedInt32Array(36, 37, 38, 39), PackedInt32Array(40, 41, 42, 43), PackedInt32Array(44, 45, 46, 47), PackedInt32Array(48, 49, 50, 51), PackedInt32Array(52, 53, 54, 55), PackedInt32Array(56, 57, 58, 59), PackedInt32Array(60, 61, 62, 63), PackedInt32Array(64, 65, 66, 67), PackedInt32Array(68, 69, 70, 71), PackedInt32Array(72, 73, 74, 75), PackedInt32Array(76, 77, 78, 79), PackedInt32Array(80, 81, 82, 83), PackedInt32Array(84, 85, 86, 87), PackedInt32Array(88, 89, 90, 91), PackedInt32Array(92, 93, 94, 95), PackedInt32Array(96, 97, 98, 99), PackedInt32Array(100, 101, 102, 103), PackedInt32Array(104, 105, 106, 107), PackedInt32Array(108, 109, 110, 111), PackedInt32Array(112, 113, 114, 115), PackedInt32Array(116, 117, 118, 119), PackedInt32Array(120, 121, 122, 123), PackedInt32Array(124, 125, 126, 127), PackedInt32Array(128, 129, 130, 131), PackedInt32Array(132, 133, 134, 135), PackedInt32Array(136, 137, 138, 139), PackedInt32Array(140, 141, 142, 143), PackedInt32Array(144, 145, 146, 147), PackedInt32Array(148, 149, 150, 151), PackedInt32Array(152, 153, 154, 155), PackedInt32Array(156, 157, 158, 159), PackedInt32Array(160, 161, 162, 163), PackedInt32Array(164, 165, 166, 167), PackedInt32Array(168, 169, 170, 171), PackedInt32Array(172, 173, 174, 175), PackedInt32Array(176, 177, 178, 179), PackedInt32Array(180, 181, 182, 183), PackedInt32Array(184, 185, 186, 187), PackedInt32Array(188, 189, 190, 191), PackedInt32Array(192, 193, 194, 195), PackedInt32Array(196, 197, 198, 199), PackedInt32Array(200, 201, 202, 203), PackedInt32Array(204, 205, 206, 207), PackedInt32Array(208, 209, 210, 211), PackedInt32Array(212, 213, 214, 215), PackedInt32Array(216, 217, 218, 219), PackedInt32Array(220, 221, 222, 223), PackedInt32Array(224, 225, 226, 227), PackedInt32Array(228, 229, 230, 231), PackedInt32Array(232, 233, 234, 235), PackedInt32Array(236, 237, 238, 239), PackedInt32Array(240, 241, 242, 243), PackedInt32Array(244, 245, 246, 247), PackedInt32Array(248, 249, 250, 251), PackedInt32Array(252, 253, 254, 255), PackedInt32Array(256, 257, 258, 259), PackedInt32Array(260, 261, 262, 263), PackedInt32Array(264, 265, 266, 267), PackedInt32Array(268, 269, 270, 271), PackedInt32Array(272, 273, 274, 275), PackedInt32Array(276, 277, 278, 279), PackedInt32Array(280, 281, 282, 283), PackedInt32Array(284, 285, 286, 287), PackedInt32Array(288, 289, 290, 291), PackedInt32Array(292, 293, 294, 295), PackedInt32Array(296, 297, 298, 299), PackedInt32Array(300, 301, 302, 303), PackedInt32Array(304, 305, 306, 307), PackedInt32Array(308, 309, 310, 311), PackedInt32Array(312, 313, 314, 315), PackedInt32Array(316, 317, 318, 319), PackedInt32Array(320, 321, 322, 323), PackedInt32Array(324, 325, 326, 327), PackedInt32Array(328, 329, 330, 331), PackedInt32Array(332, 333, 334, 335), PackedInt32Array(336, 337, 338, 339), PackedInt32Array(340, 341, 342, 343), PackedInt32Array(344, 345, 346, 347), PackedInt32Array(348, 349, 350, 351), PackedInt32Array(352, 353, 354, 355), PackedInt32Array(356, 357, 358, 359), PackedInt32Array(360, 361, 362, 363), PackedInt32Array(364, 365, 366, 367), PackedInt32Array(368, 369, 370, 371), PackedInt32Array(372, 373, 374, 375), PackedInt32Array(376, 377, 378, 379), PackedInt32Array(380, 381, 382, 383), PackedInt32Array(384, 385, 386, 387), PackedInt32Array(388, 389, 390, 391), PackedInt32Array(392, 393, 394, 395), PackedInt32Array(396, 397, 398, 399), PackedInt32Array(400, 401, 402, 403), PackedInt32Array(404, 405, 406, 407), PackedInt32Array(408, 409, 410, 411), PackedInt32Array(412, 413, 414, 415), PackedInt32Array(416, 417, 418, 419), PackedInt32Array(420, 421, 422, 423), PackedInt32Array(424, 425, 426, 427), PackedInt32Array(428, 429, 430, 431), PackedInt32Array(432, 433, 434, 435), PackedInt32Array(436, 437, 438, 439), PackedInt32Array(440, 441, 442, 443), PackedInt32Array(444, 445, 446, 447), PackedInt32Array(448, 449, 450, 451), PackedInt32Array(452, 453, 454, 455), PackedInt32Array(456, 457, 458, 459), PackedInt32Array(460, 461, 462, 463), PackedInt32Array(464, 465, 466, 467), PackedInt32Array(468, 469, 470, 471), PackedInt32Array(472, 473, 474, 475), PackedInt32Array(476, 477, 478, 479), PackedInt32Array(480, 481, 482, 483), PackedInt32Array(484, 485, 486, 487), PackedInt32Array(488, 489, 490, 491), PackedInt32Array(492, 493, 494, 495), PackedInt32Array(496, 497, 498, 499), PackedInt32Array(500, 501, 502, 503), PackedInt32Array(504, 505, 506, 507), PackedInt32Array(508, 509, 510, 511), PackedInt32Array(512, 513, 514, 515), PackedInt32Array(516, 517, 518, 519), PackedInt32Array(520, 521, 522, 523), PackedInt32Array(524, 525, 526, 527), PackedInt32Array(528, 529, 530, 531), PackedInt32Array(532, 533, 534, 535), PackedInt32Array(536, 537, 538, 539), PackedInt32Array(540, 541, 542, 543), PackedInt32Array(544, 545, 546, 547), PackedInt32Array(548, 549, 550, 551), PackedInt32Array(552, 553, 554, 555), PackedInt32Array(556, 557, 558, 559), PackedInt32Array(560, 561, 562, 563), PackedInt32Array(564, 565, 566, 567), PackedInt32Array(568, 569, 570, 571), PackedInt32Array(572, 573, 574, 575), PackedInt32Array(576, 577, 578, 579), PackedInt32Array(580, 581, 582, 583), PackedInt32Array(584, 585, 586, 587), PackedInt32Array(588, 589, 590, 591), PackedInt32Array(592, 593, 594, 595), PackedInt32Array(596, 597, 598, 599), PackedInt32Array(600, 601, 602, 603), PackedInt32Array(604, 605, 606, 607), PackedInt32Array(608, 609, 610, 611), PackedInt32Array(612, 613, 614, 615), PackedInt32Array(616, 617, 618, 619), PackedInt32Array(620, 621, 622, 623), PackedInt32Array(624, 625, 626, 627), PackedInt32Array(628, 629, 630, 631), PackedInt32Array(632, 633, 634, 635), PackedInt32Array(636, 637, 638, 639), PackedInt32Array(640, 641, 642, 643), PackedInt32Array(644, 645, 646, 647)]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_p7att"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mnwux"]
 albedo_color = Color(0.1, 0.1, 0.12, 1)
 roughness = 0.85
 
-[sub_resource type="BoxMesh" id="BoxMesh_p0d7x"]
-material = SubResource("StandardMaterial3D_p7att")
+[sub_resource type="BoxMesh" id="BoxMesh_qudrg"]
+material = SubResource("StandardMaterial3D_mnwux")
 size = Vector3(56, 1, 44)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_xcbtc"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_2qihx"]
 size = Vector3(56, 1, 44)
 
-[sub_resource type="BoxMesh" id="BoxMesh_2vkq4"]
-material = SubResource("StandardMaterial3D_p7att")
+[sub_resource type="BoxMesh" id="BoxMesh_64kgt"]
+material = SubResource("StandardMaterial3D_mnwux")
 size = Vector3(8, 1, 16)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_ooe5b"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_jo6mn"]
 size = Vector3(8, 1, 16)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5scob"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_u75fp"]
 albedo_color = Color(0.16, 0.16, 0.18, 1)
 roughness = 0.85
 
-[sub_resource type="BoxMesh" id="BoxMesh_50x0m"]
-material = SubResource("StandardMaterial3D_5scob")
+[sub_resource type="BoxMesh" id="BoxMesh_sh557"]
+material = SubResource("StandardMaterial3D_u75fp")
 size = Vector3(57, 12, 1)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_mjdut"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_tjtxu"]
 size = Vector3(57, 12, 1)
 
-[sub_resource type="BoxMesh" id="BoxMesh_dtif5"]
-material = SubResource("StandardMaterial3D_5scob")
+[sub_resource type="BoxMesh" id="BoxMesh_4lyu5"]
+material = SubResource("StandardMaterial3D_u75fp")
 size = Vector3(1, 12, 44)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_c7yjx"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_pvikn"]
 size = Vector3(1, 12, 44)
 
-[sub_resource type="BoxMesh" id="BoxMesh_b6m5x"]
-material = SubResource("StandardMaterial3D_5scob")
+[sub_resource type="BoxMesh" id="BoxMesh_6332i"]
+material = SubResource("StandardMaterial3D_u75fp")
 size = Vector3(1, 12, 44)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_4n13l"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_3hepr"]
 size = Vector3(1, 12, 44)
 
-[sub_resource type="BoxMesh" id="BoxMesh_0p6el"]
-material = SubResource("StandardMaterial3D_5scob")
+[sub_resource type="BoxMesh" id="BoxMesh_h0trl"]
+material = SubResource("StandardMaterial3D_u75fp")
 size = Vector3(24, 12, 1)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_kjwe6"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_ogwn0"]
 size = Vector3(24, 12, 1)
 
-[sub_resource type="BoxMesh" id="BoxMesh_y7gal"]
-material = SubResource("StandardMaterial3D_5scob")
+[sub_resource type="BoxMesh" id="BoxMesh_mcef2"]
+material = SubResource("StandardMaterial3D_u75fp")
 size = Vector3(24, 12, 1)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_vm7uf"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_j0u7p"]
 size = Vector3(24, 12, 1)
 
-[sub_resource type="BoxMesh" id="BoxMesh_1c7vk"]
-material = SubResource("StandardMaterial3D_5scob")
+[sub_resource type="BoxMesh" id="BoxMesh_er7i5"]
+material = SubResource("StandardMaterial3D_u75fp")
 size = Vector3(1, 12, 16)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_1fsxr"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_mvygx"]
 size = Vector3(1, 12, 16)
 
-[sub_resource type="BoxMesh" id="BoxMesh_68j7s"]
-material = SubResource("StandardMaterial3D_5scob")
+[sub_resource type="BoxMesh" id="BoxMesh_ylt5r"]
+material = SubResource("StandardMaterial3D_u75fp")
 size = Vector3(1, 12, 16)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_j1ket"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_y1ryn"]
 size = Vector3(1, 12, 16)
 
-[sub_resource type="BoxMesh" id="BoxMesh_ii66h"]
-material = SubResource("StandardMaterial3D_5scob")
+[sub_resource type="BoxMesh" id="BoxMesh_if3dy"]
+material = SubResource("StandardMaterial3D_u75fp")
 size = Vector3(10, 12, 1)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_gp4f7"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_muctb"]
 size = Vector3(10, 12, 1)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_y3pna"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_h63ve"]
 albedo_color = Color(0.13, 0.13, 0.15, 1)
 roughness = 0.85
 
-[sub_resource type="BoxMesh" id="BoxMesh_kv112"]
-material = SubResource("StandardMaterial3D_y3pna")
+[sub_resource type="BoxMesh" id="BoxMesh_yhu7f"]
+material = SubResource("StandardMaterial3D_h63ve")
 size = Vector3(2.5, 12, 2.5)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_rwwta"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_sh6j2"]
 size = Vector3(2.5, 12, 2.5)
 
-[sub_resource type="BoxMesh" id="BoxMesh_1qeh6"]
-material = SubResource("StandardMaterial3D_y3pna")
+[sub_resource type="BoxMesh" id="BoxMesh_j4sfs"]
+material = SubResource("StandardMaterial3D_h63ve")
 size = Vector3(2.5, 12, 2.5)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_0c2po"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_ji6sq"]
 size = Vector3(2.5, 12, 2.5)
 
-[sub_resource type="BoxMesh" id="BoxMesh_aux5p"]
-material = SubResource("StandardMaterial3D_y3pna")
+[sub_resource type="BoxMesh" id="BoxMesh_hmxyi"]
+material = SubResource("StandardMaterial3D_h63ve")
 size = Vector3(2.5, 12, 2.5)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_f75kf"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_ebh22"]
 size = Vector3(2.5, 12, 2.5)
 
-[sub_resource type="BoxMesh" id="BoxMesh_g7grq"]
-material = SubResource("StandardMaterial3D_y3pna")
+[sub_resource type="BoxMesh" id="BoxMesh_5ve5p"]
+material = SubResource("StandardMaterial3D_h63ve")
 size = Vector3(2.5, 12, 2.5)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_m3bf3"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_0w58f"]
 size = Vector3(2.5, 12, 2.5)
 
-[sub_resource type="BoxMesh" id="BoxMesh_od1xb"]
-material = SubResource("StandardMaterial3D_y3pna")
+[sub_resource type="BoxMesh" id="BoxMesh_j1ty5"]
+material = SubResource("StandardMaterial3D_h63ve")
 size = Vector3(2, 12, 2)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_axfr3"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_a050f"]
 size = Vector3(2, 12, 2)
 
-[sub_resource type="BoxMesh" id="BoxMesh_kldvl"]
-material = SubResource("StandardMaterial3D_y3pna")
+[sub_resource type="BoxMesh" id="BoxMesh_v432t"]
+material = SubResource("StandardMaterial3D_h63ve")
 size = Vector3(2, 12, 2)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_0jrjv"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_p4x6x"]
 size = Vector3(2, 12, 2)
 
-[sub_resource type="BoxMesh" id="BoxMesh_uhwbj"]
-material = SubResource("StandardMaterial3D_y3pna")
+[sub_resource type="BoxMesh" id="BoxMesh_1eoac"]
+material = SubResource("StandardMaterial3D_h63ve")
 size = Vector3(2, 12, 2)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_c3aqw"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_4bwan"]
 size = Vector3(2, 12, 2)
 
-[sub_resource type="BoxMesh" id="BoxMesh_r1agv"]
-material = SubResource("StandardMaterial3D_y3pna")
+[sub_resource type="BoxMesh" id="BoxMesh_di851"]
+material = SubResource("StandardMaterial3D_h63ve")
 size = Vector3(2, 12, 2)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_g8nvn"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_adpq1"]
 size = Vector3(2, 12, 2)
 
-[sub_resource type="BoxMesh" id="BoxMesh_rco86"]
-material = SubResource("StandardMaterial3D_y3pna")
+[sub_resource type="BoxMesh" id="BoxMesh_kcpnc"]
+material = SubResource("StandardMaterial3D_h63ve")
 size = Vector3(2, 12, 2)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_k5iyn"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_8cwap"]
 size = Vector3(2, 12, 2)
 
-[sub_resource type="BoxMesh" id="BoxMesh_7s8oq"]
-material = SubResource("StandardMaterial3D_y3pna")
+[sub_resource type="BoxMesh" id="BoxMesh_sx7ah"]
+material = SubResource("StandardMaterial3D_h63ve")
 size = Vector3(2, 12, 2)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_rxng0"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_qkqom"]
 size = Vector3(2, 12, 2)
 
-[sub_resource type="BoxMesh" id="BoxMesh_srejk"]
-material = SubResource("StandardMaterial3D_y3pna")
+[sub_resource type="BoxMesh" id="BoxMesh_m851k"]
+material = SubResource("StandardMaterial3D_h63ve")
 size = Vector3(2, 12, 2)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_vysq1"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_s6frr"]
 size = Vector3(2, 12, 2)
 
-[sub_resource type="BoxMesh" id="BoxMesh_2b8iv"]
-material = SubResource("StandardMaterial3D_5scob")
+[sub_resource type="BoxMesh" id="BoxMesh_nynt4"]
+material = SubResource("StandardMaterial3D_u75fp")
 size = Vector3(56, 2, 2)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_7cy8g"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_allxr"]
 size = Vector3(56, 2, 2)
 
-[sub_resource type="BoxMesh" id="BoxMesh_dtvgt"]
-material = SubResource("StandardMaterial3D_5scob")
+[sub_resource type="BoxMesh" id="BoxMesh_4ocj2"]
+material = SubResource("StandardMaterial3D_u75fp")
 size = Vector3(3, 1.5, 32)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_k8wk8"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_7c6pp"]
 size = Vector3(3, 1.5, 32)
 
-[sub_resource type="BoxMesh" id="BoxMesh_exogk"]
-material = SubResource("StandardMaterial3D_5scob")
+[sub_resource type="BoxMesh" id="BoxMesh_w5vs6"]
+material = SubResource("StandardMaterial3D_u75fp")
 size = Vector3(3, 1.5, 32)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_1dd3x"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_xw70i"]
 size = Vector3(3, 1.5, 32)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pjcvx"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_c628w"]
 albedo_color = Color(0.07, 0.08, 0.1, 1)
 metallic = 0.4
 roughness = 0.4
 
-[sub_resource type="BoxMesh" id="BoxMesh_2bye6"]
-material = SubResource("StandardMaterial3D_pjcvx")
+[sub_resource type="BoxMesh" id="BoxMesh_4lkvb"]
+material = SubResource("StandardMaterial3D_c628w")
 size = Vector3(1.1, 2.6, 0.9)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_m0dbq"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_ienbc"]
 size = Vector3(1.1, 2.6, 0.9)
 
-[sub_resource type="BoxMesh" id="BoxMesh_nai0p"]
-material = SubResource("StandardMaterial3D_pjcvx")
+[sub_resource type="BoxMesh" id="BoxMesh_6jyal"]
+material = SubResource("StandardMaterial3D_c628w")
 size = Vector3(1.1, 2.6, 0.9)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_ft17g"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_r8w2i"]
 size = Vector3(1.1, 2.6, 0.9)
 
-[sub_resource type="BoxMesh" id="BoxMesh_xlthg"]
-material = SubResource("StandardMaterial3D_pjcvx")
+[sub_resource type="BoxMesh" id="BoxMesh_0lp30"]
+material = SubResource("StandardMaterial3D_c628w")
 size = Vector3(1.1, 2.6, 0.9)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_hfaj0"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_nuju4"]
 size = Vector3(1.1, 2.6, 0.9)
 
-[sub_resource type="BoxMesh" id="BoxMesh_fw57w"]
-material = SubResource("StandardMaterial3D_pjcvx")
+[sub_resource type="BoxMesh" id="BoxMesh_qr6fs"]
+material = SubResource("StandardMaterial3D_c628w")
 size = Vector3(1.1, 2.6, 0.9)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_8kd0x"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_2at0q"]
 size = Vector3(1.1, 2.6, 0.9)
 
-[sub_resource type="BoxMesh" id="BoxMesh_a35au"]
-material = SubResource("StandardMaterial3D_pjcvx")
+[sub_resource type="BoxMesh" id="BoxMesh_u5dv3"]
+material = SubResource("StandardMaterial3D_c628w")
 size = Vector3(1.1, 2.6, 0.9)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_f34qf"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_3n275"]
 size = Vector3(1.1, 2.6, 0.9)
 
-[sub_resource type="BoxMesh" id="BoxMesh_bssn5"]
-material = SubResource("StandardMaterial3D_pjcvx")
+[sub_resource type="BoxMesh" id="BoxMesh_7anpo"]
+material = SubResource("StandardMaterial3D_c628w")
 size = Vector3(1.1, 2.6, 0.9)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_jpvb2"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_j0lym"]
 size = Vector3(1.1, 2.6, 0.9)
 
-[sub_resource type="BoxMesh" id="BoxMesh_85so6"]
-material = SubResource("StandardMaterial3D_pjcvx")
+[sub_resource type="BoxMesh" id="BoxMesh_merjj"]
+material = SubResource("StandardMaterial3D_c628w")
 size = Vector3(1.1, 2.6, 0.9)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_3xd5s"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_3c18l"]
 size = Vector3(1.1, 2.6, 0.9)
 
-[sub_resource type="BoxMesh" id="BoxMesh_hlo5v"]
-material = SubResource("StandardMaterial3D_pjcvx")
+[sub_resource type="BoxMesh" id="BoxMesh_lrwwe"]
+material = SubResource("StandardMaterial3D_c628w")
 size = Vector3(1.1, 2.6, 0.9)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_6jnbo"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_mwgam"]
 size = Vector3(1.1, 2.6, 0.9)
 
-[sub_resource type="BoxMesh" id="BoxMesh_ewaaf"]
-material = SubResource("StandardMaterial3D_pjcvx")
+[sub_resource type="BoxMesh" id="BoxMesh_32n0o"]
+material = SubResource("StandardMaterial3D_c628w")
 size = Vector3(1.1, 2.6, 0.9)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_lwfhh"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_lxsdl"]
 size = Vector3(1.1, 2.6, 0.9)
 
-[sub_resource type="BoxMesh" id="BoxMesh_tj1dc"]
-material = SubResource("StandardMaterial3D_pjcvx")
+[sub_resource type="BoxMesh" id="BoxMesh_qwh2p"]
+material = SubResource("StandardMaterial3D_c628w")
 size = Vector3(1.1, 2.6, 0.9)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_fecaq"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_l3ujp"]
 size = Vector3(1.1, 2.6, 0.9)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_78c0x"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cq8ae"]
 albedo_color = Color(0.25, 0.1, 0, 1)
 roughness = 0.85
 emission_enabled = true
 emission = Color(1, 0.45, 0.05, 1)
 emission_energy_multiplier = 3.0
 
-[sub_resource type="BoxMesh" id="BoxMesh_ysc7u"]
-material = SubResource("StandardMaterial3D_78c0x")
+[sub_resource type="BoxMesh" id="BoxMesh_hrctw"]
+material = SubResource("StandardMaterial3D_cq8ae")
 size = Vector3(6, 6, 0.3)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2xyod"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qsd0u"]
 albedo_color = Color(0.1, 0.1, 0.12, 1)
 roughness = 0.85
 emission_enabled = true
 emission = Color(0.8, 0.9, 1, 1)
 emission_energy_multiplier = 2.0
 
-[sub_resource type="BoxMesh" id="BoxMesh_ahkxn"]
-material = SubResource("StandardMaterial3D_2xyod")
+[sub_resource type="BoxMesh" id="BoxMesh_p6e4m"]
+material = SubResource("StandardMaterial3D_qsd0u")
 size = Vector3(4, 0.2, 4)
 
-[sub_resource type="BoxMesh" id="BoxMesh_piux6"]
-material = SubResource("StandardMaterial3D_2xyod")
+[sub_resource type="BoxMesh" id="BoxMesh_hdxt6"]
+material = SubResource("StandardMaterial3D_qsd0u")
 size = Vector3(4, 0.2, 4)
 
-[sub_resource type="BoxMesh" id="BoxMesh_xstmk"]
-material = SubResource("StandardMaterial3D_2xyod")
+[sub_resource type="BoxMesh" id="BoxMesh_5fihe"]
+material = SubResource("StandardMaterial3D_qsd0u")
 size = Vector3(4, 0.2, 4)
 
-[sub_resource type="BoxMesh" id="BoxMesh_pgsqy"]
-material = SubResource("StandardMaterial3D_2xyod")
+[sub_resource type="BoxMesh" id="BoxMesh_5mbdy"]
+material = SubResource("StandardMaterial3D_qsd0u")
 size = Vector3(4, 0.2, 4)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_i50qk"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_s3vuc"]
 albedo_color = Color(0.02, 0.05, 0.08, 1)
 roughness = 0.85
 emission_enabled = true
 emission = Color(0.3, 0.6, 0.9, 1)
 emission_energy_multiplier = 1.4
 
-[sub_resource type="BoxMesh" id="BoxMesh_tr55j"]
-material = SubResource("StandardMaterial3D_i50qk")
+[sub_resource type="BoxMesh" id="BoxMesh_atedd"]
+material = SubResource("StandardMaterial3D_s3vuc")
 size = Vector3(0.9, 0.08, 0.05)
 
-[sub_resource type="BoxMesh" id="BoxMesh_0qpgc"]
-material = SubResource("StandardMaterial3D_i50qk")
+[sub_resource type="BoxMesh" id="BoxMesh_vvhds"]
+material = SubResource("StandardMaterial3D_s3vuc")
 size = Vector3(0.9, 0.08, 0.05)
 
-[sub_resource type="BoxMesh" id="BoxMesh_cwfgj"]
-material = SubResource("StandardMaterial3D_i50qk")
+[sub_resource type="BoxMesh" id="BoxMesh_rihxe"]
+material = SubResource("StandardMaterial3D_s3vuc")
 size = Vector3(0.9, 0.08, 0.05)
 
-[sub_resource type="BoxMesh" id="BoxMesh_2sciq"]
-material = SubResource("StandardMaterial3D_i50qk")
+[sub_resource type="BoxMesh" id="BoxMesh_83k35"]
+material = SubResource("StandardMaterial3D_s3vuc")
 size = Vector3(0.9, 0.08, 0.05)
 
-[sub_resource type="BoxMesh" id="BoxMesh_2dikx"]
-material = SubResource("StandardMaterial3D_i50qk")
+[sub_resource type="BoxMesh" id="BoxMesh_wrc23"]
+material = SubResource("StandardMaterial3D_s3vuc")
 size = Vector3(0.9, 0.08, 0.05)
 
-[sub_resource type="BoxMesh" id="BoxMesh_diu0b"]
-material = SubResource("StandardMaterial3D_i50qk")
+[sub_resource type="BoxMesh" id="BoxMesh_ytcb7"]
+material = SubResource("StandardMaterial3D_s3vuc")
 size = Vector3(0.9, 0.08, 0.05)
 
-[sub_resource type="BoxMesh" id="BoxMesh_jj6n4"]
-material = SubResource("StandardMaterial3D_i50qk")
+[sub_resource type="BoxMesh" id="BoxMesh_s0oy5"]
+material = SubResource("StandardMaterial3D_s3vuc")
 size = Vector3(0.9, 0.08, 0.05)
 
-[sub_resource type="BoxMesh" id="BoxMesh_cu1pu"]
-material = SubResource("StandardMaterial3D_i50qk")
+[sub_resource type="BoxMesh" id="BoxMesh_a0tbh"]
+material = SubResource("StandardMaterial3D_s3vuc")
 size = Vector3(0.9, 0.08, 0.05)
 
-[sub_resource type="BoxMesh" id="BoxMesh_l6pnb"]
-material = SubResource("StandardMaterial3D_i50qk")
+[sub_resource type="BoxMesh" id="BoxMesh_tha7m"]
+material = SubResource("StandardMaterial3D_s3vuc")
 size = Vector3(0.9, 0.08, 0.05)
 
-[sub_resource type="BoxMesh" id="BoxMesh_reuxi"]
-material = SubResource("StandardMaterial3D_i50qk")
+[sub_resource type="BoxMesh" id="BoxMesh_aepwm"]
+material = SubResource("StandardMaterial3D_s3vuc")
 size = Vector3(0.9, 0.08, 0.05)
 
-[sub_resource type="BoxMesh" id="BoxMesh_0h66c"]
-material = SubResource("StandardMaterial3D_i50qk")
+[sub_resource type="BoxMesh" id="BoxMesh_ilc0o"]
+material = SubResource("StandardMaterial3D_s3vuc")
 size = Vector3(0.9, 0.08, 0.05)
 
-[sub_resource type="BoxMesh" id="BoxMesh_oyrkh"]
-material = SubResource("StandardMaterial3D_i50qk")
+[sub_resource type="BoxMesh" id="BoxMesh_44tbl"]
+material = SubResource("StandardMaterial3D_s3vuc")
 size = Vector3(0.9, 0.08, 0.05)
 
-[sub_resource type="BoxMesh" id="BoxMesh_j6txj"]
-material = SubResource("StandardMaterial3D_i50qk")
+[sub_resource type="BoxMesh" id="BoxMesh_6vab0"]
+material = SubResource("StandardMaterial3D_s3vuc")
 size = Vector3(0.9, 0.08, 0.05)
 
-[sub_resource type="BoxMesh" id="BoxMesh_x5w2v"]
-material = SubResource("StandardMaterial3D_i50qk")
+[sub_resource type="BoxMesh" id="BoxMesh_728ry"]
+material = SubResource("StandardMaterial3D_s3vuc")
 size = Vector3(0.9, 0.08, 0.05)
 
-[sub_resource type="BoxMesh" id="BoxMesh_eyym6"]
-material = SubResource("StandardMaterial3D_i50qk")
+[sub_resource type="BoxMesh" id="BoxMesh_43avi"]
+material = SubResource("StandardMaterial3D_s3vuc")
 size = Vector3(0.9, 0.08, 0.05)
 
-[sub_resource type="BoxMesh" id="BoxMesh_t6v8w"]
-material = SubResource("StandardMaterial3D_i50qk")
+[sub_resource type="BoxMesh" id="BoxMesh_fuyre"]
+material = SubResource("StandardMaterial3D_s3vuc")
 size = Vector3(0.9, 0.08, 0.05)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_eso6k"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_28luf"]
 albedo_color = Color(0.08, 0.08, 0.1, 1)
 metallic = 0.3
 roughness = 0.4
 
-[sub_resource type="BoxMesh" id="BoxMesh_1ptxy"]
-material = SubResource("StandardMaterial3D_eso6k")
+[sub_resource type="BoxMesh" id="BoxMesh_ht20l"]
+material = SubResource("StandardMaterial3D_28luf")
 size = Vector3(1.8, 0.85, 0.8)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_b3wjb"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_byvyk"]
 size = Vector3(1.8, 0.85, 0.8)
 
-[sub_resource type="BoxMesh" id="BoxMesh_vjthf"]
-material = SubResource("StandardMaterial3D_eso6k")
+[sub_resource type="BoxMesh" id="BoxMesh_k4uhi"]
+material = SubResource("StandardMaterial3D_28luf")
 size = Vector3(1.2, 0.75, 0.07)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_b4qri"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_relak"]
 albedo_color = Color(0.08, 0.03, 0, 1)
 roughness = 0.85
 emission_enabled = true
 emission = Color(1, 0.45, 0.05, 1)
 emission_energy_multiplier = 2.2
 
-[sub_resource type="BoxMesh" id="BoxMesh_b7e0h"]
-material = SubResource("StandardMaterial3D_b4qri")
+[sub_resource type="BoxMesh" id="BoxMesh_b5kvq"]
+material = SubResource("StandardMaterial3D_relak")
 size = Vector3(1.05, 0.6, 0.03)
 
-[sub_resource type="BoxMesh" id="BoxMesh_esj4v"]
-material = SubResource("StandardMaterial3D_eso6k")
+[sub_resource type="BoxMesh" id="BoxMesh_ckilm"]
+material = SubResource("StandardMaterial3D_28luf")
 size = Vector3(0.9, 0.06, 0.3)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uwauq"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_o1mhh"]
 albedo_color = Color(0.08, 0.08, 0.1, 1)
 metallic = 0.3
 roughness = 0.4
 
-[sub_resource type="BoxMesh" id="BoxMesh_cpocq"]
-material = SubResource("StandardMaterial3D_uwauq")
+[sub_resource type="BoxMesh" id="BoxMesh_bs1wj"]
+material = SubResource("StandardMaterial3D_o1mhh")
 size = Vector3(1.8, 0.85, 0.8)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_fydmn"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_v2tvc"]
 size = Vector3(1.8, 0.85, 0.8)
 
-[sub_resource type="BoxMesh" id="BoxMesh_065q3"]
-material = SubResource("StandardMaterial3D_uwauq")
+[sub_resource type="BoxMesh" id="BoxMesh_cspyq"]
+material = SubResource("StandardMaterial3D_o1mhh")
 size = Vector3(1.2, 0.75, 0.07)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6kxo7"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_iyx1j"]
 albedo_color = Color(0.08, 0.03, 0, 1)
 roughness = 0.85
 emission_enabled = true
 emission = Color(1, 0.45, 0.05, 1)
 emission_energy_multiplier = 2.2
 
-[sub_resource type="BoxMesh" id="BoxMesh_pplbp"]
-material = SubResource("StandardMaterial3D_6kxo7")
+[sub_resource type="BoxMesh" id="BoxMesh_crfao"]
+material = SubResource("StandardMaterial3D_iyx1j")
 size = Vector3(1.05, 0.6, 0.03)
 
-[sub_resource type="BoxMesh" id="BoxMesh_cr7tv"]
-material = SubResource("StandardMaterial3D_uwauq")
+[sub_resource type="BoxMesh" id="BoxMesh_y2l8w"]
+material = SubResource("StandardMaterial3D_o1mhh")
 size = Vector3(0.9, 0.06, 0.3)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hc0bk"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2ibw7"]
 albedo_color = Color(0.08, 0.08, 0.1, 1)
 metallic = 0.3
 roughness = 0.4
 
-[sub_resource type="BoxMesh" id="BoxMesh_ybqm3"]
-material = SubResource("StandardMaterial3D_hc0bk")
+[sub_resource type="BoxMesh" id="BoxMesh_bm06y"]
+material = SubResource("StandardMaterial3D_2ibw7")
 size = Vector3(1.8, 0.85, 0.8)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_qkvi6"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_n8n8e"]
 size = Vector3(1.8, 0.85, 0.8)
 
-[sub_resource type="BoxMesh" id="BoxMesh_jl00h"]
-material = SubResource("StandardMaterial3D_hc0bk")
+[sub_resource type="BoxMesh" id="BoxMesh_m0hxg"]
+material = SubResource("StandardMaterial3D_2ibw7")
 size = Vector3(1.2, 0.75, 0.07)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_roq7r"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7e35y"]
 albedo_color = Color(0.08, 0.03, 0, 1)
 roughness = 0.85
 emission_enabled = true
 emission = Color(1, 0.45, 0.05, 1)
 emission_energy_multiplier = 2.2
 
-[sub_resource type="BoxMesh" id="BoxMesh_xwy18"]
-material = SubResource("StandardMaterial3D_roq7r")
+[sub_resource type="BoxMesh" id="BoxMesh_g6ay3"]
+material = SubResource("StandardMaterial3D_7e35y")
 size = Vector3(1.05, 0.6, 0.03)
 
-[sub_resource type="BoxMesh" id="BoxMesh_ghl45"]
-material = SubResource("StandardMaterial3D_hc0bk")
+[sub_resource type="BoxMesh" id="BoxMesh_gbk0j"]
+material = SubResource("StandardMaterial3D_2ibw7")
 size = Vector3(0.9, 0.06, 0.3)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qq3nj"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ujcha"]
 albedo_color = Color(0.08, 0.08, 0.1, 1)
 metallic = 0.3
 roughness = 0.4
 
-[sub_resource type="BoxMesh" id="BoxMesh_nma5c"]
-material = SubResource("StandardMaterial3D_qq3nj")
+[sub_resource type="BoxMesh" id="BoxMesh_mqha2"]
+material = SubResource("StandardMaterial3D_ujcha")
 size = Vector3(1.8, 0.85, 0.8)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_nijdd"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_oro0w"]
 size = Vector3(1.8, 0.85, 0.8)
 
-[sub_resource type="BoxMesh" id="BoxMesh_8du8c"]
-material = SubResource("StandardMaterial3D_qq3nj")
+[sub_resource type="BoxMesh" id="BoxMesh_ovyc4"]
+material = SubResource("StandardMaterial3D_ujcha")
 size = Vector3(1.2, 0.75, 0.07)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ss5jg"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_iobdq"]
 albedo_color = Color(0.08, 0.03, 0, 1)
 roughness = 0.85
 emission_enabled = true
 emission = Color(1, 0.45, 0.05, 1)
 emission_energy_multiplier = 2.2
 
-[sub_resource type="BoxMesh" id="BoxMesh_r63n4"]
-material = SubResource("StandardMaterial3D_ss5jg")
+[sub_resource type="BoxMesh" id="BoxMesh_li3nh"]
+material = SubResource("StandardMaterial3D_iobdq")
 size = Vector3(1.05, 0.6, 0.03)
 
-[sub_resource type="BoxMesh" id="BoxMesh_haoux"]
-material = SubResource("StandardMaterial3D_qq3nj")
+[sub_resource type="BoxMesh" id="BoxMesh_wl1fi"]
+material = SubResource("StandardMaterial3D_ujcha")
 size = Vector3(0.9, 0.06, 0.3)
 
-[sub_resource type="BoxMesh" id="BoxMesh_k65g1"]
-material = SubResource("StandardMaterial3D_i50qk")
+[sub_resource type="BoxMesh" id="BoxMesh_4p4xk"]
+material = SubResource("StandardMaterial3D_s3vuc")
 size = Vector3(0.9, 0.08, 0.05)
 
-[sub_resource type="BoxMesh" id="BoxMesh_w2e5y"]
-material = SubResource("StandardMaterial3D_i50qk")
+[sub_resource type="BoxMesh" id="BoxMesh_s3hjr"]
+material = SubResource("StandardMaterial3D_s3vuc")
 size = Vector3(0.9, 0.08, 0.05)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ttx6s"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fthf1"]
 albedo_color = Color(0.05, 0.05, 0.07, 1)
 metallic = 0.7
 roughness = 0.4
 
-[sub_resource type="SphereMesh" id="SphereMesh_f2ppk"]
-material = SubResource("StandardMaterial3D_ttx6s")
+[sub_resource type="SphereMesh" id="SphereMesh_lg4hx"]
+material = SubResource("StandardMaterial3D_fthf1")
 radius = 0.42
 height = 0.55
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ttvjp"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_p473f"]
 albedo_color = Color(0.2, 0, 0, 1)
 roughness = 0.85
 emission_enabled = true
 emission = Color(1, 0.08, 0.08, 1)
 emission_energy_multiplier = 4.0
 
-[sub_resource type="SphereMesh" id="SphereMesh_1xlnc"]
-material = SubResource("StandardMaterial3D_ttvjp")
+[sub_resource type="SphereMesh" id="SphereMesh_gvrqd"]
+material = SubResource("StandardMaterial3D_p473f")
 radius = 0.11
 height = 0.22
 
-[sub_resource type="BoxMesh" id="BoxMesh_8had8"]
-material = SubResource("StandardMaterial3D_ttx6s")
+[sub_resource type="BoxMesh" id="BoxMesh_3xw10"]
+material = SubResource("StandardMaterial3D_fthf1")
 size = Vector3(0.28, 0.05, 0.28)
 
-[sub_resource type="BoxMesh" id="BoxMesh_bbi1h"]
-material = SubResource("StandardMaterial3D_ttx6s")
+[sub_resource type="BoxMesh" id="BoxMesh_m7ipi"]
+material = SubResource("StandardMaterial3D_fthf1")
 size = Vector3(0.28, 0.05, 0.28)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_w3y4o"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nvtiw"]
 albedo_color = Color(0.05, 0.05, 0.07, 1)
 metallic = 0.7
 roughness = 0.4
 
-[sub_resource type="SphereMesh" id="SphereMesh_etm7l"]
-material = SubResource("StandardMaterial3D_w3y4o")
+[sub_resource type="SphereMesh" id="SphereMesh_qdero"]
+material = SubResource("StandardMaterial3D_nvtiw")
 radius = 0.42
 height = 0.55
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kc3si"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ks6bm"]
 albedo_color = Color(0.2, 0, 0, 1)
 roughness = 0.85
 emission_enabled = true
 emission = Color(1, 0.08, 0.08, 1)
 emission_energy_multiplier = 4.0
 
-[sub_resource type="SphereMesh" id="SphereMesh_1n8xn"]
-material = SubResource("StandardMaterial3D_kc3si")
+[sub_resource type="SphereMesh" id="SphereMesh_u1sbc"]
+material = SubResource("StandardMaterial3D_ks6bm")
 radius = 0.11
 height = 0.22
 
-[sub_resource type="BoxMesh" id="BoxMesh_k0srg"]
-material = SubResource("StandardMaterial3D_w3y4o")
+[sub_resource type="BoxMesh" id="BoxMesh_7i6ty"]
+material = SubResource("StandardMaterial3D_nvtiw")
 size = Vector3(0.28, 0.05, 0.28)
 
-[sub_resource type="BoxMesh" id="BoxMesh_8pkof"]
-material = SubResource("StandardMaterial3D_w3y4o")
+[sub_resource type="BoxMesh" id="BoxMesh_vq8oy"]
+material = SubResource("StandardMaterial3D_nvtiw")
 size = Vector3(0.28, 0.05, 0.28)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sk2px"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mwv1o"]
 albedo_color = Color(0.05, 0.05, 0.07, 1)
 metallic = 0.7
 roughness = 0.4
 
-[sub_resource type="SphereMesh" id="SphereMesh_l05en"]
-material = SubResource("StandardMaterial3D_sk2px")
+[sub_resource type="SphereMesh" id="SphereMesh_boja0"]
+material = SubResource("StandardMaterial3D_mwv1o")
 radius = 0.42
 height = 0.55
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_v32lw"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_08kmk"]
 albedo_color = Color(0.2, 0, 0, 1)
 roughness = 0.85
 emission_enabled = true
 emission = Color(1, 0.08, 0.08, 1)
 emission_energy_multiplier = 4.0
 
-[sub_resource type="SphereMesh" id="SphereMesh_xxvs0"]
-material = SubResource("StandardMaterial3D_v32lw")
+[sub_resource type="SphereMesh" id="SphereMesh_leyh2"]
+material = SubResource("StandardMaterial3D_08kmk")
 radius = 0.11
 height = 0.22
 
-[sub_resource type="BoxMesh" id="BoxMesh_0g3op"]
-material = SubResource("StandardMaterial3D_sk2px")
+[sub_resource type="BoxMesh" id="BoxMesh_mpaxv"]
+material = SubResource("StandardMaterial3D_mwv1o")
 size = Vector3(0.28, 0.05, 0.28)
 
-[sub_resource type="BoxMesh" id="BoxMesh_4pnpq"]
-material = SubResource("StandardMaterial3D_sk2px")
+[sub_resource type="BoxMesh" id="BoxMesh_ynm0t"]
+material = SubResource("StandardMaterial3D_mwv1o")
 size = Vector3(0.28, 0.05, 0.28)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_e66ad"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mbbyo"]
 albedo_color = Color(0.13, 0.13, 0.15, 1)
 roughness = 0.85
 
-[sub_resource type="BoxMesh" id="BoxMesh_m00w7"]
-material = SubResource("StandardMaterial3D_e66ad")
+[sub_resource type="BoxMesh" id="BoxMesh_70jod"]
+material = SubResource("StandardMaterial3D_mbbyo")
 size = Vector3(5.6, 0.5, 0.5)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bmhu6"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_r011g"]
 albedo_color = Color(0.11, 0.12, 0.14, 1)
 metallic = 0.6
 roughness = 0.4
 
-[sub_resource type="BoxMesh" id="BoxMesh_ksbhv"]
-material = SubResource("StandardMaterial3D_bmhu6")
+[sub_resource type="BoxMesh" id="BoxMesh_iq7e0"]
+material = SubResource("StandardMaterial3D_r011g")
 size = Vector3(5.2, 3.2, 0.3)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qwisf"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kttma"]
 albedo_color = Color(0.2, 0.08, 0, 1)
 roughness = 0.85
 emission_enabled = true
 emission = Color(1, 0.45, 0.05, 1)
 emission_energy_multiplier = 1.2
 
-[sub_resource type="BoxMesh" id="BoxMesh_1ue2h"]
-material = SubResource("StandardMaterial3D_qwisf")
+[sub_resource type="BoxMesh" id="BoxMesh_6qq5i"]
+material = SubResource("StandardMaterial3D_kttma")
 size = Vector3(5.2, 0.18, 0.34)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_76lof"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_e5f1g"]
 size = Vector3(5.2, 3.2, 0.3)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lk13m"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tgb0a"]
 albedo_color = Color(0.13, 0.13, 0.15, 1)
 roughness = 0.85
 
-[sub_resource type="BoxMesh" id="BoxMesh_j5nnt"]
-material = SubResource("StandardMaterial3D_lk13m")
+[sub_resource type="BoxMesh" id="BoxMesh_bmnr7"]
+material = SubResource("StandardMaterial3D_tgb0a")
 size = Vector3(5.6, 0.5, 0.5)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8q3hq"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rpr4w"]
 albedo_color = Color(0.11, 0.12, 0.14, 1)
 metallic = 0.6
 roughness = 0.4
 
-[sub_resource type="BoxMesh" id="BoxMesh_coxc5"]
-material = SubResource("StandardMaterial3D_8q3hq")
+[sub_resource type="BoxMesh" id="BoxMesh_1xsr4"]
+material = SubResource("StandardMaterial3D_rpr4w")
 size = Vector3(5.2, 3.2, 0.3)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ohp8l"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tfslc"]
 albedo_color = Color(0.2, 0.08, 0, 1)
 roughness = 0.85
 emission_enabled = true
 emission = Color(1, 0.45, 0.05, 1)
 emission_energy_multiplier = 1.2
 
-[sub_resource type="BoxMesh" id="BoxMesh_5pxr5"]
-material = SubResource("StandardMaterial3D_ohp8l")
+[sub_resource type="BoxMesh" id="BoxMesh_c1mej"]
+material = SubResource("StandardMaterial3D_tfslc")
 size = Vector3(5.2, 0.18, 0.34)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_tyv2h"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_0xcrk"]
 size = Vector3(5.2, 3.2, 0.3)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3dvp1"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_knco4"]
 albedo_color = Color(0.13, 0.13, 0.15, 1)
 roughness = 0.85
 
-[sub_resource type="BoxMesh" id="BoxMesh_o0jeo"]
-material = SubResource("StandardMaterial3D_3dvp1")
+[sub_resource type="BoxMesh" id="BoxMesh_5s82o"]
+material = SubResource("StandardMaterial3D_knco4")
 size = Vector3(5.2, 1.05, 0.4)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_rbhkn"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_h84rt"]
 size = Vector3(5.2, 1.05, 0.4)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_l5a64"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_k57k6"]
 albedo_color = Color(0.12, 0.12, 0.14, 1)
 metallic = 0.7
 roughness = 0.4
 
-[sub_resource type="BoxMesh" id="BoxMesh_1g7j5"]
-material = SubResource("StandardMaterial3D_l5a64")
+[sub_resource type="BoxMesh" id="BoxMesh_2ekgo"]
+material = SubResource("StandardMaterial3D_k57k6")
 size = Vector3(5.2, 0.1, 0.46)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_iw5kb"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_il2vw"]
 albedo_color = Color(0.13, 0.13, 0.15, 1)
 roughness = 0.85
 
-[sub_resource type="BoxMesh" id="BoxMesh_x4iic"]
-material = SubResource("StandardMaterial3D_iw5kb")
+[sub_resource type="BoxMesh" id="BoxMesh_3okgo"]
+material = SubResource("StandardMaterial3D_il2vw")
 size = Vector3(5.2, 1.05, 0.4)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_7fi1q"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_udfeg"]
 size = Vector3(5.2, 1.05, 0.4)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ddwiq"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yyg23"]
 albedo_color = Color(0.12, 0.12, 0.14, 1)
 metallic = 0.7
 roughness = 0.4
 
-[sub_resource type="BoxMesh" id="BoxMesh_qi5dp"]
-material = SubResource("StandardMaterial3D_ddwiq")
+[sub_resource type="BoxMesh" id="BoxMesh_8q7sx"]
+material = SubResource("StandardMaterial3D_yyg23")
 size = Vector3(5.2, 0.1, 0.46)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4vqrn"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1pb3w"]
 albedo_color = Color(0.09, 0.1, 0.12, 1)
 metallic = 0.6
 roughness = 0.4
 
-[sub_resource type="BoxMesh" id="BoxMesh_ghb7g"]
-material = SubResource("StandardMaterial3D_4vqrn")
+[sub_resource type="BoxMesh" id="BoxMesh_obp60"]
+material = SubResource("StandardMaterial3D_1pb3w")
 size = Vector3(1.3, 2.5, 0.9)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6y221"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6imyv"]
 albedo_color = Color(0.02, 0.05, 0.08, 1)
 roughness = 0.85
 emission_enabled = true
 emission = Color(0.3, 0.6, 0.9, 1)
 
-[sub_resource type="BoxMesh" id="BoxMesh_phkaj"]
-material = SubResource("StandardMaterial3D_6y221")
+[sub_resource type="BoxMesh" id="BoxMesh_2pys1"]
+material = SubResource("StandardMaterial3D_6imyv")
 size = Vector3(0.9, 0.06, 0.03)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_axcs7"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ht7q4"]
 albedo_color = Color(0.02, 0.05, 0.08, 1)
 roughness = 0.85
 emission_enabled = true
 emission = Color(0.3, 0.6, 0.9, 1)
 
-[sub_resource type="BoxMesh" id="BoxMesh_qpjuy"]
-material = SubResource("StandardMaterial3D_axcs7")
+[sub_resource type="BoxMesh" id="BoxMesh_tpdm1"]
+material = SubResource("StandardMaterial3D_ht7q4")
 size = Vector3(0.9, 0.06, 0.03)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_s37yy"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rie6h"]
 albedo_color = Color(0.08, 0.08, 0.1, 1)
 metallic = 0.3
 roughness = 0.4
 
-[sub_resource type="BoxMesh" id="BoxMesh_wp5a0"]
-material = SubResource("StandardMaterial3D_s37yy")
+[sub_resource type="BoxMesh" id="BoxMesh_4hf6c"]
+material = SubResource("StandardMaterial3D_rie6h")
 size = Vector3(2.4, 0.08, 1.2)
 
-[sub_resource type="BoxMesh" id="BoxMesh_0ld1r"]
-material = SubResource("StandardMaterial3D_s37yy")
+[sub_resource type="BoxMesh" id="BoxMesh_rlh68"]
+material = SubResource("StandardMaterial3D_rie6h")
 size = Vector3(0.08, 0.78, 0.08)
 
-[sub_resource type="BoxMesh" id="BoxMesh_jr2u0"]
-material = SubResource("StandardMaterial3D_s37yy")
+[sub_resource type="BoxMesh" id="BoxMesh_qvpsy"]
+material = SubResource("StandardMaterial3D_rie6h")
 size = Vector3(0.08, 0.78, 0.08)
 
-[sub_resource type="BoxMesh" id="BoxMesh_v70t7"]
-material = SubResource("StandardMaterial3D_s37yy")
+[sub_resource type="BoxMesh" id="BoxMesh_o3etw"]
+material = SubResource("StandardMaterial3D_rie6h")
 size = Vector3(0.08, 0.78, 0.08)
 
-[sub_resource type="BoxMesh" id="BoxMesh_c6usy"]
-material = SubResource("StandardMaterial3D_s37yy")
+[sub_resource type="BoxMesh" id="BoxMesh_4mokq"]
+material = SubResource("StandardMaterial3D_rie6h")
 size = Vector3(0.08, 0.78, 0.08)
 
-[sub_resource type="BoxMesh" id="BoxMesh_0re5f"]
-material = SubResource("StandardMaterial3D_s37yy")
+[sub_resource type="BoxMesh" id="BoxMesh_5e4eu"]
+material = SubResource("StandardMaterial3D_rie6h")
 size = Vector3(0.8, 0.5, 0.05)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6v4jg"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_k2ikc"]
 albedo_color = Color(0.09, 0.1, 0.12, 1)
 metallic = 0.6
 roughness = 0.4
 
-[sub_resource type="BoxMesh" id="BoxMesh_5dqgk"]
-material = SubResource("StandardMaterial3D_6v4jg")
+[sub_resource type="BoxMesh" id="BoxMesh_6jq4v"]
+material = SubResource("StandardMaterial3D_k2ikc")
 size = Vector3(1.3, 2.5, 0.9)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_i0dwo"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_e80pj"]
 albedo_color = Color(0.02, 0.05, 0.08, 1)
 roughness = 0.85
 emission_enabled = true
 emission = Color(0.3, 0.6, 0.9, 1)
 
-[sub_resource type="BoxMesh" id="BoxMesh_nva6w"]
-material = SubResource("StandardMaterial3D_i0dwo")
+[sub_resource type="BoxMesh" id="BoxMesh_i6e7a"]
+material = SubResource("StandardMaterial3D_e80pj")
 size = Vector3(0.9, 0.06, 0.03)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_n5mac"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xuo6j"]
 albedo_color = Color(0.02, 0.05, 0.08, 1)
 roughness = 0.85
 emission_enabled = true
 emission = Color(0.3, 0.6, 0.9, 1)
 
-[sub_resource type="BoxMesh" id="BoxMesh_ppkbg"]
-material = SubResource("StandardMaterial3D_n5mac")
+[sub_resource type="BoxMesh" id="BoxMesh_e3gpn"]
+material = SubResource("StandardMaterial3D_xuo6j")
 size = Vector3(0.9, 0.06, 0.03)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_acjg6"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kojr8"]
 albedo_color = Color(0.03, 0.04, 0.03, 1)
 roughness = 0.85
 emission_enabled = true
 emission = Color(0.1, 0.25, 0.12, 1)
 emission_energy_multiplier = 0.6
 
-[sub_resource type="BoxMesh" id="BoxMesh_h2vac"]
-material = SubResource("StandardMaterial3D_acjg6")
+[sub_resource type="BoxMesh" id="BoxMesh_r2jjf"]
+material = SubResource("StandardMaterial3D_kojr8")
 size = Vector3(2.6, 0.04, 2.6)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_o48u6"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_u7xfk"]
 albedo_color = Color(0.03, 0.04, 0.03, 1)
 roughness = 0.85
 emission_enabled = true
 emission = Color(0.1, 0.25, 0.12, 1)
 emission_energy_multiplier = 0.6
 
-[sub_resource type="BoxMesh" id="BoxMesh_hy741"]
-material = SubResource("StandardMaterial3D_o48u6")
+[sub_resource type="BoxMesh" id="BoxMesh_75ev8"]
+material = SubResource("StandardMaterial3D_u7xfk")
 size = Vector3(2.6, 0.04, 2.6)
 
-[sub_resource type="BoxMesh" id="BoxMesh_nuhhy"]
-material = SubResource("StandardMaterial3D_pjcvx")
+[sub_resource type="BoxMesh" id="BoxMesh_7audd"]
+material = SubResource("StandardMaterial3D_c628w")
 size = Vector3(7, 1.1, 2.6)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_g1wvy"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_ifxl2"]
 size = Vector3(7, 1.1, 2.6)
 
-[sub_resource type="BoxMesh" id="BoxMesh_kb4i0"]
-material = SubResource("StandardMaterial3D_i50qk")
+[sub_resource type="BoxMesh" id="BoxMesh_cdvl5"]
+material = SubResource("StandardMaterial3D_s3vuc")
 size = Vector3(7, 0.08, 0.05)
 
-[sub_resource type="BoxMesh" id="BoxMesh_nqfve"]
-material = SubResource("StandardMaterial3D_i50qk")
+[sub_resource type="BoxMesh" id="BoxMesh_x1v3a"]
+material = SubResource("StandardMaterial3D_s3vuc")
 size = Vector3(7, 0.08, 0.05)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_u61sw"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_emkfc"]
 albedo_color = Color(0.1, 0.07, 0.02, 1)
 metallic = 0.4
 roughness = 0.4
@@ -846,11 +846,11 @@ emission_enabled = true
 emission = Color(1, 0.5, 0.1, 1)
 emission_energy_multiplier = 1.6
 
-[sub_resource type="BoxMesh" id="BoxMesh_mn7q5"]
-material = SubResource("StandardMaterial3D_u61sw")
+[sub_resource type="BoxMesh" id="BoxMesh_iriem"]
+material = SubResource("StandardMaterial3D_emkfc")
 size = Vector3(0.42, 0.3, 0.42)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5lqcu"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ijlgt"]
 albedo_color = Color(0.1, 0.07, 0.02, 1)
 metallic = 0.4
 roughness = 0.4
@@ -858,11 +858,11 @@ emission_enabled = true
 emission = Color(1, 0.5, 0.1, 1)
 emission_energy_multiplier = 1.6
 
-[sub_resource type="BoxMesh" id="BoxMesh_snjku"]
-material = SubResource("StandardMaterial3D_5lqcu")
+[sub_resource type="BoxMesh" id="BoxMesh_gy5cf"]
+material = SubResource("StandardMaterial3D_ijlgt")
 size = Vector3(0.42, 0.3, 0.42)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kspb6"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3ulyk"]
 albedo_color = Color(0.1, 0.07, 0.02, 1)
 metallic = 0.4
 roughness = 0.4
@@ -870,11 +870,11 @@ emission_enabled = true
 emission = Color(1, 0.5, 0.1, 1)
 emission_energy_multiplier = 1.6
 
-[sub_resource type="BoxMesh" id="BoxMesh_d4mef"]
-material = SubResource("StandardMaterial3D_kspb6")
+[sub_resource type="BoxMesh" id="BoxMesh_cyueh"]
+material = SubResource("StandardMaterial3D_3ulyk")
 size = Vector3(0.42, 0.3, 0.42)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_shvky"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4m0ko"]
 albedo_color = Color(0.1, 0.07, 0.02, 1)
 metallic = 0.4
 roughness = 0.4
@@ -882,11 +882,11 @@ emission_enabled = true
 emission = Color(1, 0.5, 0.1, 1)
 emission_energy_multiplier = 1.6
 
-[sub_resource type="BoxMesh" id="BoxMesh_8wgat"]
-material = SubResource("StandardMaterial3D_shvky")
+[sub_resource type="BoxMesh" id="BoxMesh_qb6kq"]
+material = SubResource("StandardMaterial3D_4m0ko")
 size = Vector3(0.42, 0.3, 0.42)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_u51lg"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_imm5m"]
 albedo_color = Color(0.1, 0.07, 0.02, 1)
 metallic = 0.4
 roughness = 0.4
@@ -894,11 +894,11 @@ emission_enabled = true
 emission = Color(1, 0.5, 0.1, 1)
 emission_energy_multiplier = 1.6
 
-[sub_resource type="BoxMesh" id="BoxMesh_v18xm"]
-material = SubResource("StandardMaterial3D_u51lg")
+[sub_resource type="BoxMesh" id="BoxMesh_7rk3l"]
+material = SubResource("StandardMaterial3D_imm5m")
 size = Vector3(0.42, 0.3, 0.42)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6t14v"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_t1au7"]
 albedo_color = Color(0.07, 0.07, 0.08, 1)
 metallic = 0.4
 roughness = 0.4
@@ -906,11 +906,11 @@ emission_enabled = true
 emission = Color(0.5, 0.55, 0.6, 1)
 emission_energy_multiplier = 0.8
 
-[sub_resource type="BoxMesh" id="BoxMesh_p52yy"]
-material = SubResource("StandardMaterial3D_6t14v")
+[sub_resource type="BoxMesh" id="BoxMesh_d222l"]
+material = SubResource("StandardMaterial3D_t1au7")
 size = Vector3(0.7, 0.35, 0.55)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_i0pta"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_eg472"]
 albedo_color = Color(0.07, 0.07, 0.08, 1)
 metallic = 0.4
 roughness = 0.4
@@ -918,11 +918,11 @@ emission_enabled = true
 emission = Color(0.5, 0.55, 0.6, 1)
 emission_energy_multiplier = 0.8
 
-[sub_resource type="BoxMesh" id="BoxMesh_n3mkc"]
-material = SubResource("StandardMaterial3D_i0pta")
+[sub_resource type="BoxMesh" id="BoxMesh_7unwe"]
+material = SubResource("StandardMaterial3D_eg472")
 size = Vector3(0.7, 0.35, 0.55)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ct2wv"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_j1vba"]
 albedo_color = Color(0.07, 0.07, 0.08, 1)
 metallic = 0.4
 roughness = 0.4
@@ -930,521 +930,522 @@ emission_enabled = true
 emission = Color(0.5, 0.55, 0.6, 1)
 emission_energy_multiplier = 0.8
 
-[sub_resource type="BoxMesh" id="BoxMesh_julqt"]
-material = SubResource("StandardMaterial3D_ct2wv")
+[sub_resource type="BoxMesh" id="BoxMesh_hspor"]
+material = SubResource("StandardMaterial3D_j1vba")
 size = Vector3(0.7, 0.35, 0.55)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_v7bge"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1wx03"]
 albedo_color = Color(0.09, 0.1, 0.12, 1)
 metallic = 0.6
 roughness = 0.4
 
-[sub_resource type="BoxMesh" id="BoxMesh_6o3uh"]
-material = SubResource("StandardMaterial3D_v7bge")
+[sub_resource type="BoxMesh" id="BoxMesh_pyu2r"]
+material = SubResource("StandardMaterial3D_1wx03")
 size = Vector3(2.2, 1, 0.9)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vf53y"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jnvit"]
 albedo_color = Color(0.05, 0.08, 0.05, 1)
 roughness = 0.85
 emission_enabled = true
 emission = Color(1, 0.5, 0.1, 1)
 emission_energy_multiplier = 1.4
 
-[sub_resource type="BoxMesh" id="BoxMesh_1xnms"]
-material = SubResource("StandardMaterial3D_vf53y")
+[sub_resource type="BoxMesh" id="BoxMesh_pbpba"]
+material = SubResource("StandardMaterial3D_jnvit")
 size = Vector3(1.8, 0.5, 0.7)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vbyp8"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_d6hhc"]
 albedo_color = Color(0.09, 0.1, 0.12, 1)
 metallic = 0.6
 roughness = 0.4
 
-[sub_resource type="BoxMesh" id="BoxMesh_2k6kg"]
-material = SubResource("StandardMaterial3D_vbyp8")
+[sub_resource type="BoxMesh" id="BoxMesh_y2h77"]
+material = SubResource("StandardMaterial3D_d6hhc")
 size = Vector3(2.2, 1, 0.9)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_x7p8m"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_alfmp"]
 albedo_color = Color(0.05, 0.08, 0.05, 1)
 roughness = 0.85
 emission_enabled = true
 emission = Color(0.3, 0.9, 0.4, 1)
 emission_energy_multiplier = 1.4
 
-[sub_resource type="BoxMesh" id="BoxMesh_mluh7"]
-material = SubResource("StandardMaterial3D_x7p8m")
+[sub_resource type="BoxMesh" id="BoxMesh_auqtp"]
+material = SubResource("StandardMaterial3D_alfmp")
 size = Vector3(1.8, 0.5, 0.7)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_if8vb"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yf7ae"]
 albedo_color = Color(0.07, 0.04, 0.1, 1)
 metallic = 0.7
 roughness = 0.4
 
-[sub_resource type="SphereMesh" id="SphereMesh_3hso6"]
-material = SubResource("StandardMaterial3D_if8vb")
+[sub_resource type="SphereMesh" id="SphereMesh_vxkwq"]
+material = SubResource("StandardMaterial3D_yf7ae")
 radius = 0.34
 height = 0.46
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ww01p"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bdaup"]
 albedo_color = Color(0.1, 0.02, 0.14, 1)
 roughness = 0.85
 emission_enabled = true
 emission = Color(0.45, 0.1, 0.7, 1)
 emission_energy_multiplier = 3.0
 
-[sub_resource type="SphereMesh" id="SphereMesh_my6on"]
-material = SubResource("StandardMaterial3D_ww01p")
+[sub_resource type="SphereMesh" id="SphereMesh_3sa7h"]
+material = SubResource("StandardMaterial3D_bdaup")
 radius = 0.1
 height = 0.2
 
-[sub_resource type="BoxMesh" id="BoxMesh_gilem"]
-material = SubResource("StandardMaterial3D_if8vb")
+[sub_resource type="BoxMesh" id="BoxMesh_0t3ip"]
+material = SubResource("StandardMaterial3D_yf7ae")
 size = Vector3(0.22, 0.05, 0.22)
 
-[sub_resource type="BoxMesh" id="BoxMesh_4xurt"]
-material = SubResource("StandardMaterial3D_if8vb")
+[sub_resource type="BoxMesh" id="BoxMesh_pxmg4"]
+material = SubResource("StandardMaterial3D_yf7ae")
 size = Vector3(0.22, 0.05, 0.22)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lq4ix"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wi4ht"]
 albedo_color = Color(0.07, 0.04, 0.1, 1)
 metallic = 0.7
 roughness = 0.4
 
-[sub_resource type="SphereMesh" id="SphereMesh_y2o1r"]
-material = SubResource("StandardMaterial3D_lq4ix")
+[sub_resource type="SphereMesh" id="SphereMesh_464as"]
+material = SubResource("StandardMaterial3D_wi4ht")
 radius = 0.34
 height = 0.46
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_s7w34"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yqstp"]
 albedo_color = Color(0.1, 0.02, 0.14, 1)
 roughness = 0.85
 emission_enabled = true
 emission = Color(0.45, 0.1, 0.7, 1)
 emission_energy_multiplier = 3.0
 
-[sub_resource type="SphereMesh" id="SphereMesh_gs7pn"]
-material = SubResource("StandardMaterial3D_s7w34")
+[sub_resource type="SphereMesh" id="SphereMesh_xqfc7"]
+material = SubResource("StandardMaterial3D_yqstp")
 radius = 0.1
 height = 0.2
 
-[sub_resource type="BoxMesh" id="BoxMesh_w7emq"]
-material = SubResource("StandardMaterial3D_lq4ix")
+[sub_resource type="BoxMesh" id="BoxMesh_ux2en"]
+material = SubResource("StandardMaterial3D_wi4ht")
 size = Vector3(0.22, 0.05, 0.22)
 
-[sub_resource type="BoxMesh" id="BoxMesh_7jnjw"]
-material = SubResource("StandardMaterial3D_lq4ix")
+[sub_resource type="BoxMesh" id="BoxMesh_oosnr"]
+material = SubResource("StandardMaterial3D_wi4ht")
 size = Vector3(0.22, 0.05, 0.22)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jk0p8"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_babdh"]
 albedo_color = Color(0.09, 0.1, 0.12, 1)
 metallic = 0.6
 roughness = 0.4
 
-[sub_resource type="BoxMesh" id="BoxMesh_yqjig"]
-material = SubResource("StandardMaterial3D_jk0p8")
+[sub_resource type="BoxMesh" id="BoxMesh_7fr3a"]
+material = SubResource("StandardMaterial3D_babdh")
 size = Vector3(0.9, 1.1, 0.4)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_60bjl"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5px1x"]
 albedo_color = Color(0.02, 0.06, 0.1, 1)
 roughness = 0.85
 emission_enabled = true
 emission = Color(0.45, 0.8, 1, 1)
 emission_energy_multiplier = 1.8
 
-[sub_resource type="BoxMesh" id="BoxMesh_i8t7b"]
-material = SubResource("StandardMaterial3D_60bjl")
+[sub_resource type="BoxMesh" id="BoxMesh_aixmk"]
+material = SubResource("StandardMaterial3D_5px1x")
 size = Vector3(0.5, 0.18, 0.06)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6caqg"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3w54m"]
 albedo_color = Color(0.09, 0.1, 0.12, 1)
 metallic = 0.6
 roughness = 0.4
 
-[sub_resource type="BoxMesh" id="BoxMesh_ax3mq"]
-material = SubResource("StandardMaterial3D_6caqg")
+[sub_resource type="BoxMesh" id="BoxMesh_s6pff"]
+material = SubResource("StandardMaterial3D_3w54m")
 size = Vector3(0.9, 1.1, 0.4)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_trw3h"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ld83h"]
 albedo_color = Color(0.02, 0.06, 0.1, 1)
 roughness = 0.85
 emission_enabled = true
 emission = Color(0.45, 0.8, 1, 1)
 emission_energy_multiplier = 1.8
 
-[sub_resource type="BoxMesh" id="BoxMesh_6ye5j"]
-material = SubResource("StandardMaterial3D_trw3h")
+[sub_resource type="BoxMesh" id="BoxMesh_26n1i"]
+material = SubResource("StandardMaterial3D_ld83h")
 size = Vector3(0.5, 0.18, 0.06)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4ear7"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hg4kw"]
 albedo_color = Color(0.09, 0.1, 0.12, 1)
 metallic = 0.6
 roughness = 0.4
 
-[sub_resource type="BoxMesh" id="BoxMesh_5cr8k"]
-material = SubResource("StandardMaterial3D_4ear7")
+[sub_resource type="BoxMesh" id="BoxMesh_vxuq8"]
+material = SubResource("StandardMaterial3D_hg4kw")
 size = Vector3(0.9, 1.1, 0.4)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0r02a"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5rm82"]
 albedo_color = Color(0.02, 0.06, 0.1, 1)
 roughness = 0.85
 emission_enabled = true
 emission = Color(0.45, 0.8, 1, 1)
 emission_energy_multiplier = 1.8
 
-[sub_resource type="BoxMesh" id="BoxMesh_y7yv2"]
-material = SubResource("StandardMaterial3D_0r02a")
+[sub_resource type="BoxMesh" id="BoxMesh_vj318"]
+material = SubResource("StandardMaterial3D_5rm82")
 size = Vector3(0.5, 0.18, 0.06)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_74jo7"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gfyno"]
 albedo_color = Color(0.14, 0.15, 0.17, 1)
 metallic = 0.8
 roughness = 0.4
 
-[sub_resource type="BoxMesh" id="BoxMesh_utwfx"]
-material = SubResource("StandardMaterial3D_74jo7")
+[sub_resource type="BoxMesh" id="BoxMesh_gdsrr"]
+material = SubResource("StandardMaterial3D_gfyno")
 size = Vector3(0.85, 0.09, 0.16)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_a8fnm"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_g08u2"]
 albedo_color = Color(0.16, 0.09, 0.04, 1)
 metallic = 0.3
 roughness = 0.4
 
-[sub_resource type="BoxMesh" id="BoxMesh_e83ab"]
-material = SubResource("StandardMaterial3D_a8fnm")
+[sub_resource type="BoxMesh" id="BoxMesh_3ttfn"]
+material = SubResource("StandardMaterial3D_g08u2")
 size = Vector3(0.3, 0.12, 0.14)
 
-[sub_resource type="BoxMesh" id="BoxMesh_67gxh"]
-material = SubResource("StandardMaterial3D_y3pna")
+[sub_resource type="BoxMesh" id="BoxMesh_kx1b5"]
+material = SubResource("StandardMaterial3D_h63ve")
 size = Vector3(0.7, 5.2, 0.6)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_fi3rc"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_oiph6"]
 size = Vector3(0.7, 5.2, 0.6)
 
-[sub_resource type="BoxMesh" id="BoxMesh_bcwig"]
-material = SubResource("StandardMaterial3D_y3pna")
+[sub_resource type="BoxMesh" id="BoxMesh_l26bo"]
+material = SubResource("StandardMaterial3D_h63ve")
 size = Vector3(0.7, 5.2, 0.6)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_v78al"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_th4nk"]
 size = Vector3(0.7, 5.2, 0.6)
 
-[sub_resource type="BoxMesh" id="BoxMesh_0lfoj"]
-material = SubResource("StandardMaterial3D_5scob")
+[sub_resource type="BoxMesh" id="BoxMesh_kjfpx"]
+material = SubResource("StandardMaterial3D_u75fp")
 size = Vector3(4.5, 0.7, 0.6)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_7bv2n"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_qixwj"]
 size = Vector3(4.5, 0.7, 0.6)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_0ng3y"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_k6a3e"]
 size = Vector3(3.1, 4.8, 0.35)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sxan2"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8ysva"]
 albedo_color = Color(0.1, 0.1, 0.12, 1)
 metallic = 0.5
 roughness = 0.4
 
-[sub_resource type="BoxMesh" id="BoxMesh_hi3bd"]
-material = SubResource("StandardMaterial3D_sxan2")
+[sub_resource type="BoxMesh" id="BoxMesh_u3hlq"]
+material = SubResource("StandardMaterial3D_8ysva")
 size = Vector3(3.1, 4.8, 0.3)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2h5cs"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qfvlt"]
 albedo_color = Color(0.2, 0.08, 0, 1)
 roughness = 0.85
 emission_enabled = true
 emission = Color(1, 0.5, 0.08, 1)
 emission_energy_multiplier = 2.5
 
-[sub_resource type="BoxMesh" id="BoxMesh_f5loe"]
-material = SubResource("StandardMaterial3D_2h5cs")
+[sub_resource type="BoxMesh" id="BoxMesh_85sc7"]
+material = SubResource("StandardMaterial3D_qfvlt")
 size = Vector3(3, 4.6, 0.1)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_v817f"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_0rpr7"]
 size = Vector3(3.4, 3, 2.4)
 
 [node name="Level13" type="Node3D"]
-script = ExtResource("1_5sojl")
+script = ExtResource("1_tuf48")
 
 [node name="@WorldEnvironment@2" type="WorldEnvironment" parent="."]
-environment = SubResource("Environment_0euld")
+environment = SubResource("Environment_suhvu")
 
 [node name="NavigationRegion3D" type="NavigationRegion3D" parent="."]
-navigation_mesh = SubResource("NavigationMesh_gma0r")
+navigation_mesh = SubResource("NavigationMesh_8ye8k")
 
 [node name="World" type="StaticBody3D" parent="."]
+collision_mask = 0
 
 [node name="@MeshInstance3D@3" type="MeshInstance3D" parent="World"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, -6)
-mesh = SubResource("BoxMesh_p0d7x")
+mesh = SubResource("BoxMesh_qudrg")
 
 [node name="@CollisionShape3D@4" type="CollisionShape3D" parent="World"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, -6)
-shape = SubResource("BoxShape3D_xcbtc")
+shape = SubResource("BoxShape3D_2qihx")
 
 [node name="@MeshInstance3D@5" type="MeshInstance3D" parent="World"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 24)
-mesh = SubResource("BoxMesh_2vkq4")
+mesh = SubResource("BoxMesh_64kgt")
 
 [node name="@CollisionShape3D@6" type="CollisionShape3D" parent="World"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 24)
-shape = SubResource("BoxShape3D_ooe5b")
+shape = SubResource("BoxShape3D_jo6mn")
 
 [node name="@MeshInstance3D@7" type="MeshInstance3D" parent="World"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, -28.5)
-mesh = SubResource("BoxMesh_50x0m")
+mesh = SubResource("BoxMesh_sh557")
 
 [node name="@CollisionShape3D@8" type="CollisionShape3D" parent="World"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, -28.5)
-shape = SubResource("BoxShape3D_mjdut")
+shape = SubResource("BoxShape3D_tjtxu")
 
 [node name="@MeshInstance3D@9" type="MeshInstance3D" parent="World"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.5, 6, -6)
-mesh = SubResource("BoxMesh_dtif5")
+mesh = SubResource("BoxMesh_4lyu5")
 
 [node name="@CollisionShape3D@10" type="CollisionShape3D" parent="World"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.5, 6, -6)
-shape = SubResource("BoxShape3D_c7yjx")
+shape = SubResource("BoxShape3D_pvikn")
 
 [node name="@MeshInstance3D@11" type="MeshInstance3D" parent="World"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.5, 6, -6)
-mesh = SubResource("BoxMesh_b6m5x")
+mesh = SubResource("BoxMesh_6332i")
 
 [node name="@CollisionShape3D@12" type="CollisionShape3D" parent="World"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.5, 6, -6)
-shape = SubResource("BoxShape3D_4n13l")
+shape = SubResource("BoxShape3D_3hepr")
 
 [node name="@MeshInstance3D@13" type="MeshInstance3D" parent="World"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 6, 16.5)
-mesh = SubResource("BoxMesh_0p6el")
+mesh = SubResource("BoxMesh_h0trl")
 
 [node name="@CollisionShape3D@14" type="CollisionShape3D" parent="World"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 6, 16.5)
-shape = SubResource("BoxShape3D_kjwe6")
+shape = SubResource("BoxShape3D_ogwn0")
 
 [node name="@MeshInstance3D@15" type="MeshInstance3D" parent="World"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 6, 16.5)
-mesh = SubResource("BoxMesh_y7gal")
+mesh = SubResource("BoxMesh_mcef2")
 
 [node name="@CollisionShape3D@16" type="CollisionShape3D" parent="World"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 6, 16.5)
-shape = SubResource("BoxShape3D_vm7uf")
+shape = SubResource("BoxShape3D_j0u7p")
 
 [node name="@MeshInstance3D@17" type="MeshInstance3D" parent="World"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 6, 24)
-mesh = SubResource("BoxMesh_1c7vk")
+mesh = SubResource("BoxMesh_er7i5")
 
 [node name="@CollisionShape3D@18" type="CollisionShape3D" parent="World"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 6, 24)
-shape = SubResource("BoxShape3D_1fsxr")
+shape = SubResource("BoxShape3D_mvygx")
 
 [node name="@MeshInstance3D@19" type="MeshInstance3D" parent="World"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 6, 24)
-mesh = SubResource("BoxMesh_68j7s")
+mesh = SubResource("BoxMesh_ylt5r")
 
 [node name="@CollisionShape3D@20" type="CollisionShape3D" parent="World"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 6, 24)
-shape = SubResource("BoxShape3D_j1ket")
+shape = SubResource("BoxShape3D_y1ryn")
 
 [node name="@MeshInstance3D@21" type="MeshInstance3D" parent="World"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, 32.5)
-mesh = SubResource("BoxMesh_ii66h")
+mesh = SubResource("BoxMesh_if3dy")
 
 [node name="@CollisionShape3D@22" type="CollisionShape3D" parent="World"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, 32.5)
-shape = SubResource("BoxShape3D_gp4f7")
+shape = SubResource("BoxShape3D_muctb")
 
 [node name="@MeshInstance3D@23" type="MeshInstance3D" parent="World"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 6, -8)
-mesh = SubResource("BoxMesh_kv112")
+mesh = SubResource("BoxMesh_yhu7f")
 
 [node name="@CollisionShape3D@24" type="CollisionShape3D" parent="World"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 6, -8)
-shape = SubResource("BoxShape3D_rwwta")
+shape = SubResource("BoxShape3D_sh6j2")
 
 [node name="@MeshInstance3D@25" type="MeshInstance3D" parent="World"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 6, 8)
-mesh = SubResource("BoxMesh_1qeh6")
+mesh = SubResource("BoxMesh_j4sfs")
 
 [node name="@CollisionShape3D@26" type="CollisionShape3D" parent="World"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 6, 8)
-shape = SubResource("BoxShape3D_0c2po")
+shape = SubResource("BoxShape3D_ji6sq")
 
 [node name="@MeshInstance3D@27" type="MeshInstance3D" parent="World"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 6, -8)
-mesh = SubResource("BoxMesh_aux5p")
+mesh = SubResource("BoxMesh_hmxyi")
 
 [node name="@CollisionShape3D@28" type="CollisionShape3D" parent="World"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 6, -8)
-shape = SubResource("BoxShape3D_f75kf")
+shape = SubResource("BoxShape3D_ebh22")
 
 [node name="@MeshInstance3D@29" type="MeshInstance3D" parent="World"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 6, 8)
-mesh = SubResource("BoxMesh_g7grq")
+mesh = SubResource("BoxMesh_5ve5p")
 
 [node name="@CollisionShape3D@30" type="CollisionShape3D" parent="World"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 6, 8)
-shape = SubResource("BoxShape3D_m3bf3")
+shape = SubResource("BoxShape3D_0w58f")
 
 [node name="@MeshInstance3D@31" type="MeshInstance3D" parent="World"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 6, -16)
-mesh = SubResource("BoxMesh_od1xb")
+mesh = SubResource("BoxMesh_j1ty5")
 
 [node name="@CollisionShape3D@32" type="CollisionShape3D" parent="World"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 6, -16)
-shape = SubResource("BoxShape3D_axfr3")
+shape = SubResource("BoxShape3D_a050f")
 
 [node name="@MeshInstance3D@33" type="MeshInstance3D" parent="World"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 6, -16)
-mesh = SubResource("BoxMesh_kldvl")
+mesh = SubResource("BoxMesh_v432t")
 
 [node name="@CollisionShape3D@34" type="CollisionShape3D" parent="World"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 6, -16)
-shape = SubResource("BoxShape3D_0jrjv")
+shape = SubResource("BoxShape3D_p4x6x")
 
 [node name="@MeshInstance3D@35" type="MeshInstance3D" parent="World"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 6, -16)
-mesh = SubResource("BoxMesh_uhwbj")
+mesh = SubResource("BoxMesh_1eoac")
 
 [node name="@CollisionShape3D@36" type="CollisionShape3D" parent="World"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 6, -16)
-shape = SubResource("BoxShape3D_c3aqw")
+shape = SubResource("BoxShape3D_4bwan")
 
 [node name="@MeshInstance3D@37" type="MeshInstance3D" parent="World"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, -16)
-mesh = SubResource("BoxMesh_r1agv")
+mesh = SubResource("BoxMesh_di851")
 
 [node name="@CollisionShape3D@38" type="CollisionShape3D" parent="World"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, -16)
-shape = SubResource("BoxShape3D_g8nvn")
+shape = SubResource("BoxShape3D_adpq1")
 
 [node name="@MeshInstance3D@39" type="MeshInstance3D" parent="World"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 6, -16)
-mesh = SubResource("BoxMesh_rco86")
+mesh = SubResource("BoxMesh_kcpnc")
 
 [node name="@CollisionShape3D@40" type="CollisionShape3D" parent="World"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 6, -16)
-shape = SubResource("BoxShape3D_k5iyn")
+shape = SubResource("BoxShape3D_8cwap")
 
 [node name="@MeshInstance3D@41" type="MeshInstance3D" parent="World"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 6, -16)
-mesh = SubResource("BoxMesh_7s8oq")
+mesh = SubResource("BoxMesh_sx7ah")
 
 [node name="@CollisionShape3D@42" type="CollisionShape3D" parent="World"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 6, -16)
-shape = SubResource("BoxShape3D_rxng0")
+shape = SubResource("BoxShape3D_qkqom")
 
 [node name="@MeshInstance3D@43" type="MeshInstance3D" parent="World"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 6, -16)
-mesh = SubResource("BoxMesh_srejk")
+mesh = SubResource("BoxMesh_m851k")
 
 [node name="@CollisionShape3D@44" type="CollisionShape3D" parent="World"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 6, -16)
-shape = SubResource("BoxShape3D_vysq1")
+shape = SubResource("BoxShape3D_s6frr")
 
 [node name="@MeshInstance3D@45" type="MeshInstance3D" parent="World"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 11, -16)
-mesh = SubResource("BoxMesh_2b8iv")
+mesh = SubResource("BoxMesh_nynt4")
 
 [node name="@CollisionShape3D@46" type="CollisionShape3D" parent="World"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 11, -16)
-shape = SubResource("BoxShape3D_7cy8g")
+shape = SubResource("BoxShape3D_allxr")
 
 [node name="@MeshInstance3D@47" type="MeshInstance3D" parent="World"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 11.5, 0)
-mesh = SubResource("BoxMesh_dtvgt")
+mesh = SubResource("BoxMesh_4ocj2")
 
 [node name="@CollisionShape3D@48" type="CollisionShape3D" parent="World"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 11.5, 0)
-shape = SubResource("BoxShape3D_k8wk8")
+shape = SubResource("BoxShape3D_7c6pp")
 
 [node name="@MeshInstance3D@49" type="MeshInstance3D" parent="World"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 11.5, 0)
-mesh = SubResource("BoxMesh_exogk")
+mesh = SubResource("BoxMesh_w5vs6")
 
 [node name="@CollisionShape3D@50" type="CollisionShape3D" parent="World"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 11.5, 0)
-shape = SubResource("BoxShape3D_1dd3x")
+shape = SubResource("BoxShape3D_xw70i")
 
 [node name="@MeshInstance3D@66" type="MeshInstance3D" parent="World"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25, 1.3, -26.5)
-mesh = SubResource("BoxMesh_2bye6")
+mesh = SubResource("BoxMesh_4lkvb")
 
 [node name="@CollisionShape3D@67" type="CollisionShape3D" parent="World"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25, 1.3, -26.5)
-shape = SubResource("BoxShape3D_m0dbq")
+shape = SubResource("BoxShape3D_ienbc")
 
 [node name="@MeshInstance3D@70" type="MeshInstance3D" parent="World"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.5, 1.3, -26.5)
-mesh = SubResource("BoxMesh_nai0p")
+mesh = SubResource("BoxMesh_6jyal")
 
 [node name="@CollisionShape3D@71" type="CollisionShape3D" parent="World"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.5, 1.3, -26.5)
-shape = SubResource("BoxShape3D_ft17g")
+shape = SubResource("BoxShape3D_r8w2i")
 
 [node name="@MeshInstance3D@74" type="MeshInstance3D" parent="World"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.5, 1.3, -26.5)
-mesh = SubResource("BoxMesh_xlthg")
+mesh = SubResource("BoxMesh_0lp30")
 
 [node name="@CollisionShape3D@75" type="CollisionShape3D" parent="World"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.5, 1.3, -26.5)
-shape = SubResource("BoxShape3D_hfaj0")
+shape = SubResource("BoxShape3D_nuju4")
 
 [node name="@MeshInstance3D@78" type="MeshInstance3D" parent="World"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 1.3, -26.5)
-mesh = SubResource("BoxMesh_fw57w")
+mesh = SubResource("BoxMesh_qr6fs")
 
 [node name="@CollisionShape3D@79" type="CollisionShape3D" parent="World"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 1.3, -26.5)
-shape = SubResource("BoxShape3D_8kd0x")
+shape = SubResource("BoxShape3D_2at0q")
 
 [node name="@MeshInstance3D@82" type="MeshInstance3D" parent="World"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 1.3, -26.5)
-mesh = SubResource("BoxMesh_a35au")
+mesh = SubResource("BoxMesh_u5dv3")
 
 [node name="@CollisionShape3D@83" type="CollisionShape3D" parent="World"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 1.3, -26.5)
-shape = SubResource("BoxShape3D_f34qf")
+shape = SubResource("BoxShape3D_3n275")
 
 [node name="@MeshInstance3D@86" type="MeshInstance3D" parent="World"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.5, 1.3, -26.5)
-mesh = SubResource("BoxMesh_bssn5")
+mesh = SubResource("BoxMesh_7anpo")
 
 [node name="@CollisionShape3D@87" type="CollisionShape3D" parent="World"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.5, 1.3, -26.5)
-shape = SubResource("BoxShape3D_jpvb2")
+shape = SubResource("BoxShape3D_j0lym")
 
 [node name="@MeshInstance3D@90" type="MeshInstance3D" parent="World"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.5, 1.3, -26.5)
-mesh = SubResource("BoxMesh_85so6")
+mesh = SubResource("BoxMesh_merjj")
 
 [node name="@CollisionShape3D@91" type="CollisionShape3D" parent="World"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.5, 1.3, -26.5)
-shape = SubResource("BoxShape3D_3xd5s")
+shape = SubResource("BoxShape3D_3c18l")
 
 [node name="@MeshInstance3D@94" type="MeshInstance3D" parent="World"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25, 1.3, -26.5)
-mesh = SubResource("BoxMesh_hlo5v")
+mesh = SubResource("BoxMesh_lrwwe")
 
 [node name="@CollisionShape3D@95" type="CollisionShape3D" parent="World"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25, 1.3, -26.5)
-shape = SubResource("BoxShape3D_6jnbo")
+shape = SubResource("BoxShape3D_mwgam")
 
 [node name="@MeshInstance3D@126" type="MeshInstance3D" parent="World"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2, 1.3, -9.5)
-mesh = SubResource("BoxMesh_ewaaf")
+mesh = SubResource("BoxMesh_32n0o")
 
 [node name="@CollisionShape3D@127" type="CollisionShape3D" parent="World"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2, 1.3, -9.5)
-shape = SubResource("BoxShape3D_lwfhh")
+shape = SubResource("BoxShape3D_lxsdl")
 
 [node name="@MeshInstance3D@129" type="MeshInstance3D" parent="World"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2, 1.3, -9.5)
-mesh = SubResource("BoxMesh_tj1dc")
+mesh = SubResource("BoxMesh_qwh2p")
 
 [node name="@CollisionShape3D@130" type="CollisionShape3D" parent="World"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2, 1.3, -9.5)
-shape = SubResource("BoxShape3D_fecaq")
+shape = SubResource("BoxShape3D_l3ujp")
 
 [node name="@MeshInstance3D@51" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, -27.9)
-mesh = SubResource("BoxMesh_ysc7u")
+mesh = SubResource("BoxMesh_hrctw")
 
 [node name="@OmniLight3D@52" type="OmniLight3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, -23)
@@ -1461,7 +1462,7 @@ spot_angle = 52.0
 
 [node name="@MeshInstance3D@54" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 11.8, -8)
-mesh = SubResource("BoxMesh_ahkxn")
+mesh = SubResource("BoxMesh_p6e4m")
 
 [node name="@SpotLight3D@55" type="SpotLight3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, -14, 11, 8)
@@ -1472,7 +1473,7 @@ spot_angle = 52.0
 
 [node name="@MeshInstance3D@56" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 11.8, 8)
-mesh = SubResource("BoxMesh_piux6")
+mesh = SubResource("BoxMesh_hdxt6")
 
 [node name="@SpotLight3D@57" type="SpotLight3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 14, 11, -8)
@@ -1483,7 +1484,7 @@ spot_angle = 52.0
 
 [node name="@MeshInstance3D@58" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 11.8, -8)
-mesh = SubResource("BoxMesh_xstmk")
+mesh = SubResource("BoxMesh_5fihe")
 
 [node name="@SpotLight3D@59" type="SpotLight3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 14, 11, 8)
@@ -1494,7 +1495,7 @@ spot_angle = 52.0
 
 [node name="@MeshInstance3D@60" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 11.8, 8)
-mesh = SubResource("BoxMesh_pgsqy")
+mesh = SubResource("BoxMesh_5mbdy")
 
 [node name="@SpotLight3D@61" type="SpotLight3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 11, -22)
@@ -1517,9 +1518,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, 10)
 [node name="@Marker3D@65" type="Marker3D" parent="PatrolPoints"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0, 10)
 
-[node name="Player" type="CharacterBody3D" parent="." groups=["player"] instance=ExtResource("2_q2nqx")]
+[node name="Player" type="CharacterBody3D" parent="." groups=["player"] instance=ExtResource("2_0o7xq")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 29)
-script = ExtResource("3_mp0fj")
+collision_layer = 2
+collision_mask = 13
+script = ExtResource("3_ek6od")
 walk_speed = 3.5
 run_speed = 6.0
 crouch_speed = 1.6
@@ -1527,9 +1530,11 @@ mouse_sensitivity = 0.002
 camera_distance = 3.4
 camera_hiding_distance = 0.0
 
-[node name="CentralBank" type="CharacterBody3D" parent="." node_paths=PackedStringArray("patrol_points") groups=["central_bank"] instance=ExtResource("4_x27h5")]
+[node name="CentralBank" type="CharacterBody3D" parent="." node_paths=PackedStringArray("patrol_points") groups=["central_bank"] instance=ExtResource("4_ulxqg")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, -22)
-script = ExtResource("5_ntqfl")
+collision_layer = 4
+collision_mask = 3
+script = ExtResource("5_6hfy6")
 patrol_speed = 2.0
 chase_speed = 4.5
 search_speed = 2.8
@@ -1543,95 +1548,96 @@ patrol_points = [NodePath("../PatrolPoints/@Marker3D@62"), NodePath("../PatrolPo
 
 [node name="@MeshInstance3D@68" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25, 2, -26)
-mesh = SubResource("BoxMesh_tr55j")
+mesh = SubResource("BoxMesh_atedd")
 
 [node name="@MeshInstance3D@69" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25, 1.4, -26)
-mesh = SubResource("BoxMesh_0qpgc")
+mesh = SubResource("BoxMesh_vvhds")
 
 [node name="@MeshInstance3D@72" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.5, 2, -26)
-mesh = SubResource("BoxMesh_cwfgj")
+mesh = SubResource("BoxMesh_rihxe")
 
 [node name="@MeshInstance3D@73" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.5, 1.4, -26)
-mesh = SubResource("BoxMesh_2sciq")
+mesh = SubResource("BoxMesh_83k35")
 
 [node name="@MeshInstance3D@76" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.5, 2, -26)
-mesh = SubResource("BoxMesh_2dikx")
+mesh = SubResource("BoxMesh_wrc23")
 
 [node name="@MeshInstance3D@77" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.5, 1.4, -26)
-mesh = SubResource("BoxMesh_diu0b")
+mesh = SubResource("BoxMesh_ytcb7")
 
 [node name="@MeshInstance3D@80" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 2, -26)
-mesh = SubResource("BoxMesh_jj6n4")
+mesh = SubResource("BoxMesh_s0oy5")
 
 [node name="@MeshInstance3D@81" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 1.4, -26)
-mesh = SubResource("BoxMesh_cu1pu")
+mesh = SubResource("BoxMesh_a0tbh")
 
 [node name="@MeshInstance3D@84" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 2, -26)
-mesh = SubResource("BoxMesh_l6pnb")
+mesh = SubResource("BoxMesh_tha7m")
 
 [node name="@MeshInstance3D@85" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 1.4, -26)
-mesh = SubResource("BoxMesh_reuxi")
+mesh = SubResource("BoxMesh_aepwm")
 
 [node name="@MeshInstance3D@88" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.5, 2, -26)
-mesh = SubResource("BoxMesh_0h66c")
+mesh = SubResource("BoxMesh_ilc0o")
 
 [node name="@MeshInstance3D@89" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.5, 1.4, -26)
-mesh = SubResource("BoxMesh_oyrkh")
+mesh = SubResource("BoxMesh_44tbl")
 
 [node name="@MeshInstance3D@92" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.5, 2, -26)
-mesh = SubResource("BoxMesh_j6txj")
+mesh = SubResource("BoxMesh_6vab0")
 
 [node name="@MeshInstance3D@93" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.5, 1.4, -26)
-mesh = SubResource("BoxMesh_x5w2v")
+mesh = SubResource("BoxMesh_728ry")
 
 [node name="@MeshInstance3D@96" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25, 2, -26)
-mesh = SubResource("BoxMesh_eyym6")
+mesh = SubResource("BoxMesh_43avi")
 
 [node name="@MeshInstance3D@97" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25, 1.4, -26)
-mesh = SubResource("BoxMesh_t6v8w")
+mesh = SubResource("BoxMesh_fuyre")
 
 [node name="NodeB" type="Node3D" parent="." groups=["bitcoin_nodes"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0, -23.5)
-script = ExtResource("6_xk4hv")
+script = ExtResource("6_faj3e")
 puzzle_type = "nonce"
 time_limit = 35.0
 
 [node name="@StaticBody3D@98" type="StaticBody3D" parent="NodeB"]
+collision_mask = 0
 
 [node name="@MeshInstance3D@99" type="MeshInstance3D" parent="NodeB/@StaticBody3D@98"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.43, 0)
-mesh = SubResource("BoxMesh_1ptxy")
+mesh = SubResource("BoxMesh_ht20l")
 
 [node name="@CollisionShape3D@100" type="CollisionShape3D" parent="NodeB/@StaticBody3D@98"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.43, 0)
-shape = SubResource("BoxShape3D_b3wjb")
+shape = SubResource("BoxShape3D_byvyk")
 
 [node name="@MeshInstance3D@101" type="MeshInstance3D" parent="NodeB"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.35, -0.18)
-mesh = SubResource("BoxMesh_vjthf")
+mesh = SubResource("BoxMesh_k4uhi")
 
 [node name="Screen" type="MeshInstance3D" parent="NodeB"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.35, -0.13)
-mesh = SubResource("BoxMesh_b7e0h")
+mesh = SubResource("BoxMesh_b5kvq")
 
 [node name="@MeshInstance3D@103" type="MeshInstance3D" parent="NodeB"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0.05)
-mesh = SubResource("BoxMesh_esj4v")
+mesh = SubResource("BoxMesh_ckilm")
 
 [node name="@OmniLight3D@104" type="OmniLight3D" parent="NodeB"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0.6)
@@ -1640,31 +1646,32 @@ light_energy = 0.7
 
 [node name="NodeD" type="Node3D" parent="." groups=["bitcoin_nodes"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, -23.5)
-script = ExtResource("6_xk4hv")
+script = ExtResource("6_faj3e")
 puzzle_type = "nonce"
 time_limit = 35.0
 
 [node name="@StaticBody3D@105" type="StaticBody3D" parent="NodeD"]
+collision_mask = 0
 
 [node name="@MeshInstance3D@106" type="MeshInstance3D" parent="NodeD/@StaticBody3D@105"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.43, 0)
-mesh = SubResource("BoxMesh_cpocq")
+mesh = SubResource("BoxMesh_bs1wj")
 
 [node name="@CollisionShape3D@107" type="CollisionShape3D" parent="NodeD/@StaticBody3D@105"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.43, 0)
-shape = SubResource("BoxShape3D_fydmn")
+shape = SubResource("BoxShape3D_v2tvc")
 
 [node name="@MeshInstance3D@108" type="MeshInstance3D" parent="NodeD"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.35, -0.18)
-mesh = SubResource("BoxMesh_065q3")
+mesh = SubResource("BoxMesh_cspyq")
 
 [node name="Screen" type="MeshInstance3D" parent="NodeD"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.35, -0.13)
-mesh = SubResource("BoxMesh_pplbp")
+mesh = SubResource("BoxMesh_crfao")
 
 [node name="@MeshInstance3D@110" type="MeshInstance3D" parent="NodeD"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0.05)
-mesh = SubResource("BoxMesh_cr7tv")
+mesh = SubResource("BoxMesh_y2l8w")
 
 [node name="@OmniLight3D@111" type="OmniLight3D" parent="NodeD"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0.6)
@@ -1673,31 +1680,32 @@ light_energy = 0.7
 
 [node name="NodeF" type="Node3D" parent="." groups=["bitcoin_nodes"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -23.5)
-script = ExtResource("6_xk4hv")
+script = ExtResource("6_faj3e")
 puzzle_type = "hash"
 time_limit = 35.0
 
 [node name="@StaticBody3D@112" type="StaticBody3D" parent="NodeF"]
+collision_mask = 0
 
 [node name="@MeshInstance3D@113" type="MeshInstance3D" parent="NodeF/@StaticBody3D@112"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.43, 0)
-mesh = SubResource("BoxMesh_ybqm3")
+mesh = SubResource("BoxMesh_bm06y")
 
 [node name="@CollisionShape3D@114" type="CollisionShape3D" parent="NodeF/@StaticBody3D@112"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.43, 0)
-shape = SubResource("BoxShape3D_qkvi6")
+shape = SubResource("BoxShape3D_n8n8e")
 
 [node name="@MeshInstance3D@115" type="MeshInstance3D" parent="NodeF"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.35, -0.18)
-mesh = SubResource("BoxMesh_jl00h")
+mesh = SubResource("BoxMesh_m0hxg")
 
 [node name="Screen" type="MeshInstance3D" parent="NodeF"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.35, -0.13)
-mesh = SubResource("BoxMesh_xwy18")
+mesh = SubResource("BoxMesh_g6ay3")
 
 [node name="@MeshInstance3D@117" type="MeshInstance3D" parent="NodeF"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0.05)
-mesh = SubResource("BoxMesh_ghl45")
+mesh = SubResource("BoxMesh_gbk0j")
 
 [node name="@OmniLight3D@118" type="OmniLight3D" parent="NodeF"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0.6)
@@ -1706,31 +1714,32 @@ light_energy = 0.7
 
 [node name="NodeH" type="Node3D" parent="." groups=["bitcoin_nodes"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -8)
-script = ExtResource("6_xk4hv")
+script = ExtResource("6_faj3e")
 puzzle_type = "nonce"
 time_limit = 35.0
 
 [node name="@StaticBody3D@119" type="StaticBody3D" parent="NodeH"]
+collision_mask = 0
 
 [node name="@MeshInstance3D@120" type="MeshInstance3D" parent="NodeH/@StaticBody3D@119"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.43, 0)
-mesh = SubResource("BoxMesh_nma5c")
+mesh = SubResource("BoxMesh_mqha2")
 
 [node name="@CollisionShape3D@121" type="CollisionShape3D" parent="NodeH/@StaticBody3D@119"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.43, 0)
-shape = SubResource("BoxShape3D_nijdd")
+shape = SubResource("BoxShape3D_oro0w")
 
 [node name="@MeshInstance3D@122" type="MeshInstance3D" parent="NodeH"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.35, -0.18)
-mesh = SubResource("BoxMesh_8du8c")
+mesh = SubResource("BoxMesh_ovyc4")
 
 [node name="Screen" type="MeshInstance3D" parent="NodeH"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.35, -0.13)
-mesh = SubResource("BoxMesh_r63n4")
+mesh = SubResource("BoxMesh_li3nh")
 
 [node name="@MeshInstance3D@124" type="MeshInstance3D" parent="NodeH"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0.05)
-mesh = SubResource("BoxMesh_haoux")
+mesh = SubResource("BoxMesh_wl1fi")
 
 [node name="@OmniLight3D@125" type="OmniLight3D" parent="NodeH"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0.6)
@@ -1739,11 +1748,11 @@ light_energy = 0.7
 
 [node name="@MeshInstance3D@128" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2, 2, -9)
-mesh = SubResource("BoxMesh_k65g1")
+mesh = SubResource("BoxMesh_4p4xk")
 
 [node name="@MeshInstance3D@131" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2, 2, -9)
-mesh = SubResource("BoxMesh_w2e5y")
+mesh = SubResource("BoxMesh_s3hjr")
 
 [node name="DronePatrolPoints" type="Node3D" parent="."]
 
@@ -1815,7 +1824,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -2)
 
 [node name="DroneScout1" type="Node3D" parent="." node_paths=PackedStringArray("patrol_points")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 2.3, -8)
-script = ExtResource("7_0vkyf")
+script = ExtResource("7_1y88t")
 patrol_points = [NodePath("../DronePatrolPoints/@Marker3D@132"), NodePath("../DronePatrolPoints/@Marker3D@133"), NodePath("../DronePatrolPoints/@Marker3D@134"), NodePath("../DronePatrolPoints/@Marker3D@135")]
 patrol_speed = 2.2
 chase_speed = 3.4
@@ -1823,19 +1832,19 @@ view_distance = 11.0
 hover_height = 2.3
 
 [node name="@MeshInstance3D@140" type="MeshInstance3D" parent="DroneScout1"]
-mesh = SubResource("SphereMesh_f2ppk")
+mesh = SubResource("SphereMesh_lg4hx")
 
 [node name="Eye" type="MeshInstance3D" parent="DroneScout1"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, -0.36)
-mesh = SubResource("SphereMesh_1xlnc")
+mesh = SubResource("SphereMesh_gvrqd")
 
 [node name="@MeshInstance3D@141" type="MeshInstance3D" parent="DroneScout1"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0.22, 0)
-mesh = SubResource("BoxMesh_8had8")
+mesh = SubResource("BoxMesh_3xw10")
 
 [node name="@MeshInstance3D@142" type="MeshInstance3D" parent="DroneScout1"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.22, 0)
-mesh = SubResource("BoxMesh_bbi1h")
+mesh = SubResource("BoxMesh_m7ipi")
 
 [node name="EyeLight" type="OmniLight3D" parent="DroneScout1"]
 light_color = Color(1, 0.15, 0.1, 1)
@@ -1843,7 +1852,7 @@ light_energy = 0.8
 
 [node name="DroneScout2" type="Node3D" parent="." node_paths=PackedStringArray("patrol_points")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 2.3, -8)
-script = ExtResource("7_0vkyf")
+script = ExtResource("7_1y88t")
 patrol_points = [NodePath("../DronePatrolPoints/@Marker3D@136"), NodePath("../DronePatrolPoints/@Marker3D@137"), NodePath("../DronePatrolPoints/@Marker3D@138"), NodePath("../DronePatrolPoints/@Marker3D@139")]
 patrol_speed = 2.2
 chase_speed = 3.4
@@ -1851,19 +1860,19 @@ view_distance = 11.0
 hover_height = 2.3
 
 [node name="@MeshInstance3D@143" type="MeshInstance3D" parent="DroneScout2"]
-mesh = SubResource("SphereMesh_etm7l")
+mesh = SubResource("SphereMesh_qdero")
 
 [node name="Eye" type="MeshInstance3D" parent="DroneScout2"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, -0.36)
-mesh = SubResource("SphereMesh_1n8xn")
+mesh = SubResource("SphereMesh_u1sbc")
 
 [node name="@MeshInstance3D@144" type="MeshInstance3D" parent="DroneScout2"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0.22, 0)
-mesh = SubResource("BoxMesh_k0srg")
+mesh = SubResource("BoxMesh_7i6ty")
 
 [node name="@MeshInstance3D@145" type="MeshInstance3D" parent="DroneScout2"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.22, 0)
-mesh = SubResource("BoxMesh_8pkof")
+mesh = SubResource("BoxMesh_vq8oy")
 
 [node name="EyeLight" type="OmniLight3D" parent="DroneScout2"]
 light_color = Color(1, 0.15, 0.1, 1)
@@ -1871,7 +1880,7 @@ light_energy = 0.8
 
 [node name="DroneScout3" type="Node3D" parent="." node_paths=PackedStringArray("patrol_points")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3, 4)
-script = ExtResource("7_0vkyf")
+script = ExtResource("7_1y88t")
 patrol_points = [NodePath("../DronePatrolPoints/@Marker3D@146"), NodePath("../DronePatrolPoints/@Marker3D@147"), NodePath("../DronePatrolPoints/@Marker3D@148"), NodePath("../DronePatrolPoints/@Marker3D@149")]
 patrol_speed = 2.2
 chase_speed = 3.4
@@ -1879,19 +1888,19 @@ view_distance = 11.0
 hover_height = 2.3
 
 [node name="@MeshInstance3D@150" type="MeshInstance3D" parent="DroneScout3"]
-mesh = SubResource("SphereMesh_l05en")
+mesh = SubResource("SphereMesh_boja0")
 
 [node name="Eye" type="MeshInstance3D" parent="DroneScout3"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, -0.36)
-mesh = SubResource("SphereMesh_xxvs0")
+mesh = SubResource("SphereMesh_leyh2")
 
 [node name="@MeshInstance3D@151" type="MeshInstance3D" parent="DroneScout3"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0.22, 0)
-mesh = SubResource("BoxMesh_0g3op")
+mesh = SubResource("BoxMesh_mpaxv")
 
 [node name="@MeshInstance3D@152" type="MeshInstance3D" parent="DroneScout3"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.22, 0)
-mesh = SubResource("BoxMesh_4pnpq")
+mesh = SubResource("BoxMesh_ynm0t")
 
 [node name="EyeLight" type="OmniLight3D" parent="DroneScout3"]
 light_color = Color(1, 0.15, 0.1, 1)
@@ -1899,101 +1908,105 @@ light_energy = 0.8
 
 [node name="ChaseDoorWest" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, -16)
-script = ExtResource("8_6k2rn")
+script = ExtResource("8_1up1s")
 door_id = "puerta_oeste_z16"
 bank_force_delay = 3.0
 open_offset = 5.4
 
 [node name="@MeshInstance3D@153" type="MeshInstance3D" parent="ChaseDoorWest"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.45, 0)
-mesh = SubResource("BoxMesh_m00w7")
+mesh = SubResource("BoxMesh_70jod")
 
 [node name="DoorBody" type="StaticBody3D" parent="ChaseDoorWest"]
+collision_mask = 0
 
 [node name="DoorPanelMesh" type="MeshInstance3D" parent="ChaseDoorWest/DoorBody"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4, 1.6, 0)
-mesh = SubResource("BoxMesh_ksbhv")
+mesh = SubResource("BoxMesh_iq7e0")
 
 [node name="DoorStripe" type="MeshInstance3D" parent="ChaseDoorWest/DoorBody/DoorPanelMesh"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
-mesh = SubResource("BoxMesh_1ue2h")
+mesh = SubResource("BoxMesh_6qq5i")
 
 [node name="DoorShape" type="CollisionShape3D" parent="ChaseDoorWest/DoorBody"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4, 1.6, 0)
-shape = SubResource("BoxShape3D_76lof")
+shape = SubResource("BoxShape3D_e5f1g")
 
 [node name="ChaseDoorEast" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, -16)
-script = ExtResource("8_6k2rn")
+script = ExtResource("8_1up1s")
 door_id = "puerta_este_z16"
 bank_force_delay = 3.0
 open_offset = 5.4
 
 [node name="@MeshInstance3D@156" type="MeshInstance3D" parent="ChaseDoorEast"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.45, 0)
-mesh = SubResource("BoxMesh_j5nnt")
+mesh = SubResource("BoxMesh_bmnr7")
 
 [node name="DoorBody" type="StaticBody3D" parent="ChaseDoorEast"]
+collision_mask = 0
 
 [node name="DoorPanelMesh" type="MeshInstance3D" parent="ChaseDoorEast/DoorBody"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4, 1.6, 0)
-mesh = SubResource("BoxMesh_coxc5")
+mesh = SubResource("BoxMesh_1xsr4")
 
 [node name="DoorStripe" type="MeshInstance3D" parent="ChaseDoorEast/DoorBody/DoorPanelMesh"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
-mesh = SubResource("BoxMesh_5pxr5")
+mesh = SubResource("BoxMesh_c1mej")
 
 [node name="DoorShape" type="CollisionShape3D" parent="ChaseDoorEast/DoorBody"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4, 1.6, 0)
-shape = SubResource("BoxShape3D_tyv2h")
+shape = SubResource("BoxShape3D_0xcrk")
 
 [node name="VaultWindowWest" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0, -16)
-script = ExtResource("9_wubgb")
+script = ExtResource("9_2r5du")
 window_id = "ventana_oeste_z16"
 cross_distance = 3.4
 stamina_cost = 15.0
 half_width = 2.2
 
 [node name="@StaticBody3D@159" type="StaticBody3D" parent="VaultWindowWest"]
+collision_mask = 0
 
 [node name="@MeshInstance3D@160" type="MeshInstance3D" parent="VaultWindowWest/@StaticBody3D@159"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.52, 0)
-mesh = SubResource("BoxMesh_o0jeo")
+mesh = SubResource("BoxMesh_5s82o")
 
 [node name="@CollisionShape3D@161" type="CollisionShape3D" parent="VaultWindowWest/@StaticBody3D@159"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.52, 0)
-shape = SubResource("BoxShape3D_rbhkn")
+shape = SubResource("BoxShape3D_h84rt")
 
 [node name="@MeshInstance3D@162" type="MeshInstance3D" parent="VaultWindowWest"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.08, 0)
-mesh = SubResource("BoxMesh_1g7j5")
+mesh = SubResource("BoxMesh_2ekgo")
 
 [node name="VaultWindowEast" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, -16)
-script = ExtResource("9_wubgb")
+script = ExtResource("9_2r5du")
 window_id = "ventana_este_z16"
 cross_distance = 3.4
 stamina_cost = 15.0
 half_width = 2.2
 
 [node name="@StaticBody3D@163" type="StaticBody3D" parent="VaultWindowEast"]
+collision_mask = 0
 
 [node name="@MeshInstance3D@164" type="MeshInstance3D" parent="VaultWindowEast/@StaticBody3D@163"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.52, 0)
-mesh = SubResource("BoxMesh_x4iic")
+mesh = SubResource("BoxMesh_3okgo")
 
 [node name="@CollisionShape3D@165" type="CollisionShape3D" parent="VaultWindowEast/@StaticBody3D@163"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.52, 0)
-shape = SubResource("BoxShape3D_7fi1q")
+shape = SubResource("BoxShape3D_udfeg")
 
 [node name="@MeshInstance3D@166" type="MeshInstance3D" parent="VaultWindowEast"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.08, 0)
-mesh = SubResource("BoxMesh_qi5dp")
+mesh = SubResource("BoxMesh_8q7sx")
 
 [node name="HideLockerWest" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 0, 8)
-script = ExtResource("10_qt821")
+script = ExtResource("10_uting")
 spot_id = "armario_oeste_c"
 spot_type = "locker"
 hide_offset = Vector3(0, 0, 0)
@@ -2001,19 +2014,19 @@ exit_offset = Vector3(0, 0, 1.8)
 
 [node name="@MeshInstance3D@167" type="MeshInstance3D" parent="HideLockerWest"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
-mesh = SubResource("BoxMesh_ghb7g")
+mesh = SubResource("BoxMesh_obp60")
 
 [node name="@MeshInstance3D@168" type="MeshInstance3D" parent="HideLockerWest"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0.47)
-mesh = SubResource("BoxMesh_phkaj")
+mesh = SubResource("BoxMesh_2pys1")
 
 [node name="@MeshInstance3D@169" type="MeshInstance3D" parent="HideLockerWest"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.85, 0.47)
-mesh = SubResource("BoxMesh_qpjuy")
+mesh = SubResource("BoxMesh_tpdm1")
 
 [node name="HideDeskCenter" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 10)
-script = ExtResource("10_qt821")
+script = ExtResource("10_uting")
 spot_id = "mesa_centro_sur"
 spot_type = "desk"
 hide_offset = Vector3(0, 0, 0)
@@ -2021,31 +2034,31 @@ exit_offset = Vector3(0, 0, 1.8)
 
 [node name="@MeshInstance3D@170" type="MeshInstance3D" parent="HideDeskCenter"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.78, 0)
-mesh = SubResource("BoxMesh_wp5a0")
+mesh = SubResource("BoxMesh_4hf6c")
 
 [node name="@MeshInstance3D@171" type="MeshInstance3D" parent="HideDeskCenter"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.05, 0.39, -0.45)
-mesh = SubResource("BoxMesh_0ld1r")
+mesh = SubResource("BoxMesh_rlh68")
 
 [node name="@MeshInstance3D@172" type="MeshInstance3D" parent="HideDeskCenter"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.05, 0.39, 0.45)
-mesh = SubResource("BoxMesh_jr2u0")
+mesh = SubResource("BoxMesh_qvpsy")
 
 [node name="@MeshInstance3D@173" type="MeshInstance3D" parent="HideDeskCenter"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.05, 0.39, -0.45)
-mesh = SubResource("BoxMesh_v70t7")
+mesh = SubResource("BoxMesh_o3etw")
 
 [node name="@MeshInstance3D@174" type="MeshInstance3D" parent="HideDeskCenter"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.05, 0.39, 0.45)
-mesh = SubResource("BoxMesh_c6usy")
+mesh = SubResource("BoxMesh_4mokq")
 
 [node name="@MeshInstance3D@175" type="MeshInstance3D" parent="HideDeskCenter"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, -0.4)
-mesh = SubResource("BoxMesh_0re5f")
+mesh = SubResource("BoxMesh_5e4eu")
 
 [node name="HideLockerEast" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, 8)
-script = ExtResource("10_qt821")
+script = ExtResource("10_uting")
 spot_id = "armario_este_e"
 spot_type = "locker"
 hide_offset = Vector3(0, 0, 0)
@@ -2053,19 +2066,19 @@ exit_offset = Vector3(0, 0, 1.8)
 
 [node name="@MeshInstance3D@176" type="MeshInstance3D" parent="HideLockerEast"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
-mesh = SubResource("BoxMesh_5dqgk")
+mesh = SubResource("BoxMesh_6jq4v")
 
 [node name="@MeshInstance3D@177" type="MeshInstance3D" parent="HideLockerEast"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0.47)
-mesh = SubResource("BoxMesh_nva6w")
+mesh = SubResource("BoxMesh_i6e7a")
 
 [node name="@MeshInstance3D@178" type="MeshInstance3D" parent="HideLockerEast"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.85, 0.47)
-mesh = SubResource("BoxMesh_ppkbg")
+mesh = SubResource("BoxMesh_e3gpn")
 
 [node name="HideDarkWest" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0, 0)
-script = ExtResource("10_qt821")
+script = ExtResource("10_uting")
 spot_id = "zona_oscura_oeste_c"
 spot_type = "dark_zone"
 hide_offset = Vector3(0, 0, 0)
@@ -2073,11 +2086,11 @@ exit_offset = Vector3(0, 0, 2.2)
 
 [node name="@MeshInstance3D@179" type="MeshInstance3D" parent="HideDarkWest"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0)
-mesh = SubResource("BoxMesh_h2vac")
+mesh = SubResource("BoxMesh_r2jjf")
 
 [node name="HideDarkEast" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, 0)
-script = ExtResource("10_qt821")
+script = ExtResource("10_uting")
 spot_id = "zona_oscura_este_e"
 spot_type = "dark_zone"
 hide_offset = Vector3(0, 0, 0)
@@ -2085,29 +2098,30 @@ exit_offset = Vector3(0, 0, 2.2)
 
 [node name="@MeshInstance3D@180" type="MeshInstance3D" parent="HideDarkEast"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0)
-mesh = SubResource("BoxMesh_hy741")
+mesh = SubResource("BoxMesh_75ev8")
 
 [node name="LoopMachineryG" type="StaticBody3D" parent="."]
+collision_mask = 0
 
 [node name="@MeshInstance3D@181" type="MeshInstance3D" parent="LoopMachineryG"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 3)
-mesh = SubResource("BoxMesh_nuhhy")
+mesh = SubResource("BoxMesh_7audd")
 
 [node name="@CollisionShape3D@182" type="CollisionShape3D" parent="LoopMachineryG"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 3)
-shape = SubResource("BoxShape3D_g1wvy")
+shape = SubResource("BoxShape3D_ifxl2")
 
 [node name="@MeshInstance3D@183" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 4.32)
-mesh = SubResource("BoxMesh_kb4i0")
+mesh = SubResource("BoxMesh_cdvl5")
 
 [node name="@MeshInstance3D@184" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 1.68)
-mesh = SubResource("BoxMesh_nqfve")
+mesh = SubResource("BoxMesh_x1v3a")
 
 [node name="PickupCoil" type="Node3D" parent="." groups=["pickups"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25, 0, -20)
-script = ExtResource("11_s7gdi")
+script = ExtResource("11_rf3t2")
 item_id = "copper_coil"
 item_kind = "component"
 display_name = "Bobina de cobre"
@@ -2115,7 +2129,7 @@ scrap_amount = 1
 
 [node name="@MeshInstance3D@185" type="MeshInstance3D" parent="PickupCoil"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0)
-mesh = SubResource("BoxMesh_mn7q5")
+mesh = SubResource("BoxMesh_iriem")
 
 [node name="@Label3D@186" type="Label3D" parent="PickupCoil"]
 transform = Transform3D(0.004, 0, 0, 0, 0.004, 0, 0, 0, 0.004, 0, 0.85, 0)
@@ -2126,7 +2140,7 @@ font_size = 64
 
 [node name="PickupBoard" type="Node3D" parent="." groups=["pickups"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25, 0, -20)
-script = ExtResource("11_s7gdi")
+script = ExtResource("11_rf3t2")
 item_id = "circuit_board"
 item_kind = "component"
 display_name = "Placa electrónica"
@@ -2134,7 +2148,7 @@ scrap_amount = 1
 
 [node name="@MeshInstance3D@187" type="MeshInstance3D" parent="PickupBoard"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0)
-mesh = SubResource("BoxMesh_snjku")
+mesh = SubResource("BoxMesh_gy5cf")
 
 [node name="@Label3D@188" type="Label3D" parent="PickupBoard"]
 transform = Transform3D(0.004, 0, 0, 0, 0.004, 0, 0, 0, 0.004, 0, 0.85, 0)
@@ -2145,7 +2159,7 @@ font_size = 64
 
 [node name="PickupFrame" type="Node3D" parent="." groups=["pickups"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25, 0, 13)
-script = ExtResource("11_s7gdi")
+script = ExtResource("11_rf3t2")
 item_id = "wooden_frame"
 item_kind = "component"
 display_name = "Estructura de madera"
@@ -2153,7 +2167,7 @@ scrap_amount = 1
 
 [node name="@MeshInstance3D@189" type="MeshInstance3D" parent="PickupFrame"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0)
-mesh = SubResource("BoxMesh_d4mef")
+mesh = SubResource("BoxMesh_cyueh")
 
 [node name="@Label3D@190" type="Label3D" parent="PickupFrame"]
 transform = Transform3D(0.004, 0, 0, 0, 0.004, 0, 0, 0, 0.004, 0, 0.85, 0)
@@ -2164,7 +2178,7 @@ font_size = 64
 
 [node name="PickupCables" type="Node3D" parent="." groups=["pickups"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25, 0, 13)
-script = ExtResource("11_s7gdi")
+script = ExtResource("11_rf3t2")
 item_id = "cables"
 item_kind = "component"
 display_name = "Cables y conectores"
@@ -2172,7 +2186,7 @@ scrap_amount = 1
 
 [node name="@MeshInstance3D@191" type="MeshInstance3D" parent="PickupCables"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0)
-mesh = SubResource("BoxMesh_8wgat")
+mesh = SubResource("BoxMesh_qb6kq")
 
 [node name="@Label3D@192" type="Label3D" parent="PickupCables"]
 transform = Transform3D(0.004, 0, 0, 0, 0.004, 0, 0, 0, 0.004, 0, 0.85, 0)
@@ -2183,7 +2197,7 @@ font_size = 64
 
 [node name="PickupParts" type="Node3D" parent="." groups=["pickups"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, -21)
-script = ExtResource("11_s7gdi")
+script = ExtResource("11_rf3t2")
 item_id = "industrial_parts"
 item_kind = "component"
 display_name = "Piezas industriales"
@@ -2191,7 +2205,7 @@ scrap_amount = 1
 
 [node name="@MeshInstance3D@193" type="MeshInstance3D" parent="PickupParts"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0)
-mesh = SubResource("BoxMesh_v18xm")
+mesh = SubResource("BoxMesh_7rk3l")
 
 [node name="@Label3D@194" type="Label3D" parent="PickupParts"]
 transform = Transform3D(0.004, 0, 0, 0, 0.004, 0, 0, 0, 0.004, 0, 0.85, 0)
@@ -2202,7 +2216,7 @@ font_size = 64
 
 [node name="ScrapEntry" type="Node3D" parent="." groups=["pickups"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0, 24)
-script = ExtResource("11_s7gdi")
+script = ExtResource("11_rf3t2")
 item_id = "scrap"
 item_kind = "scrap"
 display_name = "Basura recuperable"
@@ -2210,7 +2224,7 @@ scrap_amount = 2
 
 [node name="@MeshInstance3D@195" type="MeshInstance3D" parent="ScrapEntry"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0)
-mesh = SubResource("BoxMesh_p52yy")
+mesh = SubResource("BoxMesh_d222l")
 
 [node name="@Label3D@196" type="Label3D" parent="ScrapEntry"]
 transform = Transform3D(0.004, 0, 0, 0, 0.004, 0, 0, 0, 0.004, 0, 0.85, 0)
@@ -2221,7 +2235,7 @@ font_size = 64
 
 [node name="ScrapCentralWest" type="Node3D" parent="." groups=["pickups"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, 5)
-script = ExtResource("11_s7gdi")
+script = ExtResource("11_rf3t2")
 item_id = "scrap"
 item_kind = "scrap"
 display_name = "Basura recuperable"
@@ -2229,7 +2243,7 @@ scrap_amount = 2
 
 [node name="@MeshInstance3D@197" type="MeshInstance3D" parent="ScrapCentralWest"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0)
-mesh = SubResource("BoxMesh_n3mkc")
+mesh = SubResource("BoxMesh_7unwe")
 
 [node name="@Label3D@198" type="Label3D" parent="ScrapCentralWest"]
 transform = Transform3D(0.004, 0, 0, 0, 0.004, 0, 0, 0, 0.004, 0, 0.85, 0)
@@ -2240,7 +2254,7 @@ font_size = 64
 
 [node name="ScrapCentralEast" type="Node3D" parent="." groups=["pickups"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, -11)
-script = ExtResource("11_s7gdi")
+script = ExtResource("11_rf3t2")
 item_id = "scrap"
 item_kind = "scrap"
 display_name = "Basura recuperable"
@@ -2248,7 +2262,7 @@ scrap_amount = 2
 
 [node name="@MeshInstance3D@199" type="MeshInstance3D" parent="ScrapCentralEast"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0)
-mesh = SubResource("BoxMesh_julqt")
+mesh = SubResource("BoxMesh_hspor")
 
 [node name="@Label3D@200" type="Label3D" parent="ScrapCentralEast"]
 transform = Transform3D(0.004, 0, 0, 0, 0.004, 0, 0, 0, 0.004, 0, 0.85, 0)
@@ -2259,18 +2273,18 @@ font_size = 64
 
 [node name="WorkshopStation" type="Node3D" parent="." groups=["workshop_stations"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26, 0, -8)
-script = ExtResource("12_2evtq")
+script = ExtResource("12_2wtyo")
 station_id = "taller_oeste_c"
 station_kind = "workshop"
 display_name = "TALLER"
 
 [node name="@MeshInstance3D@201" type="MeshInstance3D" parent="WorkshopStation"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
-mesh = SubResource("BoxMesh_6o3uh")
+mesh = SubResource("BoxMesh_pyu2r")
 
 [node name="@MeshInstance3D@202" type="MeshInstance3D" parent="WorkshopStation"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
-mesh = SubResource("BoxMesh_1xnms")
+mesh = SubResource("BoxMesh_pbpba")
 
 [node name="@Label3D@203" type="Label3D" parent="WorkshopStation"]
 transform = Transform3D(0.004, 0, 0, 0, 0.004, 0, 0, 0, 0.004, 0, 1.9, 0)
@@ -2281,18 +2295,18 @@ font_size = 64
 
 [node name="ProcessorStation" type="Node3D" parent="." groups=["workshop_stations"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26, 0, -8)
-script = ExtResource("12_2evtq")
+script = ExtResource("12_2wtyo")
 station_id = "procesador_este_e"
 station_kind = "processor"
 display_name = "PROCESADOR DE BASURA"
 
 [node name="@MeshInstance3D@204" type="MeshInstance3D" parent="ProcessorStation"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
-mesh = SubResource("BoxMesh_2k6kg")
+mesh = SubResource("BoxMesh_y2h77")
 
 [node name="@MeshInstance3D@205" type="MeshInstance3D" parent="ProcessorStation"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
-mesh = SubResource("BoxMesh_mluh7")
+mesh = SubResource("BoxMesh_auqtp")
 
 [node name="@Label3D@206" type="Label3D" parent="ProcessorStation"]
 transform = Transform3D(0.004, 0, 0, 0, 0.004, 0, 0, 0, 0.004, 0, 1.9, 0)
@@ -2303,7 +2317,7 @@ font_size = 64
 
 [node name="HunterDrone1" type="Node3D" parent="." node_paths=PackedStringArray("patrol_points")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 2, -8)
-script = ExtResource("13_xwmaq")
+script = ExtResource("13_cqrw4")
 patrol_points = [NodePath("../DronePatrolPoints/@Marker3D@207"), NodePath("../DronePatrolPoints/@Marker3D@208"), NodePath("../DronePatrolPoints/@Marker3D@209"), NodePath("../DronePatrolPoints/@Marker3D@210"), NodePath("../DronePatrolPoints/@Marker3D@211")]
 patrol_speed = 3.0
 chase_speed = 4.8
@@ -2312,19 +2326,19 @@ hover_height = 2.0
 
 [node name="@MeshInstance3D@212" type="MeshInstance3D" parent="HunterDrone1"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.35, 0, 0, 0)
-mesh = SubResource("SphereMesh_3hso6")
+mesh = SubResource("SphereMesh_vxkwq")
 
 [node name="Eye" type="MeshInstance3D" parent="HunterDrone1"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, -0.42)
-mesh = SubResource("SphereMesh_my6on")
+mesh = SubResource("SphereMesh_3sa7h")
 
 [node name="@MeshInstance3D@213" type="MeshInstance3D" parent="HunterDrone1"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4, 0.18, 0)
-mesh = SubResource("BoxMesh_gilem")
+mesh = SubResource("BoxMesh_0t3ip")
 
 [node name="@MeshInstance3D@214" type="MeshInstance3D" parent="HunterDrone1"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 0.18, 0)
-mesh = SubResource("BoxMesh_4xurt")
+mesh = SubResource("BoxMesh_pxmg4")
 
 [node name="EyeLight" type="OmniLight3D" parent="HunterDrone1"]
 light_color = Color(0.6, 0.2, 0.9, 1)
@@ -2339,7 +2353,7 @@ font_size = 56
 
 [node name="HunterDrone2" type="Node3D" parent="." node_paths=PackedStringArray("patrol_points")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 2, -8)
-script = ExtResource("13_xwmaq")
+script = ExtResource("13_cqrw4")
 patrol_points = [NodePath("../DronePatrolPoints/@Marker3D@216"), NodePath("../DronePatrolPoints/@Marker3D@217"), NodePath("../DronePatrolPoints/@Marker3D@218"), NodePath("../DronePatrolPoints/@Marker3D@219"), NodePath("../DronePatrolPoints/@Marker3D@220")]
 patrol_speed = 3.0
 chase_speed = 4.8
@@ -2348,19 +2362,19 @@ hover_height = 2.0
 
 [node name="@MeshInstance3D@221" type="MeshInstance3D" parent="HunterDrone2"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.35, 0, 0, 0)
-mesh = SubResource("SphereMesh_y2o1r")
+mesh = SubResource("SphereMesh_464as")
 
 [node name="Eye" type="MeshInstance3D" parent="HunterDrone2"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, -0.42)
-mesh = SubResource("SphereMesh_gs7pn")
+mesh = SubResource("SphereMesh_xqfc7")
 
 [node name="@MeshInstance3D@222" type="MeshInstance3D" parent="HunterDrone2"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4, 0.18, 0)
-mesh = SubResource("BoxMesh_w7emq")
+mesh = SubResource("BoxMesh_ux2en")
 
 [node name="@MeshInstance3D@223" type="MeshInstance3D" parent="HunterDrone2"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 0.18, 0)
-mesh = SubResource("BoxMesh_7jnjw")
+mesh = SubResource("BoxMesh_oosnr")
 
 [node name="EyeLight" type="OmniLight3D" parent="HunterDrone2"]
 light_color = Color(0.6, 0.2, 0.9, 1)
@@ -2375,7 +2389,7 @@ font_size = 56
 
 [node name="ThawWestControl" type="Node3D" parent="." groups=["freeze_controls"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0, 10)
-script = ExtResource("14_qpgfg")
+script = ExtResource("14_oi0aj")
 control_id = "thaw_west"
 control_kind = "thaw"
 display_name = "CONTROL DE DESHIELO OESTE"
@@ -2383,11 +2397,11 @@ target_node = ""
 
 [node name="@MeshInstance3D@225" type="MeshInstance3D" parent="ThawWestControl"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)
-mesh = SubResource("BoxMesh_yqjig")
+mesh = SubResource("BoxMesh_7fr3a")
 
 [node name="@MeshInstance3D@226" type="MeshInstance3D" parent="ThawWestControl"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -0.22)
-mesh = SubResource("BoxMesh_i8t7b")
+mesh = SubResource("BoxMesh_aixmk")
 
 [node name="@Label3D@227" type="Label3D" parent="ThawWestControl"]
 transform = Transform3D(0.004, 0, 0, 0, 0.004, 0, 0, 0, 0.004, 0, 1.6, 0)
@@ -2398,7 +2412,7 @@ font_size = 44
 
 [node name="ThawEastControl" type="Node3D" parent="." groups=["freeze_controls"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, 10)
-script = ExtResource("14_qpgfg")
+script = ExtResource("14_oi0aj")
 control_id = "thaw_east"
 control_kind = "thaw"
 display_name = "CONTROL DE DESHIELO ESTE"
@@ -2406,11 +2420,11 @@ target_node = ""
 
 [node name="@MeshInstance3D@228" type="MeshInstance3D" parent="ThawEastControl"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)
-mesh = SubResource("BoxMesh_ax3mq")
+mesh = SubResource("BoxMesh_s6pff")
 
 [node name="@MeshInstance3D@229" type="MeshInstance3D" parent="ThawEastControl"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -0.22)
-mesh = SubResource("BoxMesh_6ye5j")
+mesh = SubResource("BoxMesh_26n1i")
 
 [node name="@Label3D@230" type="Label3D" parent="ThawEastControl"]
 transform = Transform3D(0.004, 0, 0, 0, 0.004, 0, 0, 0, 0.004, 0, 1.6, 0)
@@ -2421,7 +2435,7 @@ font_size = 44
 
 [node name="ThawHallControl" type="Node3D" parent="." groups=["freeze_controls"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 13)
-script = ExtResource("14_qpgfg")
+script = ExtResource("14_oi0aj")
 control_id = "thaw_hall"
 control_kind = "thaw"
 display_name = "CONTROL DE DESHIELO SALON"
@@ -2429,11 +2443,11 @@ target_node = ""
 
 [node name="@MeshInstance3D@231" type="MeshInstance3D" parent="ThawHallControl"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)
-mesh = SubResource("BoxMesh_5cr8k")
+mesh = SubResource("BoxMesh_vxuq8")
 
 [node name="@MeshInstance3D@232" type="MeshInstance3D" parent="ThawHallControl"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -0.22)
-mesh = SubResource("BoxMesh_y7yv2")
+mesh = SubResource("BoxMesh_vj318")
 
 [node name="@Label3D@233" type="Label3D" parent="ThawHallControl"]
 transform = Transform3D(0.004, 0, 0, 0, 0.004, 0, 0, 0, 0.004, 0, 1.6, 0)
@@ -2444,15 +2458,15 @@ font_size = 44
 
 [node name="PeacemakerPickup" type="Node3D" parent="." groups=["peacemaker_pickup"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25, 0, -2)
-script = ExtResource("15_jjl5f")
+script = ExtResource("15_2t7lt")
 
 [node name="@MeshInstance3D@234" type="MeshInstance3D" parent="PeacemakerPickup"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.32, 0)
-mesh = SubResource("BoxMesh_utwfx")
+mesh = SubResource("BoxMesh_gdsrr")
 
 [node name="@MeshInstance3D@235" type="MeshInstance3D" parent="PeacemakerPickup"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.42, 0.28, 0)
-mesh = SubResource("BoxMesh_e83ab")
+mesh = SubResource("BoxMesh_3ttfn")
 
 [node name="@Label3D@236" type="Label3D" parent="PeacemakerPickup"]
 transform = Transform3D(0.004, 0, 0, 0, 0.004, 0, 0, 0, 0.004, 0, 0.85, 0)
@@ -2462,13 +2476,13 @@ text = "PEACEMAKER"
 font_size = 56
 
 [node name="PeacemakerWeapon" type="Node3D" parent="."]
-script = ExtResource("16_40rch")
+script = ExtResource("16_g5unf")
 
 [node name="ThreatDirector" type="Node" parent="."]
-script = ExtResource("17_ux25j")
+script = ExtResource("17_ncwpu")
 
 [node name="SoundManager" type="Node" parent="."]
-script = ExtResource("18_yss0e")
+script = ExtResource("18_sau7i")
 
 [node name="AlarmLight" type="OmniLight3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7, -20)
@@ -2480,45 +2494,47 @@ omni_range = 30.0
 transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 26.8, 0, -23.25)
 
 [node name="@StaticBody3D@237" type="StaticBody3D" parent="ExitPortal"]
+collision_mask = 0
 
 [node name="@MeshInstance3D@238" type="MeshInstance3D" parent="ExitPortal/@StaticBody3D@237"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9, 2.6, 0)
-mesh = SubResource("BoxMesh_67gxh")
+mesh = SubResource("BoxMesh_kx1b5")
 
 [node name="@CollisionShape3D@239" type="CollisionShape3D" parent="ExitPortal/@StaticBody3D@237"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9, 2.6, 0)
-shape = SubResource("BoxShape3D_fi3rc")
+shape = SubResource("BoxShape3D_oiph6")
 
 [node name="@MeshInstance3D@240" type="MeshInstance3D" parent="ExitPortal/@StaticBody3D@237"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9, 2.6, 0)
-mesh = SubResource("BoxMesh_bcwig")
+mesh = SubResource("BoxMesh_l26bo")
 
 [node name="@CollisionShape3D@241" type="CollisionShape3D" parent="ExitPortal/@StaticBody3D@237"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9, 2.6, 0)
-shape = SubResource("BoxShape3D_v78al")
+shape = SubResource("BoxShape3D_th4nk")
 
 [node name="@MeshInstance3D@242" type="MeshInstance3D" parent="ExitPortal/@StaticBody3D@237"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.2, 0)
-mesh = SubResource("BoxMesh_0lfoj")
+mesh = SubResource("BoxMesh_kjfpx")
 
 [node name="@CollisionShape3D@243" type="CollisionShape3D" parent="ExitPortal/@StaticBody3D@237"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.2, 0)
-shape = SubResource("BoxShape3D_7bv2n")
+shape = SubResource("BoxShape3D_qixwj")
 
 [node name="DoorBody" type="StaticBody3D" parent="ExitPortal"]
+collision_mask = 0
 
 [node name="DoorShape" type="CollisionShape3D" parent="ExitPortal/DoorBody"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.4, 0)
-shape = SubResource("BoxShape3D_0ng3y")
+shape = SubResource("BoxShape3D_k6a3e")
 
 [node name="DoorPanel" type="MeshInstance3D" parent="ExitPortal"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.4, 0)
-mesh = SubResource("BoxMesh_hi3bd")
+mesh = SubResource("BoxMesh_u3hlq")
 
 [node name="GlowPlane" type="MeshInstance3D" parent="ExitPortal"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3, -0.25)
 visible = false
-mesh = SubResource("BoxMesh_f5loe")
+mesh = SubResource("BoxMesh_85sc7")
 
 [node name="DoorLight" type="OmniLight3D" parent="ExitPortal"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.4, 1.8)
@@ -2530,7 +2546,7 @@ omni_range = 9.0
 
 [node name="@CollisionShape3D@246" type="CollisionShape3D" parent="ExitPortal/ExitZone"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0.4)
-shape = SubResource("BoxShape3D_v817f")
+shape = SubResource("BoxShape3D_0rpr7")
 
 [node name="HUD" type="CanvasLayer" parent="."]
 

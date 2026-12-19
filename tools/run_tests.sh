@@ -6,14 +6,15 @@
 # de TestAssert. Al final imprime una tabla por escena y este
 # script devuelve exit 1 si cualquier escena falla.
 #
-# Ruidos conocidos que NO hacen fallar la suite (y solo esos):
+# Ruido conocido que NO hace fallar la suite (y solo ese):
 #  - 'Parameter "m" is null' del renderer dummy headless al liberar
 #    escenas con mallas (no es un error del juego con renderer real).
-#  - El error de NavigationServer "before first map synchronization"
-#    al arrancar. TODO(Tarea 5): cuando la Tarea 5 lo corrija, esta
-#    excepción debe retirarse y el error debe hacer fallar la suite.
-# Ninguno de los dos contiene "SCRIPT ERROR" ni "FAIL ", así que
-# quedan ignorados por las reglas de fallo de arriba.
+#    No contiene "SCRIPT ERROR" ni "FAIL ", así que queda ignorado
+#    por las reglas de fallo de arriba.
+# Tarea 5 (paso 5): la excepción del error de NavigationServer
+# "before first map synchronization" queda RETIRADA — el paso 4 lo
+# corrigió (espera de la primera sincronización en el Banco Central)
+# y desde ahora ese error hace FALLAR la suite (conteo NAVERR).
 set -u
 cd "$(dirname "$0")/.."
 GODOT="./tools/godot-4.3/Godot_v4.3-stable_linux.x86_64"
@@ -42,9 +43,10 @@ for s in $SCENES; do
 	PASSES=$(grep -c "^PASS " "$OUT_DIR/$s.log" || true)
 	FAILS=$(grep -c "^FAIL " "$OUT_DIR/$s.log" || true)
 	SCRIPTERR=$(grep -c "SCRIPT ERROR" "$OUT_DIR/$s.log" || true)
+	NAVERR=$(grep -c "before first map synchronization" "$OUT_DIR/$s.log" || true)
 	RESULT="OK"
-	if [ "$CODE" -ne 0 ] || [ "$FAILS" -ne 0 ] || [ "$SCRIPTERR" -ne 0 ]; then
-		RESULT="FALLA (exit=$CODE fail=$FAILS script_error=$SCRIPTERR)"
+	if [ "$CODE" -ne 0 ] || [ "$FAILS" -ne 0 ] || [ "$SCRIPTERR" -ne 0 ] || [ "$NAVERR" -ne 0 ]; then
+		RESULT="FALLA (exit=$CODE fail=$FAILS script_error=$SCRIPTERR nav_error=$NAVERR)"
 		TOTAL_FAIL=1
 		# Conservar el registro de la escena que falló para revisarlo.
 		cp "$OUT_DIR/$s.log" "/tmp/run_tests-$s.log"

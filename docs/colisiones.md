@@ -42,3 +42,23 @@ quién está en qué capa y quién choca con quién.
   por las capas.
 - La navmesh horneada (paso 3) usará `collision_mask = capa 1`
   (mundo_estatico) como manda la tarea.
+- **2026-12-19 (sesión 11:30, paso 2 HECHO):** asignación aplicada en
+  los 18 builders y niveles regenerados: todo `StaticBody3D` de
+  builder (mundo, puertas de persecución, ventanas, maquinaria de
+  loop, cuerpos de jefe/área propios) queda en capa 1
+  (`mundo_estatico`) con máscara 0; el jugador queda en capa 2 con
+  máscara 13 (capas 1+3+4) y el Banco Central en capa 3 con máscara
+  3 (capas 1+2), ambos en las escenas compartidas
+  `player.tscn`/`central_bank.tscn`. Verificado: conteo de nodos por
+  nivel idéntico antes/después (001:250 … 018:369) y suite en verde.
+  Nota: `collision_layer = 1` no se serializa en las `.tscn` por ser
+  el valor por defecto; lo visible en las escenas es
+  `collision_mask = 0` en los cuerpos estáticos y las capas/máscaras
+  del jugador y del Banco. Drones, jefes y secuaces siguen sin cuerpo
+  (eso es la Tarea 6): sus capas (4 y 3) quedan definidas y a la
+  espera. Quirk detectado: `tools/builder9.tscn` apunta al script del
+  nivel 10 (construye `level_10.tscn`); el nivel 09 se regeneró con
+  una escena temporal equivalente a su builder, retirada tras el uso.
+- **2026-12-19 (sesión 11:30, paso 5 HECHO):** retirada la excepción
+  del error de NavigationServer en `tools/run_tests.sh`: desde ahora
+  «before first map synchronization» hace fallar la suite.
