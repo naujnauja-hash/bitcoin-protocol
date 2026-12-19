@@ -220,6 +220,28 @@ else
 	printf "%-16s %10s %7s %7ss %s\n" "test_bank_boss_wall" "$BB_PASSES" "0" "$((BB_END - BB_START))" "OK"
 fi
 rm -f "$BB_LOG"
+# Prueba de rodeo del Broadcaster (Tarea 6, migración Broadcaster):
+# el Broadcaster del 006, con punto de patrulla al otro lado del
+# pilar de la columnata, lo rodea por la ruta de navegación y
+# llega; el cuerpo derrotado deja de bloquear.
+BC_LOG="$(mktemp)"
+BC_START=$(date +%s)
+timeout 120 "$GODOT" --headless --path . "res://tools/test_broadcaster_wall.tscn" > "$BC_LOG" 2>&1
+BC_CODE=$?
+BC_END=$(date +%s)
+BC_PASSES=$(grep -c "^PASS " "$BC_LOG" || true)
+BC_FAILS=$(grep -c "^FAIL " "$BC_LOG" || true)
+BC_SCRIPTERR=$(grep -c "SCRIPT ERROR" "$BC_LOG" || true)
+BC_NAVERR=$(grep -c "before first map synchronization" "$BC_LOG" || true)
+if [ "$BC_CODE" -ne 0 ] || [ "$BC_FAILS" -ne 0 ] || [ "$BC_SCRIPTERR" -ne 0 ] || [ "$BC_NAVERR" -ne 0 ]; then
+	printf "%-16s %10s %7s %7ss %s\n" "test_broadcaster_wall" "$((BC_PASSES + BC_FAILS))" "$BC_FAILS" "$((BC_END - BC_START))" "FALLA (exit=$BC_CODE fail=$BC_FAILS script_error=$BC_SCRIPTERR nav_error=$BC_NAVERR)"
+	cp "$BC_LOG" "/tmp/run_tests-broadcaster_wall.log"
+	echo "  registro de la falla: /tmp/run_tests-broadcaster_wall.log"
+	TOTAL_FAIL=1
+else
+	printf "%-16s %10s %7s %7ss %s\n" "test_broadcaster_wall" "$BC_PASSES" "0" "$((BC_END - BC_START))" "OK"
+fi
+rm -f "$BC_LOG"
 if [ "$TOTAL_FAIL" -ne 0 ]; then
 	echo "SUITE: FALLO"
 	exit 1
