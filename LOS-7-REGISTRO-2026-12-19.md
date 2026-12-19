@@ -74,3 +74,14 @@ Sr. Stone aprobó como **definitiva** la habilidad descrita de THE BANKER: golpe
 ## CADA KILLER ES DUEÑO DE SU TRAMO DE 3 NIVELES (Sr. Stone, 2026-12-19 12:11 AST)
 
 «Cada 3 niveles está el mismo killer — o sea, nivel 1, 2, 3 es el banquero.» Cada killer domina su **tramo completo de 3 niveles**: su presencia y su tema recorren los tres bloques, no solo aparece en el bloque jefe; el encuentro y cierre siguen en el tercer nivel. Tramos: 001–003 THE BANKER (su dominio bancario y el archivo de la deuda tiñen los tres bloques, incluido el 001) · 004–006 THE WATCHER · 007–009 aparato de la energía · 010–012 aparato de las armas · 013–015 THE 33RD DEGREE MASON · 016–018 THE TECHNOCRAT → THE PRESIDENT · 019–021 THE FAMILY (020) y WHO KNOWS WHO (021). La §3K reescrita hoy incorpora esta regla.
+
+---
+
+## REGLA DE DOMINIO — 7 KILLERS × 3 NIVELES, Y EL REPARTO LO DICTA SR. STONE (2026-12-19 12:13 AST)
+
+«Son 7 killers, cada uno tiene 3 niveles de dominio» y «Yo te digo dónde va cada uno». Queda así:
+
+- **7 killers × 3 niveles de dominio = los 21 bloques.** Cada tramo de 3 niveles pertenece a UNO de los 7. Los «aparatos» de 009/012 dejan de ser dueños de tramo: sus mecánicas construidas pasan a ser mecánicas del tramo cuyo killer Sr. Stone dicte.
+- **Tecnócrata y Presidente son dos killers por separado**, cada uno dueño de su propio tramo (corrección 12:12 AST).
+- **Único tramo confirmado por Sr. Stone hoy: 001–003 = THE BANKER.**
+- **El reparto completo de tramos queda PENDIENTE DE SU DICTADO.** Las colocaciones anteriores (Watcher 006, Mason 015, Familia solo junta en 020, Who Knows Who 021, Tecnócrata→Presidente en 018) quedan EN SUSPENSO hasta que él dicte dónde va cada uno — no se dan por vigentes ni se reasignan por cuenta de Jarvis.
