@@ -154,6 +154,28 @@ else
 	printf "%-16s %10s %7s %7ss %s\n" "test_drone_wall" "$DRONE_PASSES" "0" "$((DRONE_END - DRONE_START))" "OK"
 fi
 rm -f "$DRONE_LOG"
+# Prueba de rodeo del Auditor (Tarea 6, migración Auditor): el
+# Auditor del 008, con objetivo al otro lado del pilar de la
+# columnata, lo rodea por la ruta de navegación y llega; el
+# cuerpo incapacitado deja de bloquear.
+AUD_LOG="$(mktemp)"
+AUD_START=$(date +%s)
+timeout 120 "$GODOT" --headless --path . "res://tools/test_auditor_wall.tscn" > "$AUD_LOG" 2>&1
+AUD_CODE=$?
+AUD_END=$(date +%s)
+AUD_PASSES=$(grep -c "^PASS " "$AUD_LOG" || true)
+AUD_FAILS=$(grep -c "^FAIL " "$AUD_LOG" || true)
+AUD_SCRIPTERR=$(grep -c "SCRIPT ERROR" "$AUD_LOG" || true)
+AUD_NAVERR=$(grep -c "before first map synchronization" "$AUD_LOG" || true)
+if [ "$AUD_CODE" -ne 0 ] || [ "$AUD_FAILS" -ne 0 ] || [ "$AUD_SCRIPTERR" -ne 0 ] || [ "$AUD_NAVERR" -ne 0 ]; then
+	printf "%-16s %10s %7s %7ss %s\n" "test_auditor_wall" "$((AUD_PASSES + AUD_FAILS))" "$AUD_FAILS" "$((AUD_END - AUD_START))" "FALLA (exit=$AUD_CODE fail=$AUD_FAILS script_error=$AUD_SCRIPTERR nav_error=$AUD_NAVERR)"
+	cp "$AUD_LOG" "/tmp/run_tests-auditor_wall.log"
+	echo "  registro de la falla: /tmp/run_tests-auditor_wall.log"
+	TOTAL_FAIL=1
+else
+	printf "%-16s %10s %7s %7ss %s\n" "test_auditor_wall" "$AUD_PASSES" "0" "$((AUD_END - AUD_START))" "OK"
+fi
+rm -f "$AUD_LOG"
 if [ "$TOTAL_FAIL" -ne 0 ]; then
 	echo "SUITE: FALLO"
 	exit 1
