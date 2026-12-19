@@ -1130,6 +1130,65 @@ poder ser eliminado.
 
 ### Registro de construcción
 
+- **2026-12-19 15:30 AST (sesión continua, Fase 1.5 — TAREA 7
+  HECHA: flujo de juego real y exportación de escritorio —
+  con esto la Fase 1.5 queda completa en la rama):** en la
+  rama `fase1-5/flujo` (commits `497f27d`, `cfb9376`,
+  `ddd2c92`): **`scenes/main/main.tscn` es el menú principal
+  real** — la imagen oficial aprobada como fondo vivo y los
+  dos paneles funcionales (opciones a la izquierda y
+  CAMPAIGN CHAIN a la derecha con los datos de
+  `Campaign.chain_entries()`); captura de comparación en
+  `builds/evidencia-tarea7/menu-principal.png` (1920×1080,
+  render OpenGL bajo xvfb): coincide con el diseño oficial.
+  Opciones: **Continuar** (bloque en curso del guardado),
+  **Nueva partida**, **selección de bloque en la propia
+  cadena** (bloqueados visibles pero no elegibles; 019–021
+  como «PRÓXIMAMENTE») y **Salir**; CO-OP 1-5 y SETTINGS
+  quedan visibles y deshabilitados como «próximamente», sin
+  pantallas falsas. **Pantalla de transición** entre bloques
+  (`scenes/main/transition.tscn`): al escapar, `BaseLevel`
+  guarda con `Campaign`, registra el resultado en `GameFlow`
+  y la transición presenta el siguiente bloque y lo carga.
+  **Menú de pausa** en nivel (Esc: REANUDAR / VOLVER AL
+  MENÚ). `run/main_scene` apunta al menú y hay **presets
+  Windows y Linux**; la **build Linux de prueba se generó**
+  en `builds/v0.31-linux/` (fuera de git) y **arranca sin
+  errores de script** quedándose en el menú. **Bug real
+  encontrado y arreglado por la prueba de flujo:** el evento
+  que abría la pausa en `BaseLevel._input` seguía hasta el
+  `_unhandled_input` del menú de pausa y lo cerraba en el
+  mismo gesto — ahora el evento se marca como gestionado al
+  abrir. También se corrigió un `SCRIPT ERROR` del menú
+  (`border_color_bottom` no existe en `StyleBoxFlat` de
+  Godot 4.3; el sello de jefe se marca con el borde inferior
+  más grueso). **Prueba nueva `tools/test_flow.tscn`
+  integrada en `tools/run_tests.sh` (16/16):** menú sin
+  guardado → NEW CHAIN → 001 → pausa abre y la misma tecla
+  reanuda → 001 completado por la ruta de prueba →
+  transición que anuncia el 002 → 002 cargado y guardado
+  con el 001 completado → pausa → VOLVER AL MENÚ →
+  CONTINUE entra al 002. **Suite completa tras la Tarea 7:
+  VERDE, exit 0 — 135 aserciones + huella 18/18 + prioridad
+  125/125 + rodeo 9/9 + paredes/rodeos de la Tarea 6 (13 +
+  10×8) + flujo 16/16, 0 errores de NavigationServer.**
+  Nota de línea base de la sesión: el primer pase de la
+  suite marcó dos fallos intermitentes (escena 015 y rodeo
+  del jefe del 009) que no se reprodujeron ni en la
+  reejecución individual de ambas escenas ni en los dos
+  pases completos siguientes (ambos en verde); quedan
+  anotados como intermitencia a vigilar, sin cambios de
+  código por ello. **Criterio de aceptación de la Tarea 7
+  cumplido en la rama.** El cierre formal de la Fase 1.5
+  (merge de las ramas de las Tareas 6 y 7 a `main` — `main`
+  avanzó en paralelo con la documentación de diseño del
+  Bloque 001 — y el tag `v0.31` «cimientos») queda como
+  paso siguiente inmediato, a ejecutar con la suite en
+  verde sobre el merge resultante antes de darlo por
+  cerrado. **Siguiente: la producción del Bloque 001 por
+  las cinco etapas de la orden de Sr. Stone (mapa completo
+  → THE BANKER → jugador → hallazgos → aspecto final).**
+
 - **2026-12-19 15:20 AST (sesión continua, Fase 1.5 — TAREA 6,
   paso 2 HECHO: los dos cuerpos del 018 con cuerpo físico —
   capítulo THE FAMILY — y con esto el paso 2 queda COMPLETO
