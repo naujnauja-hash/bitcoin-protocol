@@ -1156,8 +1156,11 @@ poder ser eliminado.
   `_early`/normal y la regeneración de huellas — NO ejecutado.
   Suite tras cada paso y **sobre main tras el merge: 135 +
   huella 18/18 + prioridad 125/125, VERDE, exit 0**. Entregable
-  completo: `ENTREGABLE-TAREA4-CIERRE.md`. Respaldo a GitHub con
-  `git_mirror.py` (HEAD = main) en esta misma sesión. **Siguiente
+  completo: `ENTREGABLE-TAREA4-CIERRE.md`. ⚠️ Respaldo a GitHub
+  NO logrado: `git_mirror.py` falló dos veces con HTTP 422
+  («tree.sha is not a valid blob» / «Tree SHA does not exist»);
+  el `main` local está completo y en verde y la sincronización
+  remota queda pendiente de reintento. **Siguiente
   paso: Tarea 5 (colisiones/navegación), en su propia sesión y
   rama, tras el OK de Sr. Stone a este cierre** — no empezada.
 

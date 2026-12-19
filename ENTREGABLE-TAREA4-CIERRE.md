@@ -136,8 +136,13 @@ usa `after_pickups`/`mid`): candidatos a retirar en la Tarea 4.5.
 Merge de `fase1-5/base-level` a `main` ejecutado solo tras la suite
 verde del cierre (merge `c9dbc3f`); suite repetida sobre `main` tras
 el merge: **135 + huella 18/18 + prioridad 125/125, VERDE, exit 0**.
-Respaldo a GitHub con `git_mirror.py` (HEAD = main) en la misma sesión.
 **Sin tag v0.31** (es de la Tarea 7).
+⚠️ **Respaldo a GitHub NO logrado en esta sesión:** `git_mirror.py`
+(HEAD = main) falló dos veces con HTTP 422 de la API de GitHub
+(primer intento: «tree.sha … is not a valid blob» al crear el árbol;
+segundo: «Tree SHA does not exist» al crear el commit). El `main`
+local está completo y en verde; la sincronización remota queda
+pendiente de reintento en la próxima sesión. No se afirma lo contrario.
 
 ## 5. Deuda para la Tarea 4.5 (solo anotada, NO ejecutada — orden de Sr. Stone)
 
