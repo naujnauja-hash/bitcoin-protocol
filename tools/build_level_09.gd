@@ -534,11 +534,28 @@ func _build_auditor(aud_name: String, pos: Vector3, patrol: Array) -> Node3D:
 
 
 func _build_oil_king(pos: Vector3, patrol: Array) -> Node3D:
-	var root := Node3D.new()
+	var root := CharacterBody3D.new()
+	root.collision_layer = 4  # Tarea 6: enemigos_cuerpo (capa 3)
+	root.collision_mask = 3  # Tarea 6: mundo_estatico(1)+jugador(2)
+	root.floor_snap_length = 0.3  # Tarea 6: mismo cuerpo que el Banco
 	root.name = "OilKing"
 	root.set_script(load("res://scripts/ai/oil_king.gd"))
 	root.position = pos
 	root.set("patrol_points", patrol)
+	var boss_cs := CollisionShape3D.new()
+	boss_cs.name = "BodyCollision"
+	var boss_cap := CapsuleShape3D.new()
+	boss_cap.radius = 0.4  # Tarea 6: capsula de jefe (propuesta §2.1)
+	boss_cap.height = 2.0
+	boss_cs.shape = boss_cap
+	boss_cs.position = Vector3(0, 1.0, 0)  # origen del cuerpo a ras de suelo
+	root.add_child(boss_cs)
+	var boss_nav := NavigationAgent3D.new()
+	boss_nav.name = "NavigationAgent3D"
+	boss_nav.path_desired_distance = 0.6
+	boss_nav.target_desired_distance = 0.8
+	boss_nav.max_speed = 6.0
+	root.add_child(boss_nav)
 	# El Rey del petroleo: traje oscuro de gala industrial,
 	# corbata ambar de barril y el sello de su casa en el pecho.
 	var suit := _mat(Color(0.05, 0.05, 0.07), Color(0, 0, 0), 0.0, 0.4)
