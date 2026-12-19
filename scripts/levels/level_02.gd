@@ -30,6 +30,7 @@ var _flood: FloodgateSystem = null
 var _flood_controls: Array = []
 var _water_planes := {}
 var _gate_panels := {}
+var _gate_bodies := {}
 
 
 func _get_fragments() -> Dictionary:
@@ -72,6 +73,10 @@ func _register_level_systems() -> void:
 		var gp = get_node_or_null(gn)
 		if gp:
 			_gate_panels[gn] = gp
+	for bn in ["GateBodyWest", "GateBodyEast"]:
+		var gb = get_node_or_null(bn)
+		if gb:
+			_gate_bodies[bn] = gb
 	_update_floodgate_visuals()
 
 
@@ -183,6 +188,13 @@ func _update_floodgate_visuals() -> void:
 		var gp = _gate_panels[gn]
 		var gid := "gate_west" if gn == "GatePanelWest" else "gate_east"
 		gp.position.y = 3.4 if _flood.is_gate_open(gid) else 1.5
+	# El cuerpo físico de cada compuerta sigue a su panel
+	# (corrección 2026-12-19: sin cuerpo, la compuerta cerrada
+	# se atravesaba andando).
+	for bn in _gate_bodies:
+		var gb = _gate_bodies[bn]
+		var gid2 := "gate_west" if bn == "GateBodyWest" else "gate_east"
+		gb.position.y = 3.4 if _flood.is_gate_open(gid2) else 1.5
 
 
 ## Aplica al jugador los efectos de su cuenca: velocidad y

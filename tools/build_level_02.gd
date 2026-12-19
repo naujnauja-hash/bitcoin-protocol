@@ -699,11 +699,29 @@ func _build_level() -> Node3D:
 	# bajados (cerrada, y = 1.5) o subidos (abierta, y = 3.4).
 	var gate_mat := _mat(Color(0.12, 0.1, 0.05), Color(1.0, 0.45, 0.05), 0.8, 0.6)
 	for gx in [-10.5, 10.5]:
-		_visual_box(level, Vector3(0.8, 5.5, 0.8), Vector3(gx - 3.2, 2.75, -22), _mat(MAT_PILLAR))
-		_visual_box(level, Vector3(0.8, 5.5, 0.8), Vector3(gx + 3.2, 2.75, -22), _mat(MAT_PILLAR))
+		# Postes de la compuerta: sólidos (corrección 2026-12-19: eran
+		# solo visuales y se atravesaban andando).
+		_box(world, Vector3(0.8, 5.5, 0.8), Vector3(gx - 3.2, 2.75, -22), _mat(MAT_PILLAR))
+		_box(world, Vector3(0.8, 5.5, 0.8), Vector3(gx + 3.2, 2.75, -22), _mat(MAT_PILLAR))
 		var panel := _visual_box(level, Vector3(0.5, 3.0, 5.6), Vector3(gx, 0, -22), gate_mat)
 		panel.name = "GatePanelWest" if gx < 0.0 else "GatePanelEast"
 		panel.position = Vector3(gx, 1.5, -22)
+		# Cuerpo físico del panel (corrección 2026-12-19): sin él, la
+		# compuerta cerrada se atravesaba. El nivel sincroniza la Y de
+		# este cuerpo con la del panel en _update_floodgate_visuals()
+		# (sube y baja con la compuerta).
+		var gate_body := StaticBody3D.new()
+		gate_body.collision_layer = 1  # Tarea 5: mundo_estatico
+		gate_body.collision_mask = 0
+		gate_body.name = "GateBodyWest" if gx < 0.0 else "GateBodyEast"
+		gate_body.position = Vector3(gx, 1.5, -22)
+		level.add_child(gate_body)
+		var gshape := CollisionShape3D.new()
+		gshape.name = "GateShape"
+		var gbox := BoxShape3D.new()
+		gbox.size = Vector3(0.5, 3.0, 5.6)
+		gshape.shape = gbox
+		gate_body.add_child(gshape)
 	# Controles: compuerta oeste, compuerta este y drenaje central.
 	level.add_child(_build_flood_control("GateWestControl", "gate_west", "gate", "COMPUERTA OESTE", Vector3(-13.5, 0, -20)))
 	level.add_child(_build_flood_control("GateEastControl", "gate_east", "gate", "COMPUERTA ESTE", Vector3(13.5, 0, -20)))
