@@ -1130,6 +1130,18 @@ poder ser eliminado.
 
 ### Registro de construcción
 
+- **2026-12-19 01:28 AST (Sr. Stone, chat principal):** 🏦
+  **THE BANKER Y THE 33RD DEGREE MASON TIENEN IMAGEN OFICIAL** —
+  suministradas por Sr. Stone: el Banker en
+  `assets/concepto-final/the-banker-oficial.jpg` (obeso, gafas,
+  puro, fajos de billetes, tarjetas CBDC, la bóveda BITCOIN detrás
+  — rostro propio, distinto del Bank Boss) y el Mason en
+  `assets/concepto-final/the-33rd-degree-mason-oficial.jpg`
+  (cabeza metálica dorada con la escuadra, el compás y el ojo;
+  manos articuladas de metal). Detalle en
+  `LOS-7-REGISTRO-2026-12-19.md`. De los 7, solo THE WATCHER queda
+  sin imagen oficial suya.
+
 - **2026-12-19 01:00 AST (sesión continua, Fase 1.5 — verificación
   en la puerta de la Tarea 5):** ⛔ **TAREA 5 SIGUE SIN EMPEZAR —
   sigue sin haber OK de Sr. Stone al cierre de la Tarea 4
