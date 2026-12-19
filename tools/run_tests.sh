@@ -383,6 +383,26 @@ else
 	printf "%-16s %10s %7s %7ss %s\n" "test_president_wall" "$PR_PASSES" "0" "$((PR_END - PR_START))" "OK"
 fi
 rm -f "$PR_LOG"
+# Caminabilidad de la Zona H (Etapa 1 del Bloque 001): spawn del
+# muelle, recepción de Miss Bunny, malla estándar sin Cyclops,
+# caminatas con cuerpo de prueba y navmesh muelle->Nodo F.
+ZH_LOG="$(mktemp)"
+ZH_START=$(date +%s)
+timeout 300 "$GODOT" --headless --path . "res://tools/test_zone_h.tscn" > "$ZH_LOG" 2>&1
+ZH_CODE=$?
+ZH_END=$(date +%s)
+ZH_PASSES=$(grep -c "^PASS " "$ZH_LOG" || true)
+ZH_FAILS=$(grep -c "^FAIL " "$ZH_LOG" || true)
+ZH_SCRIPTERR=$(grep -c "SCRIPT ERROR" "$ZH_LOG" || true)
+if [ "$ZH_CODE" -ne 0 ] || [ "$ZH_FAILS" -ne 0 ] || [ "$ZH_SCRIPTERR" -ne 0 ]; then
+	printf "%-16s %10s %7s %7ss %s\n" "test_zone_h" "$((ZH_PASSES + ZH_FAILS))" "$ZH_FAILS" "$((ZH_END - ZH_START))" "FALLA (exit=$ZH_CODE fail=$ZH_FAILS script_error=$ZH_SCRIPTERR)"
+	cp "$ZH_LOG" "/tmp/run_tests-zone_h.log"
+	echo "  registro de la falla: /tmp/run_tests-zone_h.log"
+	TOTAL_FAIL=1
+else
+	printf "%-16s %10s %7s %7ss %s\n" "test_zone_h" "$ZH_PASSES" "0" "$((ZH_END - ZH_START))" "OK"
+fi
+rm -f "$ZH_LOG"
 # Flujo completo de la Tarea 7 (menú → 001 → pausa → transición
 # → 002 → menú → Continuar): cierra la suite porque recorre el
 # arranque real del juego de principio a fin.

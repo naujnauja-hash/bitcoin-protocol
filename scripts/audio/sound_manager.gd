@@ -121,7 +121,10 @@ const PROFILES := {
 const MASKABLE := ["crouch", "walk", "run", "hack"]
 
 ## Zonas A–G de THE UNDERGROUND (rectángulos en el plano XZ, coinciden
-## con la geometría construida en tools/build_level.gd).
+## con la geometría construida en tools/build_level.gd) + las zonas de
+## la cáscara según se construyen (H: Etapa 1, DISENO-MAPA §3.4). El
+## orden importa: zone_at devuelve la PRIMERA zona que contiene el
+## punto, y el corredor A debe ganar a H en su rectángulo.
 const ZONES := {
 	"A": {"name": "ENTRY", "rect": Rect2(-4.5, 16.5, 9.0, 16.0), "cover": 0.0, "echo": 1.0, "splash": true},
 	"B": {"name": "SERVER ROOM", "rect": Rect2(-28.5, -28.5, 18.0, 12.0), "cover": 0.25, "echo": 1.0, "splash": false},
@@ -130,6 +133,9 @@ const ZONES := {
 	"E": {"name": "EAST HALL", "rect": Rect2(10.5, -16.5, 18.0, 33.0), "cover": 0.0, "echo": 1.0, "splash": false},
 	"F": {"name": "CORE TERMINAL", "rect": Rect2(-10.5, -28.5, 21.0, 12.0), "cover": 0.35, "echo": 1.0, "splash": false},
 	"G": {"name": "CENTRAL HALL", "rect": Rect2(-10.5, -16.5, 21.0, 33.0), "cover": 0.0, "echo": 1.25, "splash": false},
+	# H (Etapa 1): el ruido industrial del muelle tapa a ráfagas; en
+	# esta etapa se representa como cobertura constante 0,15.
+	"H": {"name": "EL MUELLE DE RECEPCIÓN", "rect": Rect2(-52.0, 16.5, 58.0, 31.5), "cover": 0.15, "echo": 1.0, "splash": false},
 }
 
 ## Tono procedural por tipo: [frecuencia Hz, duración s, volumen 0..1].
