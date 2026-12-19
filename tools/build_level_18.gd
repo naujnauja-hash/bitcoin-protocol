@@ -590,11 +590,28 @@ func _build_president(pos: Vector3, patrol: Array) -> Node3D:
 
 
 func _build_sentence(pos: Vector3, patrol: Array) -> Node3D:
-	var root := Node3D.new()
+	var root := CharacterBody3D.new()
+	root.collision_layer = 4  # Tarea 6: enemigos_cuerpo (capa 3)
+	root.collision_mask = 3  # Tarea 6: mundo_estatico(1)+jugador(2)
+	root.floor_snap_length = 0.3  # Tarea 6: mismo cuerpo que el Banco
 	root.name = "Sentence"
 	root.set_script(load("res://scripts/ai/sentence.gd"))
 	root.position = pos
 	root.set("patrol_points", patrol)
+	var sen_cs := CollisionShape3D.new()
+	sen_cs.name = "BodyCollision"
+	var sen_cap := CapsuleShape3D.new()
+	sen_cap.radius = 0.4  # Tarea 6: capsula del secuaz (propuesta §2.1)
+	sen_cap.height = 2.0
+	sen_cs.shape = sen_cap
+	sen_cs.position = Vector3(0, 1.0, 0)  # origen del cuerpo a ras de suelo
+	root.add_child(sen_cs)
+	var sen_nav := NavigationAgent3D.new()
+	sen_nav.name = "NavigationAgent3D"
+	sen_nav.path_desired_distance = 0.6
+	sen_nav.target_desired_distance = 0.8
+	sen_nav.max_speed = 6.0
+	root.add_child(sen_nav)
 	# La guardia pesada del Banco: armadura oscura voluminosa,
 	# ojo rojo — se le oye venir.
 	var armor := _mat(Color(0.04, 0.04, 0.06), Color(0, 0, 0), 0.0, 0.7)
