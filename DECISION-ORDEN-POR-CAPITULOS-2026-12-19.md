@@ -21,3 +21,9 @@ El orden por capas de la Directiva (visual de un bloque → replicar a los 18 �
 ## ACLARACIÓN DE TÉRMINO (Sr. Stone, 2026-12-19 11:32 AST)
 
 «Lo de los bloques — yo digo capítulo por decir algo»: la unidad de trabajo y de cierre es **el bloque (el mapa)**. «Capítulo» es solo su manera de hablar del grupo de bloques que cierra un killer. En la práctica: se termina **un mapa completo a la vez** — el 001 entero primero — y el killer se completa en su bloque jefe (THE BANKER, en el 003), con todo lo suyo. La secuencia adoptada no cambia; cambia el nombre de la unidad: bloque, no capítulo.
+
+## FOCO TOTAL EN EL PRIMER NIVEL (Sr. Stone, 2026-12-19 12:00 AST)
+
+«Enfócate totalmente en ese primer nivel y dejarlo al 100% y de ahí vamos pasando poco a poco a los próximos — no queramos hacer todo a la vez.»
+
+Regla de producción que manda sobre la secuencia: tras el cierre de los cimientos, **todo el esfuerzo va al Bloque 001 hasta dejarlo al 100 %** — ampliación a ~10.000 m², aspecto final completo, sistemas pulidos, la recepción de Miss Bunny en su entrada y el rendimiento validado — y **solo entonces** se pasa al siguiente bloque, poco a poco, uno a uno. Nada de frentes paralelos de producción entre bloques: un nivel terminado de verdad vale más que veintiuno a medias.
