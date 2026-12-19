@@ -1130,6 +1130,46 @@ poder ser eliminado.
 
 ### Registro de construcción
 
+- **2026-12-18 21:06 AST (sesión continua, Fase 1.5 — Tarea 4
+  Fase B, lote final 013–018, tercer nivel):** ✅ **BLOQUE 017
+  THE MIRROR VAULT MIGRADO A BaseLevel** (rama
+  `fase1-5/base-level`, sin merge a main y sin sincronizar a
+  GitHub, HEAD no es main). Línea base de la sesión: suite
+  VERDE (135 aserciones + huella 18/18 + prioridad 75/75).
+  **Paso de prioridad en su propio commit** (`07c75db`):
+  `tools/test_priority.gd` crece de 75 a **86 aserciones** con
+  los casos del 017 — PEACEMAKER en after_pickups (pierde
+  contra un pickup del Arsenal, gana a la estación, sola se
+  recoge) y control de espejo en mid (gana la estación con
+  ambos en radio; solo, se usa, con `overrides_used` del
+  MirrorVaultSystem como comprobación). **Validación contra
+  el ORIGINAL:** worktree en el tag `v0.30` con solo los
+  archivos de la prueba copiados (`test_priority.gd`,
+  `test_priority.tscn` y `test_assert.gd`, que en v0.30 aún
+  no existía) → **86/86 PASS, exit 0**; después en la rama
+  actual sin migrar todavía → **86/86 PASS, exit 0**. Ningún
+  caso pasa en el original y falla en la rama. **Sin ganchos
+  nuevos:** todos los que el 017 necesita ya existían en la
+  base. **Migración en un commit** (`74243fe`): **017 THE
+  MIRROR VAULT 1.305 → 349 líneas**; MirrorVaultSystem por
+  ganchos reutilizados `_try_level_interact_after_pickups`
+  (PEACEMAKER en línea, entre pickups y estaciones),
+  `_try_level_interact_mid` (controles de espejo),
+  `_extra_prompts_early` en el mismo orden (PEACEMAKER,
+  luego control con su texto propio según sea el núcleo o
+  un control de anulación), `_handle_level_input` (disparo
+  con V), `_on_node_completed_level` (registro en la bóveda,
+  refuerzo Hunter con 2 nodos, aviso del núcleo accesible y
+  bóveda abierta), `_extra_objective_lines_early`
+  PEACEMAKER + segmento vacío que preserva el separador
+  literal del original + `_extra_objective_lines` ESPEJOS +
+  `_extra_status` de espejos. Suite completa tras migrar:
+  **135 aserciones + huella 18/18 idéntica + prioridad
+  86/86, VERDE, exit 0**. Revertidos en el lote final hasta
+  aquí: ninguno. Siguiente paso del lote final (orden de
+  Sr. Stone): **015** (luego 014 → 018, este último con su
+  freno de 3 ganchos). La Tarea 4 NO se cierra todavía.
+
 - **2026-12-18 20:44 AST (Sr. Stone, chat principal):** 🎨
   **DECISIONES OFICIALES DE DIRECCIÓN DE ARTE** registradas en
   **`DECISIONES-DIRECCION-DE-ARTE-2026-12-18.md`**: (1) metales
