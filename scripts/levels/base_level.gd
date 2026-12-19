@@ -108,6 +108,7 @@ var _restart_timer := -1.0
 
 var _hud: LevelHud = null
 var _panels: PuzzlePanel = null
+var _pause_menu: PauseMenu = null
 var _door_panel: MeshInstance3D
 var _door_shape: CollisionShape3D
 var _door_light: OmniLight3D
@@ -212,6 +213,10 @@ func _ready() -> void:
 		_hud.setup(hud_node)
 	_panels = PuzzlePanel.new()
 	add_child(_panels)
+	# Menú de pausa del flujo (Tarea 7): la tecla «pause» lo abre
+	# desde _input y él mismo se cierra con la misma tecla.
+	_pause_menu = PauseMenu.new()
+	add_child(_pause_menu)
 	if hud_node:
 		_panels.build(hud_node, _total_fragments())
 		_panels.puzzle_option_chosen.connect(_on_puzzle_option)
@@ -225,6 +230,17 @@ func _ready() -> void:
 
 
 func _input(event: InputEvent) -> void:
+	# La pausa manda sobre cualquier otro gesto (Tarea 7): abre el
+	# menú de pausa; cerrarlo es cosa del propio menú, que sigue
+	# recibiendo entrada con el árbol pausado.
+	if event.is_action_pressed("pause"):
+		if _pause_menu and not get_tree().paused:
+			_pause_menu.open_pause()
+			# Sin esto, el MISMO evento seguiría hasta el
+			# _unhandled_input del menú de pausa y lo cerraría
+			# en el acto (apertura y cierre en un solo gesto).
+			get_viewport().set_input_as_handled()
+		return
 	if _finished:
 		return
 	if event.is_action_pressed("interact"):
@@ -805,7 +821,17 @@ func _on_exit_body_entered(body: Node3D) -> void:
 				next_label = "SIGUIENTE: %s %s (ACTO %s)" % [
 					info["label"], info["title"], info["act_roman"]]
 		_hud.show_big("ESCAPASTE\nBLOQUE %03d COMPLETADO\n%s" % [_get_campaign_block(), next_label])
-		_restart_timer = 5.0
+		# Flujo real (Tarea 7): si el nivel ES la escena en curso,
+		# se pasa a la pantalla de transición, que presenta el
+		# siguiente bloque y lo carga. En las escenas de prueba el
+		# nivel va embebido en otra escena y se conserva el
+		# comportamiento de siempre (reinicio del nivel).
+		if get_tree().current_scene == self:
+			GameFlow.register_escape(_get_campaign_block(), _campaign_result)
+			get_tree().call_deferred("change_scene_to_file",
+				GameFlow.TRANSITION_SCENE)
+		else:
+			_restart_timer = 5.0
 
 
 func _on_player_caught() -> void:
