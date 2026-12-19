@@ -1130,6 +1130,44 @@ poder ser eliminado.
 
 ### Registro de construcción
 
+- **2026-12-19 15:15 AST (sesión continua, Fase 1.5 — TAREA 6,
+  paso 2 HECHO: jefe del 015 con cuerpo físico — identidad
+  vigente THE MASON):** en la rama `fase1-5/cuerpos` (commits
+  `8c93950`, `9540de5`, `9f1b1ee`): el script del jefe del 015
+  pasa de `Node3D` a **`CharacterBody3D` +
+  `NavigationAgent3D`** (capa 3 valor 4, máscara 3, cápsula
+  r=0.4 h=2.0, según `PROPUESTA-CUERPOS-TAREA6.md` §2.1), con
+  el patrón ya probado (ruta de navegación, `velocity` +
+  `move_and_slide()`, guarda de primera sincronización;
+  umbrales 0.15/1.2 y velocidad 3.8 × `speed_mult` conservados
+  sobre la distancia plana; el estado `reading` lo deja
+  quieto, como hasta ahora; `mark_defeated()` desactiva el
+  cuerpo). El **builder del 015** crea la raíz como
+  `CharacterBody3D` con su `BodyCollision` y su agente; el
+  nivel 015 se regeneró y la navmesh se rehorneó (conteo:
+  412 → 414 nodos). **Prueba nueva `tools/test_harvest_lord_
+  wall.tscn` integrada en `tools/run_tests.sh` (10/10):** el
+  jefe del 015 **rodea** el pilar de la columnata (desvío
+  máximo x=1.67), nunca entra en él y **llega** al punto; el
+  cuerpo derrotado deja de bloquear. **Nota de método:** este
+  nivel dirige a su jefe CADA frame desde el sistema del
+  libro (sin entradas legibles lo manda a leer a su terminal),
+  así que fijarle la patrulla no basta: la prueba lo envía
+  tras el pilar con una **entrada falsa ya legible en su
+  libro** — el señuelo que el propio juego usa — y el rodeo
+  se mide sobre ese camino real, sin tocar el sistema ni la
+  aserción. **Suite tras los cambios, en la rama: VERDE,
+  exit 0 — 135 + 18/18 + 125/125 + rodeo 9/9 + pared de
+  drones 13/13 + Auditor 10/10 + Sentence 10/10 + Bank Boss
+  10/10 + Broadcaster 10/10 + jefe del 009 10/10 + jefe del
+  012 10/10 + jefe del 015 10/10, huella dorada idéntica.**
+  El código conserva el identificador viejo (`HarvestLord`)
+  hasta el renombrado INC-1; la identidad vigente del cuerpo
+  es **THE MASON** (013–015). **La Tarea 6 NO está cerrada:**
+  faltan los dos cuerpos del 018 (THE FAMILY). Sin merge a
+  `main` ni espejo a GitHub. **Siguiente: migrar los cuerpos
+  del 018 (THE FAMILY).**
+
 - **2026-12-19 15:10 AST (sesión continua, Fase 1.5 — TAREA 6,
   paso 2 HECHO: jefe del 012 con cuerpo físico — identidad
   vigente THE TECHNOCRAT):** en la rama `fase1-5/cuerpos`
