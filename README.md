@@ -1130,6 +1130,36 @@ poder ser eliminado.
 
 ### Registro de construcción
 
+- **2026-12-19 (sesión continua, Fase 1.5 — TAREA 5, pasos 2 y 5
+  HECHOS; commit `0924761` en `fase1-5/fisica-navegacion`):**
+  línea base antes de cambiar código: **suite VERDE, exit 0 —
+  135 aserciones + huella dorada 18/18 + prioridad 125/125**.
+  **Paso 2:** asignación de capas aplicada en los 18 builders
+  (131 cuerpos `StaticBody3D` a capa 1 `mundo_estatico` con
+  máscara 0) y en las escenas compartidas (jugador: capa 2,
+  máscara 13; Banco Central: capa 3, máscara 3); los 18 niveles
+  regenerados con **conteo de nodos idéntico** antes/después
+  (001:250 … 018:369) y detalle en `docs/colisiones.md`. Quirk
+  detectado: `tools/builder9.tscn` construye el nivel 10, no el
+  09; el 09 se regeneró con una escena temporal equivalente,
+  retirada tras el uso. **Paso 5:** retirada la excepción del
+  error de NavigationServer de `tools/run_tests.sh` — desde
+  ahora «before first map synchronization» hace fallar la suite
+  (conteo NAVERR por escena). Suite tras los cambios: **VERDE,
+  exit 0 — 135 + 18/18 + 125/125, con 0 errores de
+  NavigationServer en las 18 escenas**. **Paso 3 — intento de
+  prototipo NO concluyente:** el horneado en el builder con
+  `bake_navigation_mesh(false)` + espera de `bake_finished`
+  sobre el Bloque 001 en headless no terminó en 180 s (sin
+  salida; proceso cortado por timeout, archivos temporales
+  retirados, proyecto intacto). El paso 3 sigue pendiente y
+  pedirá otro método de horneado (p. ej. hornear con el proyecto
+  en ejecución y guardar la malla, o generar la malla tallando
+  los colisionadores en el builder); el paso 6 (prueba de rodeo)
+  depende de él. **La Tarea 5 NO está cerrada:** quedan los
+  pasos 3 y 6. Sin merge a `main` ni sincronización a GitHub
+  (la rama sigue abierta, por la regla del proyecto).
+
 - **2026-12-19 11:00 AST (sesión continua, Fase 1.5 — TAREA 5
   ARRANCADA):** con el OK de Sr. Stone al cierre de la Tarea 4
   (2026-12-19 10:58 AST, `OK-CIERRE-TAREA4-2026-12-19.md`), esta
