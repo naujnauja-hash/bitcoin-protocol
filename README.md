@@ -1130,6 +1130,53 @@ poder ser eliminado.
 
 ### Registro de construcción
 
+- **2026-12-19 14:30 AST (sesión continua, Fase 1.5 — TAREA 6,
+  paso 2, tipo 4 de 6 HECHO: Bank Boss con cuerpo físico):** línea
+  base antes de cambiar código: **suite VERDE, exit 0 — 135
+  aserciones + huella dorada 18/18 + prioridad 125/125 + rodeo
+  9/9 + pared de drones 13/13 + rodeo del Auditor 10/10 + rodeo
+  de Sentence 10/10, 0 errores de NavigationServer**. En la rama
+  `fase1-5/cuerpos` (commits `da3c515`, `f6a5f6e`, `1a0d075`):
+  `bank_boss.gd` pasa de `Node3D` a **`CharacterBody3D` +
+  `NavigationAgent3D`** (capa 3 valor 4, máscara 3, cápsula
+  ancha r=0.55 h=2.0, según `PROPUESTA-CUERPOS-TAREA6.md`
+  §2.1): el desplazamiento va por la ruta de navegación con
+  `velocity` + `move_and_slide()` y la misma guarda de primera
+  sincronización del Banco, el Auditor y Sentence; los umbrales
+  de llegada (objetivo 0.15 / patrulla 1.2) y la velocidad
+  (3.2 × `speed_mult`) se conservan, evaluados sobre la
+  distancia plana al destino final; al quedar derrotado,
+  `mark_defeated()` llama a `_disable_body_collision()` (capa/
+  máscara 0 y forma desactivada). El **builder del 003** crea
+  la raíz como `CharacterBody3D` con su `CollisionShape3D`
+  (`BodyCollision`) y su agente; el nivel 003 se regeneró y la
+  navmesh se rehorneó con `bake_navmeshes` (conteo en la
+  escena: 310 → 312 nodos, solo crecen la forma y el agente
+  del Bank Boss; los demás niveles solo re-serializan su
+  navmesh, conjuntos de nodos idénticos verificados).
+  **Prueba nueva `tools/test_bank_boss_wall.tscn` integrada
+  en `tools/run_tests.sh` (10/10):** el Bank Boss, con punto
+  de patrulla al otro lado del pilar de la columnata del 003,
+  lo **rodea** por la ruta (desvío máximo x=1.76 en la banda
+  del pilar), nunca entra en él y **llega** al punto; el
+  cuerpo derrotado deja de bloquear. **Suite tras los cambios,
+  en la rama: VERDE, exit 0 — 135 + 18/18 + 125/125 + rodeo
+  9/9 + pared de drones 13/13 + rodeo del Auditor 10/10 +
+  rodeo de Sentence 10/10 + rodeo del Bank Boss 10/10, huella
+  dorada idéntica.** **La Tarea 6 NO está cerrada:** faltan
+  los jefes Broadcaster (006), Oil King (009), Arms Broker
+  (012), Harvest Lord (015) y Technocrat/President (018), un
+  tipo por sesión. Sin merge a `main` ni espejo a GitHub (la
+  rama sigue abierta). Nota: los archivos
+  `ORDEN-PRODUCCION-BLOQUE-001-2026-12-19.md`,
+  `ADOPCION-PLAN-GUIA-2026-12-19.md`, `PLAN-BLOQUE-1-HOY.md`,
+  `INTEGRACION-JARVIS.md` y los dos estudios de Dead by
+  Daylight citados en la orden de la sesión no existen en el
+  proyecto a esta fecha; se trabajó con los documentos sí
+  presentes (Fase 1.5, Directiva, Nivel 1 al 100 %,
+  Autorización, propuesta de la Tarea 6 y el registro).
+  **Siguiente: migrar Broadcaster (006).**
+
 - **2026-12-19 14:00 AST (sesión continua, Fase 1.5 — TAREA 6,
   paso 2, tipo 3 de 6 HECHO: Sentence con cuerpo físico):** línea
   base antes de cambiar código: **suite VERDE, exit 0 — 135
