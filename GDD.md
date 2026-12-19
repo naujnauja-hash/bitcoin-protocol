@@ -47,6 +47,21 @@ de jugabilidad e incongruencias detectadas:
 `INFORME-PRUEBA-JUGABILIDAD-2026-12-19.md` (suite verde: 135 aserciones
 + huella 18/18 + prioridad 125/125; INC-1: las identidades en código y
 en la tabla de campaña siguen siendo las del escalafón anterior).
+**Actualización 2026-12-19 (armonización con las decisiones del día):**
+cinco decisiones de Sr. Stone tomadas hoy quedan aplicadas en este
+documento como notas fechadas junto a cada texto afectado: **(1)** el
+cooperativo pasa de 1–4 a **1–5 jugadores** (§7, tabla de identidad, §6);
+**(2)** el arma construible se llama **LA HALVIN-GUN** — ya no
+FRANKENSTEIN — y se construye con **4 componentes + combustible de
+basura**, en alusión al Halving de Bitcoin (§3J); **(3)** el tamaño
+objetivo de los mapas es **~10.000 m² por bloque**, por ampliación en
+cáscara perimetral sobre el núcleo validado (§5); **(4)** el orden de
+producción pasa a ser **por bloques, con foco total en el Bloque 001
+hasta dejarlo al 100 %** antes de pasar al siguiente (§5); **(5)**
+**MISS BUNNY** entra al elenco con su ficha cerrada (§3L). Fuentes:
+`NOTA-DIMENSIONES-ARMAS-2026-12-19.md`,
+`DECISION-ORDEN-POR-CAPITULOS-2026-12-19.md`,
+`PERSONAJE-LA-ANFITRIONA-2026-12-18.md`.
 **Corrección 2026-12-18 (21:39 AST):** **THE FAMILY aparece SOLO JUNTA,
 en el penúltimo nivel (Bloque 020 BLOCK ZERO)** — las cinco casas reunidas
 como consejo, no repartidas como jefes individuales de los capítulos
@@ -93,7 +108,7 @@ fondo); lo que sí vive en los niveles es lo de Bitcoin y la acumulación
 | Objetivo | Sobrevivir y escapar |
 | Campaña | 21 niveles (Bloques 001–021) en 5 actos |
 | Jefes | 7 **killers** en 7 capítulos, 8 figuras: **THE FAMILY** — cinco casas (003 THE BANK BOSS, 006 THE BROADCASTER, 009 THE OIL KING, 012 THE ARMS BROKER, 015 THE HARVEST LORD) —; el capítulo doble del poder visible en el 018 (**THE TECHNOCRAT** → **THE PRESIDENT**); y en el 021, **WHO KNOWS WHO**, el dueño del mundo, por encima del Banco (§3K) |
-| Multijugador | Cooperativo **online** 1–4 jugadores: requisito de diseño (se construye tras el núcleo en solitario, §7). La campaña en solitario es **offline** |
+| Multijugador | Cooperativo **online** 1–4 jugadores: requisito de diseño (se construye tras el núcleo en solitario, §7). La campaña en solitario es **offline** — **Actualización 2026-12-19: el máximo cooperativo pasa a 5 jugadores (§7)** |
 | Plataforma inicial | PC |
 | Motor | Godot 4.x |
 
@@ -195,6 +210,9 @@ antes de entregar el control. Especificación de guion (todavía no producida):
   hasta cuatro siluetas emergen y se separan en cuatro direcciones sin decir
   una palabra. En solitario, el beat es el infiltrado solo: **la cinemática es
   la misma y el beat refleja el número real de jugadores de la partida.**
+  **Actualización 2026-12-19:** con el máximo cooperativo en **5
+  jugadores** (§7), las siluetas de este beat son **hasta cinco**, y la
+  referencia a «(1–4)» de la nota de producción de abajo se lee «(1–5)».
 - **Beat 7 — El costo.** El infiltrado encuentra la terminal abandonada de
   otro que lo intentó antes: un código a medias y silencio. Respiración, agua.
   A lo lejos se cierra una compuerta y la figura del atrio empieza a caminar.
@@ -632,6 +650,25 @@ Central, sin convertirse en un soldado ni abandonar la esencia de supervivencia,
 infiltración y sigilo. El combate es **una alternativa, nunca una obligación**.
 
 #### FRANKENSTEIN — la única arma fabricable
+
+**Actualización 2026-12-19 (11:52–11:54 AST) — nombre, piezas y
+combustible:** el arma **ya no se llama FRANKENSTEIN: se llama LA
+HALVIN-GUN** (nombre dictado por Sr. Stone, con esa grafía), y en todo
+este documento toda mención a «FRANKENSTEIN» se refiere a esta misma
+arma. Se construye con **4 componentes** — no 5 — **más el combustible,
+que es basura** (el SCRAP FUEL de esta misma sección). El 4 es
+deliberado: alusión al **Halving de Bitcoin** — cada 4 años el halving
+vuelve a Bitcoin más fuerte porque lo hace más escaso; el arma insignia
+lleva el número de la escasez programada. Construirla **no debe ser
+fácil**: es un logro, no un trámite — componentes repartidos, estaciones
+de taller y procesamiento del combustible con tiempo y riesgo reales.
+La tabla de 5 componentes de abajo queda como texto histórico:
+**propuesta pendiente del visto bueno de Sr. Stone** bajarla a 4
+fusionando **cables/conectores + piezas industriales** en un solo
+componente, el «kit industrial de conexión» (quedarían: bobina de cobre
+· placa electrónica · estructura de madera · kit industrial de
+conexión). Los identificadores internos del código con «frankenstein»
+se renombran cuando toque la capa de código.
 
 El arma casera más poderosa del juego, y la más reconocible: una máquina absurda
 construida con basura que necesita tiempo para despertar. **Es única: no hay copias
@@ -1105,6 +1142,45 @@ presión pero sin ayuda — y la regla madre del §7 se mantiene intacta: **en
 solitario, todo killer se puede derrotar**, por la ruta del arsenal o por la
 sistémica.
 
+**Actualización 2026-12-19:** el cooperativo de este párrafo pasa de
+1–4 a **1–5 jugadores** (§7); la regla se mantiene intacta: misma
+resistencia base de cada killer, lo que escala es su presión.
+
+### L. MISS BUNNY — la anfitriona de cada nivel (personaje de Sr. Stone, 2026-12-18; ficha cerrada 2026-12-19)
+
+**MISS BUNNY** es el rostro recurrente del régimen entre nivel y nivel:
+la que **recibe al jugador en persona a la entrada de cada uno de los 21
+bloques**. No es una jefa ni una enemiga de combate: es presencia del
+orden mundial — parte del orden, no de su aparato de caza. Su imagen de
+concepto oficial, suministrada por Sr. Stone:
+`assets/concepto-final/la-anfitriona-concepto.jpg` — máscara de conejo
+de porcelana agrietada, corsé y encaje de cabaret tras un telón rojo; la
+máscara la conecta con el mundo ceremonial enmascarado de THE FAMILY, y
+el cabaret con la capa de espectáculo del régimen.
+
+- **Nombre:** MISS BUNNY es su nombre oficial (decisión de Sr. Stone,
+  2026-12-19). «La Anfitriona» era la etiqueta de trabajo y queda como
+  su papel, no su nombre.
+- **Presencia:** recibe **en persona**, en un umbral físico en la puerta
+  de cada nivel — no a través de las pantallas del régimen. Su
+  bienvenida es una escena corta en la entrada de cada bloque, y
+  **forma parte de completar cada bloque**: ningún bloque se da por
+  terminado sin su recepción.
+- **Registro — sensual, no dulce:** es **sensual, sexy y provocativa**,
+  con lo **tenebroso** siempre presente (corrección expresa de
+  Sr. Stone, 2026-12-19: «no es dulce»). En ella la atracción y la
+  amenaza son la misma cosa; no hay una cara amable encima de la oscura.
+- **Trato:** siempre **toquetea un poco** al jugador como parte de su
+  coqueteo — un roce, una mano que se demora —, con **susurros sexys**
+  y gestos de ese tipo.
+- **Lo que dice importa:** entre el coqueteo, Miss Bunny **deja
+  información real — un consejo verdadero y útil para el nivel que
+  empieza**. La información es real, no una pista falsa plantada por el
+  Banco: la bienvenida no es solo ambiente.
+- **Producción:** pertenece a la capa de personajes/cinemáticas, como el
+  resto del elenco. Ficha íntegra:
+  `PERSONAJE-LA-ANFITRIONA-2026-12-18.md`.
+
 ## 4. Otras mecánicas que completan el juego
 
 ### Inventario y recursos
@@ -1159,6 +1235,19 @@ comprime a 3 niveles deliberadamente: el final no se estira; cada nivel de
 GENESIS es más largo y denso que los anteriores, y la campaña cierra con
 intensidad, no con relleno.
 
+**Actualización 2026-12-19 (11:47 AST) — tamaño de los mapas:** el
+tamaño objetivo de cada bloque es **~10.000 m²** — un poco más grande
+que el mapa promedio de Dead by Daylight (~9.149 m², medición de
+comunidad citada en `INFORME-DIMENSIONES-ARMAS-2026-12-19.md`). Hoy
+cada bloque construido mide **2.592 m²** (planta 56 × 44 m): la
+ampliación es de casi 4× y se hace **por cáscara** — un anillo
+perimetral nuevo alrededor del núcleo validado, **sin tocar** nodos,
+escondites ni rutas actuales. La ocupación para la que se dimensiona:
+**5 jugadores + el killer + el Banco Central + los secuaces** que el
+killer tenga (drones, robots, piezas-zombie) — espacioso, pero no
+abismal. Este tamaño pasa a ser parte del estándar de producción de
+cada bloque.
+
 **Regla de diseño para los 21:** cada nivel introduce una novedad (de zona, de
 enemigo o de rompecabezas) y ningún nivel repite la combinación del anterior. La
 dificultad fija sube por acto y el Threat Director adapta dentro de cada nivel.
@@ -1181,6 +1270,22 @@ el pulso de tensión** (cada cuánto el juego te pone un jefe delante). Por eso
 las fronteras no coinciden a propósito — un capítulo puede cerrar dentro de un
 acto o justo en su borde — y el jugador siente dos relojes a la vez: el arco
 largo del acto y la cuenta atrás corta hasta el próximo killer.
+
+**Actualización 2026-12-19 (11:25–12:00 AST) — orden de producción por
+bloques:** el orden por capas queda sustituido, a partir del cierre de
+la Fase 1.5, por el **orden por bloques**: se termina **un mapa
+completo a la vez** — con su aspecto final y, en su bloque jefe, su
+killer entero (modelo, animaciones, habilidad definitiva y
+cinemáticas) — antes de pasar al siguiente. Aclaración de Sr. Stone:
+«capítulo» es solo su manera de hablar del grupo de bloques que cierra
+un killer; **la unidad de trabajo y de cierre es el bloque**. Y manda
+el **foco total en el primer nivel**: todo el esfuerzo va al **Bloque
+001 hasta dejarlo al 100 %** — ampliación a ~10.000 m², aspecto final
+completo, sistemas pulidos, la recepción de MISS BUNNY en su entrada
+(§3L) y el rendimiento validado — y solo entonces se pasa al 002, poco
+a poco, uno a uno. Nada de frentes paralelos de producción entre
+bloques: un nivel terminado de verdad vale más que veintiuno a medias.
+Decisión íntegra: `DECISION-ORDEN-POR-CAPITULOS-2026-12-19.md`.
 
 ### Acto I — THE UNDERGROUND (Bloques 001–004)
 
@@ -1390,6 +1495,12 @@ oro y la lista de opciones:
 - **CIPHER**
 - **SETTINGS**
 
+**Actualización 2026-12-19:** la opción del panel lee «CO-OP 1-4»
+porque forma parte de la imagen oficial aprobada, que **no se
+altera**; el máximo cooperativo decidido por Sr. Stone es **5
+jugadores** (§7), y el menú, cuando se construya dentro del juego, se
+hará con «CO-OP 1-5».
+
 **Capa cypher.** El menú respira criptografía: hashes SHA-256 y cadenas
 hexadecimales en verde fósforo flotan en la niebla y se reflejan en el agua,
 como transmisiones cifradas cruzando la instalación. Bloques de texto cifrado
@@ -1429,6 +1540,16 @@ La campaña completa — los 21 niveles — se juega **en solitario o en
 cooperativo de hasta 4 jugadores**. No son dos campañas: es la misma campaña,
 los mismos niveles y la misma historia; lo que cambia es cuántos cuerpos hay
 dentro de la instalación.
+
+**Actualización 2026-12-19 (11:46 AST) — máximo de 5 jugadores:**
+Sr. Stone decidió que el cooperativo es de **1 a 5 jugadores** (más el
+killer y sus secuaces en los bloques de jefe). Sustituye al «1–4» de
+todo este §7 — tabla de modos incluida —: toda lectura de «4
+jugadores» o «4 cuerpos» en la sección se lee con el nuevo máximo,
+incluidos el escalado por número de jugadores, los killers en equipo y
+el orden de construcción («los niveles se diseñan para 4 cuerpos»,
+que pasa a **5 cuerpos**). La regla madre no cambia: en solitario se
+puede completar todo.
 
 **Regla madre: el jugador en solitario puede completarlo todo.** Ningún
 rompecabezas, nodo, puerta o rescate exige un segundo jugador. El cooperativo
