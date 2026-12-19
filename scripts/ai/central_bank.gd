@@ -137,10 +137,33 @@ var _search_target := Vector3.ZERO
 var _has_search_target := false
 
 
+## El mapa de navegación aún no hizo su primera sincronización: consultar
+## rutas antes de eso produce el error de NavigationServer «before first
+## map synchronization» (Fase 1.5, Tarea 5, paso 4). Hasta que llegue la
+## señal map_changed, _move_to no consulta ninguna ruta.
+var _nav_synced := false
+
+
 func _ready() -> void:
 	_player = get_tree().get_first_node_in_group("player") as Node3D
 	# La velocidad la aplicamos nosotros en _physics_process.
 	nav_agent.velocity_computed.connect(_on_velocity_computed)
+	NavigationServer3D.map_changed.connect(_on_nav_map_changed)
+	_nav_sync_fallback()
+
+
+## Respaldo de la espera: la primera sincronización del mapa ocurre al
+## cerrar el primer frame físico; tras tres frames el mapa ya es válido
+## aunque la señal se hubiera perdido.
+func _nav_sync_fallback() -> void:
+	for i in 3:
+		await get_tree().physics_frame
+	_nav_synced = true
+
+
+func _on_nav_map_changed(_map: RID) -> void:
+	if _map == nav_agent.get_navigation_map():
+		_nav_synced = true
 
 
 # --- Entradas de percepción (las llaman el Sound Manager y la visión) -------
@@ -330,6 +353,11 @@ func _activate_security_protocols() -> void:
 ## Mueve el cuerpo hacia `target` usando el NavigationAgent3D.
 ## Devuelve true cuando ya se alcanzó el destino (o no hay ruta).
 func _move_to(target: Vector3, speed: float) -> bool:
+	if not _nav_synced:
+		# Sin la primera sincronización del mapa no hay ruta válida que
+		# consultar; el Banco espera en su sitio este frame.
+		velocity = Vector3.ZERO
+		return false
 	nav_agent.target_position = target
 	if nav_agent.is_navigation_finished():
 		velocity = Vector3.ZERO
