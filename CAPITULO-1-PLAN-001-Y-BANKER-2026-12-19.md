@@ -54,3 +54,7 @@ Motivo técnico registrado: la Tarea 5, en su paso 2, **regenera las escenas de 
 ## ADENDA — TAMAÑO OBJETIVO DEL BLOQUE (2026-12-19 11:47 AST)
 
 Sr. Stone fijó el tamaño objetivo en **~10.000 m² por bloque** (hoy el 001 tiene 2.592 m²). La transformación del 001 incluye por tanto una capa previa: la **ampliación por cáscara** — anillo perimetral nuevo alrededor del núcleo validado, que queda intacto (ver `INFORME-DIMENSIONES-ARMAS-2026-12-19.md`). El orden de capas del §1 se aplica sobre el mapa ya ampliado.
+
+## IMAGEN OBJETIVO DEL 001 AMPLIADO (2026-12-19 12:05 AST)
+
+Generada y mostrada a Sr. Stone como imagen objetivo del Bloque 001 a la nueva escala (~10.000 m²): `assets/concepto-final/media-generation-photorealistic-cinematic-conce-0-6b32da6e-a356-4476-b238-5dbd81ed68dc.webp` — la bóveda inundada con anillo perimetral de cámaras y pasarelas, la terminal ₿ naranja como único color cálido, el Banco sin rostro bajo el haz de luz, drones de ojo rojo puntual, el infiltrado de espaldas con el parche ₿ y la capa cypher verde reflejada en el agua. Es concepto para aprobación visual de Sr. Stone, no una captura del juego.
