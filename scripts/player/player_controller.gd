@@ -18,6 +18,9 @@ extends CharacterBody3D
 @export var run_speed := 6.0
 @export var crouch_speed := 1.6
 @export var mouse_sensitivity := 0.002
+## Sensibilidad de la cámara con el stick derecho del mando (rad/s a
+## deflexión completa). Independiente de la del ratón.
+@export var gamepad_sensitivity := 2.2
 ## Distancia normal de la cámara sobre el hombro.
 @export var camera_distance := 3.4
 ## Al esconderse el brazo baja a esta distancia (0 = primera persona).
@@ -111,6 +114,20 @@ func _unhandled_input(event: InputEvent) -> void:
 		_yaw -= event.relative.x * mouse_sensitivity
 		_pitch = clampf(_pitch - event.relative.y * mouse_sensitivity, PITCH_MIN, PITCH_MAX)
 		_apply_camera_angles()
+
+
+## Cámara con el stick derecho del mando (PS5/Xbox, acciones look_*):
+## mismo sentido que el ratón — derecha gira a la derecha y abajo baja
+## la vista — aplicado por tiempo, no por evento. Corre también
+## mientras el jugador está escondido, igual que el ratón, porque la
+## cámara queda libre dentro del escondite. El ratón no cambia.
+func _process(delta: float) -> void:
+	var look := Input.get_vector("look_left", "look_right", "look_up", "look_down")
+	if look == Vector2.ZERO:
+		return
+	_yaw -= look.x * gamepad_sensitivity * delta
+	_pitch = clampf(_pitch - look.y * gamepad_sensitivity * delta, PITCH_MIN, PITCH_MAX)
+	_apply_camera_angles()
 
 
 func _apply_camera_angles() -> void:
