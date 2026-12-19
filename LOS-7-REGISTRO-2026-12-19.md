@@ -1,5 +1,10 @@
 # LOS 7 — roster oficial dictado por Sr. Stone (2026-12-19, 00:29 AST)
 
+
+> **NOTA DE VIGENCIA (2026-12-19 12:17 AST):** el reparto de tramos que manda es el DICTADO COMPLETO de Sr. Stone de las 12:17 AST (sección final de este registro): 001–003 BANKER · 004–006 WATCHER · 007–009 PRESIDENT · 010–012 TECHNOCRAT · 013–015 MASON · 016–018 THE FAMILY · 019–021 WHO KNOWS WHO. Las colocaciones descritas en las secciones anteriores (mapa aprobado de la 01:31, Familia en el 020, dúo Tecnócrata→Presidente en el 018, aparatos como dueños de tramo) quedaron SUPERADAS por ese dictado y se conservan solo como historia del día.
+
+
+
 Sr. Stone nombró él mismo a los 7 personajes jefe, en este orden textual:
 
 1. **Who knows who**
