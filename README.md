@@ -1130,6 +1130,70 @@ poder ser eliminado.
 
 ### Registro de construcción
 
+- **2026-12-19 (sesión continua, Fase 1.5 — TAREA 5, pasos 2 y 5
+  HECHOS; commit `0924761` en `fase1-5/fisica-navegacion`):**
+  línea base antes de cambiar código: **suite VERDE, exit 0 —
+  135 aserciones + huella dorada 18/18 + prioridad 125/125**.
+  **Paso 2:** asignación de capas aplicada en los 18 builders
+  (131 cuerpos `StaticBody3D` a capa 1 `mundo_estatico` con
+  máscara 0) y en las escenas compartidas (jugador: capa 2,
+  máscara 13; Banco Central: capa 3, máscara 3); los 18 niveles
+  regenerados con **conteo de nodos idéntico** antes/después
+  (001:250 … 018:369) y detalle en `docs/colisiones.md`. Quirk
+  detectado: `tools/builder9.tscn` construye el nivel 10, no el
+  09; el 09 se regeneró con una escena temporal equivalente,
+  retirada tras el uso. **Paso 5:** retirada la excepción del
+  error de NavigationServer de `tools/run_tests.sh` — desde
+  ahora «before first map synchronization» hace fallar la suite
+  (conteo NAVERR por escena). Suite tras los cambios: **VERDE,
+  exit 0 — 135 + 18/18 + 125/125, con 0 errores de
+  NavigationServer en las 18 escenas**. **Paso 3 — intento de
+  prototipo NO concluyente:** el horneado en el builder con
+  `bake_navigation_mesh(false)` + espera de `bake_finished`
+  sobre el Bloque 001 en headless no terminó en 180 s (sin
+  salida; proceso cortado por timeout, archivos temporales
+  retirados, proyecto intacto). El paso 3 sigue pendiente y
+  pedirá otro método de horneado (p. ej. hornear con el proyecto
+  en ejecución y guardar la malla, o generar la malla tallando
+  los colisionadores en el builder); el paso 6 (prueba de rodeo)
+  depende de él. **La Tarea 5 NO está cerrada:** quedan los
+  pasos 3 y 6. Sin merge a `main` ni sincronización a GitHub
+  (la rama sigue abierta, por la regla del proyecto).
+
+- **2026-12-19 11:00 AST (sesión continua, Fase 1.5 — TAREA 5
+  ARRANCADA):** con el OK de Sr. Stone al cierre de la Tarea 4
+  (2026-12-19 10:58 AST, `OK-CIERRE-TAREA4-2026-12-19.md`), esta
+  sesión abrió la rama `fase1-5/fisica-navegacion` y ejecutó el
+  primer incremento de la Tarea 5. Línea base sobre `main` antes
+  de cambiar código: **suite VERDE, exit 0 — 135 aserciones +
+  huella dorada 18/18 + prioridad 125/125**. Hecho (commit
+  `51ba0f3`): **paso 1** — capas de colisión nombradas en
+  `project.godot` (1 mundo_estatico · 2 jugador · 3
+  enemigos_cuerpo · 4 drones · 5 interactuables · 6 escondites ·
+  7 bloquea_vision · 8 triggers) y matriz creada en
+  `docs/colisiones.md` (con el estado honesto: la asignación en
+  los builders es el siguiente incremento; hoy todo sigue en
+  capa 1/máscara 1 por defecto); **paso 4** — el Banco Central
+  ya no consulta rutas antes de la primera sincronización del
+  mapa: `_move_to` espera la señal `map_changed` de
+  NavigationServer3D (con respaldo de 3 frames físicos) y el
+  error «before first map synchronization» salió **0 veces** en
+  la escena de prueba del Bloque 001 (antes aparecía al
+  arrancar, según la auditoría). Suite completa tras el cambio,
+  en la rama: **VERDE, exit 0 — 135 aserciones + huella dorada
+  18/18 + prioridad 125/125**, importación sin errores. **La
+  Tarea 5 NO está cerrada:** quedan el paso 2 (asignar las capas
+  en los builders y regenerar los 18 niveles verificando que la
+  geometría no cambia), el paso 3 (navmesh horneada desde la
+  geometría real con NavigationLink3D en puertas/ventanas), el
+  paso 5 (retirar la excepción del error de NavigationServer de
+  `tools/run_tests.sh` cuando se verifique su ausencia en las 18
+  escenas) y el paso 6 (prueba nueva de rodeo de pared en 001 y
+  2 bloques más). Sin merge a `main`: por la regla del proyecto
+  no se sincronizó el respaldo a GitHub (el espejo solo corre
+  con HEAD en `main`). **Siguiente paso: continuar la Tarea 5 en
+  esta misma rama, paso 2.**
+
 - **2026-12-19 10:30 AST (sesión continua, Fase 1.5 — verificación
   en la puerta de la Tarea 5):** ⛔ **TAREA 5 SIGUE SIN EMPEZAR —
   sigue sin haber OK de Sr. Stone al cierre de la Tarea 4

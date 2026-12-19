@@ -15,6 +15,17 @@ config/version="0.31"
 run/main_scene="res://scenes/levels/level_01.tscn"
 config/features=PackedStringArray("4.3", "Forward Plus")
 
+[layer_names]
+
+3d_physics/layer_1="mundo_estatico"
+3d_physics/layer_2="jugador"
+3d_physics/layer_3="enemigos_cuerpo"
+3d_physics/layer_4="drones"
+3d_physics/layer_5="interactuables"
+3d_physics/layer_6="escondites"
+3d_physics/layer_7="bloquea_vision"
+3d_physics/layer_8="triggers"
+
 [input]
 
 move_left={

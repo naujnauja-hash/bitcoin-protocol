@@ -231,6 +231,8 @@ func _build_node(node_name: String, pos: Vector3, puzzle: String) -> Node3D:
 	root.set("time_limit", 38.0)
 	root.position = pos
 	var body := StaticBody3D.new()
+	body.collision_layer = 1  # Tarea 5: mundo_estatico
+	body.collision_mask = 0
 	root.add_child(body)
 	var desk_mat := _mat(Color(0.08, 0.08, 0.1), Color(0, 0, 0), 0.0, 0.3)
 	_box(body, Vector3(1.8, 0.85, 0.8), Vector3(0, 0.43, 0), desk_mat)
@@ -368,6 +370,8 @@ func _build_chase_door(door_name: String, door_id: String, pos: Vector3) -> Node
 	# Dintel fijo sobre el vano (visual, sin colisión propia).
 	_visual_box(root, Vector3(5.6, 0.5, 0.5), Vector3(0, 3.45, 0), _mat(MAT_PILLAR))
 	var body := StaticBody3D.new()
+	body.collision_layer = 1  # Tarea 5: mundo_estatico
+	body.collision_mask = 0
 	body.name = "DoorBody"
 	root.add_child(body)
 	var panel := _visual_box(body, Vector3(5.2, 3.2, 0.3), Vector3(5.4, 1.6, 0),
@@ -394,6 +398,8 @@ func _build_vault_window(win_name: String, win_id: String, pos: Vector3) -> Node
 	root.set("window_id", win_id)
 	root.position = pos
 	var body := StaticBody3D.new()
+	body.collision_layer = 1  # Tarea 5: mundo_estatico
+	body.collision_mask = 0
 	root.add_child(body)
 	# Barrera baja: el jugador la salta con E; el Banco Central no cabe.
 	_box(body, Vector3(5.2, 1.05, 0.4), Vector3(0, 0.52, 0), _mat(MAT_PILLAR))
@@ -570,6 +576,8 @@ func _build_level() -> Node3D:
 
 	# Geometría del mundo
 	var world := StaticBody3D.new()
+	world.collision_layer = 1  # Tarea 5: mundo_estatico
+	world.collision_mask = 0
 	world.name = "World"
 	level.add_child(world)
 	var concrete := _mat(MAT_CONCRETE)
@@ -712,6 +720,8 @@ func _build_level() -> Node3D:
 	level.add_child(_build_hiding_spot("HideDarkWest", "zona_oscura_oeste_c", "dark_zone", Vector3(-20, 0, 0)))
 	level.add_child(_build_hiding_spot("HideDarkEast", "zona_oscura_este_e", "dark_zone", Vector3(20, 0, 0)))
 	var loop_body := StaticBody3D.new()
+	loop_body.collision_layer = 1  # Tarea 5: mundo_estatico
+	loop_body.collision_mask = 0
 	loop_body.name = "LoopMachineryG"
 	level.add_child(loop_body)
 	_box(loop_body, Vector3(7.0, 1.1, 2.6), Vector3(0, 0.55, 3), rack_mat)
@@ -802,11 +812,15 @@ func _build_level() -> Node3D:
 	portal.rotation_degrees = Vector3(0, -90, 0)
 	level.add_child(portal)
 	var pbody := StaticBody3D.new()
+	pbody.collision_layer = 1  # Tarea 5: mundo_estatico
+	pbody.collision_mask = 0
 	portal.add_child(pbody)
 	_box(pbody, Vector3(0.7, 5.2, 0.6), Vector3(-1.9, 2.6, 0), pillar)
 	_box(pbody, Vector3(0.7, 5.2, 0.6), Vector3(1.9, 2.6, 0), pillar)
 	_box(pbody, Vector3(4.5, 0.7, 0.6), Vector3(0, 5.2, 0), concrete)
 	var door_body := StaticBody3D.new()
+	door_body.collision_layer = 1  # Tarea 5: mundo_estatico
+	door_body.collision_mask = 0
 	door_body.name = "DoorBody"
 	portal.add_child(door_body)
 	var dshape := CollisionShape3D.new()

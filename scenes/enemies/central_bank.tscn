@@ -1,35 +1,37 @@
 [gd_scene load_steps=7 format=3]
 
-[ext_resource type="Script" path="res://scripts/ai/central_bank.gd" id="1_x2ria"]
+[ext_resource type="Script" path="res://scripts/ai/central_bank.gd" id="1_slqw4"]
 
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_0fgxp"]
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_4b7hr"]
 radius = 0.4
 height = 2.3
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lcagf"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uagw3"]
 albedo_color = Color(0.03, 0.03, 0.045, 1)
 metallic = 0.6
 roughness = 0.4
 
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_w7dlb"]
-material = SubResource("StandardMaterial3D_lcagf")
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_63ud3"]
+material = SubResource("StandardMaterial3D_uagw3")
 radius = 0.4
 height = 2.3
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wib8u"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_i1q8k"]
 albedo_color = Color(0.2, 0, 0, 1)
 roughness = 0.85
 emission_enabled = true
 emission = Color(1, 0.08, 0.08, 1)
 emission_energy_multiplier = 4.0
 
-[sub_resource type="SphereMesh" id="SphereMesh_mr1w3"]
-material = SubResource("StandardMaterial3D_wib8u")
+[sub_resource type="SphereMesh" id="SphereMesh_ye4s1"]
+material = SubResource("StandardMaterial3D_i1q8k")
 radius = 0.09
 height = 0.18
 
 [node name="CentralBank" type="CharacterBody3D" node_paths=PackedStringArray("patrol_points") groups=["central_bank"]]
-script = ExtResource("1_x2ria")
+collision_layer = 4
+collision_mask = 3
+script = ExtResource("1_slqw4")
 patrol_speed = 2.0
 chase_speed = 4.5
 search_speed = 2.8
@@ -43,15 +45,15 @@ patrol_points = []
 
 [node name="@CollisionShape3D@16" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, 0)
-shape = SubResource("CapsuleShape3D_0fgxp")
+shape = SubResource("CapsuleShape3D_4b7hr")
 
 [node name="@MeshInstance3D@17" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, 0)
-mesh = SubResource("CapsuleMesh_w7dlb")
+mesh = SubResource("CapsuleMesh_63ud3")
 
 [node name="@MeshInstance3D@18" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.85, -0.37)
-mesh = SubResource("SphereMesh_mr1w3")
+mesh = SubResource("SphereMesh_ye4s1")
 
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="."]
 path_desired_distance = 0.6

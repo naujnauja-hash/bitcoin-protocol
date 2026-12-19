@@ -62,3 +62,44 @@ Pendiente de ejecución documental: la armonización completa del texto del §3K
 **HABILIDAD DE THE FAMILY — DICTADA POR SR. STONE (2026-12-19 10:48 AST).** Es la primera habilidad dictada por él mismo, por tanto definitiva (no propuesta de Jarvis): THE FAMILY es como un solo killer — siempre se mueven juntos; tienen cadenas que pueden lanzar y acercarte a ellos, tipo Scorpion; pueden crear niebla que dificulta la vista y la niebla se disipa muy lentamente, así que pueden acumular niebla en varios puntos estratégicos para jugar sucio: el jugador no ve, pero ellos sí ven a través de la niebla; y cuando falta solo una computadora, ahí se separan y te intentan cazar por separado, haciéndolo muy difícil. Contraste de regla registrado: ver a través de su propia niebla es ventaja sensorial declarada dentro de la niebla creada por ellos, no conocimiento mágico global de la posición. Con esto: 5 descritas por Jarvis pendientes de su aprobación + 1 dictada por él = 6 de 7; falta solo WHO KNOWS WHO.
 
 **HABILIDAD DE WHO KNOWS WHO — DICTADA POR SR. STONE (2026-12-19 10:53 AST).** Segunda habilidad dictada por él mismo, definitiva: sabe dónde estás en todo momento **si estás quieto** — con él no es esconderse, es ganar tiempo con tus herramientas y seguir moviéndote, porque estar quieto te delata. Y tiene todos los ayudantes secundarios de los anteriores — desde los drones hasta los zombies fichas de ajedrez y los robots, lo tiene todo — pero solo puede desplegar **uno a la vez**, y puede deshacer el que ya desplegó para desplegar otro. Contraste de regla registrado: conocimiento condicional (solo en quietud), excepción declarada del jefe final con contra-juego claro; manda sobre la redacción general anterior (conocimiento solo por canales con retraso) en este punto. **Con esto los 7 tienen habilidad: 5 descritas por Jarvis pendientes de su aprobación como definitivas + 2 dictadas por él (Family, Who Knows Who).**
+
+---
+
+## HABILIDAD DE THE BANKER — APROBADA COMO DEFINITIVA (2026-12-19 11:26 AST)
+
+Sr. Stone aprobó como **definitiva** la habilidad descrita de THE BANKER: golpes que reducen un 15 % la velocidad de reparar computadoras + trampas de bolsas de monedas atadas a la pierna hasta cortarlas con una cuchilla. Con esto queda cumplida la condición previa del Capítulo 1 (orden por capítulos, `DECISION-ORDEN-POR-CAPITULOS-2026-12-19.md`): su encuentro del bloque 003 se construye sobre esta habilidad. Estado de habilidades: 3 definitivas (Banker aprobada; Family y Who Knows Who dictadas) y 4 descritas pendientes de aprobación (Watcher, Mason, Technocrat, President).
+
+---
+
+## CADA KILLER ES DUEÑO DE SU TRAMO DE 3 NIVELES (Sr. Stone, 2026-12-19 12:11 AST)
+
+«Cada 3 niveles está el mismo killer — o sea, nivel 1, 2, 3 es el banquero.» Cada killer domina su **tramo completo de 3 niveles**: su presencia y su tema recorren los tres bloques, no solo aparece en el bloque jefe; el encuentro y cierre siguen en el tercer nivel. Tramos: 001–003 THE BANKER (su dominio bancario y el archivo de la deuda tiñen los tres bloques, incluido el 001) · 004–006 THE WATCHER · 007–009 aparato de la energía · 010–012 aparato de las armas · 013–015 THE 33RD DEGREE MASON · 016–018 THE TECHNOCRAT → THE PRESIDENT · 019–021 THE FAMILY (020) y WHO KNOWS WHO (021). La §3K reescrita hoy incorpora esta regla.
+
+---
+
+## REGLA DE DOMINIO — 7 KILLERS × 3 NIVELES, Y EL REPARTO LO DICTA SR. STONE (2026-12-19 12:13 AST)
+
+«Son 7 killers, cada uno tiene 3 niveles de dominio» y «Yo te digo dónde va cada uno». Queda así:
+
+- **7 killers × 3 niveles de dominio = los 21 bloques.** Cada tramo de 3 niveles pertenece a UNO de los 7. Los «aparatos» de 009/012 dejan de ser dueños de tramo: sus mecánicas construidas pasan a ser mecánicas del tramo cuyo killer Sr. Stone dicte.
+- **Tecnócrata y Presidente son dos killers por separado**, cada uno dueño de su propio tramo (corrección 12:12 AST).
+- **Único tramo confirmado por Sr. Stone hoy: 001–003 = THE BANKER.**
+- **El reparto completo de tramos queda PENDIENTE DE SU DICTADO.** Las colocaciones anteriores (Watcher 006, Mason 015, Familia solo junta en 020, Who Knows Who 021, Tecnócrata→Presidente en 018) quedan EN SUSPENSO hasta que él dicte dónde va cada uno — no se dan por vigentes ni se reasignan por cuenta de Jarvis.
+
+---
+
+## REPARTO DE TRAMOS — DICTADO POR SR. STONE (2026-12-19 12:17 AST)
+
+Sr. Stone dictó el reparto completo, en orden. **Este dictado manda y sustituye todas las colocaciones anteriores que estaban en suspenso:**
+
+| Tramo | Killer dueño | Encuentro |
+|---|---|---|
+| 001–003 | THE BANKER | 003 |
+| 004–006 | THE WATCHER | 006 |
+| 007–009 | THE PRESIDENT | 009 |
+| 010–012 | THE TECHNOCRAT | 012 |
+| 013–015 | THE 33RD DEGREE MASON | 015 |
+| 016–018 | THE FAMILY (junta, un solo killer) | 018 |
+| 019–021 | WHO KNOWS WHO | 021 |
+
+Cambios que este dictado establece frente al mapa anterior: el Presidente domina 007–009 (ya no cierra el 018); el Tecnócrata domina 010–012 (ya no comparte el 018 con nadie); La Familia domina 016–018 y su encuentro conjunto es en el 018 (sustituye su colocación anterior en el 020); Who Knows Who domina el tramo final entero 019–021. Las mecánicas construidas de cada bloque (racionamiento/congelación en el 009, expediente de autorización en el 012, etc.) pasan a ser mecánicas del tramo de su dueño según esta tabla.

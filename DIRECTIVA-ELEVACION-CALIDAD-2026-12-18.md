@@ -91,3 +91,9 @@ Juan fijó el hardware objetivo: **«una Alienware del año, la más sencilla pe
 - CPU: clase laptop de 6–8 núcleos (Ryzen 5 / Core 5) — IA, físicas y sistemas deben caber en ese sobre sin picos que rompan el frame.
 - Carga de bloque desde SSD: ≤ 5 s.
 Toda prueba de rendimiento de la Fase 7 se mide contra este presupuesto y se reporta con el método usado. Si un bloque no cumple, no se declara terminado: se optimiza o se documenta la justificación técnica ante Juan.
+
+---
+
+## CORRECCIÓN FECHADA — ORDEN POR CAPÍTULOS (2026-12-19, Sr. Stone)
+
+A partir del cierre de la Fase 1.5, el orden de producción pasa a ser **por capítulos**: cada capítulo (3 bloques + su killer) se cierra completo y final — aspecto, modelo, animaciones, habilidad definitiva y cinemáticas — antes de pasar al siguiente. La Fase 2 es el Capítulo 1 completo (001–003 + THE BANKER). Sustituye el orden por capas (visual → replicar → personajes) en lo que toca a la secuencia de producción; el resto de esta Directiva sigue vigente. Decisión íntegra: `DECISION-ORDEN-POR-CAPITULOS-2026-12-19.md`.

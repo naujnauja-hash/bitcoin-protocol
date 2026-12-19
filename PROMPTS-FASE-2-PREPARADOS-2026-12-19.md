@@ -17,15 +17,18 @@
 - El borrador de la IA paralela `ART-BIBLE-BITCOIN-PROTOCOL-BORRADOR.md` — **pendiente de que Sr. Stone lo pase**; sin ese archivo, el contraste se hace solo contra la v1 y queda anotado
 - `GDD.md`, `DIRECTIVA-ELEVACION-CALIDAD-2026-12-18.md`, `DECISIONES-DIRECCION-DE-ARTE-2026-12-18.md`
 - Imágenes oficiales de los 7 y de La Anfitriona en `assets/concepto-final/`; menú oficial y portada oficial en `assets/ui/`
+- Referencias de mapas en `assets/referencias/` — las 10 originales **más las 2 nuevas de Sr. Stone (2026-12-19)**: la sala de espejos de monolitos (inspiración directa para 017 THE MIRROR VAULT) y el umbral a la niebla con el dron esférico (transiciones y silueta de dron); lectura completa en `REFERENCIAS-MAPAS-2026-12-19.md`
 - Habilidades ya fijadas: las dictadas por Sr. Stone (The Family, Who Knows Who) y las 5 descritas pendientes de su aprobación — la Art Bible no inventa habilidades
 
 **Trabajo:** contrastar sección por sección (las 11 del brief); marcar cada punto como *conforme / en conflicto / supuesto sin decidir*; resolver conflictos a favor del GDD y de las decisiones fechadas de Sr. Stone; los supuestos que necesiten su decisión se le presentan en una lista corta, no se resuelven solos.
 
 **Entregable:** `ART-BIBLE.md` v2 (final para su aprobación) + lista de supuestos decididos/pendientes. Sin producción de assets en esta sesión.
 
-## PROMPT 2 — Bloque de referencia: Bloque 001 THE UNDERGROUND
+## PROMPT 2 — Capítulo 1 completo (orden por capítulos, decisión de Sr. Stone 2026-12-19)
 
-**Objetivo:** llevar SOLO el Bloque 001 al estándar visual completo de la Art Bible v2. Ningún otro bloque se toca en esta fase.
+**Orden adoptado (ver `DECISION-ORDEN-POR-CAPITULOS-2026-12-19.md`):** la Fase 2 ya no es «un bloque de referencia y después replicar» — es el **Capítulo 1 cerrado y final**: bloques 001–003 al estándar visual completo **más THE BANKER entero** (modelo, animaciones, habilidad definitiva en el encuentro y cinemáticas). El 001 sigue siendo el primer bloque que se transforma y donde se fija el estándar; la fase cierra solo cuando el capítulo está completo.
+
+**Condición previa:** la habilidad de THE BANKER debe estar **definitiva** (aprobada por Sr. Stone) antes de construir su encuentro. Sin eso, se trabaja la parte visual de los tres bloques y el encuentro espera.
 
 **Intocable (del bloque actual):** dimensiones funcionales, rutas de navegación, puntos de interacción, posiciones de puzzles y nodos, escondites y rutas de persecución. La transformación es de piel, no de esqueleto.
 
@@ -36,7 +39,9 @@
 4. Agua e inundación (el nivel vive inundado; reflejos de la capa cypher en el agua)
 5. Atmósfera y acabado (partículas, humedad, grano; rojo solo como señal de amenaza, pequeño y emisivo)
 
-**Validación obligatoria al cerrar (las 6 vistas de la Directiva):** vista general · cámara del jugador (tercera persona) · persecución · interacción con terminal · iluminación alterna · prueba de rendimiento contra el presupuesto Alienware. Antes/después lado a lado.
+**Validación obligatoria al cerrar cada bloque (las 6 vistas de la Directiva):** vista general · cámara del jugador (tercera persona) · persecución · interacción con terminal · iluminación alterna · prueba de rendimiento contra el presupuesto Alienware. Antes/después lado a lado.
+
+**Cierre del capítulo (tras el 003):** THE BANKER completo — modelo según su imagen oficial, set de animación propio (Dirección de Animación, Cinematic Stylized Realism), su habilidad definitiva integrada en el encuentro del 003, y sus cinemáticas (presentación y cierre del capítulo). El capítulo se presenta a Sr. Stone para su juicio; **solo con su aprobación se abre el Capítulo 2**.
 
 **Entregable:** Bloque 001 transformado + paquete de evidencia (6 vistas + antes/después + métricas) para el juicio de Sr. Stone en la vitrina de las 22:00. Si él no aprueba el estándar, no se replica a ningún otro bloque.
 
