@@ -66,7 +66,11 @@ func _ready() -> void:
 	# Suelos (techo del bloque en y=0, como los suelos del núcleo).
 	_block(root, "SueloOeste", AABB(Vector3(-52, -1, 16), Vector3(48, 1, 32)), _mat_floor)
 	_block(root, "SueloEste", AABB(Vector3(4, -1, 16), Vector3(1.5, 1, 32)), _mat_floor)
-	_block(root, "SueloSur", AABB(Vector3(-4, -1, 33), Vector3(8, 1, 15)), _mat_floor)
+	# El suelo sur arranca en z=32 (no 33): bajo la desembocadura
+	# A<->H no puede quedar hueco — el suelo del corredor llega a
+	# z=32 y el muro segmentado ocupa z en [32,33]; esta franja
+	# cubre el paso y queda oculta bajo los tramos del muro.
+	_block(root, "SueloSur", AABB(Vector3(-4, -1, 32), Vector3(8, 1, 16)), _mat_floor)
 
 	# Muros perimetrales (12 m, grosor 1).
 	_block(root, "MuroSur", AABB(Vector3(-52.5, 0, 48), Vector3(59, 12, 1)), _mat_concrete)

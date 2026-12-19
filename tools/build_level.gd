@@ -488,11 +488,20 @@ func _build_level() -> Node3D:
 	_box(world, Vector3(57, 12, 1), Vector3(0, 6, -28.5), concrete)     # norte
 	_box(world, Vector3(1, 12, 44), Vector3(-28.5, 6, -6), concrete)    # oeste
 	_box(world, Vector3(1, 12, 44), Vector3(28.5, 6, -6), concrete)     # este
-	_box(world, Vector3(24, 12, 1), Vector3(-16, 6, 16.5), concrete)    # sur izq.
+	# Sur izq.: segmentado en la Etapa 1 — vano de galería C<->H en
+	# x=-20 (4 m de ancho, 3,2 m de alto; DISENO-MAPA §3.5). Es uno
+	# de los dos únicos cambios que la cáscara hace sobre el núcleo.
+	_box(world, Vector3(6, 12, 1), Vector3(-25, 6, 16.5), concrete)     # sur izq. oeste
+	_box(world, Vector3(14, 12, 1), Vector3(-11, 6, 16.5), concrete)    # sur izq. este
+	_box(world, Vector3(4, 8.8, 1), Vector3(-20, 7.6, 16.5), concrete)   # dintel C<->H
 	_box(world, Vector3(24, 12, 1), Vector3(16, 6, 16.5), concrete)     # sur der.
 	_box(world, Vector3(1, 12, 16), Vector3(-4.5, 6, 24), concrete)     # corredor oeste
 	_box(world, Vector3(1, 12, 16), Vector3(4.5, 6, 24), concrete)      # corredor este
-	_box(world, Vector3(10, 12, 1), Vector3(0, 6, 32.5), concrete)       # fondo corredor
+	# Fondo del corredor: segmentado en la Etapa 1 — desembocadura
+	# A<->H en x=0 (4 m de ancho, 3,2 m de alto; DISENO-MAPA §3.5).
+	_box(world, Vector3(3, 12, 1), Vector3(-3.5, 6, 32.5), concrete)    # fondo oeste
+	_box(world, Vector3(3, 12, 1), Vector3(3.5, 6, 32.5), concrete)     # fondo este
+	_box(world, Vector3(4, 8.8, 1), Vector3(0, 7.6, 32.5), concrete)     # dintel A<->H
 	# Columnas del salón
 	for cx in [-14.0, 14.0]:
 		for cz in [-8.0, 8.0]:
@@ -542,16 +551,21 @@ func _build_level() -> Node3D:
 	patrol_parent.name = "PatrolPoints"
 	level.add_child(patrol_parent)
 	var markers: Array[Node3D] = []
-	for p in [Vector3(-20, 0, -24), Vector3(20, 0, -24), Vector3(20, 0, 10), Vector3(-20, 0, 10)]:
+	# Los 4 puntos del núcleo + el del muelle de H (DISENO §4.6: el
+	# Banco patrulla el muelle, NUNCA la sala de recepción). El punto
+	# de H va el último para no alterar el arranque de la patrulla.
+	for p in [Vector3(-20, 0, -24), Vector3(20, 0, -24), Vector3(20, 0, 10), Vector3(-20, 0, 10), Vector3(-20, 0, 38)]:
 		var mk := Marker3D.new()
 		mk.position = p
 		patrol_parent.add_child(mk)
 		markers.append(mk)
 
-	# Jugador (spawn en el corredor de entrada, mirando al salón)
+	# Jugador (spawn en el muelle de la Zona H desde la Etapa 1:
+	# (0, +44), de espaldas al exterior, mirando al norte hacia la
+	# recepción y el corredor; DISENO-MAPA §4.7)
 	var player_ps: PackedScene = load("res://scenes/player/player.tscn")
 	var player := player_ps.instantiate()
-	player.position = Vector3(0, 0.95, 29)
+	player.position = Vector3(0, 0.95, 44)
 	level.add_child(player)
 
 	# Banco Central (spawn en la cámara norte)
@@ -711,6 +725,63 @@ func _build_level() -> Node3D:
 	zshape.position = Vector3(0, 1.5, 0.4)
 	zone.add_child(zshape)
 	portal.add_child(zone)
+
+	# --- Cáscara: Zona H · EL MUELLE DE RECEPCIÓN (Etapa 1) -----------
+	# Geometría construida con Cyclops 1.0.2 y convertida a malla
+	# estándar (tools/build_zone_h.gd + tools/convert_zone_h.gd); la
+	# escena instanciada no contiene ningún nodo del addon.
+	var zone_h_ps: PackedScene = load("res://scenes/levels/zone_h.tscn")
+	var zone_h := zone_h_ps.instantiate()
+	zone_h.name = "ZoneH"
+	level.add_child(zone_h)
+
+	# Punto de recepción de MISS BUNNY (DISENO §4.7): (0, +30,5), en
+	# el borde norte de la recepción, de frente a la desembocadura
+	# del corredor A. Su personaje y su escena llegan en su etapa;
+	# el punto y el espacio quedan construidos.
+	var bunny := Marker3D.new()
+	bunny.name = "MissBunnyReception"
+	bunny.position = Vector3(0, 0, 30.5)
+	level.add_child(bunny)
+
+	# Puerta de persecución del muelle (galería recepción–muelle),
+	# en el hueco del tabique de z=37 (DISENO §4.4).
+	level.add_child(_build_chase_door("ChaseDoorDock", "puerta_muelle_h", Vector3(-27, 0, 37)))
+
+	# Rack R4 (DISENO §4.3): bloque físico en el paso de la galería
+	# (x=-16, hueco z en [26,31] del tabique). La mecánica derribable
+	# entra con el sistema de racks (reescritura T3 de la guía); por
+	# ahora es el mueble del archivo ocupando su paso, con el mismo
+	# lenguaje visual que los racks de los nodos.
+	var rack_r4 := StaticBody3D.new()
+	rack_r4.collision_layer = 1  # mundo_estatico
+	rack_r4.collision_mask = 0
+	rack_r4.name = "RackR4"
+	level.add_child(rack_r4)
+	_box(rack_r4, Vector3(1.2, 2.6, 3.1), Vector3(-16, 1.3, 28.5), rack_mat)
+	_visual_box(level, Vector3(0.05, 0.08, 0.9), Vector3(-15.35, 2.0, 28.5), strip_mat)
+	_visual_box(level, Vector3(0.05, 0.08, 0.9), Vector3(-15.35, 1.4, 28.5), strip_mat)
+
+	# Escondites de H (DISENO §4.2): taquillas del muelle y mostrador
+	# de recepción. SALVEDAD registrada: el diseño pone el mostrador
+	# en (-2, 24), que cae DENTRO del corredor A (núcleo validado,
+	# intocable); se coloca en (-2, 35), en la sala de recepción
+	# junto a la desembocadura, que es su sitio en el flujo.
+	level.add_child(_build_hiding_spot("HideLockerDock", "taquillas_muelle_h", "locker", Vector3(-30, 0, 44)))
+	level.add_child(_build_hiding_spot("HideDeskReception", "mostrador_recepcion_h", "desk", Vector3(-2, 0, 35)))
+
+	# Luces del muelle y de la recepción (DISENO §4.10): prácticos
+	# fríos como los del salón, colgando de las vigas de la zona.
+	for lp in [Vector3(-30, 11, 43), Vector3(0, 11, 43), Vector3(-10.5, 11, 28)]:
+		var hspot := SpotLight3D.new()
+		hspot.light_color = Color(0.75, 0.85, 1.0)
+		hspot.light_energy = 2.0
+		hspot.spot_range = 26.0
+		hspot.spot_angle = 55.0
+		hspot.position = lp
+		hspot.rotation_degrees = Vector3(-90, 0, 0)
+		level.add_child(hspot)
+		_visual_box(level, Vector3(4, 0.2, 4), Vector3(lp.x, 11.8, lp.z), panel_mat)
 
 	# HUD (nombres fijos: los lee level_01.gd)
 	var canvas := CanvasLayer.new()
