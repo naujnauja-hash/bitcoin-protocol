@@ -8,6 +8,8 @@
 
 **Nota de universo (la misma de la parte 1):** DbD es terror folk; BITCOIN PROTOCOL es terror cypherpunk financiero. Aquí se estudian **números y funciones**; la piel se reinventa. Nada de DbD (nombres, assets, texto) se incorpora al juego.
 
+> **APROBACIÓN (Sr. Stone, 2026-12-19 13:21 AST):** Sr. Stone aprobó con un «Sí» la tabla «NUESTROS NÚMEROS» (§7) presentada en el chat. Los 30 valores dejan de ser PROPUESTA y pasan a ser la **especificación de trabajo vigente** del proyecto, ajustable — como todo lo numérico — cuando el playtest de Sr. Stone lo pida. Interpretación registrada por Jarvis; si el «Sí» se refería a otra cosa, esta aprobación se revierte sin coste.
+
 ---
 
 ## 1. Velocidades: la brecha que hace el juego
