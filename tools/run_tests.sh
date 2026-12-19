@@ -425,8 +425,8 @@ fi
 rm -f "$ZI_LOG"
 # Caminabilidad de la Zona J (Etapa 1 del Bloque 001): malla
 # estándar sin Cyclops, arcos B<->J y D<->J, puerta sellable
-# F<->J, callejones del Archivo, despacho SELLADO, sellos de los
-# pasos J<->L y J<->K y navmesh muelle->Archivo.
+# F<->J, callejones del Archivo, despacho SELLADO, sello del
+# paso J<->L, paso J<->K abierto y navmesh muelle->Archivo.
 ZJ_LOG="$(mktemp)"
 ZJ_START=$(date +%s)
 timeout 300 "$GODOT" --headless --path . "res://tools/test_zone_j.tscn" > "$ZJ_LOG" 2>&1
@@ -444,6 +444,28 @@ else
 	printf "%-16s %10s %7s %7ss %s\n" "test_zone_j" "$ZJ_PASSES" "0" "$((ZJ_END - ZJ_START))" "OK"
 fi
 rm -f "$ZJ_LOG"
+# Caminabilidad de la Zona K (Etapa 1 del Bloque 001): malla
+# estándar sin Cyclops, arco D<->K, tesorería, esclusa por su
+# regla (portal macizo, extracción cerrada, tabiques con
+# puertas), pasos J<->K y K<->I abiertos, sellable E<->K,
+# ventana en X, Guardian y navmesh muelle->tesorería.
+ZK_LOG="$(mktemp)"
+ZK_START=$(date +%s)
+timeout 300 "$GODOT" --headless --path . "res://tools/test_zone_k.tscn" > "$ZK_LOG" 2>&1
+ZK_CODE=$?
+ZK_END=$(date +%s)
+ZK_PASSES=$(grep -c "^PASS " "$ZK_LOG" || true)
+ZK_FAILS=$(grep -c "^FAIL " "$ZK_LOG" || true)
+ZK_SCRIPTERR=$(grep -c "SCRIPT ERROR" "$ZK_LOG" || true)
+if [ "$ZK_CODE" -ne 0 ] || [ "$ZK_FAILS" -ne 0 ] || [ "$ZK_SCRIPTERR" -ne 0 ]; then
+	printf "%-16s %10s %7s %7ss %s\n" "test_zone_k" "$((ZK_PASSES + ZK_FAILS))" "$ZK_FAILS" "$((ZK_END - ZK_START))" "FALLA (exit=$ZK_CODE fail=$ZK_FAILS script_error=$ZK_SCRIPTERR)"
+	cp "$ZK_LOG" "/tmp/run_tests-zone_k.log"
+	echo "  registro de la falla: /tmp/run_tests-zone_k.log"
+	TOTAL_FAIL=1
+else
+	printf "%-16s %10s %7s %7ss %s\n" "test_zone_k" "$ZK_PASSES" "0" "$((ZK_END - ZK_START))" "OK"
+fi
+rm -f "$ZK_LOG"
 # Flujo completo de la Tarea 7 (menú → 001 → pausa → transición
 # → 002 → menú → Continuar): cierra la suite porque recorre el
 # arranque real del juego de principio a fin.
