@@ -290,6 +290,31 @@ else
 	printf "%-16s %10s %7s %7ss %s\n" "test_arms_broker_wall" "$AB_PASSES" "0" "$((AB_END - AB_START))" "OK"
 fi
 rm -f "$AB_LOG"
+# Prueba de rodeo del jefe del 015 (Tarea 6; identidad vigente:
+# THE MASON, encuentros 013–015 de LOS 7 — el código aún lo
+# nombra HarvestLord hasta el renombrado INC-1): su nivel lo
+# dirige cada frame desde el sistema del libro, así que la
+# prueba lo envía tras el pilar con una entrada falsa legible
+# (el señuelo del propio juego); rodea el pilar por la ruta de
+# navegación y llega; el cuerpo derrotado deja de bloquear.
+HL_LOG="$(mktemp)"
+HL_START=$(date +%s)
+timeout 120 "$GODOT" --headless --path . "res://tools/test_harvest_lord_wall.tscn" > "$HL_LOG" 2>&1
+HL_CODE=$?
+HL_END=$(date +%s)
+HL_PASSES=$(grep -c "^PASS " "$HL_LOG" || true)
+HL_FAILS=$(grep -c "^FAIL " "$HL_LOG" || true)
+HL_SCRIPTERR=$(grep -c "SCRIPT ERROR" "$HL_LOG" || true)
+HL_NAVERR=$(grep -c "before first map synchronization" "$HL_LOG" || true)
+if [ "$HL_CODE" -ne 0 ] || [ "$HL_FAILS" -ne 0 ] || [ "$HL_SCRIPTERR" -ne 0 ] || [ "$HL_NAVERR" -ne 0 ]; then
+	printf "%-16s %10s %7s %7ss %s\n" "test_harvest_lord_wall" "$((HL_PASSES + HL_FAILS))" "$HL_FAILS" "$((HL_END - HL_START))" "FALLA (exit=$HL_CODE fail=$HL_FAILS script_error=$HL_SCRIPTERR nav_error=$HL_NAVERR)"
+	cp "$HL_LOG" "/tmp/run_tests-harvest_lord_wall.log"
+	echo "  registro de la falla: /tmp/run_tests-harvest_lord_wall.log"
+	TOTAL_FAIL=1
+else
+	printf "%-16s %10s %7s %7ss %s\n" "test_harvest_lord_wall" "$HL_PASSES" "0" "$((HL_END - HL_START))" "OK"
+fi
+rm -f "$HL_LOG"
 if [ "$TOTAL_FAIL" -ne 0 ]; then
 	echo "SUITE: FALLO"
 	exit 1
