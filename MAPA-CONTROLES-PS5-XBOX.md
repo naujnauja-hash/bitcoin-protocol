@@ -15,7 +15,7 @@ genérico). Tabla tal como quedó en `project.godot` y
 | Agacharse | Ctrl (mantener) | ○ (mantener) | B (mantener) |
 | Brincar | Espacio | ✕ | A |
 | Interactuar (nodos, escondites, puertas, recoger) | E | □ | X |
-| EMP | F | □ | X |
+| EMP | F | △ | Y |
 | Flipper (dominar un dron) | R | △ | Y |
 | Cargar LA HALVIN-GUN (mantener; soltar = descargar) | Q (mantener) | L2 (mantener; soltar = descargar) | LT (mantener; soltar = descargar) |
 | Disparar arma convencional (GHOST / PEACEMAKER) | V | R2 | RT |
@@ -50,6 +50,26 @@ la separación en los dos sentidos: el botón 2 se reconoce como
 □/X queda compartido entre EMP e interactuar, como antes el
 botón 0 entre brinco e interactuar.)
 
+## EMP a su botón propio (decisión de Sr. Stone, 2026-12-20)
+
+La separación anterior dejó □/X (botón 2) compartido entre
+interactuar y el EMP — la misma situación que antes existía en
+el botón 0, mudada de pareja. Ese mismo día Sr. Stone ordenó
+mover el EMP: **el EMP pasa a △ en PlayStation y Y en Xbox
+(botón 3)**. El teclado no cambia: el EMP sigue en **F**. Con
+esto, entre brinco, interactuar y EMP cada verbo queda en su
+botón: **✕/A (0) brinco · □/X (2) interactuar · △/Y (3) EMP**.
+La prueba de paridad verifica el movimiento en los dos
+sentidos: el botón 3 se reconoce como `emp` y el botón 2 ya no.
+
+**Solape registrado (pendiente de decisión):** el botón 3 ya
+era el botón del **Flipper** (△/Y desde el mapa original), así
+que el EMP y el Flipper quedan compartiendo △/Y — la pareja
+compartida se mudó otra vez en vez de desaparecer. Ni el EMP
+ni el Flipper se movieron más allá de esta orden; si Sr. Stone
+quiere el Flipper en otro botón, es un cambio de un binding
+como este.
+
 ## Paridad de la rueda del arsenal (Etapa 3 — cierre, 2026-12-20)
 
 El diseño de la rueda (`DISENO-RUEDA-ARSENAL-2026-12-19.md`) manda
@@ -59,14 +79,15 @@ o con panel/View, no con L1/LB. Se añadió el botón 9
 (`JOY_BUTTON_LEFT_SHOULDER`) a `inventory`, **sin quitar** el
 panel/View ni Tab: los tres gestos abren la rueda y soltar
 confirma, que es el ciclo que `BaseLevel` ya consumía. La prueba
-`tools/test_controls_parity.gd` (61 aserciones, en la suite
+`tools/test_controls_parity.gd` (63 aserciones, en la suite
 oficial) verifica la paridad completa: cada acción jugable con
 teclado y mando, los botones concretos, los gatillos analógicos
 (ejes 4/5), los sticks (0/1 y 2/3), el ciclo sintético
 pulsar/soltar L1 reconocido como `inventory`, el brinco
-(Espacio y botón 0 reconocidos como `jump`) y la separación
+(Espacio y botón 0 reconocidos como `jump`), la separación
 brinco/interactuar (botón 2 reconocido como `interact` y
-botón 0 ya no).
+botón 0 ya no) y el EMP en su botón propio (botón 3 reconocido
+como `emp` y botón 2 ya no).
 
 ## Notas de implementación
 
