@@ -86,6 +86,18 @@ func _ordered_fragments() -> Array:
 	return out
 
 
+## Nombres cortos de los nodos de _ordered_fragments(), en el mismo
+## orden: las instrucciones del código final nombran los nodos
+## reales del bloque (un bloque de cinco nombra cinco). Los niveles
+## que sobrescriben _ordered_fragments() sobrescriben también esto.
+func _ordered_fragment_nodes() -> Array:
+	var out: Array = []
+	for key in ["NodeB", "NodeD", "NodeF", "NodeH", "NodeK"]:
+		if _get_fragments().has(key):
+			out.append(key.trim_prefix("Node"))
+	return out
+
+
 func _total_fragments() -> int:
 	return _get_fragments().size()
 
@@ -1226,7 +1238,7 @@ func _on_puzzle_option(idx: int) -> void:
 func _open_final() -> void:
 	if not _can_open_final():
 		return
-	_final_puzzle = FinalCodePuzzle.create_with_fragments(_get_final_code_seed(), _ordered_fragments())
+	_final_puzzle = FinalCodePuzzle.create_with_fragments(_get_final_code_seed(), _ordered_fragments(), _ordered_fragment_nodes())
 	_on_final_reconstruction_started_level()
 	if _panels:
 		_panels.refresh_final(_final_puzzle, "Coloca los %d fragmentos en orden." % _total_fragments())

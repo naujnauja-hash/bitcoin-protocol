@@ -87,6 +87,15 @@ func _ordered_fragments() -> Array:
 	return out
 
 
+## Los nombres de esos mismos nodos, para que las instrucciones
+## del código final nombren los CINCO terminales del bloque.
+func _ordered_fragment_nodes() -> Array:
+	var out: Array = []
+	for node_id in DecryptionSystem.CANONICAL_ORDER:
+		out.append(String(node_id).trim_prefix("Node"))
+	return out
+
+
 ## --- Etapa 2 · THE BANKER: el campo de bolsas de monedas --------
 ## Las 8 bolsas del diseño del mapa (§4.8) viven en CoinBagTrap
 ## (valores en un solo lugar); este nivel solo las coloca y mueve

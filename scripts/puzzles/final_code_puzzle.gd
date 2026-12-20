@@ -3,8 +3,12 @@ extends RefCounted
 ## Reconstrucción manual del código final de escape (GDD §3H).
 ##
 ## Lógica pura y determinista por semilla: el nivel entrega los fragmentos
-## de los 3 nodos (NodeB=7F, NodeD=A3, NodeF=9C) en pantalla mezclados y el
-## jugador debe pulsarlos en el orden canónico de la cadena 7F → A3 → 9C.
+## de sus nodos en pantalla mezclados y el jugador debe pulsarlos en el
+## orden canónico de la cadena. Por defecto son los 3 nodos históricos
+## (NodeB=7F, NodeD=A3, NodeF=9C → 7F → A3 → 9C); cada bloque declara
+## los suyos con create_with_fragments() — el Bloque 001, desde la
+## decisión de las cinco computadoras (2026-12-20), trae CINCO
+## (B → D → F → J → I: 7F → A3 → 9C → E1 → 4B).
 ## Completar los nodos NO abre la puerta: solo esta reconstrucción lo hace.
 ##
 ## Un error deshace el último fragmento colocado (misma regla que los
@@ -15,9 +19,17 @@ extends RefCounted
 const EXPECTED: Array[String] = ["7F", "A3", "9C"]
 
 ## Fragmentos de ESTE rompecabezas, en orden canónico. Por defecto
-## los del Bloque 001; cada bloque posterior declara los suyos con
+## los históricos de tres; cada bloque declara los suyos con
 ## create_with_fragments() (Bloque 002: 4D → B7 → 1E).
 var fragments: Array = EXPECTED.duplicate()
+
+## Nombres cortos de los nodos que entregan cada fragmento, en el
+## mismo orden canónico que `fragments` (p. ej. ["B", "D", "F"]).
+## Las instrucciones al jugador se derivan de ESTA lista: un bloque
+## de cinco fragmentos nombra sus cinco nodos, no los tres viejos.
+## Vacía = sin nombres conocidos; las instrucciones caen a la forma
+## genérica, sin nombrar nodos.
+var node_names: Array = []
 
 ## Opciones presentadas al jugador (orden de pantalla, ya mezcladas).
 var options: Array = []
@@ -26,12 +38,14 @@ var _placed: Array = []
 
 
 static func create(seed_value: int) -> FinalCodePuzzle:
-	return create_with_fragments(seed_value, EXPECTED.duplicate())
+	return create_with_fragments(seed_value, EXPECTED.duplicate(),
+		["B", "D", "F"])
 
 
-static func create_with_fragments(seed_value: int, frags: Array) -> FinalCodePuzzle:
+static func create_with_fragments(seed_value: int, frags: Array, nodes: Array = []) -> FinalCodePuzzle:
 	var p := FinalCodePuzzle.new()
 	p.fragments = frags.duplicate()
+	p.node_names = nodes.duplicate()
 	var rng := RandomNumberGenerator.new()
 	rng.seed = seed_value
 	var shown: Array = p.fragments.duplicate()
@@ -54,7 +68,20 @@ func title() -> String:
 
 
 func instructions() -> String:
-	return "Ordena los fragmentos en el orden de la cadena:\nprimero el del nodo B, despues el del nodo D\ny por ultimo el del nodo F.\nUn error deshace el ultimo fragmento y hace ruido."
+	# El texto se deriva del conjunto real de fragmentos/nodos de
+	# ESTE rompecabezas: con los nombres de los nodos se nombran
+	# todos, en orden; sin nombres, forma genérica sin nombrar
+	# ninguno (nunca los tres históricos para un bloque de cinco).
+	if node_names.size() == fragments.size() and fragments.size() >= 2:
+		var parts: PackedStringArray = []
+		for i in range(fragments.size() - 1):
+			if i == 0:
+				parts.append("primero el del nodo %s" % node_names[i])
+			else:
+				parts.append("despues el del nodo %s" % node_names[i])
+		return "Ordena los fragmentos en el orden de la cadena:\n%s\ny por ultimo el del nodo %s.\nUn error deshace el ultimo fragmento y hace ruido." % [
+			", ".join(parts), node_names[fragments.size() - 1]]
+	return "Ordena los fragmentos en el orden de la cadena.\nUn error deshace el ultimo fragmento y hace ruido."
 
 
 ## Procesa la elección `option_index` (posición en `options`).

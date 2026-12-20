@@ -130,6 +130,14 @@ func _ready() -> void:
 	_assert.check(final.options.size() == 5
 		and final.full_code_str() == "7F-A3-9C-E1-4B",
 		"maestra: el puzzle final acepta los 5 fragmentos")
+	var final_named := FinalCodePuzzle.create_with_fragments(90210,
+		sys.master_fragments(), ["B", "D", "F", "J", "I"])
+	_assert.check(final_named.instructions().contains("nodo J")
+		and final_named.instructions().contains("nodo I"),
+		"maestra: las instrucciones del puzzle final nombran los cinco nodos")
+	_assert.check(FinalCodePuzzle.create(1).instructions().contains(
+		"nodo B, despues el del nodo D"),
+		"maestra: el puzzle por defecto conserva sus tres nodos (B/D/F)")
 
 	# --- 5. Inventario criptográfico ------------------------------
 	var entries := sys.inventory_entries()
