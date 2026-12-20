@@ -72,10 +72,63 @@ var is_charging_weapon := false
 ## cortarla con una hoja. Lo fija CoinBagTrap; el controlador solo
 ## traduce el estado a velocidad y ruido (valores en la trampa).
 var coin_bag_attached := false
+## Estados de salud (PAQUETE DE ESCAPE 2026-12-20; estudio DbD §7
+## filas 11-12, aprobadas): Saludable → Herido → Crítico → Captura;
+## un golpe del Banco/killer baja UN estado. La penalización de
+## velocidad por estado es la del estudio (fila 2): Herido −10 %,
+## Crítico −25 %, aplicada como multiplicador sobre la velocidad
+## del momento (la base de este cuerpo, 3,5/6,0, no es la de la
+## tabla — el % es lo que se traslada; el ajuste fino de estados
+## sigue siendo trabajo de la Etapa 3).
+enum HealthState { SALUDABLE, HERIDO, CRITICO }
+var health_state: HealthState = HealthState.SALUDABLE
+## Impulso al recibir un golpe (constantes universales DbD
+## 2026-12-20; estudio §7 fila 8): +50 % de velocidad durante
+## 1,8 s. El golpe le DA distancia al jugador — es la ventana de
+## escape que faltaba («si me ve, me atrapa de una», reporte de
+## Sr. Stone 2026-12-20). Multiplicador temporal POR ENCIMA del
+## resto de factores, incluida la penalización por estado.
+var _hit_burst_left := 0.0
+const HIT_BURST_MULT := 1.5
+const HIT_BURST_DURATION := 1.8
+const INJURED_SPEED_MULT := 0.9
+const CRITICAL_SPEED_MULT := 0.75
 
 
 func set_coin_bag_attached(attached: bool) -> void:
 	coin_bag_attached = attached
+
+
+## Recibe un golpe del Banco/killer (lo llama quien golpea:
+## CentralBank). Devuelve true si este golpe CAPTURA — el jugador
+## ya estaba en Crítico y no le quedan estados —; el llamante
+## emite entonces su captura de siempre. Si no captura: baja un
+## estado y arranca el impulso de escape (1,8 s a +50 %).
+func apply_hit() -> bool:
+	match health_state:
+		HealthState.SALUDABLE:
+			health_state = HealthState.HERIDO
+		HealthState.HERIDO:
+			health_state = HealthState.CRITICO
+		HealthState.CRITICO:
+			return true
+	_hit_burst_left = HIT_BURST_DURATION
+	return false
+
+
+## Verdadero mientras dura el impulso tras un golpe.
+func hit_burst_active() -> bool:
+	return _hit_burst_left > 0.0
+
+
+## Multiplicador de velocidad del estado de salud (1,0 sano).
+func health_speed_mult() -> float:
+	match health_state:
+		HealthState.HERIDO:
+			return INJURED_SPEED_MULT
+		HealthState.CRITICO:
+			return CRITICAL_SPEED_MULT
+	return 1.0
 ## Conducto (Etapa 2 del Bloque 001, §4.2): mientras in_duct, el
 ## jugador gatea dentro del vano — inmóvil para la física, en
 ## silencio y con ocultación total (DuctLink.CONCEALMENT); el
@@ -172,6 +225,10 @@ func get_camera() -> Camera3D:
 
 
 func _physics_process(delta: float) -> void:
+	# El impulso tras un golpe corre siempre (también escondido:
+	# si el jugador se esconde recién golpeado, el impulso se
+	# consume igual — no se guarda para después).
+	_hit_burst_left = maxf(_hit_burst_left - delta, 0.0)
 	if in_duct:
 		# Gateando dentro del vano: sin movimiento físico ni
 		# ruido; el nivel avanza el tránsito y lo saca por la
@@ -206,6 +263,11 @@ func _physics_process(delta: float) -> void:
 	if coin_bag_attached:
 		speed *= CoinBagTrap.SPEED_MULT
 	speed *= water_speed_mult
+	# Estado de salud (penalización) e impulso tras golpe
+	# (bonificación temporal por encima de todo lo demás).
+	speed *= health_speed_mult()
+	if _hit_burst_left > 0.0:
+		speed *= HIT_BURST_MULT
 	# Movimiento relativo a la cámara (solo su yaw, sin inclinación).
 	var cam_basis := Basis(Vector3.UP, _yaw)
 	var direction := (cam_basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
@@ -319,4 +381,7 @@ func get_current_speed() -> float:
 		base = crouch_speed
 	if coin_bag_attached:
 		base *= CoinBagTrap.SPEED_MULT
+	base *= health_speed_mult()
+	if _hit_burst_left > 0.0:
+		base *= HIT_BURST_MULT
 	return base
