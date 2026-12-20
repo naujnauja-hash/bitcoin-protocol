@@ -619,8 +619,23 @@ independientes: el cuerpo es la representación física del sistema.
 
 | Dimensión | Función |
 |---|---|
-| Digital | Controla cámaras, puertas, drones, sensores y alarmas. |
+| Digital | Controla puertas, sensores y alarmas. Las **cámaras** solo ven cuando el killer del tramo es **THE WATCHER** o **THE TECHNOCRAT** (regla de abajo); los **drones no son un sistema del Banco**: son el poder de THE WATCHER (§3E). |
 | Física | Persigue al jugador, inspecciona escondites y bloquea rutas. |
+
+**Regla de cámaras y sensores (CORREGIDA por Sr. Stone, 2026-12-20):** las
+cámaras **no son funcionales para nadie, con dos únicas excepciones: THE
+WATCHER y THE TECHNOCRAT** — solo con ellos las cámaras tienen «como quien
+dice omnipresencia»: son los únicos que ven a través de ellas. Con cualquier
+otro killer — incluido THE BANKER en el Bloque 001 — las cámaras están **solo
+como aspecto visual**: decoración del edificio, sin detección y sin alertas.
+El sistema de cámaras se conserva construido y se activa como funcional en
+los tramos del Watcher (004–006) y del Technocrat (010–012), con un parámetro
+por bloque/killer. Los **sensores de suelo**, en cambio, son **sistemas del
+edificio, funcionales** en el Bloque 001 y en adelante: detectan y alimentan
+la alerta general. Y la **Tesorería** del Bloque 001 (zona K), sin el dron
+Guardián, la cuidan **sus sensores de suelo y la ruta de patrulla del
+Banker** — sin enemigos nuevos de relleno: cada enemigo tiene nombre y
+función o no entra.
 
 La inteligencia digital no desaparece cuando su representación física se aleja: el
 jugador debe sentir que está dentro de un sistema que lo observa constantemente.
@@ -660,9 +675,35 @@ aumenta la vigilancia de las estaciones siguientes.
 | 4. Persecución (CHASE) | Te ha identificado visualmente y comienza a cazarte. |
 | 5. Contención (CONTAINMENT) | Activa bloqueos, sensores y unidades de seguridad para atraparte. |
 
-**Captura:** si el Banco Central te atrapa, no necesariamente te mata. Puede capturarte y
-enviarte a una instalación de contención, creando una secuencia especial de escape o una
-penalización de progreso.
+**Captura — el modelo de golpes (paquete de escape, 2026-12-20):** el Banco
+**no captura por contacto**. Ser visto no es sentencia y tocar al jugador no
+lo atrapa: lo que baja al jugador son los **golpes**. Cada golpe que conecta
+baja un **estado de salud** (Saludable → Herido → Crítico, §4), con su
+penalización de velocidad, y cada golpe **no** capturante le da al jugador el
+**impulso del golpeado: +50 % de velocidad durante 1,8 s** — el golpe le da
+distancia para escapar, no se la quita toda. La **captura solo ocurre cuando
+un golpe conecta sobre un jugador que ya está en Crítico**. Al capturarlo, el
+Banco no necesariamente lo mata: lo envía a la **contención** (ventana de
+60 s + 60 s; liberación por un compañero en 6 s; escape propio con su puzzle
+y su coste), creando la secuencia especial de escape o la penalización de
+progreso. Este modelo sustituye a cualquier redacción anterior de captura
+instantánea por contacto.
+
+**La plantilla de ataque universal (constantes adoptadas de DbD,
+2026-12-20):** el Banco Central y **cada uno de LOS 7** atacan con la misma
+base — lo único de cada killer es su poder. Ataque rápido de toque corto, o
+**embestida (lunge)**: velocidad **×1,5** durante el impulso, con piso de
+4,6 m/s (→ 6,9 m/s), alcance ≈6 m y ventana de 0,5 s siguiendo la ruta de
+navegación — una embestida comprometida **se puede esquivar** rompiendo la
+distancia. **Recuperaciones:** 2,7 s tras acertar · 1,5 s tras fallar ·
+1,5 s si el golpe es obstruido, con el movimiento del atacante muy reducido
+durante la recuperación (×0,35, valor propio declarado). Una estantería que
+cae sobre el atacante **cancela el ataque en curso** y lo aturde **2,0 s**;
+despejar una estantería caída le toma **2,34 s**. El killer no patea
+computadoras: el «dañar generador» de DbD no tiene análogo forzado. El
+conflicto **C-1** (el *Bloodlust* de DbD contra nuestro Threat Director)
+sigue **listado y sin resolver**: lo decide Sr. Stone, no este documento.
+Registro: `CONSTANTES-UNIVERSALES-KILLER-DBD-2026-12-20.md`.
 
 ### E. Los drones de vigilancia
 
