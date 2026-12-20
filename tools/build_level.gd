@@ -248,106 +248,13 @@ func _build_node(node_name: String, pos: Vector3, puzzle: String) -> Node3D:
 	return root
 
 
-# --- Dron Scout ------------------------------------------------------------------
-
-func _build_drone(drone_name: String, pos: Vector3, markers: Array) -> Node3D:
-	var root := CharacterBody3D.new()
-	root.collision_layer = 8  # Tarea 6: drones (capa 4)
-	root.collision_mask = 3  # Tarea 6: mundo_estatico(1)+jugador(2)
-	root.motion_mode = CharacterBody3D.MOTION_MODE_FLOATING
-	root.name = drone_name
-	root.set_script(load("res://scripts/drones/scout_drone.gd"))
-	root.position = pos
-	var drone_cs := CollisionShape3D.new()
-	var drone_sphere := SphereShape3D.new()
-	drone_sphere.radius = 0.45  # Tarea 6: esfera del cuerpo del dron
-	drone_cs.shape = drone_sphere
-	root.add_child(drone_cs)
-	var body_mat := _mat(Color(0.05, 0.05, 0.07), Color(0, 0, 0), 0.0, 0.7)
-	var body := MeshInstance3D.new()
-	var sm := SphereMesh.new()
-	sm.radius = 0.42
-	sm.height = 0.55
-	sm.material = body_mat
-	body.mesh = sm
-	root.add_child(body)
-	var eye := MeshInstance3D.new()
-	eye.name = "Eye"
-	var em := SphereMesh.new()
-	em.radius = 0.11
-	em.height = 0.22
-	em.material = _mat(Color(0.2, 0.0, 0.0), Color(1.0, 0.08, 0.08), 4.0)
-	eye.mesh = em
-	eye.position = Vector3(0, 0.02, -0.36)
-	root.add_child(eye)
-	for rx in [-0.5, 0.5]:
-		_visual_box(root, Vector3(0.28, 0.05, 0.28), Vector3(rx, 0.22, 0), body_mat)
-	var light := OmniLight3D.new()
-	light.name = "EyeLight"
-	light.light_color = Color(1.0, 0.15, 0.1)
-	light.light_energy = 0.8
-	light.omni_range = 5.0
-	root.add_child(light)
-	root.set("patrol_points", markers)
-	return root
-
-
-# --- Dron Guardian (el mismo constructor de los bloques con bóveda) -------------
-
-func _build_guardian(guard_name: String, node_id: String, pos: Vector3, markers: Array) -> Node3D:
-	var root := CharacterBody3D.new()
-	root.collision_layer = 8  # Tarea 6: drones (capa 4)
-	root.collision_mask = 3  # Tarea 6: mundo_estatico(1)+jugador(2)
-	root.motion_mode = CharacterBody3D.MOTION_MODE_FLOATING
-	root.name = guard_name
-	root.set_script(load("res://scripts/drones/guardian_drone.gd"))
-	root.position = pos
-	var drone_cs := CollisionShape3D.new()
-	var drone_sphere := SphereShape3D.new()
-	drone_sphere.radius = 0.45  # Tarea 6: esfera del cuerpo del dron
-	drone_cs.shape = drone_sphere
-	root.add_child(drone_cs)
-	root.set("guard_node_id", node_id)
-	root.set("patrol_points", markers)
-	root.set("patrol_speed", 1.6)
-	root.set("chase_speed", 4.0)
-	root.set("view_distance", 13.0)
-	root.set("hover_height", 2.6)
-	var body_mat := _mat(Color(0.08, 0.07, 0.03), Color(0, 0, 0), 0.0, 0.7)
-	var body := MeshInstance3D.new()
-	var sm := SphereMesh.new()
-	sm.radius = 0.46
-	sm.height = 0.6
-	sm.material = body_mat
-	body.mesh = sm
-	body.scale = Vector3(1.15, 1.0, 1.15)  # coraza ancha de protector
-	root.add_child(body)
-	var eye := MeshInstance3D.new()
-	eye.name = "Eye"
-	var em := SphereMesh.new()
-	em.radius = 0.12
-	em.height = 0.24
-	em.material = _mat(Color(0.2, 0.14, 0.0), Color(1.0, 0.8, 0.25), 4.0)
-	eye.mesh = em
-	eye.position = Vector3(0, 0.02, -0.4)
-	root.add_child(eye)
-	for rx in [-0.55, 0.55]:
-		_visual_box(root, Vector3(0.3, 0.05, 0.3), Vector3(rx, 0.24, 0), body_mat)
-	var light := OmniLight3D.new()
-	light.name = "EyeLight"
-	light.light_color = Color(1.0, 0.8, 0.25)
-	light.light_energy = 0.9
-	light.omni_range = 5.0
-	root.add_child(light)
-	var tag := Label3D.new()
-	tag.text = "GUARDIAN"
-	tag.font_size = 56
-	tag.modulate = Color(1.0, 0.85, 0.4)
-	tag.position = Vector3(0, 0.7, 0)
-	tag.scale = Vector3(0.004, 0.004, 0.004)
-	tag.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-	root.add_child(tag)
-	return root
+# --- Drones: retirados del Bloque 001 -------------------------------------------
+# Los constructores de Scout/Guardian de este builder se retiran
+# con el despliegue (decisión de Sr. Stone, 2026-12-20,
+# DECISION-DRONES-DEL-WATCHER-2026-12-20.md): los drones son el
+# poder de The Watcher (bloques 004–006) y su código vive
+# intacto en scripts/drones/; los constructores de los demás
+# bloques conservan sus propias copias.
 
 
 # --- Escena del Banco Central ---------------------------------------------------
@@ -703,24 +610,13 @@ func _build_level() -> Node3D:
 	level.add_child(_build_node("NodeD", Vector3(20, 0, -23.5), "block_sequence"))
 	level.add_child(_build_node("NodeF", Vector3(0, 0, -25.0), "nonce"))
 
-	# Drones Scout con sus rutas de patrulla (marcadores hijos del nivel)
-	var drone_parents := Node3D.new()
-	drone_parents.name = "DronePatrolPoints"
-	level.add_child(drone_parents)
-	var d1_markers: Array[Node3D] = []
-	for p in [Vector3(-24, 2.3, -12), Vector3(-8, 2.3, -20), Vector3(-8, 2.3, -4), Vector3(-24, 2.3, -4)]:
-		var mk := Marker3D.new()
-		mk.position = p
-		drone_parents.add_child(mk)
-		d1_markers.append(mk)
-	var d2_markers: Array[Node3D] = []
-	for p in [Vector3(24, 2.3, -4), Vector3(8, 2.3, -4), Vector3(8, 2.3, -20), Vector3(24, 2.3, -12)]:
-		var mk2 := Marker3D.new()
-		mk2.position = p
-		drone_parents.add_child(mk2)
-		d2_markers.append(mk2)
-	level.add_child(_build_drone("DroneScout1", Vector3(-16, 2.3, -8), d1_markers))
-	level.add_child(_build_drone("DroneScout2", Vector3(16, 2.3, -8), d2_markers))
+	# SIN drones en el Bloque 001 (decisión de Sr. Stone,
+	# 2026-12-20, DECISION-DRONES-DEL-WATCHER-2026-12-20.md):
+	# los drones responden a los poderes del killer y son de
+	# The Watcher (bloques 004–006); el Banquero no los tiene
+	# entre sus poderes, así que este constructor ya no
+	# despliega Scout ni Guardian. El código de los drones
+	# (scripts/drones/) se conserva intacto para el Watcher.
 
 	# Protocol Loop (GDD §3I): la columnata (z = -16) tiene 6 vanos entre
 	# pilares (centros x = -20, -12, -4, 4, 12, 20). Los dos centrales
@@ -952,21 +848,10 @@ func _build_level() -> Node3D:
 	vault_label.scale = Vector3(0.003, 0.003, 0.003)
 	level.add_child(vault_label)
 
-	# Scout 3 (DISENO §4.6): el rectángulo del Archivo a 2,3 m.
-	# SALVEDAD registrada: el rectángulo literal del diseño
-	# (x ±40, z de -44 a -33) cruzaría el despacho sellado y las
-	# propias filas de estanterías; la ruta construida recorre los
-	# callejones — la franja del Ledger (z=-41,5) y el callejón
-	# central (z=-36,5) — cruzando las filas solo por sus huecos
-	# de x=±38: barre los callejones que las cámaras de J no ven
-	# fijos, que es su función en el diseño.
-	var d3_markers: Array[Node3D] = []
-	for p in [Vector3(-38, 2.3, -41.5), Vector3(38, 2.3, -41.5), Vector3(38, 2.3, -36.5), Vector3(-38, 2.3, -36.5)]:
-		var mk3 := Marker3D.new()
-		mk3.position = p
-		drone_parents.add_child(mk3)
-		d3_markers.append(mk3)
-	level.add_child(_build_drone("DroneScout3", Vector3(0, 2.3, -41.5), d3_markers))
+	# El Scout 3 que patrullaba el Archivo (DISENO §4.6) se
+	# retira con el resto de drones del bloque (decisión de
+	# Sr. Stone, 2026-12-20): el Archivo queda vigilado por
+	# las cámaras de cáscara y la patrulla del Banco.
 
 	# Rack R2 (DISENO §4.3): bloque físico en el callejón central
 	# del Archivo, adosado a la cara sur de la fila 2 (el diseño lo
@@ -1099,28 +984,11 @@ func _build_level() -> Node3D:
 	elabel.scale = Vector3(0.003, 0.003, 0.003)
 	extraction.add_child(elabel)
 
-	# El Guardian de la esclusa (DISENO §4.6): ruta corta K —
-	# tesorería (+40,-22) <-> esclusa (+40,-2) a 3,6 m/s, la
-	# velocidad de su clase en el diseño; vuela a 2,3 m como
-	# todos los drones del mapa. Su cobertura ROTATIVA (20 s en
-	# cada sala, GuardianDrone.COVERAGE_WAIT_SECONDS) la aplica
-	# el nivel 001 al registrar sus sistemas (patrol_wait_time
-	# del cuerpo compartido), como los demás sistemas de la
-	# Etapa 2 — por eso aquí no se guarda en la escena. El nivel
-	# también completa ahí la ruta con el carril oeste (x=37)
-	# que rodea el rack R3: el eje recto x=40 choca con él.
-	# guard_node_id vacío: en el 001 no guarda un nodo — guarda
-	# la extracción, que es su puesto en el diseño.
-	var g_markers: Array[Node3D] = []
-	for p in [Vector3(40, 2.3, -22), Vector3(40, 2.3, -2)]:
-		var gmk := Marker3D.new()
-		gmk.position = p
-		drone_parents.add_child(gmk)
-		g_markers.append(gmk)
-	var guardian := _build_guardian("DroneGuardianK", "", Vector3(40, 2.3, -22), g_markers)
-	guardian.set("patrol_speed", 3.6)
-	guardian.set("hover_height", 2.3)
-	level.add_child(guardian)
+	# El Guardian de la esclusa (DISENO §4.6) se retira del
+	# bloque (decisión de Sr. Stone, 2026-12-20): qué vigila
+	# la Tesorería sin él es el punto abierto (a) de la
+	# decisión — se resuelve con el arsenal propio del
+	# Banquero, no con el sistema de otro killer.
 
 	# Rack R3 (DISENO §4.3): bloque físico en el pasillo principal
 	# de la tesorería (+40, -12), con el mismo lenguaje que R2 y
