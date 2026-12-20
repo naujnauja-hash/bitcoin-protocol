@@ -811,6 +811,27 @@ else
 	printf "%-16s %10s %7s %7ss %s\n" "test_arsenal_wheel" "$AW_PASSES" "0" "$((AW_END - AW_START))" "OK"
 fi
 rm -f "$AW_LOG"
+# LA HALVIN-GUN sobre el arsenal (Etapa 3, EL JUGADOR): nace
+# bloqueada en el arsenal del 001, ensamblarla la desbloquea en
+# la rueda y la foto vuelca su estado vivo (piezas, combustible
+# y carga); la descarga gasta 1 de fuel por objetivo.
+HA_LOG="$(mktemp)"
+HA_START=$(date +%s)
+timeout 300 "$GODOT" --headless --path . "res://tools/test_halvin_arsenal.tscn" > "$HA_LOG" 2>&1
+HA_CODE=$?
+HA_END=$(date +%s)
+HA_PASSES=$(grep -c "^PASS " "$HA_LOG" || true)
+HA_FAILS=$(grep -c "^FAIL " "$HA_LOG" || true)
+HA_SCRIPTERR=$(grep -c "SCRIPT ERROR" "$HA_LOG" || true)
+if [ "$HA_CODE" -ne 0 ] || [ "$HA_FAILS" -ne 0 ] || [ "$HA_SCRIPTERR" -ne 0 ]; then
+	printf "%-16s %10s %7s %7ss %s\n" "test_halvin_arsenal" "$((HA_PASSES + HA_FAILS))" "$HA_FAILS" "$((HA_END - HA_START))" "FALLA (exit=$HA_CODE fail=$HA_FAILS script_error=$HA_SCRIPTERR)"
+	cp "$HA_LOG" "/tmp/run_tests-halvin-arsenal.log"
+	echo "  registro de la falla: /tmp/run_tests-halvin-arsenal.log"
+	TOTAL_FAIL=1
+else
+	printf "%-16s %10s %7s %7ss %s\n" "test_halvin_arsenal" "$HA_PASSES" "0" "$((HA_END - HA_START))" "OK"
+fi
+rm -f "$HA_LOG"
 if [ "$TOTAL_FAIL" -ne 0 ]; then
 	echo "SUITE: FALLO"
 	exit 1
