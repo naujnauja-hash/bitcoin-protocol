@@ -75,3 +75,10 @@ Imágenes que la acompañan (archivadas en assets/concepto-final/):
 Registrado el 2026-12-20 «para luego», por orden de Sr. Stone. Nada en construcción.
 Cuando llegue el diseño del tramo de llegada, esta propuesta es su primera candidata
 y los dos conflictos se le presentan para su decisión.
+
+**Calibración de Sr. Stone (2026-12-20 12:25 AST):** «No sé si las imágenes son lo más
+acertado pero ajá, va por ahí» — las cuatro imágenes son referencia de DIRECCIÓN, no el
+aspecto literal a copiar (a diferencia de los retratos oficiales, que sí son la vara).
+Lo que manda es la idea: la infiltración de llegada, la puerta como cara pública del
+régimen y el combate con codificación bajo presión; el aspecto concreto, cuando llegue
+su momento, se calibra contra los estándares visuales ya aprobados del juego.
