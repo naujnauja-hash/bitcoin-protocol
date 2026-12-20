@@ -528,23 +528,61 @@ su inteligencia, herramientas y capacidad para esconderse.
 ### B. Las computadoras Bitcoin (mecánica central)
 
 Cada nivel tiene entre 3 y 5 estaciones informáticas, según su dificultad.
+**El Bloque 001 tiene CINCO** (decisión de Sr. Stone, 2026-12-20: el bloque
+sube de tres a cinco computadoras, con el Sistema de Descripción de abajo).
 
 Flujo: te acercas → inicias la conexión → aparece la interfaz de procesamiento → debes
 completar un desafío → si lo terminas, el nodo queda registrado como completado.
+Cada conexión empieza con la **animación de conectar la laptop** del personaje
+(cada personaje jugable tiene su laptop personalizada; su estilo concreto lo
+define Sr. Stone — punto abierto).
 
-**El problema es el tiempo:** cada computadora tiene un límite de procesamiento. Si el
-temporizador llega a cero, la computadora **explota** y genera una alerta sonora.
+**El problema es el tiempo — regla de presión CERRADA (2026-12-20):** cada
+computadora trabaja con una ventana de **30 segundos por intento**. Si el
+temporizador llega a cero, la computadora **explota** y genera una alerta
+sonora. Si el jugador se desconecta antes — porque huye, porque lo
+interrumpen —, **el progreso se conserva** y el temporizador se reinicia al
+reconectar: los desafíos largos se resuelven en varias sesiones cortas bajo
+presión, nunca de una sentada segura. *(Esta es la cifra vigente: cualquier
+redacción anterior con otra ventana — 45 s — queda corregida a 30 s.)*
 
 Consecuencias de la explosión:
 
 - El enemigo recibe tu ubicación aproximada.
-- Los drones cercanos investigan el ruido.
+- Los drones cercanos investigan el ruido (donde los haya: los drones son
+  del tramo de THE WATCHER, §3E; en el Bloque 001 no hay drones).
 - Se activa una alarma de seguridad.
 - Algunas puertas pueden bloquearse.
 - Aumenta el nivel de vigilancia.
 
 Debe existir diferencia entre fallar un rompecabezas y dejar explotar la computadora:
 no todo error tiene la misma penalización.
+
+#### El Sistema de Descripción del Bloque 001 (adoptado el 2026-12-20)
+
+Las cinco computadoras del Bloque 001 no son cinco veces el mismo trámite:
+cada terminal plantea un **tipo de desafío distinto** y entrega **una
+pista**; con las cinco pistas se descubre la **contraseña maestra** que
+abre la Esclusa (§3H). Filosofía: **inteligencia bajo persecución** — el
+sistema solo usa canales justos (ruido, tiempo de permanencia, repetición,
+comportamiento, interrupciones); el enemigo nunca aparece por magia.
+
+| # | Terminal | Zona | Tipo de desafío | Pista que entrega |
+|---|---|---|---|---|
+| 1 | NodeB | B · Server Room | **Hash Alignment** | Pieza directa |
+| 2 | NodeD | D · Network Room | **Blockchain Validation** | Pieza directa |
+| 3 | NodeF | F · Core Terminal | **Code Reconstruction** | Pieza directa |
+| 4 | NodeJ | J · El Archivo de la Deuda | **Network Reconstruction** | La **lógica de orden** + su pieza |
+| 5 | NodeI | I · La Cisterna | **Signal Decryption** | La **lógica de transformación** + su pieza cifrada |
+
+**Sistema de pistas HÍBRIDO (decisión de Sr. Stone, 2026-12-20):** las
+pistas viven **en el mundo y en el inventario** a la vez — cada terminal
+muestra su pista en su pantalla al completarse (la del mundo), y el
+**inventario criptográfico** del jugador las organiza en su orden
+canónico ya interpretadas (la del inventario). El mundo proporciona; el
+inventario organiza. Sin las cinco pistas, la contraseña **no se deriva
+a medias**: el rompecabezas final exige la cadena completa. Diseño
+detallado: `DISENO-SISTEMA-CINCO-COMPUTADORAS-001-2026-12-20.md`.
 
 ### C. Los rompecabezas criptográficos
 
@@ -566,6 +604,12 @@ complejidad lógica — no solo de escribir más rápido.
 **Importante:** son simulaciones jugables inspiradas en conceptos reales de criptografía
 y Bitcoin, no operaciones sobre claves o fondos reales. SHA-256 se usa como referencia de
 autenticidad y verificación (es una función hash, no un sistema de descifrado).
+
+**En el Bloque 001**, estos desafíos toman la forma de los cinco tipos del
+Sistema de Descripción (§3B) — **Hash Alignment · Network Reconstruction ·
+Code Reconstruction · Signal Decryption · Blockchain Validation** — uno por
+terminal, sin repetir: alinear, reconstruir la red, reconstruir el código,
+sintonizar la señal y validar la cadena son cinco verbos distintos.
 
 ### D. El Banco Central: el enemigo principal
 
@@ -713,6 +757,19 @@ algoritmo de ordenamiento, clave de validación…). Debes **reconstruir el cód
 El Banco Central sabe que intentas escapar: mientras descifras el código, puede acercarse
 a tu ubicación. La última parte del nivel es una carrera entre completar la secuencia y
 sobrevivir. Si descifras, se abre la salida. Si no, puedes ser capturado.
+
+**En el Bloque 001, el código final es la contraseña maestra del Sistema de
+Descripción (§3B):** cinco fragmentos — tres piezas directas (B, D, F), la
+pieza de J que solo tiene sentido en su sitio según la **lógica de orden**, y
+la pieza de I que llega **cifrada** y se lee según la **lógica de
+transformación** que su propia terminal enseña. La Esclusa exige la cadena
+completa en su orden canónico: es el rompecabezas final del bloque, y se
+resuelve con lo que el jugador **entendió**, no con lo que recogió sin mirar.
+
+**En cooperativo (regla aprobada el 2026-12-20):** el registro de pistas es
+**del equipo entero** — compartido — y **cualquier jugador puede introducir
+la contraseña maestra en la Esclusa mientras los demás lo cubren**. En
+solitario, el mismo sistema sin cambios (§7).
 
 ### I. Protocol Loop — el sistema de persecución (diseño de Juan, 2026-12-17)
 
