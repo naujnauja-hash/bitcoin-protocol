@@ -42,7 +42,7 @@ Hoy el arma se construye con **5 componentes** (bobina de cobre, placa electrón
 - **B. No, se queda en 5.** *Porqué:* los 5 ya están colocados y jugables en el Bloque 001; cambiarlos es rehacer esa parte del mapa.
 **Al decidirla se desbloquea:** fijar la lista definitiva de componentes, sus posiciones en los bloques y el balance de construcción del arma.
 
-### 7. ¿Cómo se manifiesta THE BANKER en el Bloque 001?
+### 7. ¿Cómo se manifiesta THE BANKER en el Bloque 001? — ✅ RESUELTA (2026-12-20): aparece en persona en el 001 (Opción A de la propuesta de manifestación; ver `APROBACION-MANIFESTACION-BANKER-OPCION-A-2026-12-20.md`)
 Su encuentro cara a cara cierra su tramo en el Bloque 003, pero su dominio (trampas de bolsas de monedas, drones-cobradores, terminales del Ledger) ya recorre el 001. Falta decidir si en el primer bloque también aparece en persona. El mapa ya le reserva su despacho sellado en el Archivo de la Deuda.
 - **A. Solo dominio y sistemas en el 001 — RECOMENDADA.** Se siente su mano en todo el piso, pero su cara se guarda para el 003. *Porqué:* el primer encuentro gana fuerza si antes solo se ha sufrido su sistema.
 - **B. También un primer cara a cara breve en el 001.** *Porqué:* presenta al villano del tramo desde el inicio, pero gasta parte del impacto del 003.
