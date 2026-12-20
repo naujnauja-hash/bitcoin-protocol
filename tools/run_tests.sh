@@ -790,6 +790,27 @@ else
 	printf "%-16s %10s %7s %7ss %s\n" "test_arsenal" "$AR_PASSES" "0" "$((AR_END - AR_START))" "OK"
 fi
 rm -f "$AR_LOG"
+# Rueda radial del arsenal (Etapa 3, EL JUGADOR): Tab/L1 abre la
+# rueda con la foto viva del arsenal, el apuntado por sectores
+# elige pieza, soltar confirma solo lo que se tiene y el tiempo
+# frenado en solitario se restaura al cerrar.
+AW_LOG="$(mktemp)"
+AW_START=$(date +%s)
+timeout 300 "$GODOT" --headless --path . "res://tools/test_arsenal_wheel.tscn" > "$AW_LOG" 2>&1
+AW_CODE=$?
+AW_END=$(date +%s)
+AW_PASSES=$(grep -c "^PASS " "$AW_LOG" || true)
+AW_FAILS=$(grep -c "^FAIL " "$AW_LOG" || true)
+AW_SCRIPTERR=$(grep -c "SCRIPT ERROR" "$AW_LOG" || true)
+if [ "$AW_CODE" -ne 0 ] || [ "$AW_FAILS" -ne 0 ] || [ "$AW_SCRIPTERR" -ne 0 ]; then
+	printf "%-16s %10s %7s %7ss %s\n" "test_arsenal_wheel" "$((AW_PASSES + AW_FAILS))" "$AW_FAILS" "$((AW_END - AW_START))" "FALLA (exit=$AW_CODE fail=$AW_FAILS script_error=$AW_SCRIPTERR)"
+	cp "$AW_LOG" "/tmp/run_tests-arsenal-wheel.log"
+	echo "  registro de la falla: /tmp/run_tests-arsenal-wheel.log"
+	TOTAL_FAIL=1
+else
+	printf "%-16s %10s %7s %7ss %s\n" "test_arsenal_wheel" "$AW_PASSES" "0" "$((AW_END - AW_START))" "OK"
+fi
+rm -f "$AW_LOG"
 if [ "$TOTAL_FAIL" -ne 0 ]; then
 	echo "SUITE: FALLO"
 	exit 1

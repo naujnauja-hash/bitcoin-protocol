@@ -109,6 +109,7 @@ var _restart_timer := -1.0
 var _hud: LevelHud = null
 var _panels: PuzzlePanel = null
 var _pause_menu: PauseMenu = null
+var _arsenal_wheel: ArsenalWheel = null
 var _door_panel: MeshInstance3D
 var _door_shape: CollisionShape3D
 var _door_light: OmniLight3D
@@ -239,6 +240,12 @@ func _ready() -> void:
 	# desde _input y él mismo se cierra con la misma tecla.
 	_pause_menu = PauseMenu.new()
 	add_child(_pause_menu)
+	# Rueda radial del arsenal (Etapa 3): mantener «inventory»
+	# (Tab / L1) la abre y soltar confirma; solo se abre en los
+	# bloques que vuelcan una foto del arsenal (gancho virtual).
+	_arsenal_wheel = ArsenalWheel.new()
+	add_child(_arsenal_wheel)
+	_arsenal_wheel.wheel_confirmed.connect(_on_wheel_piece_selected)
 	if hud_node:
 		_panels.build(hud_node, _total_fragments())
 		_panels.puzzle_option_chosen.connect(_on_puzzle_option)
@@ -274,6 +281,20 @@ func _input(event: InputEvent) -> void:
 			get_viewport().set_input_as_handled()
 		return
 	if _finished:
+		return
+	# Rueda del arsenal: soltar «inventory» con la rueda abierta
+	# confirma la pieza destacada; pulsarlo sin rueda la abre si
+	# el bloque tiene arsenal que mostrar.
+	if _arsenal_wheel and _arsenal_wheel.is_open:
+		if event.is_action_released("inventory"):
+			_arsenal_wheel.close_wheel(true)
+			get_viewport().set_input_as_handled()
+		return
+	if event.is_action_pressed("inventory"):
+		var snap := _arsenal_snapshot()
+		if not snap.is_empty() and _arsenal_wheel:
+			_arsenal_wheel.open_wheel(snap)
+			get_viewport().set_input_as_handled()
 		return
 	if event.is_action_pressed("interact"):
 		_try_interact()
@@ -1466,6 +1487,18 @@ func _extra_status() -> String:
 
 ## Entradas propias del bloque no cubiertas por las acciones comunes.
 func _handle_level_input(_event: InputEvent) -> void:
+	pass
+
+
+## Foto del arsenal para la rueda radial (Etapa 3): vacío = este
+## bloque no abre la rueda. El 001 la vuelca desde su ArsenalSystem.
+func _arsenal_snapshot() -> Array:
+	return []
+
+
+## Pieza confirmada en la rueda radial; el bloque la valida contra
+## su sistema de arsenal. Vacío = sin efecto.
+func _on_wheel_piece_selected(_piece: String) -> void:
 	pass
 
 
