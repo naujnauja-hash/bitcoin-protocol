@@ -313,6 +313,24 @@ puntual si una toma concreta lo exigiera. **El material de video generado de
 apoyo espera la renovación del cupo de generación (lunes 2026-12-21)**; la
 captura dentro del motor no depende de ese cupo.
 
+**Addenda 2026-12-20 — THE BANKER también sale en «BLOQUE CERO».**
+Decisión de Sr. Stone (2026-12-20, al aprobar la Opción A de su
+manifestación en el Bloque 001): el Banquero **aparece también en esta
+cinemática** — es el primer killer del juego y su presentación empieza
+aquí. Su presencia queda decidida desde hoy y se incorpora cuando la
+cinemática entre en producción; el desglose finalizado de la cinemática
+no se reescribe ahora (`ADDENDA-BLOQUE-CERO-BANKER-2026-12-20.md`).
+
+**Nota 2026-12-20 — el tramo de llegada (pieza futura, no es un nivel).**
+Antes del Bloque 001 habrá además un **tramo de llegada**: lo que el
+jugador hace para **llegar** al primer nivel — «como el bloque cero»,
+en palabras de Sr. Stone, pero **no es un nivel** ni un bloque más de la
+cadena. Lo diseñará él cuando llegue su momento; hoy solo queda
+reservado su sitio (`DECISION-AGUA-Y-LLEGADA-BLOQUE-001-2026-12-20.md`).
+**Punto ABIERTO:** si ese tramo absorbe a esta cinemática, la acompaña o
+va aparte se decide cuando Sr. Stone lo diseñe; este desglose no se
+toca por esta nota.
+
 ## 1B. El mundo — LA GRAN PROHIBICIÓN (premisa de Sr. Stone, 2026-12-17)
 
 Todo lo anterior — la instalación, los killers, la escalera de poder de la
