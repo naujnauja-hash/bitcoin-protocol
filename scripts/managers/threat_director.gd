@@ -43,6 +43,11 @@ var door_uses_total := 0
 var door_by_id: Dictionary = {}
 var chases_ended := 0
 var hides_after_chase := 0
+# Sensores de suelo del Bloque 001 (Etapa 2, diseño §4.5): pasos
+# registrados por zona. Un paso es un DATO de hábito, nunca una
+# posición revelada: el Director solo suma que alguien cruzó.
+var sensor_steps := 0
+var sensor_by_id: Dictionary = {}
 
 # --- Límites por nivel -------------------------------------------------------
 
@@ -159,6 +164,14 @@ func register_hide_after_chase(spot_id: String) -> void:
 	hides_after_chase += 1
 	if spot_id != "":
 		register_hiding(spot_id, 0.0)
+
+
+## Un sensor de suelo registró un paso en su zona (cruce sin
+## agacharse, o despertar del sensor dormido). Solo cuenta el
+## hábito; no guarda posición alguna del jugador.
+func register_sensor_step(sensor_id: String) -> void:
+	sensor_steps += 1
+	sensor_by_id[sensor_id] = int(sensor_by_id.get(sensor_id, 0)) + 1
 
 
 func register_computer_explosion() -> void:
@@ -357,6 +370,7 @@ func get_profile() -> Dictionary:
 		"saltos_ventana": vault_total,
 		"usos_puerta": door_uses_total,
 		"escondites_tras_persecucion": hides_after_chase,
+		"pasos_sensor": sensor_steps,
 		"orden_predecible": _hack_order_is_predictable(),
 		"tiempo_medio_puzzle": _average_puzzle_time(),
 		"adaptacion_maxima": int(adaptation_caps.get(current_level, 1)),
@@ -381,6 +395,8 @@ func reset_stats() -> void:
 	door_by_id.clear()
 	chases_ended = 0
 	hides_after_chase = 0
+	sensor_steps = 0
+	sensor_by_id.clear()
 	puzzle_times.clear()
 	hack_order.clear()
 	active_adaptations.clear()
