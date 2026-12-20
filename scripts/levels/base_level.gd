@@ -139,9 +139,13 @@ var _bank_zone := ""
 
 ## Señal de proximidad de vigilancia (T4 de la guía; NN #21/#22):
 ## la calcula ProximitySignal solo con distancias — sin línea de
-## vista y sin dirección — y el HUD muestra solo el anillo.
+## vista y sin dirección. El canal principal es el OÍDO (Paso 2
+## del plan de cierre de brechas): ProximityPulse convierte el
+## anillo en un latido que se acelera y sube al acercarse la
+## amenaza; el texto del HUD queda como apoyo, no como canal.
 var _proximity: ProximitySignal = null
 var _proximity_ring := 0
+var _proximity_pulse: ProximityPulse = null
 
 var _hiding_spots: Array = []
 var _chase_doors: Array = []
@@ -224,6 +228,9 @@ func _ready() -> void:
 	Telemetry.record("level_start", {"block": _get_campaign_block()})
 	_proximity = ProximitySignal.new()
 	_proximity.ring_changed.connect(_on_proximity_ring_changed)
+	_proximity_pulse = ProximityPulse.new()
+	_proximity_pulse.name = "ProximityPulse"
+	add_child(_proximity_pulse)
 	if _bank:
 		Telemetry.attach_bank(_bank)
 	var exit_zone := get_node_or_null("ExitPortal/ExitZone") as Area3D
@@ -1156,6 +1163,8 @@ func _update_proximity() -> void:
 		emitters.append({"pos": (d as Node3D).global_position,
 			"regime": ProximitySignal.Regime.SCOUT})
 	_proximity_ring = _proximity.update(_player.global_position, emitters)
+	if _proximity_pulse:
+		_proximity_pulse.set_ring(_proximity_ring)
 	if _proximity_ring == ProximitySignal.Ring.NONE:
 		_hud.set_proximity("")
 	else:

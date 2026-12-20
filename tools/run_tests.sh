@@ -920,6 +920,27 @@ else
 	printf "%-16s %10s %7s %7ss %s\n" "test_jump" "$JP_PASSES" "0" "$((JP_END - JP_START))" "OK"
 fi
 rm -f "$JP_LOG"
+# Pulso de proximidad (Paso 2 del plan de cierre de brechas):
+# la cercanía del perseguidor se oye — latido por anillos con
+# ritmo y volumen monótonos, silencio fuera de anillo, y el
+# nodo integrado en el Bloque 001 siguiendo a la señal.
+PP_LOG="$(mktemp)"
+PP_START=$(date +%s)
+timeout 120 "$GODOT" --headless --path . "res://tools/test_proximity_pulse.tscn" > "$PP_LOG" 2>&1
+PP_CODE=$?
+PP_END=$(date +%s)
+PP_PASSES=$(grep -c "^PASS " "$PP_LOG" || true)
+PP_FAILS=$(grep -c "^FAIL " "$PP_LOG" || true)
+PP_SCRIPTERR=$(grep -c "SCRIPT ERROR" "$PP_LOG" || true)
+if [ "$PP_CODE" -ne 0 ] || [ "$PP_FAILS" -ne 0 ] || [ "$PP_SCRIPTERR" -ne 0 ]; then
+	printf "%-16s %10s %7s %7ss %s\n" "test_proximity_pulse" "$((PP_PASSES + PP_FAILS))" "$PP_FAILS" "$((PP_END - PP_START))" "FALLA (exit=$PP_CODE fail=$PP_FAILS script_error=$PP_SCRIPTERR)"
+	cp "$PP_LOG" "/tmp/run_tests-proximity-pulse.log"
+	echo "  registro de la falla: /tmp/run_tests-proximity-pulse.log"
+	TOTAL_FAIL=1
+else
+	printf "%-16s %10s %7s %7ss %s\n" "test_proximity_pulse" "$PP_PASSES" "0" "$((PP_END - PP_START))" "OK"
+fi
+rm -f "$PP_LOG"
 if [ "$TOTAL_FAIL" -ne 0 ]; then
 	echo "SUITE: FALLO"
 	exit 1
