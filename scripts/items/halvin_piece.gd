@@ -44,6 +44,9 @@ var zone_label := ""
 var prop_kind := "crate"
 
 var _piece_mat: StandardMaterial3D = null
+## La malla de la pieza misma (lo único que desaparece al
+## recogerla; el mueble y su colisión permanecen en el mundo).
+var _piece_mesh: MeshInstance3D = null
 ## Posición local de la pieza sobre su mueble: el punto que el
 ## sistema mira para decidir «vista» (fuera del volumen del
 ## mueble, para que el rayo no lo corte el propio escondite).
@@ -57,12 +60,26 @@ func _ready() -> void:
 
 ## Recogida definitiva, como todo recogible del Arsenal: no
 ## reaparece en la misma partida.
+##
+## Arreglo del playtest 2026-12-20: al recoger desaparece
+## SOLO la pieza. Antes se ocultaba el cuerpo entero y con él
+## el mueble completo del escondite (el banco, el armario, la
+## fila de casilleros…) y su colisión — el jugador recogía un
+## objeto y veía desaparecer media sala. El mueble es un sitio
+## del mundo: permanece, con su colisión.
 func collect() -> bool:
 	if collected:
 		return false
 	collected = true
-	visible = false
+	if _piece_mesh != null:
+		_piece_mesh.visible = false
 	return true
+
+
+## ¿Sigue visible la pieza sobre el mueble? (Para las pruebas
+## y el sistema: tras recogerla, no; el mueble, sí.)
+func piece_visible() -> bool:
+	return _piece_mesh != null and _piece_mesh.visible
 
 
 ## El punto que el sistema mira para decidir «vista»: el centro
@@ -183,4 +200,5 @@ func _build_prop() -> void:
 	piece.material_override = _piece_mat
 	piece.position = piece_pos
 	_piece_offset = piece_pos
+	_piece_mesh = piece
 	add_child(piece)
