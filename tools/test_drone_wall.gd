@@ -2,7 +2,7 @@ extends Node
 ## PRUEBA DE PARED DE DRONES — Fase 1.5, Tarea 6 (migración Scout).
 ##
 ## Verifica el cuerpo físico nuevo de los drones (PROPUESTA-
-## CUERPOS-TAREA6.md §2.2) en el Bloque 001:
+## CUERPOS-TAREA6.md §2.2) en el Bloque 004:
 ##   1. el Scout es CharacterBody3D flotante, capa 4 (valor 8),
 ##      máscara 3, con CollisionShape3D de esfera r=0.45;
 ##   2. lanzado contra el pilar de la columnata norte (x=0, z=-16,
@@ -14,6 +14,14 @@ extends Node
 ##   4. el Hunter del Bloque 004 hereda el mismo cuerpo vía builder.
 ## Antes de la Tarea 6 el dron era Node3D movido por código y esta
 ## prueba fallaba: cruzaba el pilar en línea recta.
+## El cuerpo se verifica en el 004 — donde los drones SÍ
+## despliegan — desde la decisión de Sr. Stone del 2026-12-20
+## (DECISION-DRONES-DEL-WATCHER-2026-12-20.md): el Bloque 001
+## queda sin drones porque son el poder de The Watcher
+## (004–006). La columnata norte del 004 es idéntica a la del
+## 001 (mismo pilar en (0, -16), misma caja), así que las
+## expectativas no cambian; antes la sección 1 usaba el Scout
+## que el 001 desplegaba.
 
 var _assert: TestAssert
 
@@ -29,23 +37,23 @@ func _ready() -> void:
 	_assert = TestAssert.new()
 	add_child(_assert)
 
-	# --- Bloque 001: cuerpo y choque contra el pilar -----------------
-	var packed: PackedScene = load("res://scenes/levels/level_01.tscn")
+	# --- Bloque 004: cuerpo y choque contra el pilar -----------------
+	var packed: PackedScene = load("res://scenes/levels/level_04.tscn")
 	var level: Node = packed.instantiate()
 	add_child(level)
 	await get_tree().physics_frame
 	await get_tree().physics_frame
 	var drone: Node = level.get_node("DroneScout1")
-	_assert.check(drone is CharacterBody3D, "dron 001: es CharacterBody3D")
+	_assert.check(drone is CharacterBody3D, "dron 004: es CharacterBody3D")
 	var body := drone as CharacterBody3D
-	_assert.check(body.collision_layer == 8, "dron 001: capa 4 drones (valor 8)")
-	_assert.check(body.collision_mask == 3, "dron 001: máscara 3 (mundo+jugador)")
+	_assert.check(body.collision_layer == 8, "dron 004: capa 4 drones (valor 8)")
+	_assert.check(body.collision_mask == 3, "dron 004: máscara 3 (mundo+jugador)")
 	_assert.check(body.motion_mode == CharacterBody3D.MOTION_MODE_FLOATING,
-		"dron 001: modo flotante")
+		"dron 004: modo flotante")
 	var cs := _shape_of(body)
 	_assert.check(cs != null and cs.shape is SphereShape3D
 		and absf((cs.shape as SphereShape3D).radius - 0.45) < 0.01,
-		"dron 001: forma esférica r=0.45")
+		"dron 004: forma esférica r=0.45")
 
 	# El jugador lejos: el dron debe investigar el ruido, no perseguir.
 	var player: Node3D = get_tree().get_first_node_in_group("player") as Node3D
@@ -69,30 +77,23 @@ func _ready() -> void:
 			if p.z < -14.80:
 				entered_pillar = true
 	print("TEST dron profundidad máxima frente al pilar z=", deepest)
-	_assert.check(not entered_pillar, "dron 001: nunca entra en el pilar")
+	_assert.check(not entered_pillar, "dron 004: nunca entra en el pilar")
 	_assert.check(body.global_position.z > -15.2,
-		"dron 001: se detiene ante la cara del pilar (z=%.2f)" % body.global_position.z)
+		"dron 004: se detiene ante la cara del pilar (z=%.2f)" % body.global_position.z)
 	_assert.check(min_z < -13.0,
-		"dron 001: avanzó hacia el ruido antes de chocar (min_z=%.2f)" % min_z)
+		"dron 004: avanzó hacia el ruido antes de chocar (min_z=%.2f)" % min_z)
 
 	# --- Estado caído: el cuerpo deja de bloquear --------------------
 	body.call("incapacitate")
-	_assert.check(body.collision_layer == 0, "dron 001: incapacitado sin capa")
-	_assert.check(cs != null and cs.disabled, "dron 001: incapacitado sin forma activa")
-	remove_child(level)
-	level.free()
-	await get_tree().process_frame
+	_assert.check(body.collision_layer == 0, "dron 004: incapacitado sin capa")
+	_assert.check(cs != null and cs.disabled, "dron 004: incapacitado sin forma activa")
 
 	# --- Bloque 004: el Hunter hereda el cuerpo ----------------------
-	var packed4: PackedScene = load("res://scenes/levels/level_04.tscn")
-	var level4: Node = packed4.instantiate()
-	add_child(level4)
-	await get_tree().physics_frame
-	var hunter: Node = level4.get_node("HunterDrone")
+	var hunter: Node = level.get_node("HunterDrone")
 	_assert.check(hunter is CharacterBody3D, "hunter 004: es CharacterBody3D")
 	_assert.check((hunter as CharacterBody3D).collision_layer == 8,
 		"hunter 004: capa 4 drones (valor 8)")
 	_assert.check(_shape_of(hunter) != null, "hunter 004: tiene forma de colisión")
-	remove_child(level4)
-	level4.free()
+	remove_child(level)
+	level.free()
 	_assert.finish()

@@ -133,8 +133,8 @@ func _ready() -> void:
 	_assert.check(sealable != null
 		and is_equal_approx(float(sealable.get("bank_force_delay")), 4.0),
 		"zona J: la sellable F<->J fuerza en 4,0 s (clase sellable, DISENO §6.5)")
-	_assert.check(level.get_node_or_null("DroneScout3") != null,
-		"zona J: el Scout 3 patrulla el Archivo")
+	_assert.check(level.get_node_or_null("DroneScout3") == null,
+		"zona J: el Archivo queda SIN Scout — los drones son de The Watcher (decisión 2026-12-20)")
 	_assert.check(level.get_node_or_null("RackR2") != null,
 		"zona J: el rack R2 corta el callejón central")
 	var bank: Node = level.get_node("CentralBank")

@@ -1,7 +1,15 @@
 extends Node
 ## Prueba headless v0.2: instancia el nivel, deja correr la física y verifica:
-## patrulla del Banco Central, 3 nodos, 4 drones, hackeo completable,
-## EMP que gasta carga y desactiva un dron en radio, y puerta presente.
+## patrulla del Banco Central, 3 nodos, el bloque SIN drones
+## desplegados (decisión de Sr. Stone, 2026-12-20: los drones
+## son el poder de The Watcher y el 001 no despliega ninguno),
+## hackeo completable, EMP que gasta carga y desactiva un dron
+## en radio, y puerta presente. Las secciones de sistema que
+## necesitan un dron por blanco (EMP, Flipper, sonido,
+## arsenal) trabajan sobre drones de apoyo que ESTA prueba
+## construye en el acto — mismo patrón de fixture que
+## test_guardian_rotation —: los sistemas se siguen
+## verificando; el despliegue del nivel, ya no.
 
 var _level: Node
 var _player: Node3D
@@ -13,6 +21,29 @@ var _assert: TestAssert
 var _tp_stage := 0
 var _tp_t := 0.0
 var _tp_start_pos := Vector3.ZERO
+
+const ScoutScript := preload("res://scripts/drones/scout_drone.gd")
+
+
+## Dron de apoyo de la suite: un Scout construido por la propia
+## prueba (cuerpo del sistema + esfera r=0,45, sin ruta) para
+## ejercer los sistemas que lo tienen por blanco. NO es
+## despliegue del nivel: el 001 no despliega drones.
+func _make_scout_fixture(fixture_name: String, pos: Vector3) -> CharacterBody3D:
+	var drone := ScoutScript.new() as CharacterBody3D
+	drone.name = fixture_name
+	var cs := CollisionShape3D.new()
+	var sphere := SphereShape3D.new()
+	sphere.radius = 0.45
+	cs.shape = sphere
+	drone.add_child(cs)
+	var no_points: Array[Node3D] = []
+	drone.set("patrol_points", no_points)
+	_level.add_child(drone)
+	if not drone.is_in_group("electronic_enemies"):
+		drone.add_to_group("electronic_enemies")
+	drone.global_position = pos
+	return drone
 
 
 func _ready() -> void:
@@ -39,10 +70,17 @@ func _physics_process(delta: float) -> void:
 		var drones := get_tree().get_nodes_in_group("electronic_enemies")
 		print("TEST nodes=", nodes.size(), " drones=", drones.size())
 		_assert.check_eq(nodes.size(), 3, "001 nodos")
-		# 3 Scout desde la sesión de la Zona J (el Scout 3 patrulla
-		# el Archivo) + el Guardian de la esclusa desde la sesión
-		# de la Zona K (DISENO-MAPA §4.6).
-		_assert.check_eq(drones.size(), 4, "001 drones")
+		# El bloque NO despliega drones: son el poder de The
+		# Watcher (decisión de Sr. Stone, 2026-12-20,
+		# DECISION-DRONES-DEL-WATCHER-2026-12-20.md) y el
+		# Banquero no los tiene entre sus poderes.
+		_assert.check_eq(drones.size(), 0, "001 sin drones desplegados")
+		# Las secciones de sistema de abajo (EMP, Flipper,
+		# sonido, arsenal) necesitan drones como blanco: la
+		# prueba construye dos de apoyo y trabaja sobre ellos.
+		_make_scout_fixture("FixtureScoutA", Vector3(0, 2.3, 20))
+		_make_scout_fixture("FixtureScoutB", Vector3(4, 2.3, 20))
+		drones = get_tree().get_nodes_in_group("electronic_enemies")
 		# Hackeo: iniciar y completar el primer nodo.
 		if nodes.size() > 0:
 			var n = nodes[0]

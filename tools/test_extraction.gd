@@ -180,14 +180,8 @@ func _ready() -> void:
 		"001: la E<->K NO se sella (es acceso de la esclusa)")
 	_assert.check(not bool(door_cl.get("is_closed")) and not bool(door_cl.call("is_locked")),
 		"001: la C<->L tampoco se sella (la escalada es una sola puerta)")
-	var guardian: Node = level.get_node_or_null("DroneGuardianK")
-	var points: Array = guardian.get("patrol_points")
-	_assert.check(points.size() == 1,
-		"001: el Guardian se FIJA en un solo puesto (la esclusa)")
-	if points.size() == 1:
-		_assert.check((points[0] as Node3D).position
-			.is_equal_approx(GateScript.AIRLOCK_POST),
-			"001: ese puesto es la esclusa (40, -2)")
+	_assert.check(level.get_node_or_null("DroneGuardianK") == null,
+		"001: la esclusa queda SIN Guardian — los drones son de The Watcher (decisión 2026-12-20)")
 	# La salida abierta activa la extracción y su puerta sube.
 	level.call("_open_exit")
 	_assert.check(bool(level.get("_exit_open")),

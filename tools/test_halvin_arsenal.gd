@@ -16,6 +16,30 @@ extends Node
 
 var _assert: TestAssert
 
+const ScoutScript := preload("res://scripts/drones/scout_drone.gd")
+
+
+## Dron de apoyo de la suite (mismo patrón que test_run): el
+## bloque ya no despliega drones (decisión de Sr. Stone,
+## 2026-12-20), así que el blanco de la descarga lo construye
+## la propia prueba.
+func _make_scout_fixture(parent_level: Node, fixture_name: String,
+		pos: Vector3) -> CharacterBody3D:
+	var drone := ScoutScript.new() as CharacterBody3D
+	drone.name = fixture_name
+	var cs := CollisionShape3D.new()
+	var sphere := SphereShape3D.new()
+	sphere.radius = 0.45
+	cs.shape = sphere
+	drone.add_child(cs)
+	var no_points: Array[Node3D] = []
+	drone.set("patrol_points", no_points)
+	parent_level.add_child(drone)
+	if not drone.is_in_group("electronic_enemies"):
+		drone.add_to_group("electronic_enemies")
+	drone.global_position = pos
+	return drone
+
 
 func _frames(n: int) -> void:
 	for i in n:
@@ -82,8 +106,13 @@ func _ready() -> void:
 		"001 halvin: la foto vuelca la carga en curso")
 	# Descarga completa sobre un dron en rango: gasta 1 de fuel.
 	frank.set("charge_fraction", 1.0)
+	# El bloque no despliega drones (decisión de Sr. Stone,
+	# 2026-12-20): el blanco lo construye la propia prueba.
 	var drones := get_tree().get_nodes_in_group("electronic_enemies")
-	_assert.check(drones.size() > 0, "001 halvin: hay drones en el bloque")
+	_assert.check_eq(drones.size(), 0,
+		"001 halvin: el bloque no despliega drones (decisión 2026-12-20)")
+	_make_scout_fixture(level, "FixtureScoutA", Vector3(0, 2.3, 20))
+	drones = get_tree().get_nodes_in_group("electronic_enemies")
 	var d0 := drones[0] as Node3D
 	d0.global_position = player.global_position + Vector3(3, 0, 0)
 	level.call("_try_charge_release")

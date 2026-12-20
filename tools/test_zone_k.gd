@@ -148,10 +148,8 @@ func _ready() -> void:
 		_assert.check(landing.x > 31.0 and landing.x < 32.5
 			and landing.z > -9.0 and landing.z < -7.0,
 			"zona K: saltar la ventana desde E aterriza en la esclusa (%.1f, %.1f)" % [landing.x, landing.z])
-	var guardian: Node = level.get_node_or_null("DroneGuardianK")
-	_assert.check(guardian != null
-		and is_equal_approx(float(guardian.get("patrol_speed")), 3.6),
-		"zona K: el Guardian patrulla tesorería<->esclusa a 3,6 m/s (DISENO §4.6)")
+	_assert.check(level.get_node_or_null("DroneGuardianK") == null,
+		"zona K: la tesorería queda SIN Guardian — los drones son de The Watcher (decisión 2026-12-20)")
 	_assert.check(level.get_node_or_null("RackR3") != null,
 		"zona K: el rack R3 corta el pasillo principal de la tesorería")
 	var extraction: Node = level.get_node_or_null("ExtractionPoint")
