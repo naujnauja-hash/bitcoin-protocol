@@ -659,6 +659,21 @@ func _build_level() -> Node3D:
 	# persecución (mesa de loop: el jugador y el Banco la circulan).
 	level.add_child(_build_hiding_spot("HideDarkWest", "zona_oscura_oeste_c", "dark_zone", Vector3(-20, 0, 0)))
 	level.add_child(_build_hiding_spot("HideDarkEast", "zona_oscura_este_e", "dark_zone", Vector3(20, 0, 0)))
+	# Mínimos M1 del estudio de cobertura (2026-12-20): los 3
+	# escondites que DISENO §4.2 preveía para la cámara norte y
+	# nunca se construyeron — la cámara entera (B+D+F, 3 de los 5
+	# nodos) no tenía ningún escondite y hackear sin ruptura de
+	# visión en la zona era una trampa de diseño. Posiciones del
+	# papel: sombras de racks en (-25, -27) y (+25, -27) y la mesa
+	# bajo la consola en (+8, -27). SALVEDAD de las sombras: van
+	# 0,5 m más al norte (-27.5) porque en -27 la cápsula del
+	# jugador (r = 0,35) solapaba la fila de racks (su cara norte
+	# llega a -26.95); en -27.5 la cápsula cabe exacta en el hueco
+	# de 1,05 m entre los racks y el muro. Distancias al nodo:
+	# B 6,4 m · D 6,4 m · F 8,2 m — todas <= 12 m (mínimo M1).
+	level.add_child(_build_hiding_spot("HideDarkServerB", "sombra_racks_b", "dark_zone", Vector3(-25, 0, -27.5)))
+	level.add_child(_build_hiding_spot("HideDarkServerD", "sombra_racks_d", "dark_zone", Vector3(25, 0, -27.5)))
+	level.add_child(_build_hiding_spot("HideDeskConsoleF", "mesa_consola_f", "desk", Vector3(8, 0, -27)))
 	var loop_body := StaticBody3D.new()
 	loop_body.collision_layer = 1  # Tarea 5: mundo_estatico
 	loop_body.collision_mask = 0
@@ -803,6 +818,11 @@ func _build_level() -> Node3D:
 	# junto a la desembocadura, que es su sitio en el flujo.
 	level.add_child(_build_hiding_spot("HideLockerDock", "taquillas_muelle_h", "locker", Vector3(-30, 0, 44)))
 	level.add_child(_build_hiding_spot("HideDeskReception", "mostrador_recepcion_h", "desk", Vector3(-2, 0, 35)))
+	# Mínimo M2 del estudio de cobertura (2026-12-20): H era la
+	# zona con menos refugios del mapa (1 cada 914 m2). La
+	# galería gana las taquillas del personal junto al paso
+	# L<->H: 1 refugio más sin tocar el muelle ni la recepción.
+	level.add_child(_build_hiding_spot("HideLockerGallery", "taquillas_galeria_h", "locker", Vector3(-45, 0, 19)))
 
 	# Luces del muelle y de la recepción (DISENO §4.10): prácticos
 	# fríos como los del salón, colgando de las vigas de la zona.
@@ -829,6 +849,10 @@ func _build_level() -> Node3D:
 	# (+12, 19) y zona oscura bajo la pasarela (+30, 36).
 	level.add_child(_build_hiding_spot("HideLockerPumpRoom", "armario_bombas_i", "locker", Vector3(12, 0, 19)))
 	level.add_child(_build_hiding_spot("HideDarkCatwalk", "zona_oscura_pasarela_i", "dark_zone", Vector3(30, 0, 36)))
+	# Mínimo M2 del estudio de cobertura (2026-12-20): el vaso
+	# este de la Cisterna no tenía ningún refugio (I iba a 1 cada
+	# 724 m2). Armario de mantenimiento contra el muro este.
+	level.add_child(_build_hiding_spot("HideLockerTankEast", "armario_vaso_este_i", "locker", Vector3(50, 0, 24)))
 
 	# Luces de la cisterna (DISENO §4.10): prácticos fríos sobre el
 	# vaso; el del este cuelga libre (la viga solo cubre z en [30,33]).
@@ -898,6 +922,11 @@ func _build_level() -> Node3D:
 	level.add_child(_build_hiding_spot("HideLockerArchiveWest", "armario_archivo_oeste_j", "locker", Vector3(-34, 0, -44)))
 	level.add_child(_build_hiding_spot("HideLockerArchiveEast", "armario_archivo_este_j", "locker", Vector3(34, 0, -44)))
 	level.add_child(_build_hiding_spot("HideDarkArchive", "zona_oscura_archivo_j", "dark_zone", Vector3(-14, 0, -41)))
+	# Mínimo M1 del estudio de cobertura (2026-12-20): el Nodo J
+	# (movido al callejón sur, ver NodeJ arriba) gana su zona
+	# oscura en el mismo callejón, a 8 m del nodo (<= 12 m); el
+	# armario este del archivo queda además a 6,5 m tras la fila 3.
+	level.add_child(_build_hiding_spot("HideDarkSouthAlley", "zona_oscura_callejon_sur_j", "dark_zone", Vector3(20, 0, -41.5)))
 
 	# Luces del Archivo (DISENO §4.10): haces fríos entre
 	# estanterías y la lámpara de la sala del Ledger.
