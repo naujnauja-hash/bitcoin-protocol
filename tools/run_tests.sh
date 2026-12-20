@@ -511,6 +511,27 @@ else
 	printf "%-16s %10s %7s %7ss %s\n" "test_coin_bags" "$CB_PASSES" "0" "$((CB_END - CB_START))" "OK"
 fi
 rm -f "$CB_LOG"
+# Sensores de suelo (Etapa 2 del Bloque 001, diseño §4.5):
+# constantes (#26/#29), cruce de pie/agachado, consola de
+# desactivación, sensor dormido, las 5 zonas en el 001 (y
+# ninguna en el 002) y el Director contando los pasos.
+FS_LOG="$(mktemp)"
+FS_START=$(date +%s)
+timeout 300 "$GODOT" --headless --path . "res://tools/test_floor_sensors.tscn" > "$FS_LOG" 2>&1
+FS_CODE=$?
+FS_END=$(date +%s)
+FS_PASSES=$(grep -c "^PASS " "$FS_LOG" || true)
+FS_FAILS=$(grep -c "^FAIL " "$FS_LOG" || true)
+FS_SCRIPTERR=$(grep -c "SCRIPT ERROR" "$FS_LOG" || true)
+if [ "$FS_CODE" -ne 0 ] || [ "$FS_FAILS" -ne 0 ] || [ "$FS_SCRIPTERR" -ne 0 ]; then
+	printf "%-16s %10s %7s %7ss %s\n" "test_floor_sensors" "$((FS_PASSES + FS_FAILS))" "$FS_FAILS" "$((FS_END - FS_START))" "FALLA (exit=$FS_CODE fail=$FS_FAILS script_error=$FS_SCRIPTERR)"
+	cp "$FS_LOG" "/tmp/run_tests-floor_sensors.log"
+	echo "  registro de la falla: /tmp/run_tests-floor_sensors.log"
+	TOTAL_FAIL=1
+else
+	printf "%-16s %10s %7s %7ss %s\n" "test_floor_sensors" "$FS_PASSES" "0" "$((FS_END - FS_START))" "OK"
+fi
+rm -f "$FS_LOG"
 # Cerebro del Banquero (Etapa 2, sesión 1 — T1/T2 reescritas):
 # percepción unificada (matriz de visión con negativas: pared,
 # cono, distancia, ocultación, agachado tras pared baja; anillos
