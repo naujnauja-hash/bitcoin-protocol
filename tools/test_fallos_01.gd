@@ -14,6 +14,13 @@ extends Node
 ##    mismo jugador a este lado de la pared → ambos detectan.
 ## 4) Pared sólida: el jugador camina contra la pared norte y
 ##    queda bloqueado (no la atraviesa).
+##
+## Nota 2026-12-20: el 001 ya no despliega drones (decisión de
+## Sr. Stone, DECISION-DRONES-DEL-WATCHER-2026-12-20.md), así
+## que el Scout de esta prueba lo construye la propia suite
+## como fixture del sistema de visión de los drones — el
+## sistema que se verifica (detección con escondite y con
+## oclusión) es el mismo; el despliegue del nivel, ya no.
 
 var _assert: TestAssert
 var _level: Node
@@ -23,6 +30,30 @@ var _scout: Node3D
 var _stage := 0
 var _t := 0.0
 var _stage_t := 0.0
+
+const ScoutScript := preload("res://scripts/drones/scout_drone.gd")
+
+
+## Scout de apoyo de la suite: el cuerpo del sistema de
+## drones construido por la propia prueba (sin ruta, con la
+## física apagada como el resto de enemigos de esta prueba;
+## su detección se ejerce con llamadas directas a
+## _update_detection, como siempre).
+func _make_scout_fixture() -> Node3D:
+	var drone := ScoutScript.new() as CharacterBody3D
+	drone.name = "FixtureScout"
+	var cs := CollisionShape3D.new()
+	var sphere := SphereShape3D.new()
+	sphere.radius = 0.45
+	cs.shape = sphere
+	drone.add_child(cs)
+	var no_points: Array[Node3D] = []
+	drone.set("patrol_points", no_points)
+	_level.add_child(drone)
+	if not drone.is_in_group("electronic_enemies"):
+		drone.add_to_group("electronic_enemies")
+	drone.set_physics_process(false)
+	return drone
 
 
 func _ready() -> void:
@@ -37,6 +68,10 @@ func _ready() -> void:
 		(d as Node).set_physics_process(false)
 		if _scout == null and String(d.name).contains("Scout"):
 			_scout = d
+	if _scout == null:
+		# El nivel ya no despliega el Scout: la prueba lo
+		# construye (ver la nota de la cabecera).
+		_scout = _make_scout_fixture()
 	_bank.set_physics_process(false)
 	_player.set_physics_process(false)
 	print("TEST FALLOS 001 start scout=", _scout.name if _scout else "?")

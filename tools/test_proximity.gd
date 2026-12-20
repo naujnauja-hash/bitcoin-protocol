@@ -19,6 +19,28 @@ extends Node
 
 var _assert: TestAssert
 
+const ScoutScript := preload("res://scripts/drones/scout_drone.gd")
+
+
+## Scout de apoyo de la suite (mismo patrón que test_run): el
+## 001 ya no despliega drones (decisión de Sr. Stone,
+## 2026-12-20), así que el emisor Scout de la sección 4 lo
+## construye la propia prueba.
+func _make_scout_fixture(parent_level: Node) -> Node3D:
+	var drone := ScoutScript.new() as CharacterBody3D
+	drone.name = "FixtureScout"
+	var cs := CollisionShape3D.new()
+	var sphere := SphereShape3D.new()
+	sphere.radius = 0.45
+	cs.shape = sphere
+	drone.add_child(cs)
+	var no_points: Array[Node3D] = []
+	drone.set("patrol_points", no_points)
+	parent_level.add_child(drone)
+	if not drone.is_in_group("electronic_enemies"):
+		drone.add_to_group("electronic_enemies")
+	return drone
+
 
 func _ready() -> void:
 	_assert = TestAssert.new()
@@ -138,7 +160,11 @@ func _ready() -> void:
 		if sc and sc.resource_path.ends_with("scout_drone.gd"):
 			scout = d
 			break
-	_assert.check(scout != null, "proximidad 001: hay un Scout")
+	if scout == null:
+		# El 001 ya no despliega drones (decisión de Sr. Stone,
+		# 2026-12-20): el Scout emisor lo construye la prueba.
+		scout = _make_scout_fixture(level)
+	_assert.check(scout != null, "proximidad 001: la prueba tiene su Scout de apoyo")
 	scout.global_position = player.global_position + Vector3(0, 0, 10)
 	level.call("_update_status")
 	_assert.check(int(level.get("_proximity_ring")) == R.INNER,
