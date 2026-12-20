@@ -500,10 +500,27 @@ rompecabezas, debes sentir que alguien puede encontrarte.
 | Caminar | Movimiento normal, ruido bajo. |
 | Correr | Mayor velocidad, mucho ruido. |
 | Agacharse | Reduce visibilidad y sonido. |
+| Brincar | Salto libre desde parado, caminando o corriendo — **no** agachado ni escondido. Ápex ≈1,22 m: supera obstáculos bajos, sin daño por caída a esa escala. Al caer hace un **ruido leve** (canal justo: el mundo reacciona a lo que oye). Botones: **Espacio** (teclado) · **✕** (PlayStation) · **A** (Xbox). Decisión de Sr. Stone, 2026-12-20 — el brinco libre es evolución propia sobre la copia de DbD (donde el superviviente no brinca: hace *vault* de obstáculos, que sigue siendo su sistema aparte). |
 | Esconderse | Armarios, escritorios, conductos y habitaciones. |
 | Asomarse | Observar sin exponerse completamente. |
 | Interactuar | Computadoras, puertas, interruptores y objetos. |
 | Aguantar la respiración | Reduce el ruido durante momentos críticos. |
+
+**Nuestros números — velocidades y movimiento (APROBADOS por Sr. Stone,
+2026-12-19; tabla completa de 30 valores en
+`ESTUDIO-DBD-NUMEROS-Y-SISTEMAS-2026-12-19.md` §7):** esta tabla es la
+regla vigente; si el código difiere, el que se corrige es el código.
+
+| Sistema | Valor aprobado |
+|---|---|
+| Jugador — caminar / correr / agachado | **2,6 / 4,0 / 1,1 m/s** |
+| Jugador corriendo herido / crítico | **3,6 / 3,0 m/s** (−10 % / −25 %) |
+| Banco Central — patrulla / investigación / persecución | **3,2 / 3,8 / 4,6 m/s** |
+| Killer de tramo — estándar / zona-distancia / acecho | **4,6 / 4,4 / 4,2 m/s** (THE BANKER: clase 4,4; su persecución quedó fijada en **4,4 m/s** tras la re-medición del paquete de escape, 2026-12-20) |
+| Drones — Scout / Hunter / Guardian | **5,2 / 4,8 / 3,6 m/s** (del tramo de THE WATCHER, §3E) |
+| Stamina de sprint | **10 s** de sprint; recarga en **8 s** caminando |
+| Salto de ventana del jugador — rápido / medio / lento | **0,5 / 0,9 / 1,5 s** |
+| Señal de proximidad — anillos | **32 / 16 / 8 m** (reducida: 24 m) |
 
 **Decisión importante:** el jugador NO tiene armas convencionales. La defensa depende de
 su inteligencia, herramientas y capacidad para esconderse.
