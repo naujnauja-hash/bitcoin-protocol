@@ -856,6 +856,29 @@ else
 	printf "%-16s %10s %7s %7ss %s\n" "test_halvin_arsenal" "$HA_PASSES" "0" "$((HA_END - HA_START))" "OK"
 fi
 rm -f "$HA_LOG"
+# Los escondites de las 5 piezas (Etapa 4, LOS HALLAZGOS —
+# propuesta aprobada por Sr. Stone, 2026-12-20): el registro
+# sin ver/vista/recogida con línea de visión real, la señal
+# única de cerca, la recogida que concede el componente, el
+# registro en la rueda y la esclusa que avisa y retiene la
+# salida si quedan piezas (confirmación deliberada).
+HP_LOG="$(mktemp)"
+HP_START=$(date +%s)
+timeout 300 "$GODOT" --headless --path . "res://tools/test_halvin_pieces.tscn" > "$HP_LOG" 2>&1
+HP_CODE=$?
+HP_END=$(date +%s)
+HP_PASSES=$(grep -c "^PASS " "$HP_LOG" || true)
+HP_FAILS=$(grep -c "^FAIL " "$HP_LOG" || true)
+HP_SCRIPTERR=$(grep -c "SCRIPT ERROR" "$HP_LOG" || true)
+if [ "$HP_CODE" -ne 0 ] || [ "$HP_FAILS" -ne 0 ] || [ "$HP_SCRIPTERR" -ne 0 ]; then
+	printf "%-16s %10s %7s %7ss %s\n" "test_halvin_pieces" "$((HP_PASSES + HP_FAILS))" "$HP_FAILS" "$((HP_END - HP_START))" "FALLA (exit=$HP_CODE fail=$HP_FAILS script_error=$HP_SCRIPTERR)"
+	cp "$HP_LOG" "/tmp/run_tests-halvin-pieces.log"
+	echo "  registro de la falla: /tmp/run_tests-halvin-pieces.log"
+	TOTAL_FAIL=1
+else
+	printf "%-16s %10s %7s %7ss %s\n" "test_halvin_pieces" "$HP_PASSES" "0" "$((HP_END - HP_START))" "OK"
+fi
+rm -f "$HP_LOG"
 # Paridad de los tres controles (Etapa 3, EL JUGADOR — cierre):
 # ninguna acción existe en un esquema que falte en otro; la rueda
 # responde a Tab, al panel/View y a L1/LB (gesto de su diseño),
