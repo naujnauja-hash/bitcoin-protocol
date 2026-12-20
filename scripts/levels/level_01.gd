@@ -127,8 +127,28 @@ const GUARDIAN_POSTS_K := {0: "tesoreria", 2: "esclusa"}
 var _guardian_k: Node3D = null
 var _guardian_was_waiting := false
 
+## --- Etapa 2 · el punto de extracción y la fase de presión ---
+## El sistema ExtractionGate (valores en un solo lugar) gobierna
+## el cierre del bloque (§4.9/§5.6): este nivel NO se completa
+## en el portal — el portal da a la esclusa de K y el cierre es
+## el punto de extracción (+50, 0), activo solo con el código
+## reconstruido. Sus dos momentos de presión: al completarse el
+## último nodo, el Banco entra en SEARCH sostenido sobre el
+## sector de la salida; al iniciarse la reconstrucción, UNA
+## escalada de contención sella la puerta F<->J y el Guardian
+## se fija en la esclusa. Sin temporizador de muerte.
+var _extraction: ExtractionGate = null
+
+
+func _uses_extraction_gate() -> bool:
+	return true
+
 
 func _register_level_systems() -> void:
+	_extraction = ExtractionGate.new()
+	_extraction.name = "ExtractionGate"
+	add_child(_extraction)
+	_extraction.bind_gate(get_node_or_null("ExtractionPoint") as Node3D)
 	_guardian_k = get_node_or_null("DroneGuardianK") as Node3D
 	if _guardian_k != null:
 		_guardian_k.set("patrol_wait_time",
@@ -207,6 +227,8 @@ func _register_level_systems() -> void:
 func _tick_level_systems(delta: float) -> void:
 	if _player == null:
 		return
+	if _extraction != null:
+		_extraction.tick(delta)
 	if _active_duct != null:
 		# Gateando: el resto de sistemas del nivel espera — el
 		# jugador no está en ninguna zona transitable, está en
@@ -467,6 +489,66 @@ func _on_duct_completed(duct: DuctLink) -> void:
 			_sound.zone_at(duct.exit_mouth))
 	_emit_noise("crouch", duct.exit_mouth, 0.1)
 	_show_message("Sales del conducto %s. Otra zona — y la boca registró el sitio de salida." % duct.link_id, 3.5)
+
+
+## Momento 1 de la fase de presión (§4.9): con el último nodo
+## completado, el Banco pasa a SEARCH SOSTENIDO sobre el sector
+## de la salida — el portal, un sector que el Banco conoce por
+## su propio mapa, nunca la posición del jugador.
+func _on_code_ready_level() -> void:
+	if _extraction == null or _extraction.pressure_started:
+		return
+	_extraction.pressure_started = true
+	if _bank != null and _bank.has_method("begin_sustained_search"):
+		_bank.begin_sustained_search(ExtractionGate.EXIT_SECTOR_POSITION)
+	Telemetry.record("pressure_search", {"sector": "salida"})
+	_show_message("Con el último nodo, el Banco Central pasa a BUSCAR sin descanso sobre el sector de la salida. La presión sube: no hay reloj, hay vigilancia.", 5.0)
+
+
+## Momento 2 (§4.9): al INICIARSE la reconstrucción, el Director
+## ejecuta UNA escalada de contención — sella la puerta de la
+## cáscara F<->J (nunca la esclusa ni sus dos accesos) y el
+## Guardian se fija en la esclusa, su puesto.
+func _on_final_reconstruction_started_level() -> void:
+	if _extraction == null or _extraction.escalation_done:
+		return
+	var door := get_node_or_null("SealableDoorFJ") as ChaseDoor
+	if not _extraction.seal_door(door):
+		return
+	_fix_guardian_on_airlock()
+	Telemetry.record("pressure_escalation",
+		{"door": ExtractionGate.SEALED_DOOR_ID})
+	_show_message("CONTENCIÓN: el Banco sella la puerta del Archivo y el Guardian se fija en la esclusa. La esclusa conserva sus dos accesos: el portal y la antesala.", 5.0)
+
+
+## El Guardian deja la rotación y se queda en la esclusa: su
+## ruta pasa a ser un solo puesto (el de la esclusa, §4.6) con
+## su espera de cobertura — cubrir la salida es su trabajo.
+func _fix_guardian_on_airlock() -> void:
+	if _guardian_k == null:
+		return
+	var mk := Marker3D.new()
+	mk.name = "GuardianAirlockPost"
+	mk.position = ExtractionGate.AIRLOCK_POST
+	add_child(mk)
+	var route: Array[Node3D] = [mk]
+	var waits: Array[int] = [0]
+	_guardian_k.call("_cancel_patrol_wait")
+	_guardian_k.set("_patrol_index", 0)
+	_guardian_k.set("patrol_points", route)
+	_guardian_k.set("patrol_wait_indices", waits)
+	_guardian_k.set("patrol_wait_time",
+		GuardianScript.COVERAGE_WAIT_SECONDS)
+
+
+## La salida se abrió: la extracción se ACTIVA (su puerta se
+## abre en el tick del sistema y su resplandor se enciende).
+## Cruzar el portal ya no basta: hay que cruzar la esclusa
+## hasta el punto de extracción.
+func _on_exit_opened_level() -> void:
+	if _extraction != null and _extraction.activate():
+		Telemetry.record("extraction_active", {})
+		_show_message("CÓDIGO RECONSTRUIDO: el portal da a la ESCLUSA. Cruza la esclusa hasta el punto de EXTRACCIÓN del muro este.", 6.0)
 
 
 func _extra_prompts() -> String:
