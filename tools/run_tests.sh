@@ -701,6 +701,29 @@ else
 	printf "%-16s %10s %7s %7ss %s\n" "test_extraction" "$EX_PASSES" "0" "$((EX_END - EX_START))" "OK"
 fi
 rm -f "$EX_LOG"
+# Ajuste de persecución T5 (Etapa 2 — PLAN-BLOQUE-1-HOY §3/T5):
+# tres partidas guionizadas sobre el 001 real con huida a esprint
+# y resistencia real; la media de persecución debe caer en la
+# banda sana de la telemetría (8–45 s), sin capturas y sin alerta
+# de persecución media en el informe.
+CT_LOG="$(mktemp)"
+CT_START=$(date +%s)
+timeout 300 "$GODOT" --headless --path . "res://tools/test_chase_tuning.tscn" > "$CT_LOG" 2>&1
+CT_CODE=$?
+CT_END=$(date +%s)
+CT_PASSES=$(grep -c "^PASS " "$CT_LOG" || true)
+CT_FAILS=$(grep -c "^FAIL " "$CT_LOG" || true)
+CT_SCRIPTERR=$(grep -c "SCRIPT ERROR" "$CT_LOG" || true)
+CT_NAVERR=$(grep -c "before first map synchronization" "$CT_LOG" || true)
+if [ "$CT_CODE" -ne 0 ] || [ "$CT_FAILS" -ne 0 ] || [ "$CT_SCRIPTERR" -ne 0 ] || [ "$CT_NAVERR" -ne 0 ]; then
+	printf "%-16s %10s %7s %7ss %s\n" "test_chase_tuning" "$((CT_PASSES + CT_FAILS))" "$CT_FAILS" "$((CT_END - CT_START))" "FALLA (exit=$CT_CODE fail=$CT_FAILS script_error=$CT_SCRIPTERR nav_error=$CT_NAVERR)"
+	cp "$CT_LOG" "/tmp/run_tests-chase_tuning.log"
+	echo "  registro de la falla: /tmp/run_tests-chase_tuning.log"
+	TOTAL_FAIL=1
+else
+	printf "%-16s %10s %7s %7ss %s\n" "test_chase_tuning" "$CT_PASSES" "0" "$((CT_END - CT_START))" "OK"
+fi
+rm -f "$CT_LOG"
 # Cerebro del Banquero (Etapa 2, sesión 1 — T1/T2 reescritas):
 # percepción unificada (matriz de visión con negativas: pared,
 # cono, distancia, ocultación, agachado tras pared baja; anillos
