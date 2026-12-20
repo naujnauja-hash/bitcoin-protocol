@@ -1114,6 +1114,17 @@ func _update_prompt() -> void:
 	_hud.set_prompt(text)
 
 
+## Barra de terminal de 5 bloques para una fracción 0..1
+## (Paso 2, estados sin formato de depuración): ▮ por cada
+## 20 % y ▯ por el resto. La línea de estado la usa para la
+## resistencia y la carga de FRANKENSTEIN en vez de
+## porcentajes.
+func _bar(frac: float) -> String:
+	var filled := clampi(int(round(
+		clampf(frac, 0.0, 1.0) * 5.0)), 0, 5)
+	return "▮".repeat(filled) + "▯".repeat(5 - filled)
+
+
 func _update_status() -> void:
 	if _hud == null or _bank == null:
 		return
@@ -1121,21 +1132,28 @@ func _update_status() -> void:
 	var idx: int = _bank.get("current_state")
 	var zone_txt := ""
 	if _sound and _current_zone != "":
-		zone_txt = "  -  ZONA %s [%s]" % [
-			_sound.zone_label(_player.global_position),
-			ChaseRooms.style_for_zone(_current_zone).to_upper()]
+		# Sin formato de depuración (Paso 2): el estilo de
+		# persecución de la zona («[LOOPING]») es vocabulario
+		# interno del Director y no se muestra; el jugador
+		# lee la zona y el estado del Banco, que ya dice la
+		# situación.
+		zone_txt = "  -  ZONA %s" % _sound.zone_label(
+			_player.global_position)
 	var early_status := _extra_status_early()
 	if early_status != "":
 		zone_txt += "  -  " + early_status
 	var stam_txt := ""
 	if _player:
-		stam_txt = "  -  RESISTENCIA %d%%%s" % [
-			int(round(float(_player.get("stamina")))),
+		# Sin porcentajes (Paso 2): la resistencia se lee en
+		# bloques de terminal, como las cargas EMP del
+		# diseño de HUD (§2.2) — 5 bloques, uno por 20 %.
+		stam_txt = "  -  RESISTENCIA %s%s" % [
+			_bar(float(_player.get("stamina")) / 100.0),
 			" AGOTADO" if bool(_player.get("is_exhausted")) else ""]
 	var charge_txt := ""
 	if _frank and bool(_frank.get("is_charging")):
-		charge_txt = "  -  ₿ CARGA %d%% - CADENA: %s" % [
-			int(round(float(_frank.get("charge_fraction")) * 100.0)),
+		charge_txt = "  -  ₿ CARGA %s - CADENA: %s" % [
+			_bar(float(_frank.get("charge_fraction"))),
 			", ".join(_frank.chain_ids()) if not _frank.chain_ids().is_empty() else "sin objetivos"]
 	var extra_status := _extra_status()
 	if extra_status != "":
