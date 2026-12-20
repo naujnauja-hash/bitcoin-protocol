@@ -1509,22 +1509,31 @@ derrotar**, por la ruta del arsenal o por la sistémica.
 
 **MISS BUNNY** es el rostro recurrente del régimen entre nivel y nivel:
 la que **recibe al jugador en persona a la entrada de cada uno de los 21
-bloques**. No es una jefa ni una enemiga de combate: es presencia del
-orden mundial — parte del orden, no de su aparato de caza. Su imagen de
-concepto oficial, suministrada por Sr. Stone:
-`assets/concepto-final/la-anfitriona-concepto.jpg` — máscara de conejo
-de porcelana agrietada, corsé y encaje de cabaret tras un telón rojo; la
-máscara la conecta con el mundo ceremonial enmascarado de THE FAMILY, y
-el cabaret con la capa de espectáculo del régimen.
+bloques — y lo despide en la salida** (directiva de Sr. Stone,
+2026-12-20: ella es la puerta de cada bloque, en los dos extremos). No
+es una jefa ni una enemiga de combate: es presencia del
+orden mundial — parte del orden, no de su aparato de caza. **Su máscara
+oficial (decidida): porcelana agrietada con forma de cara humana**
+(`assets/concepto-final/miss-bunny-mascara-OFICIAL-porcelana.jpg`) — la
+conecta con el mundo ceremonial enmascarado de THE FAMILY. *(La imagen
+de la cabeza completa de conejo es una máscara **rechazada**: queda solo
+como referencia de ambiente, no es su rostro.)*
 
 - **Nombre:** MISS BUNNY es su nombre oficial (decisión de Sr. Stone,
   2026-12-19). «La Anfitriona» era la etiqueta de trabajo y queda como
   su papel, no su nombre.
-- **Presencia:** recibe **en persona**, en un umbral físico en la puerta
-  de cada nivel — no a través de las pantallas del régimen. Su
-  bienvenida es una escena corta en la entrada de cada bloque, y
-  **forma parte de completar cada bloque**: ningún bloque se da por
-  terminado sin su recepción.
+- **Presencia — la puerta en los DOS extremos (2026-12-20):** está en
+  persona en un umbral físico a la **entrada** y a la **salida** de cada
+  bloque — no a través de las pantallas del régimen. Ella, con su telón
+  — como el telón de una obra de teatro —, enmarca el paso: se entra por
+  ella y se sale por ella. **La forma de la puerta varía por bloque:**
+  no siempre es un telón rojo; lo que sea la puerta de cada bloque se
+  diseña en el camino, bloque a bloque. Su bienvenida en la entrada es
+  una escena corta y **forma parte de completar cada bloque**: ningún
+  bloque se da por terminado sin su recepción. En el Bloque 001: la
+  entrada es su recepción en la Zona H con su telón rojo; su presencia
+  en la salida — la Esclusa de la Zona K — es elemento de escenografía a
+  diseñar al cerrar el bloque, sin cambiar la lógica de extracción.
 - **Registro — sensual, no dulce:** es **sensual, sexy y provocativa**,
   con lo **tenebroso** siempre presente (corrección expresa de
   Sr. Stone, 2026-12-19: «no es dulce»). En ella la atracción y la
@@ -1536,6 +1545,22 @@ el cabaret con la capa de espectáculo del régimen.
   información real — un consejo verdadero y útil para el nivel que
   empieza**. La información es real, no una pista falsa plantada por el
   Banco: la bienvenida no es solo ambiente.
+- **El vórtice en su ojo (directiva de Sr. Stone, 2026-12-20):** si
+  alguien le **dispara**, en su ojo se forma un pequeño **agujero
+  negro** — como el Kamui de Obito y Kakashi — y el vórtice **se traga
+  la bala**: ella no recibe daño; la bala deja de existir dentro de su
+  ojo. Si el jugador insiste y le dispara **más de una vez**, ella se
+  traga las balas y suelta su línea, con una **risa morbosa**:
+
+  > «Te sorprendería todo lo que puede entrar en estos agujeros»
+
+  Es un poder de ella, en su tono — sensual, provocadora y tenebrosa,
+  nunca dulce. Aplica en sus apariciones de entrada y de salida (el
+  jugador lleva armas desde el Bloque 001 y puede intentarlo; el juego
+  responde con el vórtice, no con daño). Sr. Stone lo dictó para
+  **disparos (proyectiles)**: cualquier extensión a otros ataques queda
+  sin dictar y no se asume. Su construcción va con la de su figura y sus
+  escenas — el Bloque 001 no cierra sin ella.
 - **Producción:** pertenece a la capa de personajes/cinemáticas, como el
   resto del elenco. Ficha íntegra:
   `PERSONAJE-LA-ANFITRIONA-2026-12-18.md`.
