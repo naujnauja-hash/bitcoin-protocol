@@ -13,6 +13,7 @@ genérico). Tabla tal como quedó en `project.godot` y
 | Cámara | Ratón | Stick derecho | Stick derecho |
 | Correr | Shift (mantener) | L3 — pulsar el stick izquierdo (mantener) | L3 — pulsar el stick izquierdo (mantener) |
 | Agacharse | Ctrl (mantener) | ○ (mantener) | B (mantener) |
+| Brincar | Espacio | ✕ | A |
 | Interactuar (nodos, escondites, puertas, recoger) | E | ✕ | A |
 | EMP | F | □ | X |
 | Flipper (dominar un dron) | R | △ | Y |
@@ -20,6 +21,23 @@ genérico). Tabla tal como quedó en `project.godot` y
 | Disparar arma convencional (GHOST / PEACEMAKER) | V | R2 | RT |
 | Inventario / Rueda del arsenal (mantener; soltar confirma) | Tab | Panel táctil o L1 | View (⧉) o LB |
 | Pausa | Esc | Options | Menu (☰) |
+
+## Brinco del jugador (decisión de Sr. Stone, 2026-12-20)
+
+Jugando la v9, Sr. Stone notó que el personaje no brincaba y
+decidió que tenga la capacidad de dar brincos
+(`DECISION-SALTO-DEL-JUGADOR-2026-12-20.md`). La acción nueva
+`jump` entra con la misma paridad que el resto: **Espacio** en
+teclado y el botón estándar de brinco de cada mando, **✕ (Cross)**
+en PlayStation y **A** en Xbox (botón 0) — que es el mismo botón
+que `interact`, tal como manda la especificación. El brinco sale
+desde parado, caminando o corriendo; no se puede brincar agachado
+ni escondido; su ápex (~1,18 m) supera obstáculos bajos y al caer
+hace un ruido leve por el canal de ruido de siempre. La mecánica
+vive en `scripts/player/player_controller.gd` (constantes
+`JUMP_VELOCITY`, `LAND_NOISE_LEVEL`, `LAND_NOISE_DURATION`) y la
+verifica `tools/test_jump.gd`; la paridad de la acción, la
+prueba de paridad.
 
 ## Paridad de la rueda del arsenal (Etapa 3 — cierre, 2026-12-20)
 
@@ -30,11 +48,12 @@ o con panel/View, no con L1/LB. Se añadió el botón 9
 (`JOY_BUTTON_LEFT_SHOULDER`) a `inventory`, **sin quitar** el
 panel/View ni Tab: los tres gestos abren la rueda y soltar
 confirma, que es el ciclo que `BaseLevel` ya consumía. La prueba
-`tools/test_controls_parity.gd` (53 aserciones, en la suite
+`tools/test_controls_parity.gd` (59 aserciones, en la suite
 oficial) verifica la paridad completa: cada acción jugable con
 teclado y mando, los botones concretos, los gatillos analógicos
-(ejes 4/5), los sticks (0/1 y 2/3) y el ciclo sintético
-pulsar/soltar L1 reconocido como `inventory`.
+(ejes 4/5), los sticks (0/1 y 2/3), el ciclo sintético
+pulsar/soltar L1 reconocido como `inventory` y el brinco
+(Espacio y botón 0 reconocidos como `jump`).
 
 ## Notas de implementación
 

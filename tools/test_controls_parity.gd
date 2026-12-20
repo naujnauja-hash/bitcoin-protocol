@@ -22,6 +22,12 @@ extends Node
 ##   6. un evento sintético de L1 pulsado y soltado se reconoce
 ##      como «inventory» pulsada y soltada (el ciclo exacto que
 ##      BaseLevel usa para abrir y confirmar la rueda).
+##   7. el brinco del jugador (decisión de Sr. Stone, 2026-12-20):
+##      «jump» con Espacio en teclado y el botón estándar de
+##      brinco de cada mando, ✕/A (botón 0) — el mismo botón que
+##      «interact», tal como manda la especificación; un evento
+##      sintético de Espacio y otro de botón 0 se reconocen
+##      como «jump» pulsada.
 
 var _assert: TestAssert
 
@@ -61,7 +67,7 @@ func _ready() -> void:
 	# --- 1. Paridad general: teclado + mando en cada acción -------
 	var dual := [
 		"move_left", "move_right", "move_forward", "move_back",
-		"run", "crouch", "interact", "emp", "flipper",
+		"run", "crouch", "jump", "interact", "emp", "flipper",
 		"weapon_charge", "weapon_fire", "inventory", "pause",
 	]
 	for action in dual:
@@ -71,6 +77,7 @@ func _ready() -> void:
 
 	# --- 2. Botones concretos del mando ---------------------------
 	_assert.check(_has_joy_button("interact", JOY_BUTTON_A), "controles: interactuar = botón 0 (✕/A)")
+	_assert.check(_has_joy_button("jump", JOY_BUTTON_A), "controles: brincar = botón 0 (✕/A, el estándar de brinco; compartido con interactuar por especificación)")
 	_assert.check(_has_joy_button("crouch", JOY_BUTTON_B), "controles: agacharse = botón 1 (○/B)")
 	_assert.check(_has_joy_button("emp", JOY_BUTTON_X), "controles: EMP = botón 2 (□/X)")
 	_assert.check(_has_joy_button("flipper", JOY_BUTTON_Y), "controles: Flipper = botón 3 (△/Y)")
@@ -98,5 +105,15 @@ func _ready() -> void:
 	release.button_index = JOY_BUTTON_LEFT_SHOULDER
 	release.pressed = false
 	_assert.check(release.is_action_released("inventory"), "controles: soltar L1 se reconoce como «inventory» soltada (confirma la rueda)")
+
+	# --- 7. Brinco: Espacio y botón 0 reconocidos como «jump» -----
+	var space := InputEventKey.new()
+	space.physical_keycode = KEY_SPACE
+	space.pressed = true
+	_assert.check(space.is_action_pressed("jump"), "controles: Espacio se reconoce como «jump» pulsada")
+	var cross := InputEventJoypadButton.new()
+	cross.button_index = JOY_BUTTON_A
+	cross.pressed = true
+	_assert.check(cross.is_action_pressed("jump"), "controles: botón 0 (✕/A) se reconoce como «jump» pulsada")
 
 	_assert.finish()
