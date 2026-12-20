@@ -705,9 +705,24 @@ conflicto **C-1** (el *Bloodlust* de DbD contra nuestro Threat Director)
 sigue **listado y sin resolver**: lo decide Sr. Stone, no este documento.
 Registro: `CONSTANTES-UNIVERSALES-KILLER-DBD-2026-12-20.md`.
 
-### E. Los drones de vigilancia
+### E. Los drones de vigilancia — el poder de THE WATCHER
 
-Enemigos secundarios, especializados en detectar intrusos. Tres modelos:
+**Regla (decisión de Sr. Stone, 2026-12-20): los drones responden a los
+PODERES DEL KILLER del bloque — nunca son parte del entorno del banco.** Un
+sistema repetido en todas partes pierde la gracia: si los drones ya están en
+cada bloque como mobiliario, cuando el killer al que le pertenecen los
+despliegue, el momento se siente repetido y aburrido. **Los drones son de
+THE WATCHER** y se guardan para él: **ningún dron de ningún tipo aparece
+antes de su territorio** — el debut es el **Hunter al final del Bloque
+004**, donde empieza su tramo (004–006, encuentro en el 006), y su
+despliegue completo es el acontecimiento de ese tramo. **El Bloque 001 no
+tiene drones**: los poderes de THE BANKER son otros (§3K), y su Tesorería
+la cuidan los sensores y su patrulla (§3D). El código y los sistemas de
+drones se conservan intactos, reservados para el Watcher — la retirada del
+001 es de despliegue, no de existencia
+(`DECISION-DRONES-DEL-WATCHER-2026-12-20.md`).
+
+Enemigos secundarios del Watcher, especializados en detectar intrusos. Tres modelos:
 
 1. **Scout Drone (detección):** patrulla pasillos, detecta movimiento y transmite tu
    posición al Banco Central.
@@ -731,7 +746,9 @@ desactivación, **radio 8 m**. No se recuperan instantáneamente. Esto obliga a 
 #### El Flipper
 
 Un dispositivo estilo Flipper Zero que permite **dominar un dron enemigo**: en lugar de
-desactivarlo, lo vuelves tuyo.
+desactivarlo, lo vuelves tuyo. *(Como domina drones, su terreno es donde los
+drones existen: en el Bloque 001 no tiene objetivo válido — los drones son
+del Watcher, §3E.)*
 
 - El dron dominado pasa a estar **del lado del jugador**: lo acompaña y lo apoya contra
   el sistema (vigilancia, distracción y presión sobre los demás drones).
@@ -786,7 +803,7 @@ No todos los escondites ofrecen la misma protección:
 | Armario | Ocultación visual | Puede ser inspeccionado |
 | Debajo de mesas | Acceso rápido | Poca protección |
 | Conductos | Permiten cambiar de zona | Pueden tener sensores |
-| Cuartos técnicos | Buenos para ocultarse | Pueden tener drones |
+| Cuartos técnicos | Buenos para ocultarse | Pueden tener drones (solo en el tramo del Watcher, §3E) |
 | Zonas oscuras | Difícil identificación | No garantizan protección |
 
 ### H. El código final: la última barrera
@@ -841,7 +858,7 @@ correr, importa **conocer el mapa**.
 - Si das vueltas alrededor de una mesa → intenta cortarte el camino.
 - Si usas una puerta repetidamente → puede bloquearla electrónicamente.
 - Si te escondes después de cada persecución → inspecciona los escondites cercanos.
-- Si escapas por las escaleras → envía un dron a vigilar otra salida.
+- Si escapas por las escaleras → vigila otra salida (con un dron, en los bloques donde los drones existen: el tramo del Watcher, §3E).
 
 **Regla fundamental (innegociable, como el resto de la IA):** el enemigo NUNCA
 contrarresta todas las estrategias de inmediato y nunca gana automáticamente.
