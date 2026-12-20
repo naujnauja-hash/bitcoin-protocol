@@ -1,6 +1,58 @@
 # BITCOIN PROTOCOL — Game Design Document
 
 **Versión:** 1.1 · **Estado:** Diseño confirmado por Sr. Stone
+
+> **Estado de armonización — 2026-12-20.** Este documento se armonizó hoy
+> con las decisiones de Sr. Stone del 2026-12-19 y el 2026-12-20. Queda
+> incorporado: el roster oficial de **LOS 7** y su mapa de tramos (§3K,
+> sin nombres del escalafón prototipo anterior); las habilidades
+> definitivas de **THE BANKER** (−15 % a la velocidad de reparar + trampas
+> de bolsas de monedas; **sin drones**) y su **manifestación en persona en
+> el Bloque 001 (Opción A)** y en la cinemática **BLOQUE CERO**; la regla
+> de que **los drones son el poder de THE WATCHER** (debut en su tramo;
+> el Bloque 001 no tiene drones); la regla de **cámaras** (funcionales
+> solo con THE WATCHER y THE TECHNOCRAT; en los demás bloques son solo
+> aspecto visual) y los **sensores de suelo** como sistemas funcionales
+> del edificio; la **Tesorería** cuidada por sensores y la ruta del
+> Banker, sin enemigos de relleno; el **Bloque 001 con cinco
+> computadoras** y el **Sistema de Descripción** (cinco tipos de desafío,
+> una pista por terminal, sistema de pistas **híbrido** — en el mundo y
+> en el inventario — y contraseña maestra en la Esclusa), con la regla de
+> presión cerrada en **30 s por intento** y progreso persistente; la
+> contraseña de la Esclusa en **cooperativo** (registro de pistas
+> compartido: cualquiera la introduce mientras los demás cubren); el
+> **brinco del jugador** y la separación de botones (interactuar en
+> □/X); los **escondites aprobados de las 5 piezas de LA HALVIN-GUN en el
+> Bloque 001** (la cacería vive en el 001: las secciones del taller del
+> 013 y las mejoras del 017 quedan marcadas como superadas en ese punto);
+> **MISS BUNNY** como puerta de **entrada y salida** de cada bloque, con
+> su máscara oficial de porcelana agrietada con forma de cara humana y su
+> **vórtice en el ojo**; la **regla del agua** (hay agua, nunca dentro del
+> banco) y el **tramo de llegada** previo al 001 como pieza futura; la
+> **señalética** (la cara pública es CENTRAL BANK y CBDC; la marca
+> Bitcoin, solo en la bóveda) y el **contraste deterioro/lujo**; las
+> **constantes universales de ataque** como plantilla del Banco Central y
+> de LOS 7, con el **modelo de captura por golpes** del paquete de escape
+> (la captura solo ocurre con un golpe sobre un jugador ya en Crítico;
+> velocidad de persecución del Banker fijada en 4,4 m/s); y la tabla de
+> **velocidades aprobadas** como regla vigente (§3A).
+>
+> **Queda ABIERTO / PENDIENTE (no decidir en este documento):** la
+> **fusión 5→4** de componentes de LA HALVIN-GUN (propuesta; el diseño
+> vigente es de **5 componentes**); las **habilidades descritas de 4
+> killers** pendientes de aprobación de Sr. Stone — THE WATCHER (con la
+> parte de los drones ya **ratificada** el 2026-12-20; el resto,
+> pendiente), THE PRESIDENT, THE TECHNOCRAT y THE 33RD DEGREE MASON —;
+> los **estilos de laptop por personaje** y las **habilidades de los
+> personajes jugables**; la **imagen oficial de THE WATCHER**; el punto de
+> código **INC-6** (la excepción `_try_ghost_fire` en 008/009); la
+> **relación entre el tramo de llegada y la cinemática BLOQUE CERO**; el
+> **panel ₿ de la zona F** (su encaje con la directiva de señalética se
+> decide en la Etapa 5); y el **conflicto C-1** (Bloodlust de DbD contra
+> el Threat Director), listado y sin resolver. El **cooperativo** está
+> **DISEÑADO** (diseño cerrado, §7); su **implementación** en red está en
+> el **Paso 6 del plan de cierre de brechas** — el GDD describe el diseño,
+> no el estado del código.
 **Actualización 2026-12-17:** la campaña pasa a **21 niveles en 5 actos**, se
 especifica la cinemática de apertura «BLOQUE CERO» y el **cooperativo 1–4
 jugadores** pasa a ser requisito de diseño (decisión de Sr. Stone).
@@ -53,7 +105,11 @@ documento como notas fechadas junto a cada texto afectado: **(1)** el
 cooperativo pasa de 1–4 a **1–5 jugadores** (§7, tabla de identidad, §6);
 **(2)** el arma construible se llama **LA HALVIN-GUN** — ya no
 FRANKENSTEIN — y se construye con **4 componentes + combustible de
-basura**, en alusión al Halving de Bitcoin (§3J); **(3)** el tamaño
+basura**, en alusión al Halving de Bitcoin (§3J) *(corrección
+2026-12-20: esa redacción daba la fusión por decidida; la lectura que
+manda — la del propio §3J y la de `DISENO-HALVIN-GUN-FUSION-4-2026-12-19.md`
+— es que el diseño **vigente es de 5 componentes** y la fusión a 4 es una
+**propuesta pendiente** de aprobación de Sr. Stone)*; **(3)** el tamaño
 objetivo de los mapas es **~10.000 m² por bloque**, por ampliación en
 cáscara perimetral sobre el núcleo validado (§5); **(4)** el orden de
 producción pasa a ser **por bloques, con foco total en el Bloque 001
@@ -135,7 +191,7 @@ fondo); lo que sí vive en los niveles es lo de Bitcoin y la acumulación
 | Objetivo | Sobrevivir y escapar |
 | Campaña | 21 niveles (Bloques 001–021) en 5 actos |
 | Jefes | 7 **killers**, cada uno dueño de un **tramo de 3 niveles** (7 × 3 = 21), dictado por Sr. Stone (2026-12-19): **001–003 THE BANKER · 004–006 THE WATCHER · 007–009 THE PRESIDENT · 010–012 THE TECHNOCRAT · 013–015 THE 33RD DEGREE MASON · 016–018 THE FAMILY (junta, un solo killer) · 019–021 WHO KNOWS WHO** (§3K). El Banco Central nunca es un killer ni cae |
-| Multijugador | Cooperativo **online** 1–4 jugadores: requisito de diseño (se construye tras el núcleo en solitario, §7). La campaña en solitario es **offline** — **Actualización 2026-12-19: el máximo cooperativo pasa a 5 jugadores (§7)** |
+| Multijugador | Cooperativo **online** 1–5 jugadores: requisito de diseño — **diseño cerrado** (§7); su implementación en red va tras el núcleo en solitario (Paso 6 del plan de cierre de brechas). La campaña en solitario es **offline** |
 | Plataforma inicial | PC |
 | Motor | Godot 4.x |
 
