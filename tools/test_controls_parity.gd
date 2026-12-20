@@ -1,0 +1,102 @@
+extends Node
+## PRUEBA DE PARIDAD DE LOS TRES CONTROLES — Etapa 3 (EL JUGADOR)
+## del Bloque 001, cierre de la etapa: ninguna acción del juego
+## existe en un esquema que falte en otro (orden de Sr. Stone,
+## 2026-12-19: teclado y ratón, PlayStation y Xbox con paridad
+## total; MAPA-CONTROLES-PS5-XBOX.md y DISENO-RUEDA-ARSENAL).
+##
+## Verifica contra el InputMap real del proyecto (project.godot):
+##   1. cada acción jugable tiene evento de teclado Y de mando
+##      (botón o eje), salvo look_* (solo mando: el ratón es la
+##      cámara de teclado) y el ratón mismo;
+##   2. los botones concretos del mando: interactuar ✕/A (0),
+##      agacharse ○/B (1), EMP □/X (2), Flipper △/Y (3), correr
+##      L3 (7), pausa Options/Menu (6);
+##   3. la rueda del arsenal: «inventory» responde a Tab, al
+##      panel/View (4) Y a L1/LB (9) — el gesto del diseño de la
+##      rueda (mantener L1/LB abre; soltar confirma);
+##   4. los gatillos analógicos: cargar LA HALVIN-GUN con el
+##      eje 4 (L2/LT) y disparar GHOST/PEACEMAKER con el eje 5
+##      (R2/RT);
+##   5. los sticks: movimiento en los ejes 0/1 y cámara en 2/3;
+##   6. un evento sintético de L1 pulsado y soltado se reconoce
+##      como «inventory» pulsada y soltada (el ciclo exacto que
+##      BaseLevel usa para abrir y confirmar la rueda).
+
+var _assert: TestAssert
+
+
+func _has_key(action: String) -> bool:
+	for ev in InputMap.action_get_events(action):
+		if ev is InputEventKey:
+			return true
+	return false
+
+
+func _has_joy_button(action: String, button: int) -> bool:
+	for ev in InputMap.action_get_events(action):
+		if ev is InputEventJoypadButton and (ev as InputEventJoypadButton).button_index == button:
+			return true
+	return false
+
+
+func _has_joy_axis(action: String, axis: int) -> bool:
+	for ev in InputMap.action_get_events(action):
+		if ev is InputEventJoypadMotion and (ev as InputEventJoypadMotion).axis == axis:
+			return true
+	return false
+
+
+func _has_joy(action: String) -> bool:
+	for ev in InputMap.action_get_events(action):
+		if ev is InputEventJoypadButton or ev is InputEventJoypadMotion:
+			return true
+	return false
+
+
+func _ready() -> void:
+	_assert = TestAssert.new()
+	add_child(_assert)
+
+	# --- 1. Paridad general: teclado + mando en cada acción -------
+	var dual := [
+		"move_left", "move_right", "move_forward", "move_back",
+		"run", "crouch", "interact", "emp", "flipper",
+		"weapon_charge", "weapon_fire", "inventory", "pause",
+	]
+	for action in dual:
+		_assert.check(InputMap.has_action(action), "controles: existe la acción %s" % action)
+		_assert.check(_has_key(action), "controles: %s tiene teclado" % action)
+		_assert.check(_has_joy(action), "controles: %s tiene mando" % action)
+
+	# --- 2. Botones concretos del mando ---------------------------
+	_assert.check(_has_joy_button("interact", JOY_BUTTON_A), "controles: interactuar = botón 0 (✕/A)")
+	_assert.check(_has_joy_button("crouch", JOY_BUTTON_B), "controles: agacharse = botón 1 (○/B)")
+	_assert.check(_has_joy_button("emp", JOY_BUTTON_X), "controles: EMP = botón 2 (□/X)")
+	_assert.check(_has_joy_button("flipper", JOY_BUTTON_Y), "controles: Flipper = botón 3 (△/Y)")
+	_assert.check(_has_joy_button("run", JOY_BUTTON_LEFT_STICK), "controles: correr = botón 7 (L3)")
+	_assert.check(_has_joy_button("pause", JOY_BUTTON_START), "controles: pausa = botón 6 (Options/Menu)")
+
+	# --- 3. La rueda: Tab + panel/View + L1/LB ----------------------
+	_assert.check(_has_joy_button("inventory", JOY_BUTTON_BACK), "controles: rueda/inventario = botón 4 (panel/View)")
+	_assert.check(_has_joy_button("inventory", JOY_BUTTON_LEFT_SHOULDER), "controles: rueda = botón 9 (L1/LB, gesto del diseño de la rueda)")
+
+	# --- 4. Gatillos analógicos ------------------------------------
+	_assert.check(_has_joy_axis("weapon_charge", JOY_AXIS_TRIGGER_LEFT), "controles: cargar Halvin = eje 4 (L2/LT)")
+	_assert.check(_has_joy_axis("weapon_fire", JOY_AXIS_TRIGGER_RIGHT), "controles: disparar = eje 5 (R2/RT)")
+
+	# --- 5. Sticks ---------------------------------------------------
+	_assert.check(_has_joy_axis("move_left", JOY_AXIS_LEFT_X) and _has_joy_axis("move_forward", JOY_AXIS_LEFT_Y), "controles: movimiento = stick izquierdo (ejes 0/1)")
+	_assert.check(_has_joy_axis("look_left", JOY_AXIS_RIGHT_X) and _has_joy_axis("look_up", JOY_AXIS_RIGHT_Y), "controles: cámara = stick derecho (ejes 2/3)")
+
+	# --- 6. Ciclo sintético L1: pulsar abre, soltar confirma --------
+	var press := InputEventJoypadButton.new()
+	press.button_index = JOY_BUTTON_LEFT_SHOULDER
+	press.pressed = true
+	_assert.check(press.is_action_pressed("inventory"), "controles: pulsar L1 se reconoce como «inventory» pulsada (abre la rueda)")
+	var release := InputEventJoypadButton.new()
+	release.button_index = JOY_BUTTON_LEFT_SHOULDER
+	release.pressed = false
+	_assert.check(release.is_action_released("inventory"), "controles: soltar L1 se reconoce como «inventory» soltada (confirma la rueda)")
+
+	_assert.finish()

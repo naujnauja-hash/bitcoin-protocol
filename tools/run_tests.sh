@@ -832,6 +832,27 @@ else
 	printf "%-16s %10s %7s %7ss %s\n" "test_halvin_arsenal" "$HA_PASSES" "0" "$((HA_END - HA_START))" "OK"
 fi
 rm -f "$HA_LOG"
+# Paridad de los tres controles (Etapa 3, EL JUGADOR — cierre):
+# ninguna acción existe en un esquema que falte en otro; la rueda
+# responde a Tab, al panel/View y a L1/LB (gesto de su diseño),
+# y los gatillos L2/LT y R2/RT cargan y disparan.
+CP_LOG="$(mktemp)"
+CP_START=$(date +%s)
+timeout 300 "$GODOT" --headless --path . "res://tools/test_controls_parity.tscn" > "$CP_LOG" 2>&1
+CP_CODE=$?
+CP_END=$(date +%s)
+CP_PASSES=$(grep -c "^PASS " "$CP_LOG" || true)
+CP_FAILS=$(grep -c "^FAIL " "$CP_LOG" || true)
+CP_SCRIPTERR=$(grep -c "SCRIPT ERROR" "$CP_LOG" || true)
+if [ "$CP_CODE" -ne 0 ] || [ "$CP_FAILS" -ne 0 ] || [ "$CP_SCRIPTERR" -ne 0 ]; then
+	printf "%-16s %10s %7s %7ss %s\n" "test_controls_parity" "$((CP_PASSES + CP_FAILS))" "$CP_FAILS" "$((CP_END - CP_START))" "FALLA (exit=$CP_CODE fail=$CP_FAILS script_error=$CP_SCRIPTERR)"
+	cp "$CP_LOG" "/tmp/run_tests-controls-parity.log"
+	echo "  registro de la falla: /tmp/run_tests-controls-parity.log"
+	TOTAL_FAIL=1
+else
+	printf "%-16s %10s %7s %7ss %s\n" "test_controls_parity" "$CP_PASSES" "0" "$((CP_END - CP_START))" "OK"
+fi
+rm -f "$CP_LOG"
 if [ "$TOTAL_FAIL" -ne 0 ]; then
 	echo "SUITE: FALLO"
 	exit 1
