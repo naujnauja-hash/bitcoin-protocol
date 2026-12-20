@@ -604,6 +604,32 @@ else
 	printf "%-16s %10s %7s %7ss %s\n" "test_ledger" "$LD_PASSES" "0" "$((LD_END - LD_START))" "OK"
 fi
 rm -f "$LD_LOG"
+# Cámaras de la cáscara (Etapa 2 del Bloque 001, diseño §4.5):
+# 6 cámaras solo en la cáscara (J×2, K×2, H×1, I×1), ninguna en
+# el núcleo y cero en L; barrido de 45 s; alerta a 1,5 s de
+# exposición CONTINUA (salir del cono reinicia; la ocultación
+# total nunca se ve y la parcial alarga); el reporte lleva la
+# posición de LA CÁMARA y el Banco la investiga — nunca la del
+# jugador; huecos deliberados (recepción de MISS BUNNY y
+# callejón central de J fuera de cono); EMP apaga 12 s en 8 m;
+# el ciclo del 001 y ningún cámara en el 002.
+SC_LOG="$(mktemp)"
+SC_START=$(date +%s)
+timeout 300 "$GODOT" --headless --path . "res://tools/test_shell_cameras.tscn" > "$SC_LOG" 2>&1
+SC_CODE=$?
+SC_END=$(date +%s)
+SC_PASSES=$(grep -c "^PASS " "$SC_LOG" || true)
+SC_FAILS=$(grep -c "^FAIL " "$SC_LOG" || true)
+SC_SCRIPTERR=$(grep -c "SCRIPT ERROR" "$SC_LOG" || true)
+if [ "$SC_CODE" -ne 0 ] || [ "$SC_FAILS" -ne 0 ] || [ "$SC_SCRIPTERR" -ne 0 ]; then
+	printf "%-16s %10s %7s %7ss %s\n" "test_shell_cameras" "$((SC_PASSES + SC_FAILS))" "$SC_FAILS" "$((SC_END - SC_START))" "FALLA (exit=$SC_CODE fail=$SC_FAILS script_error=$SC_SCRIPTERR)"
+	cp "$SC_LOG" "/tmp/run_tests-shell-cameras.log"
+	echo "  registro de la falla: /tmp/run_tests-shell-cameras.log"
+	TOTAL_FAIL=1
+else
+	printf "%-16s %10s %7s %7ss %s\n" "test_shell_cameras" "$SC_PASSES" "0" "$((SC_END - SC_START))" "OK"
+fi
+rm -f "$SC_LOG"
 # Cerebro del Banquero (Etapa 2, sesión 1 — T1/T2 reescritas):
 # percepción unificada (matriz de visión con negativas: pared,
 # cono, distancia, ocultación, agachado tras pared baja; anillos
