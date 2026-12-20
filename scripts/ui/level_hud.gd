@@ -14,6 +14,7 @@ var _prompt: Label
 var _hack: Label
 var _message: Label
 var _big: Label
+var _proximity: Label
 
 
 static func version_string() -> String:
@@ -27,6 +28,18 @@ func setup(hud: CanvasLayer) -> void:
 	_hack = hud.get_node_or_null("HackLabel") as Label
 	_message = hud.get_node_or_null("MessageLabel") as Label
 	_big = hud.get_node_or_null("BigLabel") as Label
+	# Lectura visual MÍNIMA de la señal de proximidad (diseño de
+	# HUD §2.6): una etiqueta propia bajo la de estado, creada
+	# aquí para no tocar las escenas ni la huella dorada (que
+	# solo lee las etiquetas originales). Dice el anillo, jamás
+	# la dirección ni qué amenaza lo alimenta.
+	_proximity = Label.new()
+	_proximity.name = "ProximityLabel"
+	_proximity.position = Vector2(16, 62)
+	_proximity.add_theme_font_size_override("font_size", 16)
+	_proximity.add_theme_color_override("font_color",
+		Color(0.85, 0.9, 1.0))
+	hud.add_child(_proximity)
 
 
 func set_objective(text: String) -> void:
@@ -50,6 +63,13 @@ func set_status(text: String, alert: bool) -> void:
 func set_hack(text: String) -> void:
 	if _hack:
 		_hack.text = text
+
+
+## Señal de proximidad: "" fuera del anillo exterior (sin
+## rastro); dentro, solo el nombre del anillo (HUD §2.6).
+func set_proximity(text: String) -> void:
+	if _proximity:
+		_proximity.text = text
 
 
 func show_big(text: String) -> void:
