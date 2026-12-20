@@ -389,8 +389,38 @@ func _patrol() -> void:
 		_patrol_index = (_patrol_index + 1) % patrol_points.size()
 
 
+## Fase de presión del Bloque 001 (Etapa 2, diseño del mapa
+## §4.9): SEARCH sostenido sobre un sector. Mientras dura, la
+## búsqueda NO expira por temporizador — la presión escala, sin
+## temporizador de muerte en ninguna dirección.
+var _sustained_search := false
+
+
+## Entra en SEARCH sostenido sobre `pos` — una posición de
+## SECTOR que el Banco conoce (p. ej. el portal de salida), nunca
+## la posición del jugador: la regla madre no se toca. Si está
+## en plena persecución no se le corta la caza: el sostenido se
+## aplica cuando la búsqueda se reanude.
+func begin_sustained_search(pos: Vector3) -> void:
+	_sustained_search = true
+	last_known_position = pos
+	_search_target = pos
+	_has_search_target = true
+	if current_state != State.CHASE:
+		_set_state(State.SEARCH)
+
+
+func is_sustained_search() -> bool:
+	return _sustained_search
+
+
+func end_sustained_search() -> void:
+	_sustained_search = false
+
+
 func _search(delta: float) -> void:
-	if _state_time >= search_duration + search_duration_bonus:
+	if not _sustained_search \
+			and _state_time >= search_duration + search_duration_bonus:
 		suspicion = 0.0
 		_set_state(State.PATROL)
 		return
