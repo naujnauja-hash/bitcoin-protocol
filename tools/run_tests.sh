@@ -466,6 +466,31 @@ else
 	printf "%-16s %10s %7s %7ss %s\n" "test_zone_k" "$ZK_PASSES" "0" "$((ZK_END - ZK_START))" "OK"
 fi
 rm -f "$ZK_LOG"
+# Caminabilidad de la Zona L (Etapa 1 del Bloque 001): LA
+# ÚLTIMA ZONA — malla estándar sin Cyclops, puerta de servicio
+# B<->L, arco y sellable C<->L, ventana en X, LA COMPUERTA de
+# la espina (6,0 s), pasos J<->L y L<->H abiertos, las bocas
+# de conducto que detienen al cuerpo de pie, y EL CIRCUITO
+# COMPLETO del bloque (muelle -> núcleo -> archivo -> anillo
+# -> muelle -> cisterna -> tesorería -> archivo -> núcleo)
+# en un solo recorrido sin teletransportes.
+ZL_LOG="$(mktemp)"
+ZL_START=$(date +%s)
+timeout 300 "$GODOT" --headless --path . "res://tools/test_zone_l.tscn" > "$ZL_LOG" 2>&1
+ZL_CODE=$?
+ZL_END=$(date +%s)
+ZL_PASSES=$(grep -c "^PASS " "$ZL_LOG" || true)
+ZL_FAILS=$(grep -c "^FAIL " "$ZL_LOG" || true)
+ZL_SCRIPTERR=$(grep -c "SCRIPT ERROR" "$ZL_LOG" || true)
+if [ "$ZL_CODE" -ne 0 ] || [ "$ZL_FAILS" -ne 0 ] || [ "$ZL_SCRIPTERR" -ne 0 ]; then
+	printf "%-16s %10s %7s %7ss %s\n" "test_zone_l" "$((ZL_PASSES + ZL_FAILS))" "$ZL_FAILS" "$((ZL_END - ZL_START))" "FALLA (exit=$ZL_CODE fail=$ZL_FAILS script_error=$ZL_SCRIPTERR)"
+	cp "$ZL_LOG" "/tmp/run_tests-zone_l.log"
+	echo "  registro de la falla: /tmp/run_tests-zone_l.log"
+	TOTAL_FAIL=1
+else
+	printf "%-16s %10s %7s %7ss %s\n" "test_zone_l" "$ZL_PASSES" "0" "$((ZL_END - ZL_START))" "OK"
+fi
+rm -f "$ZL_LOG"
 # Flujo completo de la Tarea 7 (menú → 001 → pausa → transición
 # → 002 → menú → Continuar): cierra la suite porque recorre el
 # arranque real del juego de principio a fin.
