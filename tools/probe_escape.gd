@@ -16,7 +16,7 @@ extends Node
 ##   B. CAMPO ABIERTO: avistamiento a 10 m y a 20 m en el salón
 ##      sur, huida en el bucle abierto del T5. Métricas: tiempo
 ##      hasta el PRIMER golpe y hasta la captura (o la huida),
-##      con dos perfiles de huida: caminando (3,5 — el jugador
+##      con dos perfiles de huida: caminando (2,6 — el jugador
 ##      agotado, el caso mortal del reporte) y esprint con el
 ##      modelo de resistencia real del T5.
 ##
@@ -31,8 +31,11 @@ extends Node
 ## duración de persecución comparable con la banda sana (8–45 s).
 
 const PlayerScript := preload("res://scripts/player/player_controller.gd")
-const RUN_SPEED := 6.0
-const WALK_SPEED := 3.5
+## Espejo de las velocidades del jugador (player_controller.gd);
+## 2,6/4,0 desde la reconciliación con la tabla aprobada
+## (Paso 1 del PLAN-CIERRE-BRECHAS-NIVEL-ELITE, 2026-12-20).
+const RUN_SPEED := 4.0
+const WALK_SPEED := 2.6
 const LOOP := [Vector2(-20, 4), Vector2(20, 4), Vector2(20, 18), Vector2(-20, 18)]
 const PILLAR_LOOP := [Vector2(-9, 4), Vector2(-15, 4), Vector2(-15, 12), Vector2(-9, 12)]
 const MAX_RUN_TIME := 60.0
