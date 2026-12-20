@@ -59,6 +59,13 @@ var sensor_by_id: Dictionary = {}
 var zone_activity: Dictionary = {}
 var ledger_consults := 0
 var ledger_by_terminal: Dictionary = {}
+# Cámaras de la cáscara del Bloque 001 (Etapa 2, diseño §4.5):
+# alertas completadas. Una alerta es un EVENTO en la cámara —
+# el Director solo suma que la capa de vigilancia reportó; la
+# posición que el Banco investiga es la de la cámara, y el
+# Director no guarda posición alguna del jugador por este canal.
+var camera_alerts := 0
+var camera_by_id: Dictionary = {}
 ## Actividad que hace a una zona TEMPLADA en el Ledger.
 const ZONE_HEAT_WARM := 1
 ## Actividad que hace a una zona CALIENTE en el Ledger.
@@ -206,6 +213,15 @@ func register_ledger_consult(terminal_id: String) -> void:
 	ledger_consults += 1
 	ledger_by_terminal[terminal_id] = \
 		int(ledger_by_terminal.get(terminal_id, 0)) + 1
+
+
+## Una cámara de la cáscara completó su alerta (1,5 s de
+## exposición continua en su cono): el Banco investiga la
+## posición de la cámara. El Director solo anota el evento
+## como hábito de exposición a la capa de vigilancia.
+func register_camera_alert(camera_id: String) -> void:
+	camera_alerts += 1
+	camera_by_id[camera_id] = int(camera_by_id.get(camera_id, 0)) + 1
 
 
 ## Nivel de calor de UNA zona según su actividad registrada:
@@ -427,6 +443,7 @@ func get_profile() -> Dictionary:
 		"escondites_tras_persecucion": hides_after_chase,
 		"pasos_sensor": sensor_steps,
 		"consultas_ledger": ledger_consults,
+		"alertas_camara": camera_alerts,
 		"actividad_por_zona": zone_activity.duplicate(),
 		"orden_predecible": _hack_order_is_predictable(),
 		"tiempo_medio_puzzle": _average_puzzle_time(),
@@ -457,6 +474,8 @@ func reset_stats() -> void:
 	zone_activity.clear()
 	ledger_consults = 0
 	ledger_by_terminal.clear()
+	camera_alerts = 0
+	camera_by_id.clear()
 	puzzle_times.clear()
 	hack_order.clear()
 	active_adaptations.clear()
