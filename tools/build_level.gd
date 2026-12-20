@@ -693,6 +693,23 @@ func _build_level() -> Node3D:
 	_visual_box(level, Vector3(7.0, 0.08, 0.05), Vector3(0, 0.9, -2.68), strip_mat)
 	_visual_box(level, Vector3(7.0, 0.08, 0.05), Vector3(0, 0.9, -5.32), strip_mat)
 
+	# Mínimo M8 del estudio de cobertura (2026-12-20): el frente
+	# sur del salón central era el otro vacío de cobertura del
+	# mapa. Pareja espejo de cobertura media (~1,2 m) a ambos
+	# lados del eje sur: una maquinaria baja y una pila de cajas
+	# de suministro que suman 1,2 m, a 14 m una de otra y sin
+	# cerrar el paso del salón (la mesa-escondite central queda
+	# libre entre ambas).
+	var cover_g := StaticBody3D.new()
+	cover_g.collision_layer = 1  # mundo_estatico
+	cover_g.collision_mask = 0
+	cover_g.name = "CoberturaSurG"
+	level.add_child(cover_g)
+	_box(cover_g, Vector3(2.6, 1.2, 1.1), Vector3(-7, 0.6, 12), rack_mat)
+	_box(cover_g, Vector3(2.2, 0.65, 1.0), Vector3(7, 0.325, 12), rack_mat)
+	_box(cover_g, Vector3(1.8, 0.55, 0.9), Vector3(7, 0.925, 12), rack_mat)
+	_visual_box(level, Vector3(2.6, 0.08, 0.05), Vector3(-7, 1.05, 11.42), strip_mat)
+
 	# Arsenal (GDD §3J): los 5 componentes de FRANKENSTEIN repartidos
 	# por las salas de los nodos y los pasillos, 3 pilas de basura para
 	# SCRAP FUEL, el taller en el pasillo oeste (C) y el procesador en
@@ -1086,6 +1103,25 @@ func _build_level() -> Node3D:
 	_box(rack_r3, Vector3(1.2, 2.6, 3.1), Vector3(40, 1.3, -12), rack_mat)
 	_visual_box(level, Vector3(0.05, 0.08, 0.9), Vector3(39.35, 2.0, -12), strip_mat)
 	_visual_box(level, Vector3(0.05, 0.08, 0.9), Vector3(39.35, 1.4, -12), strip_mat)
+
+	# Mínimo M8 del estudio de cobertura (2026-12-20): cobertura
+	# media en PAREJA ESPEJO frente a la Esclusa. El vano de la
+	# extracción era un pasillo liso de 23 m sin nada entre el
+	# jugador y cualquier línea larga; dos consolas de
+	# verificación de 1,2 m (la altura estándar de la cobertura
+	# media: cubre al jugador agachado y deja ver por encima) se
+	# miran a 6,2 m de paso libre — el flujo de la esclusa no se
+	# estrecha (M9) y ninguna es un fortín: su pareja de enfrente
+	# la contesta.
+	var cover_k := StaticBody3D.new()
+	cover_k.collision_layer = 1  # mundo_estatico
+	cover_k.collision_mask = 0
+	cover_k.name = "CoberturaEsclusaK"
+	level.add_child(cover_k)
+	_box(cover_k, Vector3(2.4, 1.2, 0.8), Vector3(45, 0.6, -3.5), rack_mat)
+	_box(cover_k, Vector3(2.4, 1.2, 0.8), Vector3(45, 0.6, 3.5), rack_mat)
+	_visual_box(level, Vector3(2.4, 0.08, 0.05), Vector3(45, 1.05, -3.12), strip_mat)
+	_visual_box(level, Vector3(2.4, 0.08, 0.05), Vector3(45, 1.05, 3.12), strip_mat)
 
 	# Escondites de K (DISENO §4.2): el armario de la tesorería
 	# (+48, -24) y la mesa-consola de la esclusa (+36, +4) — el
