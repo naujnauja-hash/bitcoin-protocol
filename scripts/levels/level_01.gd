@@ -72,8 +72,25 @@ var _floor_sensors: Array[FloorSensor] = []
 ## ~3 s rompiéndolo (1,5 s aturdido si estaba pegado).
 var _chase_racks: Array[ChaseRack] = []
 
+## --- Etapa 2 · los terminales del Ledger ----------------------
+## Los 2 terminales del diseño (§4.8) viven en LedgerTerminal
+## (valores en un solo lugar); el nivel los coloca y mueve su
+## ciclo: mantener [E] 3 s junto al terminal → ruido bajo
+## (ledger_entry), el Director anota la costumbre y suma la
+## zona, y el jugador lee el ESTADO de las zonas (nunca
+## posiciones) en el mensaje del libro.
+var _ledger_terminals: Array[LedgerTerminal] = []
+
 
 func _register_level_systems() -> void:
+	for term_data in LedgerTerminal.TERMINALS_001:
+		var term := LedgerTerminal.new()
+		term.terminal_id = String(term_data["id"])
+		term.name = "LedgerTerminal_" + term.terminal_id
+		term.position = term_data["center"]
+		term.consulted.connect(_on_ledger_consulted)
+		add_child(term)
+		_ledger_terminals.append(term)
 	for rack_data in ChaseRack.RACKS_001:
 		var rack := ChaseRack.new()
 		rack.rack_id = String(rack_data["id"])
@@ -113,6 +130,7 @@ func _tick_level_systems(delta: float) -> void:
 	for rack in _chase_racks:
 		rack.break_tick(delta, _bank)
 	_tick_floor_sensors(delta)
+	_tick_ledger_terminals(delta)
 	if _attached_bag != null:
 		# Cortar exige quedarse quieto y expuesto con la hoja en
 		# la mano ([E] sostenido); moverse pierde el progreso.
@@ -151,9 +169,48 @@ func _tick_floor_sensors(delta: float) -> void:
 			sensor.interrupt_disable()
 
 
+func _tick_ledger_terminals(delta: float) -> void:
+	var hiding := bool(_player.get("is_hiding"))
+	var held := Input.is_action_pressed("interact")
+	for term in _ledger_terminals:
+		if hiding:
+			term.interrupt_consult()
+		else:
+			# La señal `consulted` ya llama a _on_ledger_consulted
+			# (registro, ruido, telemetría e informe): aquí solo
+			# se avanza el ciclo de la consulta sostenida.
+			term.consult_tick(delta, _player.global_position, held)
+
+
+func _on_ledger_consulted(term: LedgerTerminal) -> void:
+	if _director != null and _director.has_method("register_ledger_consult"):
+		_director.register_ledger_consult(term.terminal_id)
+	if _director != null and _sound != null \
+			and _director.has_method("register_zone_activity"):
+		_director.register_zone_activity(
+			_sound.zone_at(term.global_position))
+	Telemetry.record("ledger_consult", {"id": term.terminal_id})
+	_emit_noise("ledger_entry", term.global_position,
+		LedgerTerminal.NOISE_INTENSITY)
+	_show_message(term.report(_director), 9.0)
+
+
+func _nearest_usable_terminal() -> LedgerTerminal:
+	if _player == null:
+		return null
+	for term in _ledger_terminals:
+		if term.can_use(_player.global_position):
+			return term
+	return null
+
+
 func _on_sensor_step(sensor: FloorSensor) -> void:
 	if _director != null and _director.has_method("register_sensor_step"):
 		_director.register_sensor_step(sensor.sensor_id)
+	if _director != null and _sound != null \
+			and _director.has_method("register_zone_activity"):
+		_director.register_zone_activity(
+			_sound.zone_at(sensor.global_position))
 	Telemetry.record("sensor_step", {"id": sensor.sensor_id})
 	_show_message("Un sensor de suelo registró tu paso. El Banco suma el dato a sus hábitos.", 4.0)
 
@@ -183,6 +240,9 @@ func _try_level_interact_mid() -> bool:
 
 
 func _extra_prompts() -> String:
+	var term := _nearest_usable_terminal()
+	if term != null:
+		return term.get_prompt()
 	if _nearest_usable_rack() != null:
 		return "[E] Derribar el rack"
 	return ""
@@ -199,6 +259,10 @@ func _nearest_usable_rack() -> ChaseRack:
 
 func _on_rack_dropped(rack: ChaseRack) -> void:
 	Telemetry.record("rack_drop", {"id": rack.rack_id})
+	if _director != null and _sound != null \
+			and _director.has_method("register_zone_activity"):
+		_director.register_zone_activity(
+			_sound.zone_at(rack.global_position))
 	_emit_noise("rack", rack.global_position, ChaseRack.NOISE_INTENSITY)
 	_show_message("Derribaste el rack %s. El Banco tendrá que romperlo (~3 s)." % rack.rack_id, 3.0)
 
@@ -210,6 +274,10 @@ func _on_rack_broken(rack: ChaseRack) -> void:
 
 func _on_coin_bag_triggered(_body: Node3D, trap: CoinBagTrap) -> void:
 	_attached_bag = trap
+	if _director != null and _sound != null \
+			and _director.has_method("register_zone_activity"):
+		_director.register_zone_activity(
+			_sound.zone_at(trap.global_position))
 	_show_message("¡Bolsa de monedas atada a tu pierna! −40 % de velocidad y ruido al moverte. Quédate quieto y mantén [E] para cortarla (3,5 s).", 6.0)
 	_emit_noise("coin_bag", _player.global_position, 0.7)
 
