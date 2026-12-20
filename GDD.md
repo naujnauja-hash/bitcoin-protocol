@@ -1591,7 +1591,9 @@ Los enemigos deben representar una amenaza real, no simples obstáculos.
 
 ### Puertas y seguridad
 
-El Banco Central controla la infraestructura: puertas automáticas, cámaras, sensores de
+El Banco Central controla la infraestructura: puertas automáticas, cámaras (solo
+funcionales con THE WATCHER y THE TECHNOCRAT; con cualquier otro killer son
+solo aspecto visual, §3D), sensores de
 movimiento, lectores biométricos, ascensores y sistemas de bloqueo. El jugador puede
 manipular algunos de estos sistemas, pero hacerlo puede generar alertas.
 
@@ -1966,29 +1968,23 @@ propio menú: **«SOLO: EVERY BLOCK COMPLETABLE»**.
 
 | Modo | Experiencia |
 |---|---|
-| Campaign | Historia principal con niveles progresivos. Jugable en solitario o en cooperativo de 1–4 jugadores (ver «Cooperativo 1–4 jugadores»). |
+| Campaign | Historia principal con niveles progresivos. Jugable en solitario o en cooperativo de 1–5 jugadores (ver «Cooperativo 1–5 jugadores»). |
 | Endless Protocol | Sobrevivir mientras las instalaciones se vuelven cada vez más difíciles. |
 | Nightmare | Recursos extremadamente limitados y enemigo más inteligente. |
-| Cooperative (1–4) | La misma campaña con hasta 4 jugadores: nodos en paralelo, Threat Director de equipo, contención y rescate entre jugadores. Se construye tras el núcleo en solitario. |
+| Cooperative (1–5) | La misma campaña con hasta 5 jugadores: nodos en paralelo, Threat Director de equipo, contención y rescate entre jugadores. Se construye tras el núcleo en solitario. |
 
 Se lanza inicialmente el modo principal; los demás se añaden posteriormente.
 
-### Cooperativo 1–4 jugadores (diseño confirmado, 2026-12-17)
+### Cooperativo 1–5 jugadores (diseño confirmado, 2026-12-17; máximo ampliado a 5 por Sr. Stone, 2026-12-19)
 
 La campaña completa — los 21 niveles — se juega **en solitario o en
-cooperativo de hasta 4 jugadores**. No son dos campañas: es la misma campaña,
+cooperativo de hasta 5 jugadores** (más el killer y sus secuaces en los
+bloques de jefe). No son dos campañas: es la misma campaña,
 los mismos niveles y la misma historia; lo que cambia es cuántos cuerpos hay
-dentro de la instalación.
-
-**Actualización 2026-12-19 (11:46 AST) — máximo de 5 jugadores:**
-Sr. Stone decidió que el cooperativo es de **1 a 5 jugadores** (más el
-killer y sus secuaces en los bloques de jefe). Sustituye al «1–4» de
-todo este §7 — tabla de modos incluida —: toda lectura de «4
-jugadores» o «4 cuerpos» en la sección se lee con el nuevo máximo,
-incluidos el escalado por número de jugadores, los killers en equipo y
-el orden de construcción («los niveles se diseñan para 4 cuerpos»,
-que pasa a **5 cuerpos**). La regla madre no cambia: en solitario se
-puede completar todo.
+dentro de la instalación. **Estado: DISEÑADO — el diseño está cerrado; la
+implementación en red es el Paso 6 del plan de cierre de brechas, tras
+cerrar el Bloque 001 en solitario y antes del Bloque 002.** La regla
+madre no cambia: en solitario se puede completar todo.
 
 **Regla madre: el jugador en solitario puede completarlo todo.** Ningún
 rompecabezas, nodo, puerta o rescate exige un segundo jugador. El cooperativo
@@ -1999,7 +1995,7 @@ añade paralelismo, opciones y presión compartida — nunca requisitos.
   más rápido, pero el sistema nota la actividad simultánea antes: velocidad a
   cambio de exposición.
 - **Escalado por número de jugadores:** los nodos base son los mismos para 1 o
-  para 4 jugadores. Con más jugadores, el Threat Director responde más rápido
+  para 5 jugadores. Con más jugadores, el Threat Director responde más rápido
   y los temporizadores de nodo se ajustan levemente. Nunca aparecen nodos
   obligatorios extra: la dificultad escala por presión, no por contenido
   bloqueado.
@@ -2027,7 +2023,7 @@ añade paralelismo, opciones y presión compartida — nunca requisitos.
   vez, el nivel se reinicia, como la muerte en solitario.
 - **Herramientas y arsenal en equipo:** el EMP es por jugador. El Flipper
   mantiene su cadencia por campaña: **1 uso cada dos niveles para el grupo**,
-  no por jugador — su escasez es su identidad. FRANKENSTEIN sigue siendo
+  no por jugador — su escasez es su identidad. LA HALVIN-GUN sigue siendo
   única: la construye y la porta un jugador.
 - **Comunicación:** sistema de marcas (ping) sobre nodos, drones, escondites
   y rutas, para coordinarse sin voz obligatoria. Sin fuego amigo: las armas
@@ -2048,7 +2044,7 @@ añade paralelismo, opciones y presión compartida — nunca requisitos.
 
 **Orden de construcción (honesto):** (1) primero el **núcleo en solitario
 probado** — la ruta actual del proyecto; (2) desde ya, **los niveles se
-diseñan para 4 cuerpos**: anchos de paso, entradas múltiples, espacio para
+diseñan para 5 cuerpos**: anchos de paso, entradas múltiples, espacio para
 nodos simultáneos y una celda de contención en cada nivel; (3) el
 **cooperativo en red** llega como hito siguiente, sobre los mismos niveles y
 con entrada al inicio de cada nivel — nunca como una campaña paralela.
