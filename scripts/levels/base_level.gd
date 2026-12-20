@@ -1111,7 +1111,42 @@ func _update_prompt() -> void:
 			if d is Node3D and _player.global_position.distance_to(d.global_position) <= 6.0:
 				text = "[R] Flipper: dominar %s" % d.name
 				break
+	if text == "":
+		text = _fire_hint_prompt()
 	_hud.set_prompt(text)
+
+
+## Aviso de disparo (Paso 2, cierre de la capa de avisos):
+## si el jugador lleva un arma de fuego con munición y
+## ningún prompt contextual manda, la línea de prompt
+## enseña el gesto de disparar — hasta hoy nada en el
+## juego nombraba esa tecla/gatillo y el arma no se usaba.
+## Sale de la foto del arsenal (la misma de la rueda): sin
+## arsenal, sin arma propia o sin munición no hay aviso;
+## manda el arma seleccionada y, si no lo es ninguna, la
+## primera con munición. El glifo lo pone el embudo del
+## HUD según el dispositivo ([V] / [R2] / [RT]).
+func _fire_hint_prompt() -> String:
+	var snap := _arsenal_snapshot()
+	if snap.is_empty():
+		return ""
+	var fallback := ""
+	for entry in snap:
+		var piece := String(entry.get("piece", ""))
+		if piece != "peacemaker" and piece != "ghost":
+			continue
+		if not bool(entry.get("owned", false)):
+			continue
+		var ammo := int(entry.get("ammo", -1))
+		var reserve := int(entry.get("reserve", -1))
+		if ammo >= 0 and reserve >= 0 and ammo + reserve <= 0:
+			continue
+		var hint := "[V] Disparar: %s" % piece.to_upper()
+		if bool(entry.get("selected", false)):
+			return hint
+		if fallback == "":
+			fallback = hint
+	return fallback
 
 
 ## Barra de terminal de 5 bloques para una fracción 0..1
