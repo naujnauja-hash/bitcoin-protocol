@@ -75,14 +75,14 @@ MASON · THE PRESIDENT · THE TECHNOCRAT · THE BANKER · THE WATCHER**
 (registro en `LOS-7-REGISTRO-2026-12-19.md`). THE FAMILY cuenta como uno
 de los 7 (en el 020, según la corrección anterior). Figuras nuevas sin
 diseño aún: THE 33RD DEGREE MASON y THE WATCHER; THE BANKER queda por
-fijar contra THE BANK BOSS y el Banco Central. El orden de su lista es de
+fijar contra la figura bancaria de la Familia y el Banco Central. El orden de su lista es de
 poder, no de aparición.
 **Mapa de niveles APROBADO 2026-12-19 (01:31 AST):** 003 **THE BANKER** ·
 006 **THE WATCHER** · 009 aparato de la casa de la energía · 012 aparato
 de la casa de las armas · 015 **THE 33RD DEGREE MASON** · 018 THE
 TECHNOCRAT → THE PRESIDENT · 020 **THE FAMILY** junta · 021 **WHO KNOWS
 WHO**. THE BANKER rige por su imagen oficial propia (suministrada por
-Sr. Stone el 2026-12-19), figura propia distinta del BANK BOSS. Tabla y
+Sr. Stone el 2026-12-19), figura propia distinta de la figura bancaria de la Familia. Tabla y
 consecuencias en `LOS-7-REGISTRO-2026-12-19.md`; la armonización del
 texto del §3K con este mapa es el paso documental siguiente.
 **Requisito 2026-12-19 (01:32 AST):** **cada boss tendrá sus habilidades
