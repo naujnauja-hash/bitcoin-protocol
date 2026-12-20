@@ -18,8 +18,23 @@ genérico). Tabla tal como quedó en `project.godot` y
 | Flipper (dominar un dron) | R | △ | Y |
 | Cargar LA HALVIN-GUN (mantener; soltar = descargar) | Q (mantener) | L2 (mantener; soltar = descargar) | LT (mantener; soltar = descargar) |
 | Disparar arma convencional (GHOST / PEACEMAKER) | V | R2 | RT |
-| Inventario | Tab | Panel táctil | View (⧉) |
+| Inventario / Rueda del arsenal (mantener; soltar confirma) | Tab | Panel táctil o L1 | View (⧉) o LB |
 | Pausa | Esc | Options | Menu (☰) |
+
+## Paridad de la rueda del arsenal (Etapa 3 — cierre, 2026-12-20)
+
+El diseño de la rueda (`DISENO-RUEDA-ARSENAL-2026-12-19.md`) manda
+mantener **L1/LB** para abrirla, pero la acción `inventory` solo
+traía el panel/View (botón 4) en mando: la rueda se abría con Tab
+o con panel/View, no con L1/LB. Se añadió el botón 9
+(`JOY_BUTTON_LEFT_SHOULDER`) a `inventory`, **sin quitar** el
+panel/View ni Tab: los tres gestos abren la rueda y soltar
+confirma, que es el ciclo que `BaseLevel` ya consumía. La prueba
+`tools/test_controls_parity.gd` (53 aserciones, en la suite
+oficial) verifica la paridad completa: cada acción jugable con
+teclado y mando, los botones concretos, los gatillos analógicos
+(ejes 4/5), los sticks (0/1 y 2/3) y el ciclo sintético
+pulsar/soltar L1 reconocido como `inventory`.
 
 ## Notas de implementación
 
