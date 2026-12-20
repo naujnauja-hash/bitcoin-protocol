@@ -98,11 +98,13 @@ const PLACEMENTS_001: Array[Dictionary] = [
 	# Archivo, al borde del despacho sellado del Banker — la
 	# maquinaria embargada como garantía de deudas; se ve desde
 	# temprano al cruzar hacia F, tomarla exige conocer la
-	# patrulla. Es el corazón del dominio del Banquero.
+	# patrulla. Es el corazón del dominio del Banquero. La caja
+	# va en la esquina SE del despacho (x=6.4): pegada a su
+	# borde, fuera del eje de su puerta de bóveda.
 	{"id": "industrial_parts", "name": "Piezas industriales",
 		"zone": "J — El Archivo de la Deuda (sala del Ledger)",
 		"zone_short": "J",
-		"pos": Vector3(3.2, 0, -40.8), "prop": "crate"},
+		"pos": Vector3(6.4, 0, -40.8), "prop": "crate"},
 ]
 
 var _bodies: Dictionary = {}   # id -> HalvinPiece
