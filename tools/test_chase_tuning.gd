@@ -142,6 +142,16 @@ func _physics_process(delta: float) -> void:
 			if _t >= 1.0:
 				_assert.check(_durations.size() == _run + 1,
 					"T5 partida %d: duración registrada (%.1f s)" % [_run + 1, float(_durations[_run]) if _durations.size() > _run else -1.0])
+				if _run + 1 >= 3:
+					# Veredicto ANTES de salir del escondite: salir
+					# coloca al jugador a la vista del Banco que
+					# busca por la zona y puede abrir una 4ª
+					# persecución fantasma que contamina el conteo
+					# de telemetría de las 3 partidas medidas
+					# (visto en la suite: media del informe 6,0 s
+					# con una caza extra de ~0 s).
+					_verdict()
+					return
 				_level.call("_exit_hiding")
 				_run += 1
 				if _run >= 3:
