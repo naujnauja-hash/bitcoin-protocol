@@ -555,6 +555,30 @@ else
 	printf "%-16s %10s %7s %7ss %s\n" "test_proximity" "$PX_PASSES" "0" "$((PX_END - PX_START))" "OK"
 fi
 rm -f "$PX_LOG"
+# Racks derribables (Etapa 2 del Bloque 001, T3 de la guía;
+# diseño §4.3): constantes 3 s/1,5 s y un solo uso, derribo
+# solo de cerca, ruido de evento, aturdimiento solo con el
+# Banco pegado, ruptura a los ~3 s con el Banco retenido, el
+# Banco real detenido por apply_stun/apply_obstacle_hold, y
+# el ciclo del 001 ([E] derriba R1, telemetría cuenta) sin
+# racks en el 002.
+RK_LOG="$(mktemp)"
+RK_START=$(date +%s)
+timeout 300 "$GODOT" --headless --path . "res://tools/test_racks.tscn" > "$RK_LOG" 2>&1
+RK_CODE=$?
+RK_END=$(date +%s)
+RK_PASSES=$(grep -c "^PASS " "$RK_LOG" || true)
+RK_FAILS=$(grep -c "^FAIL " "$RK_LOG" || true)
+RK_SCRIPTERR=$(grep -c "SCRIPT ERROR" "$RK_LOG" || true)
+if [ "$RK_CODE" -ne 0 ] || [ "$RK_FAILS" -ne 0 ] || [ "$RK_SCRIPTERR" -ne 0 ]; then
+	printf "%-16s %10s %7s %7ss %s\n" "test_racks" "$((RK_PASSES + RK_FAILS))" "$RK_FAILS" "$((RK_END - RK_START))" "FALLA (exit=$RK_CODE fail=$RK_FAILS script_error=$RK_SCRIPTERR)"
+	cp "$RK_LOG" "/tmp/run_tests-racks.log"
+	echo "  registro de la falla: /tmp/run_tests-racks.log"
+	TOTAL_FAIL=1
+else
+	printf "%-16s %10s %7s %7ss %s\n" "test_racks" "$RK_PASSES" "0" "$((RK_END - RK_START))" "OK"
+fi
+rm -f "$RK_LOG"
 # Cerebro del Banquero (Etapa 2, sesión 1 — T1/T2 reescritas):
 # percepción unificada (matriz de visión con negativas: pared,
 # cono, distancia, ocultación, agachado tras pared baja; anillos

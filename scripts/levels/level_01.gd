@@ -64,8 +64,27 @@ var _attached_bag: CoinBagTrap = null
 ## quietud de 60 s cerca despierta al sensor dormido.
 var _floor_sensors: Array[FloorSensor] = []
 
+## --- Etapa 2 · T3: los racks derribables -----------------------
+## Los 4 racks del diseño (§4.3) viven en ChaseRack (valores en
+## un solo lugar); el nivel los coloca, les enlaza su prop de
+## escena cuando existe (RackR2/R3/R4, de las zonas J/K/H) y
+## mueve su ciclo: [E] derriba → ruido real → el Banco pierde
+## ~3 s rompiéndolo (1,5 s aturdido si estaba pegado).
+var _chase_racks: Array[ChaseRack] = []
+
 
 func _register_level_systems() -> void:
+	for rack_data in ChaseRack.RACKS_001:
+		var rack := ChaseRack.new()
+		rack.rack_id = String(rack_data["id"])
+		rack.name = "ChaseRack_" + rack.rack_id
+		rack.position = rack_data["center"]
+		var prop := get_node_or_null("Rack" + rack.rack_id) as Node3D
+		rack.linked_prop = prop
+		rack.dropped.connect(_on_rack_dropped)
+		rack.broken_down.connect(_on_rack_broken)
+		add_child(rack)
+		_chase_racks.append(rack)
 	for zone in FloorSensor.ZONES_001:
 		var sensor := FloorSensor.new()
 		sensor.sensor_id = String(zone["id"])
@@ -91,6 +110,8 @@ func _register_level_systems() -> void:
 func _tick_level_systems(delta: float) -> void:
 	if _player == null:
 		return
+	for rack in _chase_racks:
+		rack.break_tick(delta, _bank)
 	_tick_floor_sensors(delta)
 	if _attached_bag != null:
 		# Cortar exige quedarse quieto y expuesto con la hoja en
@@ -145,6 +166,46 @@ func _on_sensor_woke(sensor: FloorSensor) -> void:
 func _on_sensor_disabled(sensor: FloorSensor) -> void:
 	Telemetry.record("sensor_disabled", {"id": sensor.sensor_id})
 	_show_message("Sensor de suelo desactivado desde su consola.", 3.0)
+
+
+## Derribar un rack es herramienta de huida: va en el gancho
+## mid de la cadena de interacción, en la misma posición que
+## la guía manda (tras las estaciones, antes de las puertas de
+## persecución, que son la otra herramienta de huida).
+func _try_level_interact_mid() -> bool:
+	var rack := _nearest_usable_rack()
+	if rack == null:
+		return false
+	# La señal `dropped` del rack ya llama a _on_rack_dropped
+	# (ruido, telemetría y mensaje): aquí no se duplica.
+	rack.try_drop(_player.global_position, _bank)
+	return true
+
+
+func _extra_prompts() -> String:
+	if _nearest_usable_rack() != null:
+		return "[E] Derribar el rack"
+	return ""
+
+
+func _nearest_usable_rack() -> ChaseRack:
+	if _player == null:
+		return null
+	for rack in _chase_racks:
+		if rack.can_use(_player.global_position):
+			return rack
+	return null
+
+
+func _on_rack_dropped(rack: ChaseRack) -> void:
+	Telemetry.record("rack_drop", {"id": rack.rack_id})
+	_emit_noise("rack", rack.global_position, ChaseRack.NOISE_INTENSITY)
+	_show_message("Derribaste el rack %s. El Banco tendrá que romperlo (~3 s)." % rack.rack_id, 3.0)
+
+
+func _on_rack_broken(rack: ChaseRack) -> void:
+	Telemetry.record("rack_broken", {"id": rack.rack_id})
+	_show_message("El Banco rompió el rack %s. El paso está libre." % rack.rack_id, 3.0)
 
 
 func _on_coin_bag_triggered(_body: Node3D, trap: CoinBagTrap) -> void:

@@ -77,6 +77,35 @@ var _intercept_position := Vector3.ZERO
 var _intercept_window_position := Vector3.ZERO
 var _has_intercept_target := false
 var _intercept_cooldown := 0.0
+## Racks derribables (Etapa 2 del Bloque 001, §4.3): aturdimiento
+## al caerle un rack pegado y retención mientras rompe un rack
+## caído. Mientras dura cualquiera de los dos, el Banco no se
+## mueve, no percibe y no captura: está ocupado con el rack.
+var _stun_left := 0.0
+var _hold_left := 0.0
+
+
+## Aturde al Banco durante `seconds` (un rack que cae pegado a
+## él). Se queda con el mayor valor si ya estaba aturdido.
+func apply_stun(seconds: float) -> void:
+	_stun_left = maxf(_stun_left, seconds)
+	velocity = Vector3.ZERO
+
+
+## Retiene al Banco durante `seconds` (está rompiendo un rack
+## caído que le corta el paso). El rack renueva la retención
+## cada tick mientras sigue pegado a la barrera.
+func apply_obstacle_hold(seconds: float) -> void:
+	_hold_left = maxf(_hold_left, seconds)
+	velocity = Vector3.ZERO
+
+
+func is_stunned() -> bool:
+	return _stun_left > 0.0
+
+
+func is_held() -> bool:
+	return _hold_left > 0.0
 
 
 ## Aplica los modificadores calculados por el Threat Director.
@@ -221,6 +250,14 @@ func _physics_process(delta: float) -> void:
 	_state_time += delta
 	_guard_cooldown = maxf(_guard_cooldown - delta, 0.0)
 	_intercept_cooldown = maxf(_intercept_cooldown - delta, 0.0)
+	# Aturdido o rompiendo un rack: no se mueve, no percibe y
+	# no captura hasta que el temporizador se agota (§4.3).
+	if _stun_left > 0.0 or _hold_left > 0.0:
+		_stun_left = maxf(_stun_left - delta, 0.0)
+		_hold_left = maxf(_hold_left - delta, 0.0)
+		velocity = Vector3.ZERO
+		move_and_slide()
+		return
 	_perception_tick(delta)
 
 	match current_state:
