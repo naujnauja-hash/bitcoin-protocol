@@ -105,6 +105,14 @@ func _physics_process(delta: float) -> void:
 		if state != 3:
 			_durations.append(_chase_t)
 			_chase_t = -1.0
+			# Cierre EN EL MISMO FRAME: si la caza murió con el
+			# jugador aún a la vista (corriendo al escondite),
+			# dejarlo quieto durante la espera de la etapa 5
+			# permitía al Banco en SEARCH reavistarlo y abrir
+			# una persecución fantasma que contaminaba la
+			# telemetría (4–5 inicios según el azar de búsqueda).
+			# Banco al origen en PATROL y jugador lejos ya.
+			_reset_bank()
 			_stage = 5
 			_t = 0.0
 			return
