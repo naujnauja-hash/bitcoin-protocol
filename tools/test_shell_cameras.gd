@@ -17,12 +17,18 @@ extends Node
 ##      está en el de J-1;
 ##   6. el EMP apaga solo dentro de su radio, 12 s, y la cámara
 ##      apagada no ve ni acumula;
-##   7. el nivel real: el 001 coloca las 6 cámaras, una alerta
-##      real manda al Banco a investigar LA CÁMARA (su última
-##      posición conocida es la de la cámara, no la del
-##      jugador), el Director cuenta la alerta, un EMP junto a
-##      una cámara la apaga por el ciclo del nivel, y el 002
-##      no tiene cámaras de cáscara.
+##   7. el interruptor por killer (regla de Sr. Stone,
+##      2026-12-20, DECISIONES-CIERRE-REGLAS-JUGABILIDAD):
+##      funcionales SOLO con «watcher» y «technocrat»; una
+##      cámara solo visual en pleno cono no ve, no acumula,
+##      no alerta y el EMP no tiene nada que apagar en ella;
+##   8. el nivel real: el 001 coloca las 6 cámaras SOLO
+##      VISUALES (su killer es THE BANKER): el jugador en
+##      pleno cono de J-1 no suma alertas al Director ni
+##      exposición, y el 002 no tiene cámaras de cáscara.
+##      El comportamiento funcional a nivel de sistema lo
+##      cubren los puntos 1–6 (las cámaras creadas a mano
+##      nacen funcionales por defecto).
 
 var _assert: TestAssert
 var _alert_count := 0
@@ -78,6 +84,17 @@ func _ready() -> void:
 		"cámaras: L lleva CERO cámaras a propósito (ruta ciega)")
 	_assert.check(in_core == 0,
 		"cámaras: el núcleo no lleva ninguna (tutorial limpio)")
+	# El interruptor de la regla (2026-12-20): solo dos killers.
+	_assert.check(ShellCamera.cameras_functional_for("watcher"),
+		"cámaras: THE WATCHER sí tiene cámaras funcionales")
+	_assert.check(ShellCamera.cameras_functional_for("technocrat"),
+		"cámaras: THE TECHNOCRAT sí tiene cámaras funcionales")
+	_assert.check(not ShellCamera.cameras_functional_for("banker"),
+		"cámaras: THE BANKER no — con él son solo visuales")
+	_assert.check(not ShellCamera.cameras_functional_for("president"),
+		"cámaras: ningún otro killer activa las cámaras")
+	_assert.check(not ShellCamera.cameras_functional_for(""),
+		"cámaras: sin killer declarado, cámaras apagadas")
 
 	# --- 2. El barrido mueve el cono --------------------------------
 	var j1 := _make_cam(ShellCamera.CAMERAS_001[0])
@@ -167,7 +184,28 @@ func _ready() -> void:
 	remove_child(j1)
 	j1.free()
 
-	# --- 7. El nivel real --------------------------------------------------
+	# --- 7. Modo solo visual (regla 2026-12-20) ---------------------
+	# La misma cámara del diseño, pero con functional = false:
+	# el cuerpo en pleno cono, a la vista, durante 3 s — nada.
+	var prop := _make_cam(ShellCamera.CAMERAS_001[0])
+	prop.functional = false
+	_alert_count = 0
+	_assert.check(not prop.can_see(watched, 0.0),
+		"cámaras solo visuales: en pleno cono NO ve a nadie")
+	_assert.check(not prop.observe(3.0, watched, 0.0),
+		"cámaras solo visuales: 3 s en el cono NO alertan")
+	_assert.check(is_equal_approx(prop.exposure, 0.0),
+		"cámaras solo visuales: la exposición nunca se acumula")
+	_assert.check(prop.alerts_fired == 0 and _alert_count == 0,
+		"cámaras solo visuales: cero alertas emitidas")
+	_assert.check(not prop.apply_emp(prop.global_position),
+		"cámaras solo visuales: el EMP no apaga una utilería")
+	_assert.check(prop.is_active(),
+		"cámaras solo visuales: no hay nada apagado en ella")
+	remove_child(prop)
+	prop.free()
+
+	# --- 8. El nivel real --------------------------------------------------
 	var packed: PackedScene = load("res://scenes/levels/level_01.tscn")
 	var level: Node = packed.instantiate()
 	add_child(level)
@@ -192,40 +230,46 @@ func _ready() -> void:
 	_assert.check(bank != null, "cámaras 001: hay Banco Central")
 	var player: Node3D = get_tree().get_first_node_in_group("player")
 	_assert.check(player != null, "cámaras 001: hay jugador")
-	# El jugador se queda en el eje de J-1 (su callejón oeste):
-	# el ciclo real del nivel debe completar la alerta y mandar
-	# al Banco a investigar LA CÁMARA.
+	# En el 001 las cámaras son SOLO VISUALES (el killer del
+	# bloque es THE BANKER; regla de Sr. Stone, 2026-12-20):
+	# las seis nacen con functional = false por el interruptor.
+	var all_visual := cams.size() == 6
+	for c in cams:
+		if (c as ShellCamera).functional:
+			all_visual = false
+	_assert.check(all_visual,
+		"cámaras 001: las 6 son solo visuales con THE BANKER")
+	# El jugador se queda en el eje de J-1 (su callejón oeste),
+	# en pleno cono, durante el ciclo real del nivel: al ser
+	# solo visual no puede alertar, el Director no cuenta nada
+	# y J-1 no acumula exposición.
 	player.global_position = Vector3(-40, 0, -36)
 	var alerts_before := int(director.get("camera_alerts"))
 	for i in 25:
 		(level as BaseLevel).call("_tick_level_systems", 0.1)
-	_assert.check(int(director.get("camera_alerts"))
-		== alerts_before + 1,
-		"cámaras 001: la alerta real suma UNA al Director")
+	_assert.check(int(director.get("camera_alerts")) == alerts_before,
+		"cámaras 001: la cámara solo visual NO suma alertas al Director")
 	var j1_real: ShellCamera = null
 	for c in cams:
 		if (c as ShellCamera).camera_id == "j_oeste":
 			j1_real = c
-	_assert.check(j1_real != null and j1_real.alerts_fired == 1,
-		"cámaras 001: la que alertó es J-1, la de su callejón")
-	_assert.check(bank.get("last_known_position").distance_to(
-		j1_real.global_position) < 0.5,
-		"cámaras 001: el Banco investiga LA CÁMARA (su última posición conocida es la de la cámara)")
-	_assert.check(bank.get("last_known_position").distance_to(
-		player.global_position) > 5.0,
-		"cámaras 001: el Banco NO recibió la posición del jugador")
-	# EMP junto a K-1 por el ciclo del nivel: el gancho del EMP
-	# la apaga (el jugador está a 5 m de su montaje).
+	_assert.check(j1_real != null and j1_real.alerts_fired == 0,
+		"cámaras 001: J-1 no alertó (es decoración del edificio)")
+	_assert.check(j1_real != null
+		and is_equal_approx(j1_real.exposure, 0.0),
+		"cámaras 001: J-1 no acumuló exposición en pleno cono")
+	# EMP junto a K-1 por el ciclo del nivel: en una cámara
+	# solo visual no hay nada que apagar — queda intacta.
 	var k1: ShellCamera = null
 	for c in cams:
 		if (c as ShellCamera).camera_id == "k_tesoreria":
 			k1 = c
 	player.global_position = k1.global_position + Vector3(-5, 0, 0)
 	(level as BaseLevel).call("_on_emp_level", player.global_position)
-	_assert.check(not k1.is_active(),
-		"cámaras 001: el EMP del nivel apaga la cámara cercana")
+	_assert.check(k1.is_active(),
+		"cámaras 001: el EMP del nivel no apaga una cámara solo visual")
 	_assert.check(j1_real.is_active(),
-		"cámaras 001: el EMP no apaga las cámaras lejanas")
+		"cámaras 001: las demás cámaras quedan intactas")
 	remove_child(level)
 	level.free()
 	await get_tree().process_frame

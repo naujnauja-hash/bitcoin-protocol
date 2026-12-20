@@ -30,6 +30,18 @@ extends Node3D
 ##    (el pulso del jugador): apagada no ve ni acumula, y su
 ##    exposición se pierde.
 ##
+## REGLA DE ACTIVACIÓN POR KILLER (Sr. Stone, 2026-12-20,
+## DECISIONES-CIERRE-REGLAS-JUGABILIDAD-2026-12-20.md, regla 3
+## corregida): las cámaras solo son FUNCIONALES — detectan y
+## alertan — en los tramos de THE WATCHER (004–006) y de THE
+## TECHNOCRAT (010–012), los únicos con «omnipresencia» de
+## cámaras. Con cualquier otro killer — incluido THE BANKER en
+## el Bloque 001 — las cámaras son SOLO VISUALES: quedan en el
+## nivel como aspecto del edificio, pero no detectan, no
+## acumulan sospecha, no alertan y no emiten telemetría. El
+## sistema de detección se conserva intacto en código para los
+## tramos donde la regla lo hace vivir.
+##
 ## Construcción modular (orden de producción del Bloque 001):
 ## todos los valores viven AQUÍ; el nivel solo coloca las seis
 ## cámaras, mueve su ciclo y entrega cada alerta al Banco como
@@ -49,6 +61,16 @@ const EXPOSURE_TO_ALERT := 1.5
 const EMP_DISABLE_TIME := 12.0
 ## Radio del EMP que alcanza a la cámara (m), §4.5.
 const EMP_RADIUS := 8.0
+
+## EL INTERRUPTOR DE LA REGLA (un solo lugar): los únicos
+## killers con cámaras funcionales. Cualquier otro killer —
+## «banker» incluido — deja las cámaras en modo solo visual.
+const FUNCTIONAL_KILLERS: Array[String] = ["watcher", "technocrat"]
+
+
+## ¿Las cámaras detectan y alertan en el tramo de `killer_id`?
+static func cameras_functional_for(killer_id: String) -> bool:
+	return FUNCTIONAL_KILLERS.has(killer_id)
 
 ## Las 6 cámaras del Bloque 001 (§4.5): id, montaje (x, y, z),
 ## punto vigilado (el eje del barrido) y su hueco deliberado.
@@ -76,6 +98,15 @@ const CAMERAS_001: Array[Dictionary] = [
 		"gap": "bajo la pasarela de I"},
 ]
 
+## ¿Es esta cámara funcional? Lo fija el nivel al colocarla,
+## según el killer del bloque (cameras_functional_for). Por
+## defecto SÍ: el sistema nace intacto y cada nivel apaga la
+## función donde la regla manda (p. ej. el 001, con el Banker).
+## En modo solo visual (functional = false) la cámara sigue
+## barriendo como decoración, pero can_see/observe/apply_emp
+## son inertes: nunca ve, nunca acumula, nunca alerta y el
+## EMP no tiene nada que apagar en un objeto de utilería.
+var functional := true
 ## Identificador de la cámara (lo asigna el nivel).
 var camera_id := ""
 ## Punto vigilado: el eje central del barrido.
@@ -152,6 +183,8 @@ func is_active() -> bool:
 ## sin ocultación total. La ocultación parcial no ciega:
 ## alarga la exposición (ver observe).
 func can_see(body_pos: Vector3, concealment: float) -> bool:
+	if not functional:
+		return false
 	if not is_active():
 		return false
 	if concealment >= 0.99:
@@ -179,6 +212,9 @@ func tick(delta: float) -> void:
 ## y la exposición se reinicia. Devuelve si alertó ahora.
 func observe(delta: float, body_pos: Vector3,
 		concealment: float) -> bool:
+	if not functional:
+		exposure = 0.0
+		return false
 	if not can_see(body_pos, concealment):
 		exposure = 0.0
 		return false
@@ -197,6 +233,8 @@ func observe(delta: float, body_pos: Vector3,
 ## radio de 8 m, queda apagada 12 s y pierde la exposición.
 ## Devuelve si este pulso la apagó.
 func apply_emp(emp_pos: Vector3) -> bool:
+	if not functional:
+		return false
 	var flat := Vector2(emp_pos.x - global_position.x,
 		emp_pos.z - global_position.z)
 	if flat.length() > EMP_RADIUS:
@@ -211,7 +249,11 @@ func _update_eye() -> void:
 	if _eye == null:
 		return
 	var col := Color(0.2, 1.0, 0.4)
-	if not is_active():
+	if not functional:
+		# Solo visual: ojo tenue y fijo — lente de decoración,
+		# sin estados (nunca se enrojece: no hay exposición).
+		col = Color(0.30, 0.34, 0.40)
+	elif not is_active():
 		col = Color(0.35, 0.38, 0.42)
 	elif exposure > 0.5:
 		col = Color(1.0, 0.15, 0.1)

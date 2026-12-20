@@ -14,7 +14,7 @@ genérico). Tabla tal como quedó en `project.godot` y
 | Correr | Shift (mantener) | L3 — pulsar el stick izquierdo (mantener) | L3 — pulsar el stick izquierdo (mantener) |
 | Agacharse | Ctrl (mantener) | ○ (mantener) | B (mantener) |
 | Brincar | Espacio | ✕ | A |
-| Interactuar (nodos, escondites, puertas, recoger) | E | ✕ | A |
+| Interactuar (nodos, escondites, puertas, recoger) | E | □ | X |
 | EMP | F | □ | X |
 | Flipper (dominar un dron) | R | △ | Y |
 | Cargar LA HALVIN-GUN (mantener; soltar = descargar) | Q (mantener) | L2 (mantener; soltar = descargar) | LT (mantener; soltar = descargar) |
@@ -29,8 +29,7 @@ decidió que tenga la capacidad de dar brincos
 (`DECISION-SALTO-DEL-JUGADOR-2026-12-20.md`). La acción nueva
 `jump` entra con la misma paridad que el resto: **Espacio** en
 teclado y el botón estándar de brinco de cada mando, **✕ (Cross)**
-en PlayStation y **A** en Xbox (botón 0) — que es el mismo botón
-que `interact`, tal como manda la especificación. El brinco sale
+en PlayStation y **A** en Xbox (botón 0). El brinco sale
 desde parado, caminando o corriendo; no se puede brincar agachado
 ni escondido; su ápex (~1,18 m) supera obstáculos bajos y al caer
 hace un ruido leve por el canal de ruido de siempre. La mecánica
@@ -38,6 +37,18 @@ vive en `scripts/player/player_controller.gd` (constantes
 `JUMP_VELOCITY`, `LAND_NOISE_LEVEL`, `LAND_NOISE_DURATION`) y la
 verifica `tools/test_jump.gd`; la paridad de la acción, la
 prueba de paridad.
+
+## Separación brinco / interactuar (decisión de Sr. Stone, 2026-12-20)
+
+El brinco nació compartiendo el botón 0 (✕/A) con `interact`.
+Ese mismo día Sr. Stone ordenó separarlos: **el brinco se queda
+en ✕/A (botón 0)** e **interactuar pasa a □ en PlayStation y X
+en Xbox (botón 2)**. El teclado no cambia: interactuar sigue en
+**E** y el brinco en **Espacio**. La prueba de paridad verifica
+la separación en los dos sentidos: el botón 2 se reconoce como
+`interact` y el botón 0 ya no. (El botón 2 es también el del EMP:
+□/X queda compartido entre EMP e interactuar, como antes el
+botón 0 entre brinco e interactuar.)
 
 ## Paridad de la rueda del arsenal (Etapa 3 — cierre, 2026-12-20)
 
@@ -48,12 +59,14 @@ o con panel/View, no con L1/LB. Se añadió el botón 9
 (`JOY_BUTTON_LEFT_SHOULDER`) a `inventory`, **sin quitar** el
 panel/View ni Tab: los tres gestos abren la rueda y soltar
 confirma, que es el ciclo que `BaseLevel` ya consumía. La prueba
-`tools/test_controls_parity.gd` (59 aserciones, en la suite
+`tools/test_controls_parity.gd` (61 aserciones, en la suite
 oficial) verifica la paridad completa: cada acción jugable con
 teclado y mando, los botones concretos, los gatillos analógicos
 (ejes 4/5), los sticks (0/1 y 2/3), el ciclo sintético
-pulsar/soltar L1 reconocido como `inventory` y el brinco
-(Espacio y botón 0 reconocidos como `jump`).
+pulsar/soltar L1 reconocido como `inventory`, el brinco
+(Espacio y botón 0 reconocidos como `jump`) y la separación
+brinco/interactuar (botón 2 reconocido como `interact` y
+botón 0 ya no).
 
 ## Notas de implementación
 

@@ -18,6 +18,11 @@ const PUZZLES := {"NodeB": "hash", "NodeD": "block_sequence", "NodeF": "key_chai
 const PUZZLE_SEEDS := {"NodeB": 1207, "NodeD": 3401, "NodeF": 517}
 const FINAL_CODE_SEED := 90210
 const CAMPAIGN_BLOCK := 1
+## El killer del tramo de este bloque (001–003): THE BANKER.
+## Lo consume la regla de activación de las cámaras
+## (ShellCamera.cameras_functional_for): con el Banker las
+## cámaras del 001 son SOLO VISUALES (Sr. Stone, 2026-12-20).
+const STRETCH_KILLER_ID := "banker"
 const NODE_TITLES := {
 	"NodeB": "B - SERVER ROOM",
 	"NodeD": "D - NETWORK ROOM",
@@ -88,6 +93,12 @@ var _ledger_terminals: Array[LedgerTerminal] = []
 ## continua, y la alerta manda al Banco a investigar LA
 ## CÁMARA — nunca la posición del jugador. Solo cáscara:
 ## el núcleo no lleva ninguna y L lleva cero a propósito.
+## EN EL 001 SON SOLO VISUALES (regla de Sr. Stone,
+## 2026-12-20): el killer del bloque es THE BANKER y las
+## cámaras solo detectan/alertan con THE WATCHER y THE
+## TECHNOCRAT. Aquí quedan como aspecto del edificio: el
+## nivel las coloca con functional = false vía el interruptor
+## de ShellCamera y su ciclo de observación es inerte.
 var _shell_cameras: Array[ShellCamera] = []
 
 ## --- Etapa 2 · el tránsito por conductos ----------------------
@@ -175,6 +186,8 @@ func _register_level_systems() -> void:
 	for cam_data in ShellCamera.CAMERAS_001:
 		var cam := ShellCamera.new()
 		cam.camera_id = String(cam_data["id"])
+		cam.functional = ShellCamera.cameras_functional_for(
+			STRETCH_KILLER_ID)
 		cam.watch_point = cam_data["watch"]
 		cam.name = "ShellCamera_" + cam.camera_id
 		cam.position = cam_data["mount"]
