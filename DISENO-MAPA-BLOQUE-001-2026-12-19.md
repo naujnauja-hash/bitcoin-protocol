@@ -201,7 +201,7 @@ Convención: **función DbD → reconversión cypher**. Cada elemento dice qué 
 
 **Regla de acceso triple:** cada nodo tiene **≥3 vectores de aproximación** — frontal (desde la columnata), lateral (dentro de la cámara norte) y trasero (desde J por los arcos nuevos). Antes de la cáscara, cada nodo tenía solo los dos primeros: el arco trasero es lo que impide que el Banco «acampe» un nodo mirando a la columnata (la respuesta DbD al face-camp no es un medidor: es geometría que hace el campeo inútil, Estudio 1 §3.1 y §8.5).
 
-**Reglas de funcionamiento (en §5):** temporizador de 45 s por nodo ●; al llegar a cero, el ordenador **explota** (posición aproximada revelada, alarma, drones investigan, el nivel de vigilancia sube) — fallar un puzzle NO es dejarlo explotar. Los tres fragmentos son necesarios para el código final: no hay nodos opcionales en este capítulo (ajuste propio sobre DbD, que exige 5 de 7).
+**Reglas de funcionamiento (en §5):** temporizador de 30 s por nodo ● *(cifra vigente desde la decisión de Sr. Stone del 2026-12-20; la redacción anterior de 45 s queda corregida — el código siempre llevó 30 s)*; al llegar a cero, el ordenador **explota** (posición aproximada revelada, alarma, drones investigan, el nivel de vigilancia sube) — fallar un puzzle NO es dejarlo explotar. Los tres fragmentos son necesarios para el código final: no hay nodos opcionales en este capítulo (ajuste propio sobre DbD, que exige 5 de 7).
 
 ### 4.2 Escondites — inventario completo por tipo y por zona
 
@@ -416,7 +416,7 @@ Todas las reglas que gobiernan el Bloque 001 (y su capítulo), consolidadas sin 
 | Regla | Valor | Estado |
 |---|---|---|
 | Nodos por bloque en este capítulo: 3, **todos obligatorios** (sus fragmentos componen el código final) | B · D · F | ● |
-| Temporizador por nodo; a cero, el ordenador **explota**: posición aproximada revelada, alarma, drones investigan, vigilancia ↑. Fallar un puzzle ≠ dejarlo explotar (penas distintas) | 45 s | ● |
+| Temporizador por nodo; a cero, el ordenador **explota**: posición aproximada revelada, alarma, drones investigan, vigilancia ↑. Fallar un puzzle ≠ dejarlo explotar (penas distintas) | 30 s | ● |
 | Puzzles del 001: Hash Puzzle (B) · Block Sequence (D) · Private Key Fragment (F). Son simulaciones; el SHA-256 es la referencia de autenticidad, no se mina nada real | — | ● |
 | **Regla del −15 % (habilidad aprobada de THE BANKER):** cada impacto suyo reduce 15 % la velocidad de reparación. Se aplica donde él golpea (encuentro del 003); en el 001 su presión es trampas + drones | −15 %/impacto | ○ (regla cerrada; su escena es el 003) |
 | Trampa de bolsa de monedas: velocidad y ruido hasta cortarla con una hoja | −40 % vel. + ruido continuo; corte 3,5 s solo / 1,5 s acompañado | ○ |
@@ -489,7 +489,7 @@ Esta es la tabla que permite arreglar cualquier cosa en cualquier etapa sin rees
 | Variable | Valor | Origen |
 |---|---|---|
 | Nodos del bloque / fragmentos | 3 (B, D, F) / `7F`·`A3`·`9C` | BUILD / GDD §3B |
-| Temporizador por nodo | 45 s (a cero: explosión) | BUILD |
+| Temporizador por nodo | 30 s (a cero: explosión) | BUILD |
 | Dispersión: los dos últimos nodos | nunca en la misma zona patrullable (garantizado: 3 nodos, 3 zonas) | ESTE DISEÑO (Estudio 1 §8.1) |
 | Velocidad de reparación bajo impacto del Banker | −15 % por impacto (acumulable según su diseño de Etapa 2) | Habilidad aprobada (GDD §3K) |
 

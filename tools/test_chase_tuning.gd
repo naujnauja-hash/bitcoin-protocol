@@ -5,7 +5,7 @@ extends Node
 ##
 ## Tres partidas guionizadas seguidas sobre el Bloque 001 real,
 ## cada una con su huida propia (bucle abierto a velocidad de
-## esprint del jugador, 6,0 m/s, y un escondite distinto al
+## esprint del jugador, 4,0 m/s, y un escondite distinto al
 ## final): se mide la duración SIMULADA de cada persecución
 ## (del primer frame en CHASE al primer frame fuera de CHASE)
 ## y se exige el criterio de aceptación de la T5:
@@ -38,14 +38,20 @@ var _captures_at_start := 0
 # correr al escondite. Tres duraciones distintas a propósito: la
 # media manda, no una sola partida afortunada.
 const FLEE_TIMES := [5.0, 8.0, 11.0]
-const RUN_SPEED := 6.0  # esprint del jugador (player_controller.run_speed)
-const WALK_SPEED := 3.5  # caminar del jugador (player_controller.walk_speed)
+const RUN_SPEED := 4.0  # esprint del jugador (player_controller.run_speed)
+const WALK_SPEED := 2.6  # caminar del jugador (player_controller.walk_speed)
 # La resistencia del jugador, con SUS constantes (player_controller
-# .gd): el esprint no es infinito — drena 16/s, se agota, y hasta
-# recuperar 35 no se puede volver a esprintar; caminando regenera
-# 14/s. La primera versión de esta prueba huía a 6,0 constantes
-# (un jugador imposible) y TODA persecución moría a los ~5 s por
-# distancia de vista: la medición mentía, no el Banco.
+# .gd): el esprint no es infinito — drena 10/s (10 s de esprint,
+# tabla aprobada §7 fila 6), se agota, y hasta recuperar 35 no se
+# puede volver a esprintar; caminando regenera 12,5/s (recarga
+# completa en 8 s). La primera versión de esta prueba huía a 6,0
+# constantes (un jugador imposible) y TODA persecución moría a
+# los ~5 s por distancia de vista: la medición mentía, no el
+# Banco. CAMBIO DE ESPECIFICACIÓN 2026-12-20 (Paso 1 del
+# PLAN-CIERRE-BRECHAS-NIVEL-ELITE, aprobado por Sr. Stone): las
+# velocidades espejo pasan de 3,5/6,0 a la tabla aprobada
+# 2,6/4,0 porque el controlador volvió a la tabla; la banda de
+# aceptación (8–45 s) NO se tocó.
 const PlayerScript := preload("res://scripts/player/player_controller.gd")
 var _stamina := 100.0
 var _exhausted := false

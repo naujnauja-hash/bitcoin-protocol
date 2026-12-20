@@ -14,9 +14,15 @@ extends CharacterBody3D
 ## enemiga usa posición y estados, nunca la rotación del jugador; por eso
 ## el cuerpo físico ya no gira con el ratón: giran la cámara y el modelo.
 
-@export var walk_speed := 3.5
-@export var run_speed := 6.0
-@export var crouch_speed := 1.6
+## Velocidades del jugador — TABLA APROBADA «NUESTROS NÚMEROS»
+## (ESTUDIO-DBD-NUMEROS-Y-SISTEMAS-2026-12-19 §7, filas 1–2;
+## reconciliación del Paso 1 del PLAN-CIERRE-BRECHAS-NIVEL-ELITE:
+## el código vuelve a la tabla — caminar 2,6 / correr 4,0 /
+## agachado 1,1 m/s; herido −10 % y crítico −25 % dan 3,6 / 3,0
+## corriendo vía health_speed_mult()).
+@export var walk_speed := 2.6
+@export var run_speed := 4.0
+@export var crouch_speed := 1.1
 @export var mouse_sensitivity := 0.002
 ## Sensibilidad de la cámara con el stick derecho del mando (rad/s a
 ## deflexión completa). Independiente de la del ratón.
@@ -42,9 +48,12 @@ var stamina := STAMINA_MAX
 var is_exhausted := false
 
 const STAMINA_MAX := 100.0
-const STAMINA_RUN_DRAIN := 16.0 ## por segundo corriendo
-const STAMINA_REGEN := 14.0 ## por segundo sin correr
-const STAMINA_REGEN_CROUCH := 22.0 ## agachado se recupera antes
+## Resistencia según la tabla aprobada (§7 fila 6): 10 s de
+## esprint continuo (drenaje 10/s) y recarga completa en 8 s
+## caminando (12,5/s); agachado se recupera antes (20/s).
+const STAMINA_RUN_DRAIN := 10.0 ## por segundo corriendo
+const STAMINA_REGEN := 12.5 ## por segundo sin correr
+const STAMINA_REGEN_CROUCH := 20.0 ## agachado se recupera antes
 const STAMINA_RECOVER_MIN := 35.0 ## umbral para salir del agotamiento
 ## Escondite (GDD §3G): mientras is_hiding, el jugador no se mueve ni hace
 ## ruido y su visibilidad la fija el escondite (hiding_concealment 0..1;
@@ -77,9 +86,8 @@ var coin_bag_attached := false
 ## un golpe del Banco/killer baja UN estado. La penalización de
 ## velocidad por estado es la del estudio (fila 2): Herido −10 %,
 ## Crítico −25 %, aplicada como multiplicador sobre la velocidad
-## del momento (la base de este cuerpo, 3,5/6,0, no es la de la
-## tabla — el % es lo que se traslada; el ajuste fino de estados
-## sigue siendo trabajo de la Etapa 3).
+## del momento (la base de este cuerpo ya es la de la tabla,
+## 2,6/4,0/1,1, desde la reconciliación del Paso 1).
 enum HealthState { SALUDABLE, HERIDO, CRITICO }
 var health_state: HealthState = HealthState.SALUDABLE
 ## Impulso al recibir un golpe (constantes universales DbD
