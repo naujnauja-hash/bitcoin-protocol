@@ -2352,7 +2352,8 @@ Sistemas independientes (el código del enemigo no se mezcla con el de las compu
 | Mouse | Cámara |
 | Shift | Correr |
 | Ctrl | Agacharse |
-| E | Interactuar |
+| **Espacio** | **Brincar** (decisión 2026-12-20; en mando: **✕** PlayStation / **A** Xbox) |
+| E | Interactuar (en mando: **□** PlayStation / **X** Xbox — separado del brinco por decisión de Sr. Stone, 2026-12-20) |
 | F | Utilizar EMP |
 | Tab | Inventario |
 | Esc | Pausa |
@@ -2368,6 +2369,12 @@ que el Banco Central puede perseguirte de manera convincente mientras intentas c
 las computadoras.
 
 ### Primer entregable jugable: Vertical Slice — LA BÓVEDA DE LOS DEUDORES
+
+*(Nota de armonización, 2026-12-20: esta especificación es histórica — el
+slice ya creció. El Bloque 001 actual tiene **cinco computadoras** (§3B),
+**ningún dron** (§3E), **tercera persona oficial** y las 12 zonas A–L
+construidas; el texto de abajo se conserva como el registro del primer
+entregable.)*
 
 Un nivel funcional de ~10–15 minutos que demuestre todas las mecánicas esenciales:
 1 mapa industrial, 3 computadoras, 2 drones, 2 cargas EMP, Banco Central con IA de
