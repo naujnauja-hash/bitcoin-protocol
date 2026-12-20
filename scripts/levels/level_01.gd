@@ -90,8 +90,31 @@ var _ledger_terminals: Array[LedgerTerminal] = []
 ## el núcleo no lleva ninguna y L lleva cero a propósito.
 var _shell_cameras: Array[ShellCamera] = []
 
+## --- Etapa 2 · el tránsito por conductos ----------------------
+## Los 2 enlaces del diseño (§4.2) viven en DuctLink (valores
+## en un solo lugar); el nivel los coloca y mueve su ciclo:
+## agachado junto a una boca, [E] entra → gateo lento con
+## ocultación total (el Banco no cabe) → salida por la otra
+## boca, agachado, en la otra zona. Las bocas ya llevan su
+## zona de sensor (FloorSensor): entrar/salir de pie deja el
+## paso registrado; el tránsito en sí no revela a nadie — el
+## ruido de entrada/salida sale EN LA BOCA, nunca dentro.
+var _ducts: Array[DuctLink] = []
+var _active_duct: DuctLink = null
+
 
 func _register_level_systems() -> void:
+	for link_data in DuctLink.LINKS_001:
+		var duct := DuctLink.new()
+		duct.link_id = String(link_data["id"])
+		duct.mouth_a = link_data["mouth_a"]
+		duct.mouth_b = link_data["mouth_b"]
+		duct.name = "DuctLink_" + duct.link_id
+		duct.position = duct.midpoint()
+		duct.transit_started.connect(_on_duct_started)
+		duct.transit_completed.connect(_on_duct_completed)
+		add_child(duct)
+		_ducts.append(duct)
 	for cam_data in ShellCamera.CAMERAS_001:
 		var cam := ShellCamera.new()
 		cam.camera_id = String(cam_data["id"])
@@ -144,6 +167,12 @@ func _register_level_systems() -> void:
 
 func _tick_level_systems(delta: float) -> void:
 	if _player == null:
+		return
+	if _active_duct != null:
+		# Gateando: el resto de sistemas del nivel espera — el
+		# jugador no está en ninguna zona transitable, está en
+		# el vano. Al completarse, la señal coloca la salida.
+		_active_duct.transit_tick(delta)
 		return
 	for rack in _chase_racks:
 		rack.break_tick(delta, _bank)
@@ -299,12 +328,89 @@ func _on_sensor_disabled(sensor: FloorSensor) -> void:
 ## persecución, que son la otra herramienta de huida).
 func _try_level_interact_mid() -> bool:
 	var rack := _nearest_usable_rack()
-	if rack == null:
+	if rack != null:
+		# La señal `dropped` del rack ya llama a _on_rack_dropped
+		# (ruido, telemetría y mensaje): aquí no se duplica.
+		rack.try_drop(_player.global_position, _bank)
+		return true
+	# Conductos (§4.2): agachado junto a una boca, [E] entra en
+	# el tránsito. De pie no cabe — sin agacharse no hay entrada
+	# y la interacción sigue su cadena normal.
+	var duct := _usable_duct()
+	if duct == null:
 		return false
-	# La señal `dropped` del rack ya llama a _on_rack_dropped
-	# (ruido, telemetría y mensaje): aquí no se duplica.
-	rack.try_drop(_player.global_position, _bank)
+	# La señal `transit_started` ya llama a _on_duct_started
+	# (posición en el vano, estado del jugador, telemetría,
+	# ruido en la boca y mensaje): aquí no se duplica.
+	duct.start_transit(_player.global_position,
+		bool(_player.get("is_crouching")))
 	return true
+
+
+## El enlace de conducto usable ahora: libre, con el jugador
+## agachado junto a una de sus bocas. (Nombre sin el prefijo
+## de los candidatos comunes a propósito: la entrada al
+## conducto no altera el orden dorado de _try_interact — vive
+## al final del gancho mid, tras los racks.)
+func _usable_duct() -> DuctLink:
+	if _player == null or _active_duct != null:
+		return null
+	if not bool(_player.get("is_crouching")):
+		return null
+	for duct in _ducts:
+		if duct.can_enter(_player.global_position, true):
+			return duct
+	return null
+
+
+## Algún enlace con boca junto al jugador (para el aviso,
+## entre o no agachado).
+func _duct_in_range() -> DuctLink:
+	if _player == null or _active_duct != null:
+		return null
+	for duct in _ducts:
+		if duct.is_at_mouth(_player.global_position):
+			return duct
+	return null
+
+
+func _on_duct_started(duct: DuctLink) -> void:
+	_active_duct = duct
+	# El jugador desaparece DENTRO del vano: su posición pasa a
+	# ser el punto intermedio del conducto, donde el cuerpo del
+	# Banco no cabe, con ocultación total y en silencio.
+	_player.global_position = Vector3(duct.midpoint().x,
+		_player.global_position.y, duct.midpoint().z)
+	if _player.has_method("enter_duct"):
+		_player.enter_duct()
+	Telemetry.record("duct_enter", {"id": duct.link_id})
+	if _director != null and _sound != null \
+			and _director.has_method("register_zone_activity"):
+		_director.register_zone_activity(
+			_sound.zone_at(duct.entry_mouth))
+	# El ruido sale EN LA BOCA de entrada (diseño de sonido §L:
+	# el tubo delata el tránsito en sus bocas, sin posición
+	# clara entre ellas) — nunca en la posición del jugador.
+	_emit_noise("crouch", duct.entry_mouth, 0.1)
+	_show_message("Entras en el conducto %s. El Banco Central no cabe aquí: gateas en silencio (%.0f s)." % [duct.link_id, duct.transit_duration], 4.0)
+
+
+func _on_duct_completed(duct: DuctLink) -> void:
+	_active_duct = null
+	# Salida por la otra boca, agachado (la postura con la que
+	# se entró: el jugador sigue agachado si mantiene la tecla;
+	# la posición de salida es la boca, en la otra zona).
+	_player.global_position = Vector3(duct.exit_mouth.x,
+		_player.global_position.y, duct.exit_mouth.z)
+	if _player.has_method("exit_duct"):
+		_player.exit_duct()
+	Telemetry.record("duct_exit", {"id": duct.link_id})
+	if _director != null and _sound != null \
+			and _director.has_method("register_zone_activity"):
+		_director.register_zone_activity(
+			_sound.zone_at(duct.exit_mouth))
+	_emit_noise("crouch", duct.exit_mouth, 0.1)
+	_show_message("Sales del conducto %s. Otra zona — y la boca registró el sitio de salida." % duct.link_id, 3.5)
 
 
 func _extra_prompts() -> String:
@@ -313,6 +419,10 @@ func _extra_prompts() -> String:
 		return term.get_prompt()
 	if _nearest_usable_rack() != null:
 		return "[E] Derribar el rack"
+	if _usable_duct() != null:
+		return "[E] Entrar en el conducto (gateo lento, ocultación total)"
+	if _duct_in_range() != null:
+		return "Conducto: agáchate para entrar — de pie no cabes"
 	return ""
 
 
