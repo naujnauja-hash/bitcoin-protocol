@@ -51,5 +51,8 @@ decidido) anota cada pieza por zona: sin ver / vista en… / recogida.
   piezas 4 y 5 se unen en el «kit industrial de conexión» y el kit ocuparía el
   escondite 5 (el del Archivo), quedando el 4 para otro hallazgo de la Etapa 4.
 
-**Estado: PROPUESTA — nada construido. La Etapa 4 (hallazgos) se construye con esta
-colocación solo tras su aprobación.**
+**Estado: APROBADA por Sr. Stone el 2026-12-20 («Aprobada: construye los escondites
+así»).** La Etapa 4 (hallazgos) se construye con esta colocación. Consecuencia
+armonizada por su aprobación: la cacería de las 5 piezas vive en el Bloque 001; el
+diseño de campaña anterior (componentes en 010–012, taller en 013) queda sustituido
+en ese punto y los bloques 010–013 heredarán otro contenido cuando su turno llegue.
