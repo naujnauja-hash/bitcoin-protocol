@@ -251,6 +251,56 @@ func _test_vault_validation() -> void:
 	await _step_frames(2)
 
 
+# --- 5. El EMP contra los sensores de suelo -----------------
+
+func _test_emp_sensors() -> void:
+	var sensor := FloorSensor.new()
+	sensor.position = Vector3(-40, 0, 20)
+	add_child(sensor)
+	var emp := Node3D.new()
+	emp.set_script(load("res://scripts/items/emp_device.gd"))
+	emp.position = Vector3(-40, 0, 23)
+	emp.set("disable_duration", 0.6)
+	add_child(emp)
+	await _step_frames(3)
+	var outside := sensor.global_position + Vector3(5, 0, 0)
+	var inside := sensor.global_position + Vector3(0.5, 0, 0)
+	# Línea base: sin EMP, cruzar la zona registra el paso.
+	sensor.step_check(outside, false)
+	_assert.check(bool(sensor.step_check(inside, false)),
+		"EMP: sin pulso, el sensor registra el paso (línea base)")
+	sensor.step_check(outside, false)
+	# El pulso: gasta una carga y apaga el sensor en su radio.
+	_assert.check(bool(emp.call("activate_emp")),
+		"EMP: con un sensor en rango, el pulso se activa")
+	_assert.check_eq(int(emp.get("charges")), 1,
+		"EMP: se gasta exactamente una carga")
+	_assert.check(sensor.is_emp_disabled(),
+		"EMP: el sensor queda apagado por el pulso")
+	sensor.step_check(inside, false)
+	_assert.check_eq(sensor.steps_registered, 1,
+		"EMP: apagado, el sensor NO registra pasos")
+	# Al expirar la duración diseñada, vuelve a registrar.
+	var waited := 0
+	while sensor.is_emp_disabled() and waited < 180:
+		await get_tree().physics_frame
+		waited += 1
+	_assert.check(not sensor.is_emp_disabled(),
+		"EMP: el apagado expira con su duración")
+	sensor.step_check(outside, false)
+	_assert.check(bool(sensor.step_check(inside, false)),
+		"EMP: expirado el apagado, el sensor registra de nuevo")
+	# Sin blancos en rango: la carga NO se gasta.
+	emp.global_position = Vector3(60, 0, 60)
+	_assert.check(not bool(emp.call("activate_emp")),
+		"EMP: sin blancos en rango, el pulso no se activa")
+	_assert.check_eq(int(emp.get("charges")), 1,
+		"EMP: sin blancos en rango, la carga NO se gasta")
+	sensor.queue_free()
+	emp.queue_free()
+	await _step_frames(2)
+
+
 func _ready() -> void:
 	_assert = TestAssert.new()
 	add_child(_assert)
@@ -258,4 +308,5 @@ func _ready() -> void:
 	await _test_hiding_exit()
 	await _test_door_deferred_close()
 	await _test_vault_validation()
+	await _test_emp_sensors()
 	_assert.finish()

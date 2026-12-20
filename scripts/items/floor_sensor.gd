@@ -68,8 +68,11 @@ var disable_progress := 0.0
 var still_time := 0.0
 ## Pasos registrados por esta zona.
 var steps_registered := 0
+## Segundos de apagado por EMP que quedan (0 = sensor activo).
+var emp_disabled_remaining := 0.0
 
 var _was_inside := false
+var _pilot_mat: StandardMaterial3D = null
 
 signal step_registered(sensor: FloorSensor)
 signal woke(sensor: FloorSensor)
@@ -105,6 +108,7 @@ func _ready() -> void:
 	pilot_mat.emission = Color(0.7, 0.13, 0.17)
 	pilot_mat.emission_energy_multiplier = 1.5
 	pilot.material_override = pilot_mat
+	_pilot_mat = pilot_mat
 	pilot.name = "Pilot"
 	add_child(pilot)
 	var console_box := MeshInstance3D.new()
@@ -134,6 +138,31 @@ func is_at_console(body_pos: Vector3) -> bool:
 	return body_pos.distance_to(console_position) <= CONSOLE_RANGE
 
 
+## Desactivación temporal por EMP (GDD §3E: el EMP afecta a
+## drones Y sensores; esta ruta no existía — arreglo del
+## playtest 2026-12-20). A diferencia de la consola, que
+## desactiva para el resto del bloque, el EMP apaga el sensor
+## solo durante su duración diseñada (12 s): no registra
+## pasos ni acumula despertar mientras dura, y su piloto se
+## atenúa para que el efecto se vea en el mundo.
+func disable_for(seconds: float) -> void:
+	emp_disabled_remaining = maxf(emp_disabled_remaining, seconds)
+
+
+## ¿Está el sensor apagado por un EMP en curso?
+func is_emp_disabled() -> bool:
+	return emp_disabled_remaining > 0.0
+
+
+func _process(delta: float) -> void:
+	if emp_disabled_remaining > 0.0:
+		emp_disabled_remaining = maxf(
+			emp_disabled_remaining - delta, 0.0)
+	if _pilot_mat != null:
+		_pilot_mat.emission_energy_multiplier = \
+			0.15 if is_emp_disabled() else 1.5
+
+
 ## Comprueba un cuerpo que cruza la zona. Dispara UNA vez por
 ## entrada (al salir y volver a entrar puede disparar otra) y
 ## solo si el sensor está armado y el cuerpo NO va agachado.
@@ -142,7 +171,8 @@ func step_check(body_pos: Vector3, crouching: bool) -> bool:
 	var inside := is_inside(body_pos)
 	var entered := inside and not _was_inside
 	_was_inside = inside
-	if state != SensorState.ARMED or crouching or not entered:
+	if state != SensorState.ARMED or is_emp_disabled() \
+			or crouching or not entered:
 		return false
 	_register_step()
 	return true
@@ -155,6 +185,10 @@ func step_check(body_pos: Vector3, crouching: bool) -> bool:
 ## `moving` reinicia la cuenta. Devuelve si despertó ahora.
 func still_tick(delta: float, body_pos: Vector3, moving: bool) -> bool:
 	if state != SensorState.ARMED:
+		return false
+	if is_emp_disabled():
+		# Apagado por EMP: tampoco acumula quietud de despertar.
+		still_time = 0.0
 		return false
 	if moving or global_position.distance_to(body_pos) > WAKE_RADIUS:
 		still_time = 0.0

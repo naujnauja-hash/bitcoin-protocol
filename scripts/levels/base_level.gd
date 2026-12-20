@@ -680,9 +680,14 @@ func _try_emp() -> void:
 			_emit_noise("emp", _player.global_position, 0.5)
 			if _director and _director.has_method("register_emp_use"):
 				_director.register_emp_use()
-			_show_message("EMP activado. Drones cercanos desactivados 12 s.", 3.0)
-		else:
+			_show_message("EMP activado. Electrónica cercana desactivada 12 s.", 3.0)
+		elif int(_emp.get("charges")) <= 0:
 			_show_message("Sin cargas EMP.", 2.0)
+		else:
+			# Hay cargas pero ningún blanco en rango: el
+			# dispositivo no gastó nada (su regla desde el
+			# playtest 2026-12-20) y el aviso lo dice.
+			_show_message("SIN BLANCOS EN RANGO", 2.0)
 		_update_objective()
 
 
