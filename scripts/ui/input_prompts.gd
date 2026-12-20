@@ -52,6 +52,29 @@ const _TOKEN_ACTIONS := {
 	"[F]": "emp",
 	"[V]": "weapon_fire",
 	"[Q]": "weapon_charge",
+	"[ESC]": "pause",
+}
+
+## Tokens con glifo FIJO por familia: no nombran una acción
+## del InputMap del proyecto, así que su glifo es vocabulario
+## de presentación (como los nombres de botón de abajo).
+## «[ENTER]» es el gesto de aceptar de los menús: en Godot es
+## ui_accept, cuyo botón de mando es el 0 (✕ en PlayStation,
+## A en Xbox) y cuya tecla es Enter; se nombra aquí una sola
+## vez para que el pie del menú principal salga por familia.
+const _FIXED_TOKENS := {
+	"[ENTER]": {
+		KIND_KEYBOARD: "ENTER",
+		KIND_PLAYSTATION: "✕",
+		KIND_XBOX: "A",
+	},
+}
+
+## Nombres de tecla largos que en pantalla se leen cortos
+## (la tabla de glifos del diseño §3.3 nombra «Esc», no
+## «ESCAPE»). Presentación pura: no cambia ningún binding.
+const _KEY_DISPLAY := {
+	"ESCAPE": "ESC",
 }
 
 ## Nombres de botón por familia (vocabulario de presentación;
@@ -146,7 +169,9 @@ static func keyboard_label(action: String) -> String:
 			if key == 0:
 				key = (ev as InputEventKey).keycode
 			var text := OS.get_keycode_string(key)
-			return text.to_upper() if text.length() > 1 else text
+			var shown := text.to_upper() if text.length() > 1 \
+				else text
+			return String(_KEY_DISPLAY.get(shown, shown))
 	return action
 
 
@@ -178,6 +203,11 @@ static func rewrite_prompt(text: String, kind: String = "") -> String:
 	if k == KIND_KEYBOARD or text == "":
 		return text
 	var out := text
+	for token in _FIXED_TOKENS:
+		if out.contains(token):
+			var per_kind: Dictionary = _FIXED_TOKENS[token]
+			out = out.replace(token, "[%s]" % String(
+				per_kind.get(k, per_kind[KIND_KEYBOARD])))
 	for token in _TOKEN_ACTIONS:
 		if out.contains(token):
 			var label := label_for_action(
