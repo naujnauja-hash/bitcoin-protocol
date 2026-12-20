@@ -653,6 +653,30 @@ else
 	printf "%-16s %10s %7s %7ss %s\n" "test_ducts" "$DC_PASSES" "0" "$((DC_END - DC_START))" "OK"
 fi
 rm -f "$DC_LOG"
+# Sistema de las cinco computadoras del Bloque 001 (decisiones
+# de Sr. Stone, 2026-12-20: cinco computadoras e híbrido):
+# 5 terminales, un tipo de desafío por terminal, los tres del
+# núcleo intactos, los dos nuevos en la cáscara (J e I); el
+# puzzle nuevo "signal"; las pistas híbridas (piezas, orden y
+# transformación B4→4B); la contraseña maestra 7F-A3-9C-E1-4B
+# solo se deriva con las cinco pistas; inventario en orden.
+DE_LOG="$(mktemp)"
+DE_START=$(date +%s)
+timeout 300 "$GODOT" --headless --path . "res://tools/test_decryption.tscn" > "$DE_LOG" 2>&1
+DE_CODE=$?
+DE_END=$(date +%s)
+DE_PASSES=$(grep -c "^PASS " "$DE_LOG" || true)
+DE_FAILS=$(grep -c "^FAIL " "$DE_LOG" || true)
+DE_SCRIPTERR=$(grep -c "SCRIPT ERROR" "$DE_LOG" || true)
+if [ "$DE_CODE" -ne 0 ] || [ "$DE_FAILS" -ne 0 ] || [ "$DE_SCRIPTERR" -ne 0 ]; then
+	printf "%-16s %10s %7s %7ss %s\n" "test_decryption" "$((DE_PASSES + DE_FAILS))" "$DE_FAILS" "$((DE_END - DE_START))" "FALLA (exit=$DE_CODE fail=$DE_FAILS script_error=$DE_SCRIPTERR)"
+	cp "$DE_LOG" "/tmp/run_tests-decryption.log"
+	echo "  registro de la falla: /tmp/run_tests-decryption.log"
+	TOTAL_FAIL=1
+else
+	printf "%-16s %10s %7s %7ss %s\n" "test_decryption" "$DE_PASSES" "0" "$((DE_END - DE_START))" "OK"
+fi
+rm -f "$DE_LOG"
 # Espera rotativa del Guardian (Etapa 2 del Bloque 001, diseño
 # §4.6): 20 s por puesto en la ruta corta de la Zona K
 # (tesorería ↔ esclusa), nunca atrincherado; el mecanismo de
