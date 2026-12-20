@@ -67,6 +67,15 @@ var water_noise_bonus := 0.0
 ## vulnerable — se mueve a media velocidad y hace ruido de carga.
 ## Lo fija frankenstein.gd vía _sync_visual.
 var is_charging_weapon := false
+## Bolsa de monedas de THE BANKER atada a la pierna (Etapa 2 del
+## Bloque 001): velocidad −40 % y ruido continuo al moverse hasta
+## cortarla con una hoja. Lo fija CoinBagTrap; el controlador solo
+## traduce el estado a velocidad y ruido (valores en la trampa).
+var coin_bag_attached := false
+
+
+func set_coin_bag_attached(attached: bool) -> void:
+	coin_bag_attached = attached
 ## Verdadero mientras la cámara está en modo cerrado (escondido o el
 ## brazo colapsó contra una pared): el modelo no se renderiza.
 var camera_close_active := false
@@ -170,6 +179,8 @@ func _physics_process(delta: float) -> void:
 	if is_charging_weapon:
 		speed *= 0.5
 		is_running = false
+	if coin_bag_attached:
+		speed *= CoinBagTrap.SPEED_MULT
 	speed *= water_speed_mult
 	# Movimiento relativo a la cámara (solo su yaw, sin inclinación).
 	var cam_basis := Basis(Vector3.UP, _yaw)
@@ -223,6 +234,11 @@ func _update_noise_level(input_dir: Vector2) -> void:
 	# Chapoteo (Bloque 002): moverse en el agua delata más.
 	if input_dir != Vector2.ZERO and not is_charging_weapon:
 		current_noise_level = minf(current_noise_level + water_noise_bonus, 1.0)
+	# Bolsa de monedas atada: ruido continuo al moverse — la trampa
+	# no revela la posición; hace audible al portador (Etapa 2).
+	if input_dir != Vector2.ZERO and coin_bag_attached:
+		current_noise_level = maxf(current_noise_level,
+			CoinBagTrap.ATTACHED_NOISE)
 
 
 ## Resistencia (GDD §3I): correr en movimiento drena; cualquier otro
@@ -270,8 +286,11 @@ func effective_concealment() -> float:
 
 ## Velocidad efectiva actual (la usa el sistema de salud: herido = más lento).
 func get_current_speed() -> float:
+	var base := walk_speed
 	if is_running:
-		return run_speed
-	if is_crouching:
-		return crouch_speed
-	return walk_speed
+		base = run_speed
+	elif is_crouching:
+		base = crouch_speed
+	if coin_bag_attached:
+		base *= CoinBagTrap.SPEED_MULT
+	return base
