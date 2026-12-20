@@ -165,7 +165,14 @@ func _play_level_001() -> void:
 	_solve_final_code()
 	A.ok(bool(_lvl.get("_exit_open")),
 		"el código final abre la salida del 001")
+	# Etapa 2 (§4.9): el portal ya NO completa el 001 — da a la
+	# esclusa de K; el bloque se cierra en el punto de extracción.
 	_lvl.call("_on_exit_body_entered", _player)
+	A.ok(not bool(_lvl.get("_finished")),
+		"el portal del 001 ya no completa el bloque: da a la esclusa")
+	_lvl.call("_on_extraction_body_entered", _player)
+	A.ok(bool(_lvl.get("_finished")),
+		"el punto de extracción sí completa el bloque 001")
 	_set_state("wait_transition", 15.0)
 
 

@@ -676,6 +676,31 @@ else
 	printf "%-16s %10s %7s %7ss %s\n" "test_guardian_rotation" "$GR_PASSES" "0" "$((GR_END - GR_START))" "OK"
 fi
 rm -f "$GR_LOG"
+# Punto de extracción y fase de presión (Etapa 2 del Bloque 001,
+# diseño §4.9/§5.6): el 001 no se completa en el portal — el
+# portal da a la esclusa y el cierre es la extracción (+50, 0),
+# activa solo con el código reconstruido; al completarse el
+# último nodo el Banco entra en SEARCH sostenido sobre el
+# sector de la salida (sin expiración por temporizador) y al
+# iniciarse la reconstrucción una sola escalada sella la
+# F<->J y fija al Guardian en la esclusa.
+EX_LOG="$(mktemp)"
+EX_START=$(date +%s)
+timeout 300 "$GODOT" --headless --path . "res://tools/test_extraction.tscn" > "$EX_LOG" 2>&1
+EX_CODE=$?
+EX_END=$(date +%s)
+EX_PASSES=$(grep -c "^PASS " "$EX_LOG" || true)
+EX_FAILS=$(grep -c "^FAIL " "$EX_LOG" || true)
+EX_SCRIPTERR=$(grep -c "SCRIPT ERROR" "$EX_LOG" || true)
+if [ "$EX_CODE" -ne 0 ] || [ "$EX_FAILS" -ne 0 ] || [ "$EX_SCRIPTERR" -ne 0 ]; then
+	printf "%-16s %10s %7s %7ss %s\n" "test_extraction" "$((EX_PASSES + EX_FAILS))" "$EX_FAILS" "$((EX_END - EX_START))" "FALLA (exit=$EX_CODE fail=$EX_FAILS script_error=$EX_SCRIPTERR)"
+	cp "$EX_LOG" "/tmp/run_tests-extraction.log"
+	echo "  registro de la falla: /tmp/run_tests-extraction.log"
+	TOTAL_FAIL=1
+else
+	printf "%-16s %10s %7s %7ss %s\n" "test_extraction" "$EX_PASSES" "0" "$((EX_END - EX_START))" "OK"
+fi
+rm -f "$EX_LOG"
 # Cerebro del Banquero (Etapa 2, sesión 1 — T1/T2 reescritas):
 # percepción unificada (matriz de visión con negativas: pared,
 # cono, distancia, ocultación, agachado tras pared baja; anillos
