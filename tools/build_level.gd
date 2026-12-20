@@ -1103,11 +1103,12 @@ func _build_level() -> Node3D:
 	# tesorería (+40,-22) <-> esclusa (+40,-2) a 3,6 m/s, la
 	# velocidad de su clase en el diseño; vuela a 2,3 m como
 	# todos los drones del mapa. Su cobertura ROTATIVA (20 s en
-	# cada sala) exige espera en los puntos de patrulla, un
-	# mecanismo que el cuerpo de dron compartido aún no tiene:
-	# queda para la Etapa 2 con el resto de sus sistemas (las
-	# cámaras K-1/K-2, el sensor de la aproximación y su consola,
-	# la bolsa 6 y el terminal del Ledger de la tesorería).
+	# cada sala, GuardianDrone.COVERAGE_WAIT_SECONDS) la aplica
+	# el nivel 001 al registrar sus sistemas (patrol_wait_time
+	# del cuerpo compartido), como los demás sistemas de la
+	# Etapa 2 — por eso aquí no se guarda en la escena. El nivel
+	# también completa ahí la ruta con el carril oeste (x=37)
+	# que rodea el rack R3: el eje recto x=40 choca con él.
 	# guard_node_id vacío: en el 001 no guarda un nodo — guarda
 	# la extracción, que es su puesto en el diseño.
 	var g_markers: Array[Node3D] = []
