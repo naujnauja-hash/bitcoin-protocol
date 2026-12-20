@@ -102,8 +102,47 @@ var _shell_cameras: Array[ShellCamera] = []
 var _ducts: Array[DuctLink] = []
 var _active_duct: DuctLink = null
 
+## --- Etapa 2 · el Guardian de la esclusa: cobertura rotativa --
+## Su ruta corta de la Zona K (tesorería ↔ esclusa, §4.6) la
+## construye el builder; lo que el diseño pedía y el cuerpo aún
+## no tenía es la ESPERA ROTATIVA: 20 s en cada puesto
+## (GuardianDrone.COVERAGE_WAIT_SECONDS), nunca atrincherado.
+## El nivel se la aplica al registrar sus sistemas y anota en
+## telemetría cada puesto que el Guardian empieza a cubrir.
+const GuardianScript := preload("res://scripts/drones/guardian_drone.gd")
+## La ruta COMPLETA que el Guardian vuela en el nivel: los dos
+## puestos del diseño (tesorería y esclusa) unidos por el carril
+## oeste (x=37) que RODEA el rack R3 — el eje recto x=40 choca
+## con el rack que corta el pasillo principal de la tesorería
+## (su cara detiene al Guardian en z=-14,0, medido en la prueba
+## de esta sesión): sin el carril, la rotación era imposible.
+## La espera solo se cumple en los puestos (índices 0 y 2); el
+## carril es tránsito. Los puestos son los del builder (§4.6).
+const GUARDIAN_ROUTE_K: Array[Vector3] = [
+	Vector3(40, 2.3, -22), Vector3(37, 2.3, -12),
+	Vector3(40, 2.3, -2), Vector3(37, 2.3, -12)]
+const GUARDIAN_WAIT_INDICES_K: Array[int] = [0, 2]
+## Nombre de cobertura de cada índice donde espera.
+const GUARDIAN_POSTS_K := {0: "tesoreria", 2: "esclusa"}
+var _guardian_k: Node3D = null
+var _guardian_was_waiting := false
+
 
 func _register_level_systems() -> void:
+	_guardian_k = get_node_or_null("DroneGuardianK") as Node3D
+	if _guardian_k != null:
+		_guardian_k.set("patrol_wait_time",
+			GuardianScript.COVERAGE_WAIT_SECONDS)
+		var route: Array[Node3D] = []
+		for i in GUARDIAN_ROUTE_K.size():
+			var mk := Marker3D.new()
+			mk.name = "GuardianRouteK%d" % i
+			mk.position = GUARDIAN_ROUTE_K[i]
+			add_child(mk)
+			route.append(mk)
+		_guardian_k.set("patrol_points", route)
+		_guardian_k.set("patrol_wait_indices",
+			GUARDIAN_WAIT_INDICES_K)
 	for link_data in DuctLink.LINKS_001:
 		var duct := DuctLink.new()
 		duct.link_id = String(link_data["id"])
@@ -176,6 +215,7 @@ func _tick_level_systems(delta: float) -> void:
 		return
 	for rack in _chase_racks:
 		rack.break_tick(delta, _bank)
+	_tick_guardian_rotation()
 	_tick_floor_sensors(delta)
 	_tick_ledger_terminals(delta)
 	_tick_shell_cameras(delta)
@@ -194,6 +234,22 @@ func _tick_level_systems(delta: float) -> void:
 	for trap in _coin_bags:
 		if trap.attach_to(_player):
 			break
+
+
+## El Guardian cumple su espera en su propio cuerpo (física);
+## aquí solo se anota el ARRANQUE de cada cobertura: cuando
+## empieza a esperar en un puesto, la telemetría registra qué
+## puesto cubre (tesorería o esclusa) — nunca posiciones del
+## jugador: este canal solo habla del Guardian.
+func _tick_guardian_rotation() -> void:
+	if _guardian_k == null:
+		return
+	var waiting := bool(_guardian_k.call("is_patrol_waiting"))
+	if waiting and not _guardian_was_waiting:
+		var idx := int(_guardian_k.call("current_patrol_index"))
+		var post: String = GUARDIAN_POSTS_K.get(idx, "puesto_%d" % idx)
+		Telemetry.record("guardian_post", {"post": post})
+	_guardian_was_waiting = waiting
 
 
 func _tick_floor_sensors(delta: float) -> void:

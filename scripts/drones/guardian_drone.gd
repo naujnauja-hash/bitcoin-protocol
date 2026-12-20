@@ -13,6 +13,16 @@ extends "res://scripts/drones/scout_drone.gd"
 ## como un Scout, solo que mas cerca de su nodo y con la
 ## deteccion mas rapida del catalogo de drones.
 
+## Cobertura rotativa del Guardian de la esclusa (Bloque 001,
+## diseño del mapa §4.6): 20 s en la tesorería y 20 s en la
+## esclusa — rota entre los dos puestos de su ruta corta, nunca
+## atrincherado (regla anti-atrincheramiento del diseño). El
+## nivel 001 aplica este valor como `patrol_wait_time` de su
+## Guardian de la Zona K al registrar sus sistemas; los
+## Guardianes de nodo de otros bloques no lo usan (su puesto es
+## la órbita de su nodo, como hasta ahora).
+const COVERAGE_WAIT_SECONDS := 20.0
+
 @export var guard_node_id := ""
 
 
