@@ -405,7 +405,7 @@ func _enter_hiding(spot: Node3D) -> void:
 	var p: Vector3 = spot.hide_position()
 	_player.global_position = Vector3(p.x, _player.global_position.y, p.z)
 	_player.enter_hiding(spot, float(spot.concealment()))
-	_show_message("Escondido: %s. Pulsa E para salir." % spot.display_name(), 3.0)
+	_show_message("Escondido: %s. Pulsa [E] para salir." % spot.display_name(), 3.0)
 
 
 func _exit_hiding() -> void:
@@ -596,7 +596,7 @@ func _use_station(station: Node3D) -> void:
 		return
 	if String(station.get("station_kind")) == "workshop":
 		if bool(_frank.get("is_assembled")):
-			_show_message("FRANKENSTEIN ya está ensamblada. Mantén Q para cargarla (3 s) y suelta para la descarga en cadena.", 3.5)
+			_show_message("FRANKENSTEIN ya está ensamblada. Mantén [Q] para cargarla (3 s) y suelta para la descarga en cadena.", 3.5)
 		elif _frank.assemble():
 			_emit_noise("craft", station.global_position, 0.45)
 			_show_message("FRANKENSTEIN ENSAMBLADA. Necesita SCRAP FUEL: procesa basura en el PROCESADOR (este).", 5.0)
@@ -628,13 +628,13 @@ func _try_charge_release() -> void:
 	var was_full: bool = float(_frank.get("charge_fraction")) >= 0.99
 	_frank.release_charge()
 	if not was_full:
-		_show_message("Carga interrumpida: perdiste la mitad de la energía. Mantén Q los 3 s completos.", 3.0)
+		_show_message("Carga interrumpida: perdiste la mitad de la energía. Mantén [Q] los 3 s completos.", 3.0)
 	_update_objective()
 
 
 func _on_frankenstein_charge_started() -> void:
 	_emit_noise("frankenstein_charge", _player.global_position, 0.55)
-	_show_message("CHARGE → HASH → CONNECT… mantén Q: la cadena conecta a los drones cercanos.", 3.0)
+	_show_message("CHARGE → HASH → CONNECT… mantén [Q]: la cadena conecta a los drones cercanos.", 3.0)
 
 
 func _on_frankenstein_discharged(targets: Array) -> void:
@@ -859,7 +859,7 @@ func _on_node_completed(n: Node3D) -> void:
 	if fragments_collected >= _total_fragments() and not _code_ready:
 		_code_ready = true
 		_on_code_ready_level()
-		_show_message("FRAGMENTOS COMPLETOS (%d/%d). Ve a la puerta del ESTE y pulsa E para reconstruir el codigo final." % [_total_fragments(), _total_fragments()], 7.0)
+		_show_message("FRAGMENTOS COMPLETOS (%d/%d). Ve a la puerta del ESTE y pulsa [E] para reconstruir el codigo final." % [_total_fragments(), _total_fragments()], 7.0)
 	_update_objective()
 
 

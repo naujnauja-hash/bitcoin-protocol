@@ -86,9 +86,16 @@ func show_big(text: String) -> void:
 func show_message(text: String, seconds: float) -> void:
 	if _message == null:
 		return
-	_message.text = text
+	# Paso 2 (cierre de la capa de avisos): los mensajes de
+	# ayuda/contexto pasan por el mismo embudo que los
+	# prompts — sus tokens («[E]», «[Q]») salen con el
+	# glifo del dispositivo en uso; en teclado el texto
+	# pasa intacto. La comparación del tween usa el texto
+	# ya reescrito, que es el que la etiqueta muestra.
+	var shown := InputPrompts.rewrite_prompt(text)
+	_message.text = shown
 	var tw := create_tween()
 	tw.tween_interval(seconds)
 	tw.tween_callback(func() -> void:
-		if _message and _message.text == text:
+		if _message and _message.text == shown:
 			_message.text = "")
