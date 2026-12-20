@@ -81,8 +81,26 @@ var _chase_racks: Array[ChaseRack] = []
 ## posiciones) en el mensaje del libro.
 var _ledger_terminals: Array[LedgerTerminal] = []
 
+## --- Etapa 2 · las cámaras de la cáscara ---------------------
+## Las 6 cámaras del diseño (§4.5) viven en ShellCamera
+## (valores en un solo lugar); el nivel las coloca y mueve su
+## ciclo: barrido de 45 s, alerta a 1,5 s de exposición
+## continua, y la alerta manda al Banco a investigar LA
+## CÁMARA — nunca la posición del jugador. Solo cáscara:
+## el núcleo no lleva ninguna y L lleva cero a propósito.
+var _shell_cameras: Array[ShellCamera] = []
+
 
 func _register_level_systems() -> void:
+	for cam_data in ShellCamera.CAMERAS_001:
+		var cam := ShellCamera.new()
+		cam.camera_id = String(cam_data["id"])
+		cam.watch_point = cam_data["watch"]
+		cam.name = "ShellCamera_" + cam.camera_id
+		cam.position = cam_data["mount"]
+		cam.alert_reported.connect(_on_camera_alert)
+		add_child(cam)
+		_shell_cameras.append(cam)
 	for term_data in LedgerTerminal.TERMINALS_001:
 		var term := LedgerTerminal.new()
 		term.terminal_id = String(term_data["id"])
@@ -131,6 +149,7 @@ func _tick_level_systems(delta: float) -> void:
 		rack.break_tick(delta, _bank)
 	_tick_floor_sensors(delta)
 	_tick_ledger_terminals(delta)
+	_tick_shell_cameras(delta)
 	if _attached_bag != null:
 		# Cortar exige quedarse quieto y expuesto con la hoja en
 		# la mano ([E] sostenido); moverse pierde el progreso.
@@ -180,6 +199,55 @@ func _tick_ledger_terminals(delta: float) -> void:
 			# (registro, ruido, telemetría e informe): aquí solo
 			# se avanza el ciclo de la consulta sostenida.
 			term.consult_tick(delta, _player.global_position, held)
+
+
+func _tick_shell_cameras(delta: float) -> void:
+	var concealment := 0.0
+	if _player.has_method("effective_concealment"):
+		concealment = float(_player.effective_concealment())
+	elif bool(_player.get("is_hiding")):
+		concealment = 1.0
+	for cam in _shell_cameras:
+		cam.tick(delta)
+		# La señal `alert_reported` ya llama a _on_camera_alert
+		# (investigación de la cámara, Director, telemetría):
+		# aquí solo se avanza la observación del ciclo.
+		cam.observe(delta, _player.global_position, concealment)
+
+
+## Una cámara completó su alerta: el Banco investiga LA
+## POSICIÓN DE LA CÁMARA por su red (canal declarado de la
+## capa digital: el reporte llega al Banco como evento en un
+## sitio, por eso se entrega como evento ya propagado y no
+## como un sonido que deba oírse desde lejos). La posición
+## del jugador no viaja en este canal: ni en el reporte de
+## la cámara (que solo lleva su propia posición) ni aquí.
+func _on_camera_alert(cam: ShellCamera) -> void:
+	if _director != null and _director.has_method("register_camera_alert"):
+		_director.register_camera_alert(cam.camera_id)
+	if _director != null and _sound != null \
+			and _director.has_method("register_zone_activity"):
+		_director.register_zone_activity(
+			_sound.zone_at(cam.global_position))
+	Telemetry.record("camera_alert", {"id": cam.camera_id})
+	if _bank != null and _bank.has_method("receive_sound_event"):
+		_bank.receive_sound_event(cam.global_position, 0.95)
+	_emit_noise("camera_alert", cam.global_position, 0.85)
+	_show_message("Una cámara de la cáscara te tuvo 1,5 s en su cono: el Banco investiga LA CÁMARA. Aléjate de su zona.", 4.5)
+
+
+## Capa de vigilancia: un EMP cercano también apaga las
+## cámaras de la cáscara que caen en su radio (8 m) durante
+## 12 s (§4.5), como en la capa digital del 007.
+func _on_emp_level(pos: Vector3) -> void:
+	var off := 0
+	for cam in _shell_cameras:
+		if cam.apply_emp(pos):
+			off += 1
+	if off > 0:
+		_emit_noise("camera_off", pos, 0.5)
+		Telemetry.record("camera_emp_off", {"count": off})
+		_show_message("EMP: %d cámara(s) de la cáscara apagada(s) 12 s." % off, 3.5)
 
 
 func _on_ledger_consulted(term: LedgerTerminal) -> void:
