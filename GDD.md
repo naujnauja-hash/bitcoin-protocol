@@ -1,6 +1,58 @@
 # BITCOIN PROTOCOL — Game Design Document
 
 **Versión:** 1.1 · **Estado:** Diseño confirmado por Sr. Stone
+
+> **Estado de armonización — 2026-12-20.** Este documento se armonizó hoy
+> con las decisiones de Sr. Stone del 2026-12-19 y el 2026-12-20. Queda
+> incorporado: el roster oficial de **LOS 7** y su mapa de tramos (§3K,
+> sin nombres del escalafón prototipo anterior); las habilidades
+> definitivas de **THE BANKER** (−15 % a la velocidad de reparar + trampas
+> de bolsas de monedas; **sin drones**) y su **manifestación en persona en
+> el Bloque 001 (Opción A)** y en la cinemática **BLOQUE CERO**; la regla
+> de que **los drones son el poder de THE WATCHER** (debut en su tramo;
+> el Bloque 001 no tiene drones); la regla de **cámaras** (funcionales
+> solo con THE WATCHER y THE TECHNOCRAT; en los demás bloques son solo
+> aspecto visual) y los **sensores de suelo** como sistemas funcionales
+> del edificio; la **Tesorería** cuidada por sensores y la ruta del
+> Banker, sin enemigos de relleno; el **Bloque 001 con cinco
+> computadoras** y el **Sistema de Descripción** (cinco tipos de desafío,
+> una pista por terminal, sistema de pistas **híbrido** — en el mundo y
+> en el inventario — y contraseña maestra en la Esclusa), con la regla de
+> presión cerrada en **30 s por intento** y progreso persistente; la
+> contraseña de la Esclusa en **cooperativo** (registro de pistas
+> compartido: cualquiera la introduce mientras los demás cubren); el
+> **brinco del jugador** y la separación de botones (interactuar en
+> □/X); los **escondites aprobados de las 5 piezas de LA HALVIN-GUN en el
+> Bloque 001** (la cacería vive en el 001: las secciones del taller del
+> 013 y las mejoras del 017 quedan marcadas como superadas en ese punto);
+> **MISS BUNNY** como puerta de **entrada y salida** de cada bloque, con
+> su máscara oficial de porcelana agrietada con forma de cara humana y su
+> **vórtice en el ojo**; la **regla del agua** (hay agua, nunca dentro del
+> banco) y el **tramo de llegada** previo al 001 como pieza futura; la
+> **señalética** (la cara pública es CENTRAL BANK y CBDC; la marca
+> Bitcoin, solo en la bóveda) y el **contraste deterioro/lujo**; las
+> **constantes universales de ataque** como plantilla del Banco Central y
+> de LOS 7, con el **modelo de captura por golpes** del paquete de escape
+> (la captura solo ocurre con un golpe sobre un jugador ya en Crítico;
+> velocidad de persecución del Banker fijada en 4,4 m/s); y la tabla de
+> **velocidades aprobadas** como regla vigente (§3A).
+>
+> **Queda ABIERTO / PENDIENTE (no decidir en este documento):** la
+> **fusión 5→4** de componentes de LA HALVIN-GUN (propuesta; el diseño
+> vigente es de **5 componentes**); las **habilidades descritas de 4
+> killers** pendientes de aprobación de Sr. Stone — THE WATCHER (con la
+> parte de los drones ya **ratificada** el 2026-12-20; el resto,
+> pendiente), THE PRESIDENT, THE TECHNOCRAT y THE 33RD DEGREE MASON —;
+> los **estilos de laptop por personaje** y las **habilidades de los
+> personajes jugables**; la **imagen oficial de THE WATCHER**; el punto de
+> código **INC-6** (la excepción `_try_ghost_fire` en 008/009); la
+> **relación entre el tramo de llegada y la cinemática BLOQUE CERO**; el
+> **panel ₿ de la zona F** (su encaje con la directiva de señalética se
+> decide en la Etapa 5); y el **conflicto C-1** (Bloodlust de DbD contra
+> el Threat Director), listado y sin resolver. El **cooperativo** está
+> **DISEÑADO** (diseño cerrado, §7); su **implementación** en red está en
+> el **Paso 6 del plan de cierre de brechas** — el GDD describe el diseño,
+> no el estado del código.
 **Actualización 2026-12-17:** la campaña pasa a **21 niveles en 5 actos**, se
 especifica la cinemática de apertura «BLOQUE CERO» y el **cooperativo 1–4
 jugadores** pasa a ser requisito de diseño (decisión de Sr. Stone).
@@ -23,14 +75,14 @@ MASON · THE PRESIDENT · THE TECHNOCRAT · THE BANKER · THE WATCHER**
 (registro en `LOS-7-REGISTRO-2026-12-19.md`). THE FAMILY cuenta como uno
 de los 7 (en el 020, según la corrección anterior). Figuras nuevas sin
 diseño aún: THE 33RD DEGREE MASON y THE WATCHER; THE BANKER queda por
-fijar contra THE BANK BOSS y el Banco Central. El orden de su lista es de
+fijar contra la figura bancaria de la Familia y el Banco Central. El orden de su lista es de
 poder, no de aparición.
 **Mapa de niveles APROBADO 2026-12-19 (01:31 AST):** 003 **THE BANKER** ·
 006 **THE WATCHER** · 009 aparato de la casa de la energía · 012 aparato
 de la casa de las armas · 015 **THE 33RD DEGREE MASON** · 018 THE
 TECHNOCRAT → THE PRESIDENT · 020 **THE FAMILY** junta · 021 **WHO KNOWS
 WHO**. THE BANKER rige por su imagen oficial propia (suministrada por
-Sr. Stone el 2026-12-19), figura propia distinta del BANK BOSS. Tabla y
+Sr. Stone el 2026-12-19), figura propia distinta de la figura bancaria de la Familia. Tabla y
 consecuencias en `LOS-7-REGISTRO-2026-12-19.md`; la armonización del
 texto del §3K con este mapa es el paso documental siguiente.
 **Requisito 2026-12-19 (01:32 AST):** **cada boss tendrá sus habilidades
@@ -53,7 +105,11 @@ documento como notas fechadas junto a cada texto afectado: **(1)** el
 cooperativo pasa de 1–4 a **1–5 jugadores** (§7, tabla de identidad, §6);
 **(2)** el arma construible se llama **LA HALVIN-GUN** — ya no
 FRANKENSTEIN — y se construye con **4 componentes + combustible de
-basura**, en alusión al Halving de Bitcoin (§3J); **(3)** el tamaño
+basura**, en alusión al Halving de Bitcoin (§3J) *(corrección
+2026-12-20: esa redacción daba la fusión por decidida; la lectura que
+manda — la del propio §3J y la de `DISENO-HALVIN-GUN-FUSION-4-2026-12-19.md`
+— es que el diseño **vigente es de 5 componentes** y la fusión a 4 es una
+**propuesta pendiente** de aprobación de Sr. Stone)*; **(3)** el tamaño
 objetivo de los mapas es **~10.000 m² por bloque**, por ampliación en
 cáscara perimetral sobre el núcleo validado (§5); **(4)** el orden de
 producción pasa a ser **por bloques, con foco total en el Bloque 001
@@ -135,7 +191,7 @@ fondo); lo que sí vive en los niveles es lo de Bitcoin y la acumulación
 | Objetivo | Sobrevivir y escapar |
 | Campaña | 21 niveles (Bloques 001–021) en 5 actos |
 | Jefes | 7 **killers**, cada uno dueño de un **tramo de 3 niveles** (7 × 3 = 21), dictado por Sr. Stone (2026-12-19): **001–003 THE BANKER · 004–006 THE WATCHER · 007–009 THE PRESIDENT · 010–012 THE TECHNOCRAT · 013–015 THE 33RD DEGREE MASON · 016–018 THE FAMILY (junta, un solo killer) · 019–021 WHO KNOWS WHO** (§3K). El Banco Central nunca es un killer ni cae |
-| Multijugador | Cooperativo **online** 1–4 jugadores: requisito de diseño (se construye tras el núcleo en solitario, §7). La campaña en solitario es **offline** — **Actualización 2026-12-19: el máximo cooperativo pasa a 5 jugadores (§7)** |
+| Multijugador | Cooperativo **online** 1–5 jugadores: requisito de diseño — **diseño cerrado** (§7); su implementación en red va tras el núcleo en solitario (Paso 6 del plan de cierre de brechas). La campaña en solitario es **offline** |
 | Plataforma inicial | PC |
 | Motor | Godot 4.x |
 
@@ -177,7 +233,7 @@ No es un soldado profesional ni un superhéroe: es un infiltrado especializado e
 informáticos.
 
 - No es un combatiente: su primera opción es siempre el sigilo. Aun así, puede
-  defenderse con el arsenal de la §3J (FRANKENSTEIN, PEACEMAKER, GHOST) contra los
+  defenderse con el arsenal de la §3J (LA HALVIN-GUN, PEACEMAKER, GHOST) contra los
   secuaces del Banco Central — nunca como un soldado, y ninguna arma puede eliminar
   permanentemente al Banco Central.
 - Puede correr, esconderse y utilizar herramientas.
@@ -256,6 +312,24 @@ puede saltar sin archivos de video. El pregrabado queda solo como recurso
 puntual si una toma concreta lo exigiera. **El material de video generado de
 apoyo espera la renovación del cupo de generación (lunes 2026-12-21)**; la
 captura dentro del motor no depende de ese cupo.
+
+**Addenda 2026-12-20 — THE BANKER también sale en «BLOQUE CERO».**
+Decisión de Sr. Stone (2026-12-20, al aprobar la Opción A de su
+manifestación en el Bloque 001): el Banquero **aparece también en esta
+cinemática** — es el primer killer del juego y su presentación empieza
+aquí. Su presencia queda decidida desde hoy y se incorpora cuando la
+cinemática entre en producción; el desglose finalizado de la cinemática
+no se reescribe ahora (`ADDENDA-BLOQUE-CERO-BANKER-2026-12-20.md`).
+
+**Nota 2026-12-20 — el tramo de llegada (pieza futura, no es un nivel).**
+Antes del Bloque 001 habrá además un **tramo de llegada**: lo que el
+jugador hace para **llegar** al primer nivel — «como el bloque cero»,
+en palabras de Sr. Stone, pero **no es un nivel** ni un bloque más de la
+cadena. Lo diseñará él cuando llegue su momento; hoy solo queda
+reservado su sitio (`DECISION-AGUA-Y-LLEGADA-BLOQUE-001-2026-12-20.md`).
+**Punto ABIERTO:** si ese tramo absorbe a esta cinemática, la acompaña o
+va aparte se decide cuando Sr. Stone lo diseñe; este desglose no se
+toca por esta nota.
 
 ## 1B. El mundo — LA GRAN PROHIBICIÓN (premisa de Sr. Stone, 2026-12-17)
 
@@ -359,8 +433,9 @@ en paredes.
 3. **La hipocresía descubrible.** Documentos y terminales con órdenes de
    confiscación «por su seguridad» que enrutan el BTC confiscado a la
    «Reserva Estratégica» de la élite. Las **bóvedas secretas de acumulación**
-   de cada casa — la primera, la del BANK BOSS tras su archivo (Bloque 003)
-   — y la **gran reserva final** de WHO KNOWS WHO sobre el Bloque 021. El
+   de cada casa — la primera, tras el archivo de la deuda del Bloque 003,
+   en el tramo de THE BANKER — y la **gran reserva final** de WHO KNOWS
+   WHO sobre el Bloque 021. El
    jugador no se lo cuentan: lo encuentra.
 4. **La vigilancia es el sistema que ya existe.** Drones (§3E), cámaras y
    el registro total de pagos: la stablecoin no se puede gastar sin dejar
@@ -375,11 +450,11 @@ en paredes.
 - **001 LA BÓVEDA DE LOS DEUDORES:** frases semilla escritas en las paredes inundadas;
   un cartel de la prohibición pudriéndose bajo el agua.
 - **003 THE PAPER ARCHIVES:** tras el archivo de la deuda, la bóveda de
-  acumulación del BANK BOSS; órdenes de confiscación firmadas «por su
+  acumulación; órdenes de confiscación firmadas «por su
   seguridad».
 - **006 THE PACKET HALL:** una pantalla de fondo con los tickers de meme
   coins del régimen, como detalle ambiental entre el enrutamiento de datos
-  — rastro ligero; el espectáculo completo de la señal de THE BROADCASTER
+  — rastro ligero; el espectáculo completo de la señal del régimen
   vendiendo el casino es material de las cinemáticas.
 - **007 THE WIRETAP:** el centro de escucha es, en la práctica, el registro
   en vivo de cada pago con ONE.
@@ -389,7 +464,7 @@ en paredes.
 - **013 THE FREEZE:** las cuentas congeladas de la gente que intentó salir
   del sistema.
 - **015 THE LEDGER:** el gran libro: cada pago de cada persona, para
-  siempre — el libro de raciones de THE HARVEST LORD es solo su versión en
+  siempre — el libro de raciones del Bloque 015 es solo su versión en
   papel.
 - **017 THE MIRROR VAULT:** el corazón de la vigilancia: el mundo oficial
   entero, reflejado y grabado.
@@ -425,10 +500,27 @@ rompecabezas, debes sentir que alguien puede encontrarte.
 | Caminar | Movimiento normal, ruido bajo. |
 | Correr | Mayor velocidad, mucho ruido. |
 | Agacharse | Reduce visibilidad y sonido. |
+| Brincar | Salto libre desde parado, caminando o corriendo — **no** agachado ni escondido. Ápex ≈1,22 m: supera obstáculos bajos, sin daño por caída a esa escala. Al caer hace un **ruido leve** (canal justo: el mundo reacciona a lo que oye). Botones: **Espacio** (teclado) · **✕** (PlayStation) · **A** (Xbox). Decisión de Sr. Stone, 2026-12-20 — el brinco libre es evolución propia sobre la copia de DbD (donde el superviviente no brinca: hace *vault* de obstáculos, que sigue siendo su sistema aparte). |
 | Esconderse | Armarios, escritorios, conductos y habitaciones. |
 | Asomarse | Observar sin exponerse completamente. |
 | Interactuar | Computadoras, puertas, interruptores y objetos. |
 | Aguantar la respiración | Reduce el ruido durante momentos críticos. |
+
+**Nuestros números — velocidades y movimiento (APROBADOS por Sr. Stone,
+2026-12-19; tabla completa de 30 valores en
+`ESTUDIO-DBD-NUMEROS-Y-SISTEMAS-2026-12-19.md` §7):** esta tabla es la
+regla vigente; si el código difiere, el que se corrige es el código.
+
+| Sistema | Valor aprobado |
+|---|---|
+| Jugador — caminar / correr / agachado | **2,6 / 4,0 / 1,1 m/s** |
+| Jugador corriendo herido / crítico | **3,6 / 3,0 m/s** (−10 % / −25 %) |
+| Banco Central — patrulla / investigación / persecución | **3,2 / 3,8 / 4,6 m/s** |
+| Killer de tramo — estándar / zona-distancia / acecho | **4,6 / 4,4 / 4,2 m/s** (THE BANKER: clase 4,4; su persecución quedó fijada en **4,4 m/s** tras la re-medición del paquete de escape, 2026-12-20) |
+| Drones — Scout / Hunter / Guardian | **5,2 / 4,8 / 3,6 m/s** (del tramo de THE WATCHER, §3E) |
+| Stamina de sprint | **10 s** de sprint; recarga en **8 s** caminando |
+| Salto de ventana del jugador — rápido / medio / lento | **0,5 / 0,9 / 1,5 s** |
+| Señal de proximidad — anillos | **32 / 16 / 8 m** (reducida: 24 m) |
 
 **Decisión importante:** el jugador NO tiene armas convencionales. La defensa depende de
 su inteligencia, herramientas y capacidad para esconderse.
@@ -436,23 +528,69 @@ su inteligencia, herramientas y capacidad para esconderse.
 ### B. Las computadoras Bitcoin (mecánica central)
 
 Cada nivel tiene entre 3 y 5 estaciones informáticas, según su dificultad.
+**El Bloque 001 tiene CINCO** (decisión de Sr. Stone, 2026-12-20: el bloque
+sube de tres a cinco computadoras, con el Sistema de Descripción de abajo).
 
 Flujo: te acercas → inicias la conexión → aparece la interfaz de procesamiento → debes
 completar un desafío → si lo terminas, el nodo queda registrado como completado.
+Cada conexión empieza con la **animación de conectar la laptop** del personaje
+(cada personaje jugable tiene su laptop personalizada; su estilo concreto lo
+define Sr. Stone — punto abierto).
 
-**El problema es el tiempo:** cada computadora tiene un límite de procesamiento. Si el
-temporizador llega a cero, la computadora **explota** y genera una alerta sonora.
+**El problema es el tiempo — regla de presión CERRADA (2026-12-20):** cada
+computadora trabaja con una ventana de **30 segundos por intento**. Si el
+temporizador llega a cero, la computadora **explota** y genera una alerta
+sonora. Si el jugador se desconecta antes — porque huye, porque lo
+interrumpen —, **el progreso se conserva** y el temporizador se reinicia al
+reconectar: los desafíos largos se resuelven en varias sesiones cortas bajo
+presión, nunca de una sentada segura. *(Esta es la cifra vigente: cualquier
+redacción anterior con otra ventana — 45 s — queda corregida a 30 s.)*
 
 Consecuencias de la explosión:
 
 - El enemigo recibe tu ubicación aproximada.
-- Los drones cercanos investigan el ruido.
+- Los drones cercanos investigan el ruido (donde los haya: los drones son
+  del tramo de THE WATCHER, §3E; en el Bloque 001 no hay drones).
 - Se activa una alarma de seguridad.
 - Algunas puertas pueden bloquearse.
 - Aumenta el nivel de vigilancia.
 
 Debe existir diferencia entre fallar un rompecabezas y dejar explotar la computadora:
 no todo error tiene la misma penalización.
+
+#### El Sistema de Descripción del Bloque 001 (adoptado el 2026-12-20)
+
+Las cinco computadoras del Bloque 001 no son cinco veces el mismo trámite:
+cada terminal plantea un **tipo de desafío distinto** y entrega **una
+pista**; con las cinco pistas se descubre la **contraseña maestra** que
+abre la Esclusa (§3H). Filosofía: **inteligencia bajo persecución** — el
+sistema solo usa canales justos (ruido, tiempo de permanencia, repetición,
+comportamiento, interrupciones); el enemigo nunca aparece por magia.
+
+| # | Terminal | Zona | Tipo de desafío | Pista que entrega |
+|---|---|---|---|---|
+| 1 | NodeB | B · Server Room | **Hash Alignment** | Pieza directa |
+| 2 | NodeD | D · Network Room | **Blockchain Validation** | Pieza directa |
+| 3 | NodeF | F · Core Terminal | **Code Reconstruction** | Pieza directa |
+| 4 | NodeJ | J · El Archivo de la Deuda | **Network Reconstruction** | La **lógica de orden** + su pieza |
+| 5 | NodeI | I · La Cisterna | **Signal Decryption** | La **lógica de transformación** + su pieza cifrada |
+
+**Sistema de pistas HÍBRIDO (decisión de Sr. Stone, 2026-12-20):** las
+pistas viven **en el mundo y en el inventario** a la vez — cada terminal
+muestra su pista en su pantalla al completarse (la del mundo), y el
+**inventario criptográfico** del jugador las organiza en su orden
+canónico ya interpretadas (la del inventario). El mundo proporciona; el
+inventario organiza. Sin las cinco pistas, la contraseña **no se deriva
+a medias**: el rompecabezas final exige la cadena completa.
+
+**Las piezas del Bloque 001** (orden canónico **B → D → F → J → I**):
+NodeB entrega `7F` · NodeD entrega `A3` · NodeF entrega `9C` · NodeJ
+entrega `E1` y enseña **dónde va cada pieza** · NodeI entrega su pieza
+cifrada — en el mundo se lee `B4` y, aplicada su propia regla (la señal
+llega invertida: se lee al revés), vale `4B`. La contraseña maestra de
+la Esclusa del 001 es **`7F-A3-9C-E1-4B`**, derivable solo con las cinco
+pistas. Diseño detallado:
+`DISENO-SISTEMA-CINCO-COMPUTADORAS-001-2026-12-20.md`.
 
 ### C. Los rompecabezas criptográficos
 
@@ -475,6 +613,12 @@ complejidad lógica — no solo de escribir más rápido.
 y Bitcoin, no operaciones sobre claves o fondos reales. SHA-256 se usa como referencia de
 autenticidad y verificación (es una función hash, no un sistema de descifrado).
 
+**En el Bloque 001**, estos desafíos toman la forma de los cinco tipos del
+Sistema de Descripción (§3B) — **Hash Alignment · Network Reconstruction ·
+Code Reconstruction · Signal Decryption · Blockchain Validation** — uno por
+terminal, sin repetir: alinear, reconstruir la red, reconstruir el código,
+sintonizar la señal y validar la cadena son cinco verbos distintos.
+
 ### D. El Banco Central: el enemigo principal
 
 No es un monstrufo convencional. Es una inteligencia artificial que controla toda la
@@ -483,8 +627,23 @@ independientes: el cuerpo es la representación física del sistema.
 
 | Dimensión | Función |
 |---|---|
-| Digital | Controla cámaras, puertas, drones, sensores y alarmas. |
+| Digital | Controla puertas, sensores y alarmas. Las **cámaras** solo ven cuando el killer del tramo es **THE WATCHER** o **THE TECHNOCRAT** (regla de abajo); los **drones no son un sistema del Banco**: son el poder de THE WATCHER (§3E). |
 | Física | Persigue al jugador, inspecciona escondites y bloquea rutas. |
+
+**Regla de cámaras y sensores (CORREGIDA por Sr. Stone, 2026-12-20):** las
+cámaras **no son funcionales para nadie, con dos únicas excepciones: THE
+WATCHER y THE TECHNOCRAT** — solo con ellos las cámaras tienen «como quien
+dice omnipresencia»: son los únicos que ven a través de ellas. Con cualquier
+otro killer — incluido THE BANKER en el Bloque 001 — las cámaras están **solo
+como aspecto visual**: decoración del edificio, sin detección y sin alertas.
+El sistema de cámaras se conserva construido y se activa como funcional en
+los tramos del Watcher (004–006) y del Technocrat (010–012), con un parámetro
+por bloque/killer. Los **sensores de suelo**, en cambio, son **sistemas del
+edificio, funcionales** en el Bloque 001 y en adelante: detectan y alimentan
+la alerta general. Y la **Tesorería** del Bloque 001 (zona K), sin el dron
+Guardián, la cuidan **sus sensores de suelo y la ruta de patrulla del
+Banker** — sin enemigos nuevos de relleno: cada enemigo tiene nombre y
+función o no entra.
 
 La inteligencia digital no desaparece cuando su representación física se aleja: el
 jugador debe sentir que está dentro de un sistema que lo observa constantemente.
@@ -524,13 +683,54 @@ aumenta la vigilancia de las estaciones siguientes.
 | 4. Persecución (CHASE) | Te ha identificado visualmente y comienza a cazarte. |
 | 5. Contención (CONTAINMENT) | Activa bloqueos, sensores y unidades de seguridad para atraparte. |
 
-**Captura:** si el Banco Central te atrapa, no necesariamente te mata. Puede capturarte y
-enviarte a una instalación de contención, creando una secuencia especial de escape o una
-penalización de progreso.
+**Captura — el modelo de golpes (paquete de escape, 2026-12-20):** el Banco
+**no captura por contacto**. Ser visto no es sentencia y tocar al jugador no
+lo atrapa: lo que baja al jugador son los **golpes**. Cada golpe que conecta
+baja un **estado de salud** (Saludable → Herido → Crítico, §4), con su
+penalización de velocidad, y cada golpe **no** capturante le da al jugador el
+**impulso del golpeado: +50 % de velocidad durante 1,8 s** — el golpe le da
+distancia para escapar, no se la quita toda. La **captura solo ocurre cuando
+un golpe conecta sobre un jugador que ya está en Crítico**. Al capturarlo, el
+Banco no necesariamente lo mata: lo envía a la **contención** (ventana de
+60 s + 60 s; liberación por un compañero en 6 s; escape propio con su puzzle
+y su coste), creando la secuencia especial de escape o la penalización de
+progreso. Este modelo sustituye a cualquier redacción anterior de captura
+instantánea por contacto.
 
-### E. Los drones de vigilancia
+**La plantilla de ataque universal (constantes adoptadas de DbD,
+2026-12-20):** el Banco Central y **cada uno de LOS 7** atacan con la misma
+base — lo único de cada killer es su poder. Ataque rápido de toque corto, o
+**embestida (lunge)**: velocidad **×1,5** durante el impulso, con piso de
+4,6 m/s (→ 6,9 m/s), alcance ≈6 m y ventana de 0,5 s siguiendo la ruta de
+navegación — una embestida comprometida **se puede esquivar** rompiendo la
+distancia. **Recuperaciones:** 2,7 s tras acertar · 1,5 s tras fallar ·
+1,5 s si el golpe es obstruido, con el movimiento del atacante muy reducido
+durante la recuperación (×0,35, valor propio declarado). Una estantería que
+cae sobre el atacante **cancela el ataque en curso** y lo aturde **2,0 s**;
+despejar una estantería caída le toma **2,34 s**. El killer no patea
+computadoras: el «dañar generador» de DbD no tiene análogo forzado. El
+conflicto **C-1** (el *Bloodlust* de DbD contra nuestro Threat Director)
+sigue **listado y sin resolver**: lo decide Sr. Stone, no este documento.
+Registro: `CONSTANTES-UNIVERSALES-KILLER-DBD-2026-12-20.md`.
 
-Enemigos secundarios, especializados en detectar intrusos. Tres modelos:
+### E. Los drones de vigilancia — el poder de THE WATCHER
+
+**Regla (decisión de Sr. Stone, 2026-12-20): los drones responden a los
+PODERES DEL KILLER del bloque — nunca son parte del entorno del banco.** Un
+sistema repetido en todas partes pierde la gracia: si los drones ya están en
+cada bloque como mobiliario, cuando el killer al que le pertenecen los
+despliegue, el momento se siente repetido y aburrido. **Los drones son de
+THE WATCHER** y se guardan para él: **ningún dron de ningún tipo aparece
+antes de su territorio** — el debut es el **Hunter al final del Bloque
+004**, donde empieza su tramo (004–006, encuentro en el 006), y su
+despliegue completo es el acontecimiento de ese tramo. **El Bloque 001 no
+tiene drones**: los poderes de THE BANKER son otros (§3K), y su Tesorería
+la cuidan los sensores y su patrulla (§3D). El código y los sistemas de
+drones se conservan intactos, reservados para el Watcher — la retirada del
+001 es de despliegue, no de existencia
+(`DECISION-DRONES-DEL-WATCHER-2026-12-20.md`).
+
+Enemigos secundarios del Watcher, especializados en detectar intrusos. Tres modelos:
 
 1. **Scout Drone (detección):** patrulla pasillos, detecta movimiento y transmite tu
    posición al Banco Central.
@@ -554,7 +754,9 @@ desactivación, **radio 8 m**. No se recuperan instantáneamente. Esto obliga a 
 #### El Flipper
 
 Un dispositivo estilo Flipper Zero que permite **dominar un dron enemigo**: en lugar de
-desactivarlo, lo vuelves tuyo.
+desactivarlo, lo vuelves tuyo. *(Como domina drones, su terreno es donde los
+drones existen: en el Bloque 001 no tiene objetivo válido — los drones son
+del Watcher, §3E.)*
 
 - El dron dominado pasa a estar **del lado del jugador**: lo acompaña y lo apoya contra
   el sistema (vigilancia, distracción y presión sobre los demás drones).
@@ -609,7 +811,7 @@ No todos los escondites ofrecen la misma protección:
 | Armario | Ocultación visual | Puede ser inspeccionado |
 | Debajo de mesas | Acceso rápido | Poca protección |
 | Conductos | Permiten cambiar de zona | Pueden tener sensores |
-| Cuartos técnicos | Buenos para ocultarse | Pueden tener drones |
+| Cuartos técnicos | Buenos para ocultarse | Pueden tener drones (solo en el tramo del Watcher, §3E) |
 | Zonas oscuras | Difícil identificación | No garantizan protección |
 
 ### H. El código final: la última barrera
@@ -621,6 +823,19 @@ algoritmo de ordenamiento, clave de validación…). Debes **reconstruir el cód
 El Banco Central sabe que intentas escapar: mientras descifras el código, puede acercarse
 a tu ubicación. La última parte del nivel es una carrera entre completar la secuencia y
 sobrevivir. Si descifras, se abre la salida. Si no, puedes ser capturado.
+
+**En el Bloque 001, el código final es la contraseña maestra del Sistema de
+Descripción (§3B):** cinco fragmentos — tres piezas directas (B, D, F), la
+pieza de J que solo tiene sentido en su sitio según la **lógica de orden**, y
+la pieza de I que llega **cifrada** y se lee según la **lógica de
+transformación** que su propia terminal enseña. La Esclusa exige la cadena
+completa en su orden canónico: es el rompecabezas final del bloque, y se
+resuelve con lo que el jugador **entendió**, no con lo que recogió sin mirar.
+
+**En cooperativo (regla aprobada el 2026-12-20):** el registro de pistas es
+**del equipo entero** — compartido — y **cualquier jugador puede introducir
+la contraseña maestra en la Esclusa mientras los demás lo cubren**. En
+solitario, el mismo sistema sin cambios (§7).
 
 ### I. Protocol Loop — el sistema de persecución (diseño de Juan, 2026-12-17)
 
@@ -651,7 +866,7 @@ correr, importa **conocer el mapa**.
 - Si das vueltas alrededor de una mesa → intenta cortarte el camino.
 - Si usas una puerta repetidamente → puede bloquearla electrónicamente.
 - Si te escondes después de cada persecución → inspecciona los escondites cercanos.
-- Si escapas por las escaleras → envía un dron a vigilar otra salida.
+- Si escapas por las escaleras → vigila otra salida (con un dron, en los bloques donde los drones existen: el tramo del Watcher, §3E).
 
 **Regla fundamental (innegociable, como el resto de la IA):** el enemigo NUNCA
 contrarresta todas las estrategias de inmediato y nunca gana automáticamente.
@@ -676,33 +891,33 @@ El protagonista puede defenderse y neutralizar a determinados **secuaces** del B
 Central, sin convertirse en un soldado ni abandonar la esencia de supervivencia,
 infiltración y sigilo. El combate es **una alternativa, nunca una obligación**.
 
-#### FRANKENSTEIN — la única arma fabricable
+#### LA HALVIN-GUN — la única arma fabricable
 
-**Actualización 2026-12-19 (11:52–11:54 AST) — nombre, piezas y
-combustible:** el arma **ya no se llama FRANKENSTEIN: se llama LA
-HALVIN-GUN** (nombre dictado por Sr. Stone, con esa grafía), y en todo
-este documento toda mención a «FRANKENSTEIN» se refiere a esta misma
-arma. Se construye con **4 componentes** — no 5 — **más el combustible,
-que es basura** (el SCRAP FUEL de esta misma sección). El 4 es
-deliberado: alusión al **Halving de Bitcoin** — cada 4 años el halving
-vuelve a Bitcoin más fuerte porque lo hace más escaso; el arma insignia
-lleva el número de la escasez programada. Construirla **no debe ser
-fácil**: es un logro, no un trámite — componentes repartidos, estaciones
-de taller y procesamiento del combustible con tiempo y riesgo reales.
-La tabla de 5 componentes de abajo queda como texto histórico:
-**propuesta pendiente del visto bueno de Sr. Stone** bajarla a 4
-fusionando **cables/conectores + piezas industriales** en un solo
-componente, el «kit industrial de conexión» (quedarían: bobina de cobre
-· placa electrónica · estructura de madera · kit industrial de
-conexión). Los identificadores internos del código con «frankenstein»
-se renombran cuando toque la capa de código.
+**Nombre (2026-12-19):** el arma **se llama LA HALVIN-GUN** (nombre
+dictado por Sr. Stone, con esa grafía; antes se llamaba FRANKENSTEIN, y
+ese nombre queda retirado en todo el documento). Se construye con **5
+componentes** — el diseño **vigente** — **más el combustible, que es
+basura** (el SCRAP FUEL de esta misma sección). Construirla **no debe
+ser fácil**: es un logro, no un trámite — componentes escondidos con
+coste real y procesamiento del combustible con tiempo y riesgo.
+
+**Fusión 5→4 — PROPUESTA PENDIENTE de aprobación de Sr. Stone:** bajarla
+a 4 componentes fusionando **cables/conectores + piezas industriales**
+en un solo componente, el «kit industrial de conexión» (quedarían:
+bobina de cobre · placa electrónica · estructura de madera · kit
+industrial de conexión), en alusión al **Halving de Bitcoin** — cada 4
+años el halving vuelve a Bitcoin más fuerte porque lo hace más escaso.
+Mientras Sr. Stone no la apruebe, **mandan los 5 componentes** de la
+tabla de abajo (`DISENO-HALVIN-GUN-FUSION-4-2026-12-19.md`, que registra
+la propuesta y la alternativa vigente íntegra).
 
 El arma casera más poderosa del juego, y la más reconocible: una máquina absurda
 construida con basura que necesita tiempo para despertar. **Es única: no hay copias
 repartidas por el mapa.**
 
-- No se encuentra terminada: el jugador encuentra sus **componentes** en distintas
-  instalaciones y la construye en un **taller o estación de mantenimiento**.
+- No se encuentra terminada: el jugador encuentra sus **componentes** escondidos
+  en el **Bloque 001** (colocación aprobada abajo) y la construye en un **taller
+  o estación de mantenimiento** cuando los tiene todos, con su SCRAP FUEL.
 - Apariencia improvisada, extraña y casi ridícula, con identidad visual original,
   construida con componentes recuperados de las instalaciones.
 - Capacidad de incapacitación superior contra determinados secuaces.
@@ -719,9 +934,37 @@ Componentes:
 | Cables y conectores | Componentes de ensamblaje |
 | Piezas industriales | Mejoras y modificaciones |
 
-#### BITCOIN CHARGE SYSTEM — carga y disparo de FRANKENSTEIN
+**Dónde se encuentran — los escondites del Bloque 001 (APROBADOS por
+Sr. Stone, 2026-12-20).** La cacería de las 5 piezas vive en el Bloque
+001: esta colocación **sustituye** el diseño de campaña anterior, que las
+repartía por los bloques 010–012 con el taller de ensamblaje en el 013
+(las secciones del 013 y de las mejoras del 017 quedan marcadas como
+superadas en ese punto, §5; los bloques 010–013 heredarán otro contenido
+cuando les toque). La lógica es la del estudio de escondites adoptado:
+**una sola señal** — un destello cálido breve, el naranja Bitcoin, visible
+solo de cerca (< ~8 m), nunca un faro lejano ni un marcador en pantalla —,
+**colocación fija, nunca aleatoria**, y **cada pieza cuesta una decisión
+distinta**: la dificultad sube por coste, no oscureciendo la señal. El
+registro (el inventario híbrido, §3B) anota cada pieza por zona: sin ver /
+vista en… / recogida. **Ninguna pieza se pierde para siempre:** antes de
+que la Esclusa se selle, el registro muestra las que queden sin recoger y
+el jugador decide si vuelve por ellas o sale sin el arma.
 
-FRANKENSTEIN no dispara al instante: tiene un ritual propio.
+| # | Pieza | Zona | Escondite | Qué cuesta |
+|---|---|---|---|---|
+| 1 | Estructura | C · West Hall | Sobre el banco del taller, iluminado, en la ruta natural de entrada | Nada: es la lección — enseña el destello y el registro |
+| 2 | Bobina | D · Network Room | En un armario eléctrico al fondo; se ve desde la puerta entre los racks | Un rodeo corto + abrir armarios iguales (tiempo y atención) |
+| 3 | Placa | I · La Cisterna | En la caja de control sellada del cuarto de bombas, tras cruzar el vaso inundado | **Ruido**: vadear chapotea; la habilidad del sitio es moverse al ritmo de las bombas |
+| 4 | Cables y conectores | L · Anillo de Mantenimiento | En una fila de casilleros técnicos de la espina de conductos; uno entreabierto, con una orden de trabajo colgando — la anomalía es la pista | **Paciencia y riesgo**: sin cámaras, pero con sensores de suelo y la patrulla |
+| 5 | Piezas industriales | J · El Archivo de la Deuda | En la sala del Ledger, al borde del despacho sellado del Banker; se ve desde temprano, mucho antes de que sea seguro tomarla | **El corazón de la patrulla del Banker**: el regreso final, el examen del bloque — son maquinaria **embargada** que el banco guarda como garantía de deudas |
+
+Si la fusión 5→4 se aprueba algún día, el «kit industrial de conexión»
+ocuparía el escondite 5 y el 4 quedaría para otro hallazgo. Propuesta
+íntegra: `PROPUESTA-ESCONDITES-5-PIEZAS-BLOQUE-001-2026-12-20.md`.
+
+#### BITCOIN CHARGE SYSTEM — carga y disparo de LA HALVIN-GUN
+
+LA HALVIN-GUN no dispara al instante: tiene un ritual propio.
 
 1. **Fase de carga** — Al mantener presionado el disparo: las bobinas se activan, se
    escuchan sonidos eléctricos, el símbolo **₿** aparece en el centro de la mira, un
@@ -767,7 +1010,7 @@ Parámetros iniciales (para probar, no definitivos):
 
 #### SCRAP FUEL — combustible de basura
 
-FRANKENSTEIN no usa munición convencional: consume un combustible ficticio producido
+LA HALVIN-GUN no usa munición convencional: consume un combustible ficticio producido
 desde basura y materiales de desecho recuperados. El jugador puede recolectar basura y
 componentes, encontrar **estaciones de procesamiento**, convertir materiales en SCRAP
 FUEL, almacenarlo y decidir cuándo gastar sus reservas. La escasez hace que cada
@@ -784,7 +1027,12 @@ PEACEMAKER y dos cartuchos**, desde el Bloque 001, para poder **eliminar a los
 drones voladores** desde el primer bloque. El intercambio es el de siempre: cada
 disparo derriba un dron, pero el estruendo delata la zona y alimenta al Director.
 Los cartuchos adicionales se encuentran durante la campaña; los dos iniciales son
-un recurso que se piensa antes de gastarse.
+un recurso que se piensa antes de gastarse. *(Armonización 2026-12-20: con la
+decisión de los drones del mismo día, en el Bloque 001 **no hay drones**
+— son del Watcher, §3E —; el equipo inicial se mantiene tal cual, y su
+valor antidron vive desde el territorio del Watcher en adelante. En el 001
+la PEACEMAKER es lo que siempre fue: dos decisiones desesperadas con
+estruendo.)*
 
 #### GHOST — pistola con silenciador (se encuentra, no se fabrica)
 
@@ -796,7 +1044,7 @@ Banco Central puede escucharla si está suficientemente cerca.
 
 | Arma | Ruido relativo | Consecuencia |
 |---|---|---|
-| FRANKENSTEIN | Alto | Puede atraer al Banco Central |
+| LA HALVIN-GUN | Alto | Puede atraer al Banco Central |
 | PEACEMAKER | Extremadamente alto | Puede generar una respuesta de seguridad importante |
 | GHOST | Bajo | El enemigo debe estar más cerca para escucharla |
 
@@ -806,7 +1054,7 @@ señales detectadas para modificar la vigilancia y la respuesta de seguridad.
 
 #### Reglas fundamentales del arsenal
 
-1. FRANKENSTEIN es la única arma fabricable, y es la más poderosa.
+1. LA HALVIN-GUN es la única arma fabricable, y es la más poderosa.
 2. La PEACEMAKER es el equipo inicial del jugador (con dos cartuchos; decisión de
    Sr. Stone, 2026-12-19); la GHOST es un arma convencional que se encuentra
    durante la campaña.
@@ -964,12 +1212,15 @@ y nada construido se pierde ni se mueve por un cambio de nombre.
   pilares: **la banca, la señal, la energía, las armas y la cosecha**.
   Dinastías ficticias que se heredan — referencia a la teoría de las
   familias poderosas que controlan el mundo (ficción: nombres inventados,
-  nunca familias reales). Sus cinco personas son **THE BANK BOSS** (banca),
-  **THE BROADCASTER** (medios y comunicaciones), **THE OIL KING** (energía),
-  **THE ARMS BROKER** (armas) y **THE HARVEST LORD** (alimentos y
-  medicinas): ya **no son jefes individuales de capítulo** — son los cinco
-  miembros del consejo, y su imagen oficial de conjunto (las cinco figuras
-  enmascaradas) es su retrato. **Habilidad — DICTADA POR SR. STONE,
+  nunca familias reales). Sus cinco personas son las **figuras
+  enmascaradas de las cinco casas** — banca, señal, energía, armas y
+  cosecha —: **no son jefes individuales de capítulo ni llevan nombres
+  individuales fijados**; son los cinco miembros del consejo, un solo
+  killer, y su imagen oficial de conjunto (las cinco figuras enmascaradas
+  de la casa) es su retrato. Los nombres individuales que el escalafón
+  prototipo anterior les daba quedan **retirados por orden de Sr. Stone**:
+  dentro del consejo no hay figuras con nombre propio — hay cinco casas
+  y una sola voluntad. **Habilidad — DICTADA POR SR. STONE,
   DEFINITIVA (2026-12-19 10:48 AST):** THE FAMILY es como **un solo
   killer — siempre se mueven juntos**; tienen **cadenas que pueden lanzar y
   acercarte a ellos, tipo Scorpion**; pueden **crear niebla que dificulta la
@@ -1038,8 +1289,10 @@ y nada construido se pierde ni se mueve por un cambio de nombre.
   que entre en vigor — fue diseñada para el Bloque 018 y **queda en ese
   bloque**, que por el dictado de tramos pertenece hoy al tramo de THE
   FAMILY; el diseño fino de su encuentro en el 009 se escribe en su capa
-  de producción. Detecta por su aparato: la escolta, las cámaras y los
-  reportes que le llegan a la mesa, todo con el retardo de lo ceremonial.
+  de producción. Detecta por su aparato: la escolta y los
+  reportes que le llegan a la mesa, todo con el retardo de lo ceremonial
+  (las cámaras no le sirven: no es uno de los dos killers con cámaras
+  funcionales, §3D).
   **Qué cambia con su caída:** WHO KNOWS WHO pierde a su **firmante** — en
   lo que queda de campaña **nadie puede firmar autorizaciones nuevas**; la
   instalación corre solo con lo ya firmado.
@@ -1082,13 +1335,28 @@ y nada construido se pierde ni se mueve por un cambio de nombre.
   gafas y puro, reclinado entre fajos de billetes, tarjetas holográficas
   **CBDC** en la mano y una puerta de bóveda rotulada **BITCOIN** detrás;
   anillos y gemelos con el templo del banco. Es una **figura propia, con
-  rostro propio**: no es el Banco Central hecho persona ni el mismo hombre
-  que THE BANK BOSS — el Bank Boss es la persona de la casa bancaria dentro
-  de THE FAMILY, y espera con el consejo. **Habilidad — APROBADA POR
+  rostro propio**: no es el Banco Central hecho persona; dentro de THE
+  FAMILY, la figura de la casa bancaria es **otra persona**, que espera
+  con el consejo. **Habilidad — APROBADA POR
   SR. STONE COMO DEFINITIVA (2026-12-19 11:26 AST):** golpes que **reducen
   un 15 % la velocidad de reparar computadoras** + **trampas de bolsas de
   monedas atadas a la pierna** del jugador hasta que las corta con una
-  cuchilla. **Andamiaje construido (Bloque 003 — THE PAPER ARCHIVES):** su
+  cuchilla. **Sin drones**: los drones no están entre sus poderes — son
+  de THE WATCHER (§3E). **Manifestación en el Bloque 001 — OPCIÓN A
+  APROBADA (2026-12-20):** el Banquero **sale en persona** en el primer
+  bloque: una **aparición guionizada de ≈42 s en la Zona J** (El Archivo
+  de la Deuda) — sale de su despacho sellado, inspecciona su archivo con
+  el puro y las tarjetas CBDC, cuenta dinero y vuelve a entrar; la puerta
+  se sella tras él. Es **presentación sin combate**: en el 001 no golpea,
+  no persigue y no puede caer; tiene **tres variantes** según canales
+  declarados (no percibido / percibido por visión o ruido / una bolsa
+  pisada durante la escena), ocurre **una sola vez por partida** del
+  bloque y es **saltable en repeticiones**. En el 001 cobra por su
+  sistema: el **campo de 8 trampas de bolsas** está activo (cortar una
+  bolsa: 3,5 s en solitario / 1,5 s con un compañero; penalización −40 %
+  de velocidad y ruido continuo mientras tanto); el **−15 %** se ejerce
+  donde él golpea: su **encuentro del 003**. Y **también aparece en la
+  cinemática de apertura «BLOQUE CERO»** (§1, addenda 2026-12-20). **Andamiaje construido (Bloque 003 — THE PAPER ARCHIVES):** su
   arena es el archivo en papel, a oscuras — el registro físico de **la deuda
   del mundo**, porque el papel no se borra a distancia. El papel manda:
   tormentas de papel que ciegan la línea de visión de ambos y hacen ruido,
@@ -1104,15 +1372,20 @@ y nada construido se pierde ni se mueve por un cambio de nombre.
   archivo. **Qué cambia:** la banca deja de responderle a WHO KNOWS WHO — el
   registro de la deuda queda desordenado y sellado, y en niveles posteriores
   **nadie lee el rastro físico del jugador**: las búsquedas vuelven a ser
-  solo del Banco y sus drones.
+  solo del Banco Central.
 
 - **THE WATCHER — la vigilancia hecha persona.** La figura más joven del
   roster: **aún no tiene imagen oficial de Sr. Stone** — la máscara pálida
   de un solo lente de cámara que lleva en la hoja de conjunto es una
   invención provisional de Jarvis, no su rostro. **Habilidad — descrita,
-  PENDIENTE de aprobación de Sr. Stone:** las cámaras del mapa solo lo ven
-  **estando él quieto** (su red de cámaras es su cuerpo extendido) + drones
-  de vigilancia que **marcan la ubicación del jugador en tiempo real**.
+  PENDIENTE de aprobación de Sr. Stone, con una parte ya DEFINITIVA:** los
+  **drones de vigilancia son su poder** — su despliegue de drones, que
+  **marcan la ubicación del jugador** cuando realmente lo están viendo —
+  **RATIFICADO por Sr. Stone el 2026-12-20**: los drones se guardan para
+  él y debutan en su territorio (§3E). El resto de lo descrito sigue
+  **pendiente**: las cámaras del mapa solo lo ven
+  **estando él quieto** (su red de cámaras es su cuerpo extendido — y su
+  tramo es uno de los dos donde las cámaras son funcionales, §3D).
   *Ojo de regla:* la marca en tiempo real solo puede valer cuando el dron o
   la cámara realmente están viendo al jugador; si marcara siempre, rompería
   la regla de que nadie sabe la posición por magia. **Andamiaje construido
@@ -1230,8 +1503,8 @@ de su dominio, y su material queda aquí para no perder el trabajo:
 
 **Los killers en cooperativo 1–5:** la resistencia base de cada killer es la
 misma para 1 o para 5 jugadores — **nada de barras de vida infladas**. Lo que
-escala es su **presión**: secuaces de apoyo adicionales (Auditores, drones de
-escolta), ciclos más rápidos (el racionamiento del aparato del 009, las
+escala es su **presión**: secuaces de apoyo adicionales (Auditores; drones de
+escolta en el tramo del Watcher), ciclos más rápidos (el racionamiento del aparato del 009, las
 intercepciones construidas en el 006), el expediente del 012 creciendo con el
 ruido **total del equipo**, y más frentes simultáneos que atender. Cada
 killer se enfrenta igual en equipo que en solitario — su encuentro es suyo,
@@ -1244,22 +1517,31 @@ derrotar**, por la ruta del arsenal o por la sistémica.
 
 **MISS BUNNY** es el rostro recurrente del régimen entre nivel y nivel:
 la que **recibe al jugador en persona a la entrada de cada uno de los 21
-bloques**. No es una jefa ni una enemiga de combate: es presencia del
-orden mundial — parte del orden, no de su aparato de caza. Su imagen de
-concepto oficial, suministrada por Sr. Stone:
-`assets/concepto-final/la-anfitriona-concepto.jpg` — máscara de conejo
-de porcelana agrietada, corsé y encaje de cabaret tras un telón rojo; la
-máscara la conecta con el mundo ceremonial enmascarado de THE FAMILY, y
-el cabaret con la capa de espectáculo del régimen.
+bloques — y lo despide en la salida** (directiva de Sr. Stone,
+2026-12-20: ella es la puerta de cada bloque, en los dos extremos). No
+es una jefa ni una enemiga de combate: es presencia del
+orden mundial — parte del orden, no de su aparato de caza. **Su máscara
+oficial (decidida): porcelana agrietada con forma de cara humana**
+(`assets/concepto-final/miss-bunny-mascara-OFICIAL-porcelana.jpg`) — la
+conecta con el mundo ceremonial enmascarado de THE FAMILY. *(La imagen
+de la cabeza completa de conejo es una máscara **rechazada**: queda solo
+como referencia de ambiente, no es su rostro.)*
 
 - **Nombre:** MISS BUNNY es su nombre oficial (decisión de Sr. Stone,
   2026-12-19). «La Anfitriona» era la etiqueta de trabajo y queda como
   su papel, no su nombre.
-- **Presencia:** recibe **en persona**, en un umbral físico en la puerta
-  de cada nivel — no a través de las pantallas del régimen. Su
-  bienvenida es una escena corta en la entrada de cada bloque, y
-  **forma parte de completar cada bloque**: ningún bloque se da por
-  terminado sin su recepción.
+- **Presencia — la puerta en los DOS extremos (2026-12-20):** está en
+  persona en un umbral físico a la **entrada** y a la **salida** de cada
+  bloque — no a través de las pantallas del régimen. Ella, con su telón
+  — como el telón de una obra de teatro —, enmarca el paso: se entra por
+  ella y se sale por ella. **La forma de la puerta varía por bloque:**
+  no siempre es un telón rojo; lo que sea la puerta de cada bloque se
+  diseña en el camino, bloque a bloque. Su bienvenida en la entrada es
+  una escena corta y **forma parte de completar cada bloque**: ningún
+  bloque se da por terminado sin su recepción. En el Bloque 001: la
+  entrada es su recepción en la Zona H con su telón rojo; su presencia
+  en la salida — la Esclusa de la Zona K — es elemento de escenografía a
+  diseñar al cerrar el bloque, sin cambiar la lógica de extracción.
 - **Registro — sensual, no dulce:** es **sensual, sexy y provocativa**,
   con lo **tenebroso** siempre presente (corrección expresa de
   Sr. Stone, 2026-12-19: «no es dulce»). En ella la atracción y la
@@ -1271,6 +1553,22 @@ el cabaret con la capa de espectáculo del régimen.
   información real — un consejo verdadero y útil para el nivel que
   empieza**. La información es real, no una pista falsa plantada por el
   Banco: la bienvenida no es solo ambiente.
+- **El vórtice en su ojo (directiva de Sr. Stone, 2026-12-20):** si
+  alguien le **dispara**, en su ojo se forma un pequeño **agujero
+  negro** — como el Kamui de Obito y Kakashi — y el vórtice **se traga
+  la bala**: ella no recibe daño; la bala deja de existir dentro de su
+  ojo. Si el jugador insiste y le dispara **más de una vez**, ella se
+  traga las balas y suelta su línea, con una **risa morbosa**:
+
+  > «Te sorprendería todo lo que puede entrar en estos agujeros»
+
+  Es un poder de ella, en su tono — sensual, provocadora y tenebrosa,
+  nunca dulce. Aplica en sus apariciones de entrada y de salida (el
+  jugador lleva armas desde el Bloque 001 y puede intentarlo; el juego
+  responde con el vórtice, no con daño). Sr. Stone lo dictó para
+  **disparos (proyectiles)**: cualquier extensión a otros ataques queda
+  sin dictar y no se asume. Su construcción va con la de su figura y sus
+  escenas — el Bloque 001 no cierra sin ella.
 - **Producción:** pertenece a la capa de personajes/cinemáticas, como el
   resto del elenco. Ficha íntegra:
   `PERSONAJE-LA-ANFITRIONA-2026-12-18.md`.
@@ -1301,7 +1599,9 @@ Los enemigos deben representar una amenaza real, no simples obstáculos.
 
 ### Puertas y seguridad
 
-El Banco Central controla la infraestructura: puertas automáticas, cámaras, sensores de
+El Banco Central controla la infraestructura: puertas automáticas, cámaras (solo
+funcionales con THE WATCHER y THE TECHNOCRAT; con cualquier otro killer son
+solo aspecto visual, §3D), sensores de
 movimiento, lectores biométricos, ascensores y sistemas de bloqueo. El jugador puede
 manipular algunos de estos sistemas, pero hacerlo puede generar alertas.
 
@@ -1384,6 +1684,28 @@ a poco, uno a uno. Nada de frentes paralelos de producción entre
 bloques: un nivel terminado de verdad vale más que veintiuno a medias.
 Decisión íntegra: `DECISION-ORDEN-POR-CAPITULOS-2026-12-19.md`.
 
+**Actualización 2026-12-20 — el agua, el tramo de llegada y el área
+abierta (decisiones de Sr. Stone):**
+
+- **La regla del agua:** el agua **sí va** — hay áreas con agua y su
+  código y sistemas se conservan —, pero **nunca dentro del banco**: las
+  áreas del Banco y del dominio bancario (el despacho del Banker, la
+  Tesorería, la Esclusa, las salas de poder) son **secas**. El agua vive
+  en **el camino**: los pasillos y los alrededores mientras se llega. En
+  el mapa del 001, la Cisterna (Zona I) y los puntos bajos húmedos de
+  tránsito leen como infraestructura y acceso, y se quedan como están.
+- **El tramo de llegada (futuro, no es un nivel):** antes del Bloque 001
+  habrá un tramo de llegada — lo que el jugador hace para llegar al
+  primer nivel — que diseñará Sr. Stone cuando llegue su momento (§1).
+  Su relación con la cinemática «BLOQUE CERO» queda **ABIERTA**.
+- **El área abierta de paso (futura, bloque SIN ASIGNAR):** un área
+  abierta al cielo dentro del complejo — un patio/hangar interior con
+  niebla y un árbol muerto como hito central — que se cruza para pasar
+  de una parte del edificio a la otra, y en la que se desarrolla **uno
+  de los bloques**. Qué bloque será lo decide Sr. Stone cuando le toque
+  su turno; queda en papel y no cambia el foco en el Bloque 001
+  (`AREA-ABIERTA-PASAJE-2026-12-20.md`).
+
 ### Acto I — THE UNDERGROUND (Bloques 001–004)
 
 El vientre inundado de la institución: mantenimiento, agua y oscuridad, lo que el
@@ -1391,9 +1713,15 @@ poder monumental de arriba esconde debajo. **Objetivo del acto: aprender a
 sobrevivir.**
 
 - **Bloque 001 — LA BÓVEDA DE LOS DEUDORES** (nombre decidido por Sr. Stone el 2026-12-19; THE UNDERGROUND queda como nombre del Acto I)**.** Zona: el nivel de mantenimiento inundado
-  (zonas A–G del vertical slice). Novedad: tutorial de sigilo, hackeo y EMP;
-  solo drones Scout; el Banco Central empieza a investigar. Rompecabezas
-  dominante: **Hash Puzzle**.
+  (el núcleo de zonas A–G del vertical slice, ampliado por cáscara a las
+  12 zonas A–L, 10.012 m²). Novedad: tutorial de sigilo, hackeo y EMP;
+  **sin drones** (son del Watcher, §3E); el Banco Central empieza a
+  investigar; **MISS BUNNY** recibe en la entrada (Zona H) y está en la
+  salida; **THE BANKER se manifiesta en persona** en la Zona J (§3K).
+  Rompecabezas: las **cinco computadoras** con los cinco tipos del
+  Sistema de Descripción (§3B) y la contraseña maestra de la Esclusa
+  (§3H). Aquí se encuentran también las **5 piezas de LA HALVIN-GUN**
+  (§3J).
 - **Bloque 002 — THE FLOODGATES.** Zona: sala de bombas y canales de
   inundación. Novedad: el ruido de la maquinaria tapa tus pasos, pero chapotear
   te delata; el Banco patrulla con rutas variables. Rompecabezas dominante:
@@ -1406,7 +1734,8 @@ sobrevivir.**
   tres niveles, y su encuentro cierra el tramo en este bloque (§3K).
 - **Bloque 004 — THE ASCENT.** Zona: pozos de ascensores y conductos verticales
   hacia el piso de red. Novedad: verticalidad — escaleras, conductos y ventanas
-  como rutas de loop; al final aparece el primer dron **Hunter**. Rompecabezas
+  como rutas de loop; **al final aparece el primer dron del juego, el
+  Hunter**: es el territorio de THE WATCHER empezando (§3E). Rompecabezas
   dominante: **Nonce Challenge** (introducción).
 
 ### Acto II — THE NETWORK (Bloques 005–008)
@@ -1424,9 +1753,11 @@ El sistema nervioso de la institución: servidores, datos y comunicaciones.
   es la interceptación de señal, y su encuentro cierra el tramo aquí
   (§3K).
 - **Bloque 007 — THE WIRETAP.** Zona: el centro de escucha y vigilancia.
-  Novedad: la capa digital del Banco (cámaras y sensores) entra en juego pleno,
-  y el jugador puede alimentarla con señales falsas. Rompecabezas dominante:
-  **Block Sequence** bajo cámaras.
+  Novedad: la capa digital del Banco (los **sensores**) entra en juego pleno,
+  y el jugador puede alimentarla con señales falsas. Las cámaras de este
+  tramo son **solo visuales** — el Presidente no es uno de los dos killers
+  con cámaras funcionales (§3D). Rompecabezas dominante:
+  **Block Sequence** bajo sensores.
 - **Bloque 008 — THE UPLINK.** Zona: la torre interna de comunicaciones.
   Novedad: aparecen los primeros **secuaces** (Auditores) y se encuentra la
   **GHOST**: el combate silencioso se abre como opción. Rompecabezas dominante:
@@ -1445,8 +1776,11 @@ poder. **Objetivo del acto: sobrevivir a la adaptación.**
   bloqueos dinámicos nacen como su arma, el racionamiento de sectores — y
   su encuentro cierra el tramo aquí (§3K).
 - **Bloque 010 — THE SETTLEMENT VAULT.** Zona: bóvedas de liquidación.
-  Novedad: drones **Guardian** protegen los nodos; aparecen los primeros
-  componentes de FRANKENSTEIN (bobina de cobre, placa electrónica). Rompecabezas
+  Novedad: los nodos bajo custodia reforzada del tramo del Technocrat.
+  *(Armonización 2026-12-20: los componentes de LA HALVIN-GUN **ya no
+  aparecen aquí** — se encuentran en el Bloque 001 (§3J); el contenido
+  que hereda este bloque en su lugar se definirá en su capa de
+  producción.)* Rompecabezas
   dominante: **Private Key Fragment** (introducción).
 - **Bloque 011 — THE TRADING FLOOR.** Zona: el piso de operaciones algorítmicas
   abandonado, pantallas por todas partes. Novedad: caos sonoro — alarmas y
@@ -1461,8 +1795,11 @@ poder. **Objetivo del acto: sobrevivir a la adaptación.**
   crece con el ruido del nivel — y su encuentro cierra el tramo aquí
   (§3K).
 - **Bloque 013 — THE FREEZE.** Zona: la reserva de liquidez. Novedad: oleadas
-  de bloqueo recorren el nivel por sectores; hay un taller completo —
-  **FRANKENSTEIN puede ensamblarse aquí** si se reunieron sus componentes.
+  de bloqueo recorren el nivel por sectores; hay un taller completo.
+  *(Armonización 2026-12-20: su papel como sede del ensamblaje de LA
+  HALVIN-GUN queda **SUPERADO** — los componentes se encuentran en el
+  Bloque 001 y el ensamblaje sigue a los componentes (§3J); qué hereda
+  el taller del 013 se definirá en su capa de producción.)*
   Rompecabezas dominante: **Nonce Challenge** (difícil).
 
 ### Acto IV — THE CORE (Bloques 014–018)
@@ -1471,10 +1808,14 @@ La infraestructura principal: máxima vigilancia y persecución constante.
 **Objetivo del acto: intervenir la infraestructura principal.**
 
 - **Bloque 014 — THE CORE.** Zona: el anillo exterior del núcleo. Novedad:
-  todos los tipos de dron a la vez y nodos de **dos etapas**. Rompecabezas
+  todas las clases de secuaces de élite a la vez y nodos de **dos etapas**.
+  *(Armonización 2026-12-20: los drones no son entorno de este bloque —
+  son el poder del Watcher (§3E); su presencia fuera de su tramo solo
+  ocurre como ayudantes desplegados por su dueño o por WHO KNOWS WHO.)*
+  Rompecabezas
   dominantes: **combinados**.
 - **Bloque 015 — THE LEDGER.** Zona: el archivo del gran libro contable.
-  Novedad: Guardianes en pareja sobre los nodos clave. Rompecabezas dominante:
+  Novedad: custodia en pareja sobre los nodos clave. Rompecabezas dominante:
   **Private Key Fragment** (avanzado, en varias partes). **Killer: THE
   33RD DEGREE MASON** — dueño del tramo 013–015; la mecánica construida
   del bloque es el libro maestro de raciones y remedios — al arder, el
@@ -1486,7 +1827,11 @@ La infraestructura principal: máxima vigilancia y persecución constante.
   Puzzle** (máxima dificultad).
 - **Bloque 017 — THE MIRROR VAULT.** Zona: el corazón de la vigilancia, donde
   el Banco se mira a sí mismo. Novedad: el jugador puede volver la capa digital
-  contra los drones por ventanas breves; mejoras de FRANKENSTEIN. Rompecabezas
+  contra los drones por ventanas breves; mejoras de LA HALVIN-GUN.
+  *(Armonización 2026-12-20: la premisa de estas mejoras — componentes
+  que aparecen a lo largo de la campaña — queda **superada** en ese
+  punto por la cacería del Bloque 001 (§3J); el contenido de mejoras de
+  este bloque se redefine en su capa de producción.)* Rompecabezas
   dominantes: **combinados** (Routing + Nonce).
 - **Bloque 018 — THE DECISION CHAMBER.** Zona: la cámara ceremonial donde se
   fijan las tasas. Novedad: el cuerpo físico del Banco Central guarda en
@@ -1631,29 +1976,23 @@ propio menú: **«SOLO: EVERY BLOCK COMPLETABLE»**.
 
 | Modo | Experiencia |
 |---|---|
-| Campaign | Historia principal con niveles progresivos. Jugable en solitario o en cooperativo de 1–4 jugadores (ver «Cooperativo 1–4 jugadores»). |
+| Campaign | Historia principal con niveles progresivos. Jugable en solitario o en cooperativo de 1–5 jugadores (ver «Cooperativo 1–5 jugadores»). |
 | Endless Protocol | Sobrevivir mientras las instalaciones se vuelven cada vez más difíciles. |
 | Nightmare | Recursos extremadamente limitados y enemigo más inteligente. |
-| Cooperative (1–4) | La misma campaña con hasta 4 jugadores: nodos en paralelo, Threat Director de equipo, contención y rescate entre jugadores. Se construye tras el núcleo en solitario. |
+| Cooperative (1–5) | La misma campaña con hasta 5 jugadores: nodos en paralelo, Threat Director de equipo, contención y rescate entre jugadores. Se construye tras el núcleo en solitario. |
 
 Se lanza inicialmente el modo principal; los demás se añaden posteriormente.
 
-### Cooperativo 1–4 jugadores (diseño confirmado, 2026-12-17)
+### Cooperativo 1–5 jugadores (diseño confirmado, 2026-12-17; máximo ampliado a 5 por Sr. Stone, 2026-12-19)
 
 La campaña completa — los 21 niveles — se juega **en solitario o en
-cooperativo de hasta 4 jugadores**. No son dos campañas: es la misma campaña,
+cooperativo de hasta 5 jugadores** (más el killer y sus secuaces en los
+bloques de jefe). No son dos campañas: es la misma campaña,
 los mismos niveles y la misma historia; lo que cambia es cuántos cuerpos hay
-dentro de la instalación.
-
-**Actualización 2026-12-19 (11:46 AST) — máximo de 5 jugadores:**
-Sr. Stone decidió que el cooperativo es de **1 a 5 jugadores** (más el
-killer y sus secuaces en los bloques de jefe). Sustituye al «1–4» de
-todo este §7 — tabla de modos incluida —: toda lectura de «4
-jugadores» o «4 cuerpos» en la sección se lee con el nuevo máximo,
-incluidos el escalado por número de jugadores, los killers en equipo y
-el orden de construcción («los niveles se diseñan para 4 cuerpos»,
-que pasa a **5 cuerpos**). La regla madre no cambia: en solitario se
-puede completar todo.
+dentro de la instalación. **Estado: DISEÑADO — el diseño está cerrado; la
+implementación en red es el Paso 6 del plan de cierre de brechas, tras
+cerrar el Bloque 001 en solitario y antes del Bloque 002.** La regla
+madre no cambia: en solitario se puede completar todo.
 
 **Regla madre: el jugador en solitario puede completarlo todo.** Ningún
 rompecabezas, nodo, puerta o rescate exige un segundo jugador. El cooperativo
@@ -1664,7 +2003,7 @@ añade paralelismo, opciones y presión compartida — nunca requisitos.
   más rápido, pero el sistema nota la actividad simultánea antes: velocidad a
   cambio de exposición.
 - **Escalado por número de jugadores:** los nodos base son los mismos para 1 o
-  para 4 jugadores. Con más jugadores, el Threat Director responde más rápido
+  para 5 jugadores. Con más jugadores, el Threat Director responde más rápido
   y los temporizadores de nodo se ajustan levemente. Nunca aparecen nodos
   obligatorios extra: la dificultad escala por presión, no por contenido
   bloqueado.
@@ -1692,7 +2031,7 @@ añade paralelismo, opciones y presión compartida — nunca requisitos.
   vez, el nivel se reinicia, como la muerte en solitario.
 - **Herramientas y arsenal en equipo:** el EMP es por jugador. El Flipper
   mantiene su cadencia por campaña: **1 uso cada dos niveles para el grupo**,
-  no por jugador — su escasez es su identidad. FRANKENSTEIN sigue siendo
+  no por jugador — su escasez es su identidad. LA HALVIN-GUN sigue siendo
   única: la construye y la porta un jugador.
 - **Comunicación:** sistema de marcas (ping) sobre nodos, drones, escondites
   y rutas, para coordinarse sin voz obligatoria. Sin fuego amigo: las armas
@@ -1713,7 +2052,7 @@ añade paralelismo, opciones y presión compartida — nunca requisitos.
 
 **Orden de construcción (honesto):** (1) primero el **núcleo en solitario
 probado** — la ruta actual del proyecto; (2) desde ya, **los niveles se
-diseñan para 4 cuerpos**: anchos de paso, entradas múltiples, espacio para
+diseñan para 5 cuerpos**: anchos de paso, entradas múltiples, espacio para
 nodos simultáneos y una celda de contención en cada nivel; (3) el
 **cooperativo en red** llega como hito siguiente, sobre los mismos niveles y
 con entrada al inicio de cada nivel — nunca como una campaña paralela.
@@ -1968,6 +2307,30 @@ y las cinemáticas de la historia). En el juego es **rastro, no escenario**:
 una pantalla con tickers, un cartel, un documento sobre el hormigón;
 ningún nivel adopta el casino como espacio de juego.
 
+### (g) Señalética y gradiente de materiales (directivas de Sr. Stone, 2026-12-20)
+
+**(i) La cara pública de la institución es CENTRAL BANK + CBDC:** la placa
+del banco dice «Central Bank»; las banderas, estandartes y pantallas
+llevan **CBDC** (y el motivo de los tres bloques dorados ascendentes de
+«la Ascensión de la economía»). **Lo único con marca Bitcoin es LA
+BÓVEDA** — la cámara donde el régimen acumula el bitcoin confiscado: su
+puerta en la Zona J lleva el ₿ porque es la puerta de la bóveda. Esto es
+señalética y marca, no la regla de paleta: el naranja Bitcoin sigue
+siendo la única luz cálida y la señal de juego (§12d). Un punto queda
+**ABIERTO** para la Etapa 5: qué pasa con el panel ₿ de la Zona F bajo
+esta regla.
+
+**(ii) El gradiente deterioro/lujo:** la decadencia de (b) vive en las
+**zonas de tránsito y del pueblo** (donde circula la gente: muelle,
+pasillos, ductos, anillo de mantenimiento — grime, humedad, desgaste);
+**donde están ELLOS, todo es lujo y mantenimiento**: las zonas del poder
+— el despacho del Banker en la Zona J, la Tesorería y la Esclusa en la
+Zona K — son **mármol, imponentes, cuidadas como un banco central real:
+tenebrosas, pero nunca arruinadas**. El contraste entre ambos mundos es
+deliberado y es parte del lenguaje del juego. Directivas íntegras:
+`DIRECTIVA-SENALETICA-CENTRAL-BANK-CBDC-2026-12-20.md` y
+`DIRECTIVA-CONTRASTE-DETERIORO-Y-LUJO-2026-12-20.md`.
+
 ---
 
 ## 13. Arquitectura técnica
@@ -1997,7 +2360,8 @@ Sistemas independientes (el código del enemigo no se mezcla con el de las compu
 | Mouse | Cámara |
 | Shift | Correr |
 | Ctrl | Agacharse |
-| E | Interactuar |
+| **Espacio** | **Brincar** (decisión 2026-12-20; en mando: **✕** PlayStation / **A** Xbox) |
+| E | Interactuar (en mando: **□** PlayStation / **X** Xbox — separado del brinco por decisión de Sr. Stone, 2026-12-20) |
 | F | Utilizar EMP |
 | Tab | Inventario |
 | Esc | Pausa |
@@ -2013,6 +2377,12 @@ que el Banco Central puede perseguirte de manera convincente mientras intentas c
 las computadoras.
 
 ### Primer entregable jugable: Vertical Slice — LA BÓVEDA DE LOS DEUDORES
+
+*(Nota de armonización, 2026-12-20: esta especificación es histórica — el
+slice ya creció. El Bloque 001 actual tiene **cinco computadoras** (§3B),
+**ningún dron** (§3E), **tercera persona oficial** y las 12 zonas A–L
+construidas; el texto de abajo se conserva como el registro del primer
+entregable.)*
 
 Un nivel funcional de ~10–15 minutos que demuestre todas las mecánicas esenciales:
 1 mapa industrial, 3 computadoras, 2 drones, 2 cargas EMP, Banco Central con IA de
