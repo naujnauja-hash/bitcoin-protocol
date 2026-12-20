@@ -6,22 +6,41 @@ extends BaseLevel
 ## de la aprobación de Sr. Stone, 2026-12-18: la base nunca lee
 ## constantes de la hija).
 ##
-## - 3 nodos Bitcoin hackeables: NodeB = Hash Puzzle (Proof of Work
-##   real con SHA-256), NodeD = Block Sequence, NodeF = Private Key
-##   Fragment; cada uno entrega su fragmento (7F / A3 / 9C).
-## - Con los 3 fragmentos hay que reconstruir el código a mano en la
+## - 5 nodos Bitcoin hackeables (decisión de Sr. Stone, 2026-12-20:
+##   el Bloque 001 sube a CINCO computadoras): NodeB = Hash
+##   Alignment, NodeD = Blockchain Validation, NodeF = Code
+##   Reconstruction, NodeJ = Network Reconstruction (Archivo) y
+##   NodeI = Signal Decryption (Cisterna); cada uno entrega su
+##   fragmento (7F / A3 / 9C / E1 / 4B).
+## - Con los 5 fragmentos hay que reconstruir el código a mano en la
 ##   puerta del este (GDD §3H); el Banco Central nunca conoce la
 ##   posición del jugador mágicamente.
+## Los valores de los cinco terminales viven en UN solo lugar
+## (DecryptionSystem.TERMINALS_001); estas constantes los reflejan
+## para las herramientas que leen los datos del bloque, y la
+## prueba del sistema (tools/test_decryption.gd) verifica que
+## ambos registros coinciden.
 
-const FRAGMENTS := {"NodeB": "7F", "NodeD": "A3", "NodeF": "9C"}
-const PUZZLES := {"NodeB": "hash", "NodeD": "block_sequence", "NodeF": "key_chain"}
-const PUZZLE_SEEDS := {"NodeB": 1207, "NodeD": 3401, "NodeF": 517}
+const FRAGMENTS := {
+	"NodeB": "7F", "NodeD": "A3", "NodeF": "9C",
+	"NodeJ": "E1", "NodeI": "4B",
+}
+const PUZZLES := {
+	"NodeB": "hash", "NodeD": "block_sequence", "NodeF": "key_chain",
+	"NodeJ": "transaction_routing", "NodeI": "signal",
+}
+const PUZZLE_SEEDS := {
+	"NodeB": 1207, "NodeD": 3401, "NodeF": 517,
+	"NodeJ": 7712, "NodeI": 6604,
+}
 const FINAL_CODE_SEED := 90210
 const CAMPAIGN_BLOCK := 1
 const NODE_TITLES := {
 	"NodeB": "B - SERVER ROOM",
 	"NodeD": "D - NETWORK ROOM",
 	"NodeF": "F - CORE TERMINAL",
+	"NodeJ": "J - ARCHIVO DE LA DEUDA",
+	"NodeI": "I - LA CISTERNA",
 }
 
 
@@ -47,6 +66,20 @@ func _get_campaign_block() -> int:
 
 func _get_node_titles() -> Dictionary:
 	return NODE_TITLES
+
+
+## El orden del código final del 001 es el orden canónico de la
+## cadena que entrega la pista de orden (NodeJ): B → D → F → J → I.
+## La base recorre su lista histórica de claves (B/D/F/H/K), que no
+## conoce los dos terminales nuevos de la cáscara; este nivel la
+## sustituye por el orden de DecryptionSystem, así la Esclusa
+## reconstruye la contraseña maestra de CINCO fragmentos
+## (7F-A3-9C-E1-4B) y no la antigua de tres.
+func _ordered_fragments() -> Array:
+	var out: Array = []
+	for node_id in DecryptionSystem.CANONICAL_ORDER:
+		out.append(String(FRAGMENTS[node_id]))
+	return out
 
 
 ## --- Etapa 2 · THE BANKER: el campo de bolsas de monedas --------
@@ -134,12 +167,31 @@ var _extraction: ExtractionGate = null
 var _arsenal: ArsenalSystem = null
 var _peacemaker: Node = null
 
+## --- Cinco computadoras: el sistema de descifrado y su panel ---
+## El DecryptionSystem (valores en un solo lugar) registra las
+## pistas del sistema HÍBRIDO a medida que cada terminal se
+## completa, y el CryptoInventory las presenta organizadas en el
+## HUD (en el mundo las muestra cada terminal; en el inventario
+## quedan ordenadas por la cadena). La contraseña maestra solo
+## se deriva con las cinco pistas: el panel la muestra al
+## completarse la cadena y la Esclusa la exige fragmento a
+## fragmento (vía _ordered_fragments()).
+var _decryption: DecryptionSystem = null
+var _crypto_inventory: CryptoInventory = null
+
 
 func _uses_extraction_gate() -> bool:
 	return true
 
 
 func _register_level_systems() -> void:
+	_decryption = DecryptionSystem.new()
+	_crypto_inventory = CryptoInventory.new()
+	_crypto_inventory.name = "CryptoInventory"
+	add_child(_crypto_inventory)
+	var hud_node := get_node_or_null("HUD") as CanvasLayer
+	if hud_node:
+		_crypto_inventory.setup(hud_node, _decryption)
 	_arsenal = ArsenalSystem.new()
 	_arsenal.apply_starting_loadout_001()
 	# LA HALVIN-GUN sobre el arsenal (Etapa 3): el cuerpo sigue
@@ -472,6 +524,33 @@ func _on_duct_completed(duct: DuctLink) -> void:
 			_sound.zone_at(duct.exit_mouth))
 	_emit_noise("crouch", duct.exit_mouth, 0.1)
 	_show_message("Sales del conducto %s. Otra zona — y la boca registró el sitio de salida." % duct.link_id, 3.5)
+
+
+## Cada terminal completado registra su pista en el sistema
+## híbrido y refresca el inventario criptográfico del HUD. El
+## mensaje de la base («fragmento del código») sale un instante
+## antes en el mismo marco; este mensaje lo sustituye con la
+## lectura híbrida completa: qué clase de pista es, cómo se lee
+## en el mundo y cómo queda guardada en el inventario.
+func _on_node_completed_level(node_id: String) -> void:
+	if _decryption == null:
+		return
+	var clue := _decryption.complete_terminal(node_id)
+	if clue.is_empty():
+		return
+	Telemetry.record("clue_registered", {
+		"id": node_id, "clue": String(clue["clue_kind"])})
+	if _crypto_inventory != null:
+		_crypto_inventory.refresh()
+	var count := _decryption.completed_count()
+	var total := DecryptionSystem.terminal_count()
+	match String(clue["clue_kind"]):
+		DecryptionSystem.CLUE_ORDER:
+			_show_message("INVENTARIO CRIPTOGRÁFICO (%d/%d): la RED fija el ORDEN de la cadena — B → D → F → J → I — y entrega su pieza: %s." % [count, total, String(clue["piece"])], 6.0)
+		DecryptionSystem.CLUE_TRANSFORM:
+			_show_message("INVENTARIO CRIPTOGRÁFICO (%d/%d): en el mundo la pieza se lee «%s»; la señal llega INVERTIDA y el inventario la guarda como «%s»." % [count, total, String(clue["world_piece"]), String(clue["piece"])], 6.0)
+		_:
+			_show_message("INVENTARIO CRIPTOGRÁFICO (%d/%d): pieza %s registrada — %s." % [count, total, String(clue["piece"]), String(clue["kind"])], 5.0)
 
 
 ## Momento 1 de la fase de presión (§4.9): con el último nodo
