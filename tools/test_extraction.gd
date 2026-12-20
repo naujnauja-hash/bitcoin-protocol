@@ -199,9 +199,21 @@ func _ready() -> void:
 	level.call("_on_exit_body_entered", player)
 	_assert.check(not bool(level.get("_finished")),
 		"001: ni con la salida abierta el portal completa: hay que cruzar la esclusa")
+	# CAMBIO DE ESPECIFICACIÓN (Etapa 4, propuesta de escondites
+	# APROBADA por Sr. Stone, 2026-12-20): con piezas de LA
+	# HALVIN-GUN sin recoger, la primera llegada al punto de
+	# extracción ya NO completa — la esclusa avisa y retiene la
+	# salida; la confirmación deliberada (aquí, la reentrada
+	# tras el aviso) es la que completa. El detalle del aviso y
+	# del registro vive en test_halvin_pieces.
+	level.call("_on_extraction_body_entered", player)
+	_assert.check(not bool(level.get("_finished")),
+		"001: con piezas sin recoger, la extracción avisa y retiene la salida")
+	_assert.check(bool(level.get("_departure_warned")),
+		"001: el aviso de piezas queda armado tras la primera llegada")
 	level.call("_on_extraction_body_entered", player)
 	_assert.check(bool(level.get("_finished")),
-		"001: SOLO la zona de extracción completa el bloque")
+		"001: confirmada la salida, SOLO la zona de extracción completa el bloque")
 	_assert.check(Telemetry.count("level_done") >= 1,
 		"001: la telemetría registra el cierre en la extracción")
 	remove_child(level)

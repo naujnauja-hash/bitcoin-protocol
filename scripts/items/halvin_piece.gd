@@ -44,7 +44,10 @@ var zone_label := ""
 var prop_kind := "crate"
 
 var _piece_mat: StandardMaterial3D = null
-var _sight_height := 1.0
+## Posición local de la pieza sobre su mueble: el punto que el
+## sistema mira para decidir «vista» (fuera del volumen del
+## mueble, para que el rayo no lo corte el propio escondite).
+var _piece_offset := Vector3(0, 0.6, 0)
 
 
 func _ready() -> void:
@@ -65,7 +68,7 @@ func collect() -> bool:
 ## El punto que el sistema mira para decidir «vista»: el centro
 ## de la pieza, sobre el mueble — nunca el origen en el suelo.
 func sight_point() -> Vector3:
-	return global_position + Vector3(0, _sight_height, 0)
+	return global_position + _piece_offset
 
 
 ## Intensidad del destello (0 = señal apagada). La decide el
@@ -73,6 +76,13 @@ func sight_point() -> Vector3:
 func set_glint(energy: float) -> void:
 	if _piece_mat != null:
 		_piece_mat.emission_energy_multiplier = energy
+
+
+## La intensidad actual del destello (para las pruebas).
+func glint_energy() -> float:
+	if _piece_mat == null:
+		return 0.0
+	return _piece_mat.emission_energy_multiplier
 
 
 # --- El mueble del escondite (funcional; el vestido es la 5) --
@@ -128,17 +138,14 @@ func _build_prop() -> void:
 			# con la Estructura encima, a la vista de la ruta.
 			_solid_box(Vector3(1.7, 0.9, 0.8), Vector3(0, 0.45, 0), wood)
 			piece_pos = Vector3(0, 1.02, 0)
-			_sight_height = 1.05
 		"cabinet":
 			# El armario eléctrico del fondo de la Zona D.
 			_solid_box(Vector3(1.1, 1.9, 0.5), Vector3(0, 0.95, 0), metal)
 			piece_pos = Vector3(0, 1.1, 0.3)
-			_sight_height = 1.1
 		"control":
 			# La caja de control sellada del cuarto de bombas (I).
 			_solid_box(Vector3(0.9, 1.5, 0.45), Vector3(0, 0.75, 0), metal)
 			piece_pos = Vector3(0, 1.0, 0.27)
-			_sight_height = 1.0
 		"lockers":
 			# La fila de casilleros técnicos de la espina (L): el
 			# del centro va entreabierto, con su orden de trabajo
@@ -155,13 +162,11 @@ func _build_prop() -> void:
 				Vector3(-0.13, 1.35, 0.52),
 				_mat(Color(0.75, 0.72, 0.62), 0.0, 0.9), 0.55)
 			piece_pos = Vector3(0.05, 1.0, 0)
-			_sight_height = 1.0
 		_:  # "crate"
 			# La caja de maquinaria embargada de la sala del
 			# Ledger (J): colateral incautado del Archivo.
 			_solid_box(Vector3(1.2, 1.0, 1.2), Vector3(0, 0.5, 0), dark)
 			piece_pos = Vector3(0, 1.12, 0)
-			_sight_height = 1.15
 	# La pieza misma: metal frío que SOLO se enciende con el
 	# destello cálido de la señal cuando el sistema lo manda.
 	_piece_mat = StandardMaterial3D.new()
@@ -177,4 +182,5 @@ func _build_prop() -> void:
 	piece.mesh = pm
 	piece.material_override = _piece_mat
 	piece.position = piece_pos
+	_piece_offset = piece_pos
 	add_child(piece)
