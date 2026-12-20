@@ -105,9 +105,13 @@ func set_coin_bag_attached(attached: bool) -> void:
 ## emite entonces su captura de siempre. Si no captura: baja un
 ## estado y arranca el impulso de escape (1,8 s a +50 %).
 func apply_hit() -> bool:
-	if health_state == HealthState.CRITICO:
-		return true
-	health_state = HealthState(int(health_state) + 1)
+	match health_state:
+		HealthState.SALUDABLE:
+			health_state = HealthState.HERIDO
+		HealthState.HERIDO:
+			health_state = HealthState.CRITICO
+		HealthState.CRITICO:
+			return true
 	_hit_burst_left = HIT_BURST_DURATION
 	return false
 
