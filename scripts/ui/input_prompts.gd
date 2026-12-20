@@ -25,13 +25,18 @@ extends RefCounted
 ## - El cambio en caliente nunca cambia la acción, solo su
 ##   glifo; nunca se mezclan familias en un mismo aviso.
 ##
-## Alcance de este paso: el prompt contextual del HUD de nivel
-## (LevelHud.set_prompt es el único embudo: todos los textos
-## «[E] …» / «[R] …» de BaseLevel y de los _extra_prompts de
-## cada bloque pasan por ahí). Con la familia en teclado el
-## texto sale BYTE A BYTE idéntico al histórico, así que la
-## huella dorada no se mueve. Los menús (principal y pausa)
-## conservan sus textos fijos por ahora: quedan anotados.
+## Alcance (cierre de la capa de avisos, Paso 2): TODOS los
+## avisos en pantalla pasan por aquí — el prompt contextual
+## del HUD de nivel (LevelHud.set_prompt es el embudo de
+## los «[E] …» / «[R] …» de BaseLevel y de los
+## _extra_prompts de cada bloque), los mensajes de
+## ayuda/contexto (LevelHud.show_message), la pista del
+## menú de pausa («[ESC] REANUDAR») y el pie del menú
+## principal («[ENTER] SELECT / [ESC] BACK»), cuyos
+## componentes alimentan la misma memoria de dispositivo.
+## Con la familia en teclado el texto sale BYTE A BYTE
+## idéntico al histórico, así que la huella dorada no se
+## mueve por esta vía.
 
 ## Familias de dispositivo.
 const KIND_KEYBOARD := "keyboard"

@@ -33,6 +33,7 @@ const PANEL_BG := Color(0.004, 0.022, 0.015, 0.94)
 var _campaign: Campaign
 var _continue_button: Button
 var _chips: Dictionary = {}  # numero de bloque -> Button
+var _footer: Label
 
 
 func _ready() -> void:
@@ -174,7 +175,9 @@ func _build_ui() -> void:
 	lv.add_child(_label("THREAT DIRECTOR: ADAPTIVE", 13, MINT_DIM))
 	lv.add_child(_label(LevelHud.version_string()
 		+ "  //  BLOCK 840,000  //  SHA-256 VERIFIED", 15, MINT))
-	lv.add_child(_label("[ENTER] SELECT          [ESC] BACK", 13, INK))
+	_footer = _label("", 13, INK)
+	lv.add_child(_footer)
+	_refresh_footer()
 
 	# --- Panel derecho: CAMPAIGN CHAIN ----------------------------
 	var right := PanelContainer.new()
@@ -213,6 +216,22 @@ func _build_ui() -> void:
 		HORIZONTAL_ALIGNMENT_CENTER))
 	rv.add_child(_label("SOLO: EVERY BLOCK COMPLETABLE", 13, MINT,
 		HORIZONTAL_ALIGNMENT_CENTER))
+
+
+## El pie del menú nombra los gestos de aceptar/volver del
+## dispositivo en uso (InputPrompts, diseño de avisos §3.2):
+## «[ENTER] / [ESC]» en teclado, «[✕] / [Options]» en
+## PlayStation, «[A] / [Menu]» en Xbox. El menú alimenta la
+## misma memoria de dispositivo que los niveles.
+func _refresh_footer() -> void:
+	if _footer:
+		_footer.text = InputPrompts.rewrite_prompt(
+			"[ENTER] SELECT          [ESC] BACK")
+
+
+func _input(event: InputEvent) -> void:
+	InputPrompts.note_event(event)
+	_refresh_footer()
 
 
 func _make_chip(n: int) -> Button:
