@@ -186,9 +186,9 @@ func _ready() -> void:
 		"integración: NodeJ está en el Archivo (18,0,-37) con Network Reconstruction")
 	var node_i := inst.get_node_or_null("NodeI") as Node3D
 	_assert.check(node_i != null
-		and node_i.position.is_equal_approx(Vector3(12, 0, 20.5))
+		and node_i.position.is_equal_approx(Vector3(15.5, 0, 19))
 		and String(node_i.get("puzzle_type")) == "signal",
-		"integración: NodeI está en la Cisterna (12,0,20,5) con Signal Decryption")
+		"integración: NodeI está en el cuarto de bombas de la Cisterna (15,5,0,19) con Signal Decryption")
 	inst.free()
 
 	_assert.finish()

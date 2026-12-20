@@ -43,6 +43,13 @@ const CLUE_TRANSFORM := "transform"  ## lógica de transformación + pieza cifra
 ## position: colocación decidida para los dos nuevos (ver el
 ## diseño DISENO-SISTEMA-CINCO-COMPUTADORAS-001-2026-12-20.md);
 ## los tres del núcleo llevan su posición validada actual.
+## Corrección de integración del paso 2 (2026-12-20): NodeI se
+## mueve dentro del cuarto de bombas de (12, 0, 20,5) a
+## (15,5, 0, 19) — en la coordenada del diseño, el escritorio
+## del terminal tapaba la aproximación al armario de la misma
+## sala (12, 0, 19; su cuerpo de prueba llega por (12, 0, 20)),
+## y el diseño manda que el armario sea el refugio del terminal
+## en su misma sala. Misma sala, misma zona, mismo desafío.
 const TERMINALS_001: Array = [
 	{
 		"node_id": "NodeB", "kind": KIND_HASH, "puzzle_type": "hash",
@@ -72,7 +79,7 @@ const TERMINALS_001: Array = [
 	},
 	{
 		"node_id": "NodeI", "kind": KIND_SIGNAL, "puzzle_type": "signal",
-		"zone": "I", "position": Vector3(12, 0, 20.5),
+		"zone": "I", "position": Vector3(15.5, 0, 19),
 		"clue_kind": CLUE_TRANSFORM, "piece": "4B", "world_piece": "B4",
 		"seed": 6604,
 	},

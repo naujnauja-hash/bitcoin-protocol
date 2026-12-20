@@ -52,3 +52,22 @@ Los tres terminales del núcleo no cambian ni de posición, ni de puzzle, ni de 
 1. Constructor: crear NodeJ y NodeI en el nivel (posiciones de §2) con sus nodos `BitcoinNode`.
 2. `level_01.gd`: registrar los cinco terminales (fragmentos, puzzles y semillas desde `DecryptionSystem.TERMINALS_001`), código final de 5 fragmentos y regeneración de la huella dorada del 001 con su motivo registrado.
 3. HUD/inventario criptográfico: mostrar `inventory_entries()` al recoger cada pista.
+
+---
+
+## Addenda del paso 2 (integración, 2026-12-20)
+
+- **NodeI se coloca en (15,5, 0, 19), no en (12, 0, 20,5).** Corrección de
+  integración detectada por la prueba de caminabilidad de la Zona I: en la
+  coordenada de §2, el escritorio del terminal (1,8 × 0,8 m) tapaba la
+  aproximación al armario del cuarto de bombas — el escondite está en
+  (12, 0, 19) y su aproximación en (12, 0, 20) — y el propio §2 manda que ese
+  armario sea el refugio del terminal en su misma sala. La corrección mueve el
+  terminal dentro de la misma sala (junto al tabique este), sin tocar zona,
+  desafío, pista ni semilla; el registro `DecryptionSystem.TERMINALS_001` y el
+  constructor reflejan la coordenada corregida.
+- El paso 2 quedó ejecutado el 2026-12-20: terminales en el constructor y en
+  el nivel, código final de 5 fragmentos con el orden canónico
+  (`_ordered_fragments()` del 001), inventario criptográfico en el HUD
+  (`scripts/ui/crypto_inventory.gd`) y huella dorada del 001 regenerada con
+  este motivo.

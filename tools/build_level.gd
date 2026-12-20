@@ -615,7 +615,11 @@ func _build_level() -> Node3D:
 	# Cisterna. Posiciones y tipos: DecryptionSystem.TERMINALS_001
 	# y DISENO-SISTEMA-CINCO-COMPUTADORAS-001-2026-12-20.md §2.
 	level.add_child(_build_node("NodeJ", Vector3(18, 0, -37), "transaction_routing"))
-	level.add_child(_build_node("NodeI", Vector3(12, 0, 20.5), "signal"))
+	# NodeI va a (15,5, 0, 19) y no a la coordenada primera del
+	# diseño (12, 0, 20,5): allí su escritorio tapaba el armario
+	# del cuarto de bombas (corrección registrada en
+	# DecryptionSystem.TERMINALS_001).
+	level.add_child(_build_node("NodeI", Vector3(15.5, 0, 19), "signal"))
 
 	# SIN drones en el Bloque 001 (decisión de Sr. Stone,
 	# 2026-12-20, DECISION-DRONES-DEL-WATCHER-2026-12-20.md):
