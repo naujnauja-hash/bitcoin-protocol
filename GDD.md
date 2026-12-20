@@ -581,8 +581,16 @@ muestra su pista en su pantalla al completarse (la del mundo), y el
 **inventario criptográfico** del jugador las organiza en su orden
 canónico ya interpretadas (la del inventario). El mundo proporciona; el
 inventario organiza. Sin las cinco pistas, la contraseña **no se deriva
-a medias**: el rompecabezas final exige la cadena completa. Diseño
-detallado: `DISENO-SISTEMA-CINCO-COMPUTADORAS-001-2026-12-20.md`.
+a medias**: el rompecabezas final exige la cadena completa.
+
+**Las piezas del Bloque 001** (orden canónico **B → D → F → J → I**):
+NodeB entrega `7F` · NodeD entrega `A3` · NodeF entrega `9C` · NodeJ
+entrega `E1` y enseña **dónde va cada pieza** · NodeI entrega su pieza
+cifrada — en el mundo se lee `B4` y, aplicada su propia regla (la señal
+llega invertida: se lee al revés), vale `4B`. La contraseña maestra de
+la Esclusa del 001 es **`7F-A3-9C-E1-4B`**, derivable solo con las cinco
+pistas. Diseño detallado:
+`DISENO-SISTEMA-CINCO-COMPUTADORAS-001-2026-12-20.md`.
 
 ### C. Los rompecabezas criptográficos
 
