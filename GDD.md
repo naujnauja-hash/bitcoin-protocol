@@ -883,33 +883,33 @@ El protagonista puede defenderse y neutralizar a determinados **secuaces** del B
 Central, sin convertirse en un soldado ni abandonar la esencia de supervivencia,
 infiltración y sigilo. El combate es **una alternativa, nunca una obligación**.
 
-#### FRANKENSTEIN — la única arma fabricable
+#### LA HALVIN-GUN — la única arma fabricable
 
-**Actualización 2026-12-19 (11:52–11:54 AST) — nombre, piezas y
-combustible:** el arma **ya no se llama FRANKENSTEIN: se llama LA
-HALVIN-GUN** (nombre dictado por Sr. Stone, con esa grafía), y en todo
-este documento toda mención a «FRANKENSTEIN» se refiere a esta misma
-arma. Se construye con **4 componentes** — no 5 — **más el combustible,
-que es basura** (el SCRAP FUEL de esta misma sección). El 4 es
-deliberado: alusión al **Halving de Bitcoin** — cada 4 años el halving
-vuelve a Bitcoin más fuerte porque lo hace más escaso; el arma insignia
-lleva el número de la escasez programada. Construirla **no debe ser
-fácil**: es un logro, no un trámite — componentes repartidos, estaciones
-de taller y procesamiento del combustible con tiempo y riesgo reales.
-La tabla de 5 componentes de abajo queda como texto histórico:
-**propuesta pendiente del visto bueno de Sr. Stone** bajarla a 4
-fusionando **cables/conectores + piezas industriales** en un solo
-componente, el «kit industrial de conexión» (quedarían: bobina de cobre
-· placa electrónica · estructura de madera · kit industrial de
-conexión). Los identificadores internos del código con «frankenstein»
-se renombran cuando toque la capa de código.
+**Nombre (2026-12-19):** el arma **se llama LA HALVIN-GUN** (nombre
+dictado por Sr. Stone, con esa grafía; antes se llamaba FRANKENSTEIN, y
+ese nombre queda retirado en todo el documento). Se construye con **5
+componentes** — el diseño **vigente** — **más el combustible, que es
+basura** (el SCRAP FUEL de esta misma sección). Construirla **no debe
+ser fácil**: es un logro, no un trámite — componentes escondidos con
+coste real y procesamiento del combustible con tiempo y riesgo.
+
+**Fusión 5→4 — PROPUESTA PENDIENTE de aprobación de Sr. Stone:** bajarla
+a 4 componentes fusionando **cables/conectores + piezas industriales**
+en un solo componente, el «kit industrial de conexión» (quedarían:
+bobina de cobre · placa electrónica · estructura de madera · kit
+industrial de conexión), en alusión al **Halving de Bitcoin** — cada 4
+años el halving vuelve a Bitcoin más fuerte porque lo hace más escaso.
+Mientras Sr. Stone no la apruebe, **mandan los 5 componentes** de la
+tabla de abajo (`DISENO-HALVIN-GUN-FUSION-4-2026-12-19.md`, que registra
+la propuesta y la alternativa vigente íntegra).
 
 El arma casera más poderosa del juego, y la más reconocible: una máquina absurda
 construida con basura que necesita tiempo para despertar. **Es única: no hay copias
 repartidas por el mapa.**
 
-- No se encuentra terminada: el jugador encuentra sus **componentes** en distintas
-  instalaciones y la construye en un **taller o estación de mantenimiento**.
+- No se encuentra terminada: el jugador encuentra sus **componentes** escondidos
+  en el **Bloque 001** (colocación aprobada abajo) y la construye en un **taller
+  o estación de mantenimiento** cuando los tiene todos, con su SCRAP FUEL.
 - Apariencia improvisada, extraña y casi ridícula, con identidad visual original,
   construida con componentes recuperados de las instalaciones.
 - Capacidad de incapacitación superior contra determinados secuaces.
@@ -926,9 +926,37 @@ Componentes:
 | Cables y conectores | Componentes de ensamblaje |
 | Piezas industriales | Mejoras y modificaciones |
 
-#### BITCOIN CHARGE SYSTEM — carga y disparo de FRANKENSTEIN
+**Dónde se encuentran — los escondites del Bloque 001 (APROBADOS por
+Sr. Stone, 2026-12-20).** La cacería de las 5 piezas vive en el Bloque
+001: esta colocación **sustituye** el diseño de campaña anterior, que las
+repartía por los bloques 010–012 con el taller de ensamblaje en el 013
+(las secciones del 013 y de las mejoras del 017 quedan marcadas como
+superadas en ese punto, §5; los bloques 010–013 heredarán otro contenido
+cuando les toque). La lógica es la del estudio de escondites adoptado:
+**una sola señal** — un destello cálido breve, el naranja Bitcoin, visible
+solo de cerca (< ~8 m), nunca un faro lejano ni un marcador en pantalla —,
+**colocación fija, nunca aleatoria**, y **cada pieza cuesta una decisión
+distinta**: la dificultad sube por coste, no oscureciendo la señal. El
+registro (el inventario híbrido, §3B) anota cada pieza por zona: sin ver /
+vista en… / recogida. **Ninguna pieza se pierde para siempre:** antes de
+que la Esclusa se selle, el registro muestra las que queden sin recoger y
+el jugador decide si vuelve por ellas o sale sin el arma.
 
-FRANKENSTEIN no dispara al instante: tiene un ritual propio.
+| # | Pieza | Zona | Escondite | Qué cuesta |
+|---|---|---|---|---|
+| 1 | Estructura | C · West Hall | Sobre el banco del taller, iluminado, en la ruta natural de entrada | Nada: es la lección — enseña el destello y el registro |
+| 2 | Bobina | D · Network Room | En un armario eléctrico al fondo; se ve desde la puerta entre los racks | Un rodeo corto + abrir armarios iguales (tiempo y atención) |
+| 3 | Placa | I · La Cisterna | En la caja de control sellada del cuarto de bombas, tras cruzar el vaso inundado | **Ruido**: vadear chapotea; la habilidad del sitio es moverse al ritmo de las bombas |
+| 4 | Cables y conectores | L · Anillo de Mantenimiento | En una fila de casilleros técnicos de la espina de conductos; uno entreabierto, con una orden de trabajo colgando — la anomalía es la pista | **Paciencia y riesgo**: sin cámaras, pero con sensores de suelo y la patrulla |
+| 5 | Piezas industriales | J · El Archivo de la Deuda | En la sala del Ledger, al borde del despacho sellado del Banker; se ve desde temprano, mucho antes de que sea seguro tomarla | **El corazón de la patrulla del Banker**: el regreso final, el examen del bloque — son maquinaria **embargada** que el banco guarda como garantía de deudas |
+
+Si la fusión 5→4 se aprueba algún día, el «kit industrial de conexión»
+ocuparía el escondite 5 y el 4 quedaría para otro hallazgo. Propuesta
+íntegra: `PROPUESTA-ESCONDITES-5-PIEZAS-BLOQUE-001-2026-12-20.md`.
+
+#### BITCOIN CHARGE SYSTEM — carga y disparo de LA HALVIN-GUN
+
+LA HALVIN-GUN no dispara al instante: tiene un ritual propio.
 
 1. **Fase de carga** — Al mantener presionado el disparo: las bobinas se activan, se
    escuchan sonidos eléctricos, el símbolo **₿** aparece en el centro de la mira, un
@@ -974,7 +1002,7 @@ Parámetros iniciales (para probar, no definitivos):
 
 #### SCRAP FUEL — combustible de basura
 
-FRANKENSTEIN no usa munición convencional: consume un combustible ficticio producido
+LA HALVIN-GUN no usa munición convencional: consume un combustible ficticio producido
 desde basura y materiales de desecho recuperados. El jugador puede recolectar basura y
 componentes, encontrar **estaciones de procesamiento**, convertir materiales en SCRAP
 FUEL, almacenarlo y decidir cuándo gastar sus reservas. La escasez hace que cada
@@ -991,7 +1019,12 @@ PEACEMAKER y dos cartuchos**, desde el Bloque 001, para poder **eliminar a los
 drones voladores** desde el primer bloque. El intercambio es el de siempre: cada
 disparo derriba un dron, pero el estruendo delata la zona y alimenta al Director.
 Los cartuchos adicionales se encuentran durante la campaña; los dos iniciales son
-un recurso que se piensa antes de gastarse.
+un recurso que se piensa antes de gastarse. *(Armonización 2026-12-20: con la
+decisión de los drones del mismo día, en el Bloque 001 **no hay drones**
+— son del Watcher, §3E —; el equipo inicial se mantiene tal cual, y su
+valor antidron vive desde el territorio del Watcher en adelante. En el 001
+la PEACEMAKER es lo que siempre fue: dos decisiones desesperadas con
+estruendo.)*
 
 #### GHOST — pistola con silenciador (se encuentra, no se fabrica)
 
@@ -1003,7 +1036,7 @@ Banco Central puede escucharla si está suficientemente cerca.
 
 | Arma | Ruido relativo | Consecuencia |
 |---|---|---|
-| FRANKENSTEIN | Alto | Puede atraer al Banco Central |
+| LA HALVIN-GUN | Alto | Puede atraer al Banco Central |
 | PEACEMAKER | Extremadamente alto | Puede generar una respuesta de seguridad importante |
 | GHOST | Bajo | El enemigo debe estar más cerca para escucharla |
 
@@ -1013,7 +1046,7 @@ señales detectadas para modificar la vigilancia y la respuesta de seguridad.
 
 #### Reglas fundamentales del arsenal
 
-1. FRANKENSTEIN es la única arma fabricable, y es la más poderosa.
+1. LA HALVIN-GUN es la única arma fabricable, y es la más poderosa.
 2. La PEACEMAKER es el equipo inicial del jugador (con dos cartuchos; decisión de
    Sr. Stone, 2026-12-19); la GHOST es un arma convencional que se encuentra
    durante la campaña.
