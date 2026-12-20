@@ -49,7 +49,12 @@ func set_objective(text: String) -> void:
 
 func set_prompt(text: String) -> void:
 	if _prompt:
-		_prompt.text = text
+		# Paso 2, punto 2: el glifo del aviso sale del
+		# dispositivo en uso (InputPrompts); en teclado el
+		# texto pasa intacto. Este es el ÚNICO embudo de
+		# prompts de nivel: todo «[E] …» del juego pasa
+		# por aquí.
+		_prompt.text = InputPrompts.rewrite_prompt(text)
 
 
 func set_status(text: String, alert: bool) -> void:

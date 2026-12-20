@@ -288,6 +288,11 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _input(event: InputEvent) -> void:
+	# Paso 2, punto 2: memoria del último dispositivo para los
+	# avisos del HUD (InputPrompts); se registra antes que
+	# nada para que el prompt de ESTE mismo gesto ya salga
+	# con el glifo de la familia que lo hizo.
+	InputPrompts.note_event(event)
 	# La pausa manda sobre cualquier otro gesto (Tarea 7): abre el
 	# menú de pausa; cerrarlo es cosa del propio menú, que sigue
 	# recibiendo entrada con el árbol pausado.
