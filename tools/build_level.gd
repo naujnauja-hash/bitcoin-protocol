@@ -559,7 +559,26 @@ func _build_level() -> Node3D:
 	_box(world, Vector3(4, 8.8, 1), Vector3(-20, 7.6, -28.5), concrete)     # dintel B<->J
 	_box(world, Vector3(4, 8.8, 1), Vector3(0, 7.6, -28.5), concrete)       # dintel F<->J
 	_box(world, Vector3(4, 8.8, 1), Vector3(20, 7.6, -28.5), concrete)      # dintel D<->J
-	_box(world, Vector3(1, 12, 44), Vector3(-28.5, 6, -6), concrete)    # oeste
+	# Oeste: segmentado en la sesión de la Zona L — puerta de
+	# servicio B<->L en z=-22, arco abierto C<->L en z=-6,
+	# ventana saltable C<->L en z=0 y puerta sellable C<->L en
+	# z=+8 (4 m de ancho cada vano; DISENO-MAPA §3.5), más la
+	# BOCA DE CONDUCTO de la sala de bombas en z=13 (abertura
+	# baja de 1,4 m x 1,1 m, §4.2: el cuerpo de pie no cabe; su
+	# tránsito entra como sistema en la Etapa 2). Es el cuarto
+	# cambio que la cáscara hace sobre el núcleo — y el último:
+	# con L el mapa del Bloque 001 queda completo.
+	_box(world, Vector3(1, 12, 4), Vector3(-28.5, 6, -26), concrete)      # oeste norte
+	_box(world, Vector3(1, 8.8, 4), Vector3(-28.5, 7.6, -22), concrete)   # dintel B<->L
+	_box(world, Vector3(1, 12, 12), Vector3(-28.5, 6, -14), concrete)     # oeste centro-norte
+	_box(world, Vector3(1, 8.8, 4), Vector3(-28.5, 7.6, -6), concrete)    # dintel C<->L (arco)
+	_box(world, Vector3(1, 12, 2), Vector3(-28.5, 6, -3), concrete)       # oeste centro (arco-ventana)
+	_box(world, Vector3(1, 10.87, 4), Vector3(-28.5, 6.56, 0), concrete)  # sobre la ventana C<->L
+	_box(world, Vector3(1, 12, 4), Vector3(-28.5, 6, 4), concrete)        # oeste centro-sur
+	_box(world, Vector3(1, 8.8, 4), Vector3(-28.5, 7.6, 8), concrete)     # dintel C<->L (sellable)
+	_box(world, Vector3(1, 12, 2.3), Vector3(-28.5, 6, 11.15), concrete)  # oeste sur (boca, norte)
+	_box(world, Vector3(1, 10.9, 1.4), Vector3(-28.5, 6.55, 13), concrete) # sobre la boca de conducto
+	_box(world, Vector3(1, 12, 2.3), Vector3(-28.5, 6, 14.85), concrete)  # oeste sur (boca, sur)
 	# Este: segmentado en la sesión de la Zona K — arco D<->K en
 	# z=-20, ventana saltable E<->K en z=-8 y puerta sellable
 	# E<->K en z=+12 (4 m de ancho cada vano; DISENO-MAPA §3.5).
@@ -641,12 +660,16 @@ func _build_level() -> Node3D:
 	var markers: Array[Node3D] = []
 	# Los 4 puntos del núcleo + los de la cáscara según se construye
 	# (H: el muelle, NUNCA la sala de recepción; I: las bombas; J: el
-	# Archivo; K: la tesorería — DISENO §4.6). Cada punto nuevo va el último para no
+	# Archivo; K: la tesorería; L: la sala de bombas del anillo —
+	# DISENO §4.6). Cada punto nuevo va el último para no
 	# alterar el arranque de la patrulla. SALVEDAD de J: el diseño
 	# pone el punto en (0, -38), que es exactamente donde §4.3
 	# coloca el rack R2; el punto queda en (0, -35.5), en el mismo
-	# callejón central, de frente al rack.
-	for p in [Vector3(-20, 0, -24), Vector3(20, 0, -24), Vector3(20, 0, 10), Vector3(-20, 0, 10), Vector3(-20, 0, 38), Vector3(28, 0, 30), Vector3(0, 0, -35.5), Vector3(40, 0, -18)]:
+	# callejón central, de frente al rack. SALVEDAD de L: el diseño
+	# pone el punto en (-40, +8), que cae en la desembocadura de
+	# la sellable C<->L, junto al mamparo de la espina; el punto
+	# queda en (-40, +10.5), dentro de la sala de bombas.
+	for p in [Vector3(-20, 0, -24), Vector3(20, 0, -24), Vector3(20, 0, 10), Vector3(-20, 0, 10), Vector3(-20, 0, 38), Vector3(28, 0, 30), Vector3(0, 0, -35.5), Vector3(40, 0, -18), Vector3(-40, 0, 10.5)]:
 		var mk := Marker3D.new()
 		mk.position = p
 		patrol_parent.add_child(mk)
@@ -1128,6 +1151,84 @@ func _build_level() -> Node3D:
 		kspot.position = lp
 		kspot.rotation_degrees = Vector3(-90, 0, 0)
 		level.add_child(kspot)
+		_visual_box(level, Vector3(4, 0.2, 4), Vector3(lp.x, 11.8, lp.z), panel_mat)
+
+	# --- Cáscara: Zona L · EL ANILLO DE MANTENIMIENTO (Etapa 1) ---
+	# LA ÚLTIMA ZONA: con L la cáscara queda cerrada y el mapa
+	# del Bloque 001 completo. Geometría construida con Cyclops
+	# 1.0.2 y convertida a malla estándar (tools/build_zone_l.gd
+	# + tools/convert_zone_l.gd). Es la ruta ciega del diseño:
+	# CERO cámaras a propósito.
+	var zone_l_ps: PackedScene = load("res://scenes/levels/zone_l.tscn")
+	var zone_l := zone_l_ps.instantiate()
+	zone_l.name = "ZoneL"
+	level.add_child(zone_l)
+
+	# Ventana saltable C<->L (DISENO §4.4): barrera baja en el
+	# vano z=0 del muro oeste, girada 90° para correr a lo largo
+	# de Z; su cruce va en X (cross_axis), espejo de la E<->K,
+	# con la caída dentro de la espina de conductos.
+	var win_cl := _build_vault_window("VaultWindowWestL", "ventana_oeste_l", Vector3(-28.5, 0, 0))
+	win_cl.rotation_degrees = Vector3(0, 90, 0)
+	win_cl.set("cross_axis", "x")
+	level.add_child(win_cl)
+
+	# Puerta sellable C<->L (DISENO §4.4): corredera en el vano
+	# z=+8 del muro oeste, girada 90°; nace abierta y el Banco
+	# tarda 4,0 s en forzarla (clase sellable).
+	var sealable_cl := _build_chase_door("SealableDoorCL", "puerta_sellable_c_l", Vector3(-28.5, 0, 8))
+	sealable_cl.rotation_degrees = Vector3(0, 90, 0)
+	sealable_cl.set("bank_force_delay", 4.0)
+	level.add_child(sealable_cl)
+
+	# LA COMPUERTA de la espina (DISENO §4.4): el mamparo del
+	# tabique sur de L (espina <-> sala de bombas), en su vano
+	# x en [-42, -38] a z=9 (el tabique va 1 m al sur del
+	# espejo de K: la sellable C<->L de z=+8 desemboca en la
+	# espina, no contra el tabique — desviación registrada en
+	# tools/build_zone_l.gd); corre a lo largo de X, sin giro.
+	# Es el cortador pesado del anillo: el Banco tarda 6,0 s en
+	# forzarla y su golpe se oye a 22 m (el perfil de sonido de
+	# la puerta de persecución es el de la casa).
+	var compuerta := _build_chase_door("CompuertaEspinaL", "compuerta_espina_l", Vector3(-40, 0, 9))
+	compuerta.set("bank_force_delay", 6.0)
+	level.add_child(compuerta)
+
+	# Marcos de las dos bocas de conducto (§4.2) en su cara del
+	# anillo: jambas y dintel visuales que las leen como lo que
+	# son — aberturas bajas con nombre, no agujeros. La de la
+	# sala de bombas (a C) en el muro oeste del núcleo; la del
+	# cuarto técnico (a J) en el muro sur del Archivo.
+	var mouth_mat := _mat(Color(0.1, 0.1, 0.12), Color(0, 0, 0), 0.0, 0.5)
+	_visual_box(level, Vector3(0.2, 1.2, 0.3), Vector3(-29.1, 0.6, 12.15), mouth_mat)
+	_visual_box(level, Vector3(0.2, 1.2, 0.3), Vector3(-29.1, 0.6, 13.85), mouth_mat)
+	_visual_box(level, Vector3(0.2, 0.2, 2.0), Vector3(-29.1, 1.2, 13), mouth_mat)
+	_visual_box(level, Vector3(0.3, 1.2, 0.2), Vector3(-34.85, 0.6, -27.9), mouth_mat)
+	_visual_box(level, Vector3(0.3, 1.2, 0.2), Vector3(-33.15, 0.6, -27.9), mouth_mat)
+	_visual_box(level, Vector3(2.0, 0.2, 0.2), Vector3(-34, 1.2, -27.9), mouth_mat)
+
+	# Escondites de L (DISENO §4.2): el armario del cuarto
+	# técnico (-48, -24) y la zona oscura de la espina — el
+	# diseño la pone en (-40, -8), exactamente sobre el eje de
+	# la puerta del tabique norte; queda en (-40, -5), sobre el
+	# mismo eje y ya dentro de la espina (desviación registrada
+	# en tools/build_zone_l.gd).
+	level.add_child(_build_hiding_spot("HideLockerTechRoom", "armario_cuarto_tecnico_l", "locker", Vector3(-48, 0, -24)))
+	level.add_child(_build_hiding_spot("HideDarkSpine", "zona_oscura_espina_l", "dark_zone", Vector3(-40, 0, -5)))
+
+	# Luces de L (DISENO §4.10): penumbra de servicio — luces
+	# tenues (energía 1,2 frente al 2,0 de las zonas hermanas) y
+	# parpadeantes en la espina; el parpadeo es Etapa 5. Un
+	# práctico por pieza, colgando de la viga de la banda.
+	for lp in [Vector3(-40.5, 11, -20), Vector3(-40.5, 11, 0), Vector3(-40.5, 11, 12)]:
+		var lspot := SpotLight3D.new()
+		lspot.light_color = Color(0.75, 0.85, 1.0)
+		lspot.light_energy = 1.2
+		lspot.spot_range = 26.0
+		lspot.spot_angle = 55.0
+		lspot.position = lp
+		lspot.rotation_degrees = Vector3(-90, 0, 0)
+		level.add_child(lspot)
 		_visual_box(level, Vector3(4, 0.2, 4), Vector3(lp.x, 11.8, lp.z), panel_mat)
 
 	# HUD (nombres fijos: los lee level_01.gd)
