@@ -159,6 +159,16 @@ func _uses_extraction_gate() -> bool:
 func _register_level_systems() -> void:
 	_arsenal = ArsenalSystem.new()
 	_arsenal.apply_starting_loadout_001()
+	# LA HALVIN-GUN sobre el arsenal (Etapa 3): el cuerpo sigue
+	# siendo el Frankenstein del jugador (BaseLevel lo localiza
+	# como _frank); al ENSAMBLARLA, su señal assembled desbloquea
+	# la pieza «halvin» en el ArsenalSystem del 001, para que la
+	# rueda la pueda seleccionar y su foto vuelque el estado vivo
+	# (combustible y carga). Sin ensamblar, sigue bloqueada.
+	if _frank != null:
+		if not _frank.assembled.is_connected(_on_halvin_assembled):
+			_frank.assembled.connect(_on_halvin_assembled)
+		_sync_halvin_arsenal()
 	_peacemaker = Node3D.new()
 	_peacemaker.name = "PeacemakerWeapon"
 	_peacemaker.set_script(load("res://scripts/items/found_weapon.gd"))
@@ -629,10 +639,36 @@ func _on_coin_bag_cut_free(_body: Node3D) -> void:
 ## la PEACEMAKER, cargas del EMP y cadencia del FLIPPER — sin
 ## inventar conteos de lo que no se tiene (GHOST/HALVIN salen
 ## bloqueadas en su hueco, como manda el diseño de la rueda).
+## LA HALVIN-GUN ensamblada = pieza «halvin» del arsenal: se
+## concede una sola vez (grant es idempotente en la práctica:
+## assembled solo se emite al ensamblar) y queda registrada en
+## telemetría como momento del bloque.
+func _on_halvin_assembled() -> void:
+	_sync_halvin_arsenal()
+	Telemetry.record("halvin_assembled", {})
+
+
+func _sync_halvin_arsenal() -> void:
+	if _arsenal == null or _frank == null:
+		return
+	if bool(_frank.get("is_assembled")):
+		_arsenal.grant("halvin")
+
+
 func _arsenal_snapshot() -> Array:
 	if _arsenal == null:
 		return []
 	var live := {}
+	if _frank:
+		if bool(_frank.get("is_charging")):
+			live["halvin"] = {"state": "CARGANDO %d%%" % int(round(
+				float(_frank.get("charge_fraction")) * 100.0))}
+		elif bool(_frank.get("is_assembled")):
+			live["halvin"] = {"state": "FUEL %d" % int(
+				_frank.get("scrap_fuel"))}
+		else:
+			live["halvin"] = {"state": "PIEZAS %d/5" % int(
+				_frank.call("components_collected"))}
 	if _peacemaker:
 		live["peacemaker"] = {
 			"ammo": int(_peacemaker.get("ammo_in_chamber")),
