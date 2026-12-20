@@ -136,7 +136,11 @@ func _physics_process(delta: float) -> void:
 				_stage = 7
 				_t = 0.0
 		7:
-			if _t >= 5.0:
+			# Espera > lose_sight_time vigente (6,0 s tras el ajuste
+			# T5 de 2026-12-20; antes 3,0 s y la espera era 5,0 s):
+			# la invariante es que la caza TERMINA al perder el
+			# rastro, no el valor concreto de la ventana.
+			if _t >= 7.5:
 				_assert.check(int(_bank.get("current_state")) != 3,
 					"C4 perdida la vista, la persecución TERMINA (pasa a buscar)")
 				var lkp2: Vector3 = _bank.get("last_known_position")
