@@ -35,7 +35,15 @@ enum State {
 ## Perception.BANKER_CLASS_SPEED; no se mezcla con esta fila.)
 @export var patrol_speed := 3.2
 @export var investigate_speed := 3.8
-@export var chase_speed := 4.6
+## Ajuste T5 (2026-12-20, con telemetría): 4,6 → 5,0. Medido en
+## el 001: a 4,6 el jugador a esprint (6,0) abría los 18 m de
+## vista en ~2 s y la persecución moría por distancia a los
+## ~5 s (media 5,1 en 3 partidas; banda sana 8–45). A 5,0 la
+## ventaja del esprint dura lo que dura la resistencia (~6 s)
+## y luego el Banco recupera: la huida exige romper la línea de
+## vista, no solo correr recto. Propuesta del plan §5, verificada
+## por test_chase_tuning.
+@export var chase_speed := 5.0
 @export var search_speed := 3.8
 ## Distancia máxima a la que un sonido puede llegarle (antes de intensidad).
 @export var hearing_range := 30.0
@@ -43,7 +51,16 @@ enum State {
 @export var view_distance := 18.0
 @export var view_angle_degrees := 55.0
 ## Segundos sin ver al jugador en CHASE antes de pasar a SEARCH.
-@export var lose_sight_time := 3.0
+## Ajuste T5 (2026-12-20, con telemetría): 3,0 → 6,0. Medido en
+## el 001: la vista se rompe por la arquitectura a los ~2 s de
+## huida y con 3,0 la persecución moría siempre a los ~5 s
+## (media 5,1 en 3 partidas; banda sana 8–45) sin darle al Banco
+## tiempo de rodear el obstáculo que rompió la vista ni al
+## jugador la tensión de una caza que continúa tras el primer
+## quiebre. Con 6,0 el Banco persigue la última posición
+## conocida y su inercia (empuje T5) durante una ventana real
+## de rodeo; si no reaviva el rastro, pasa a SEARCH igual.
+@export var lose_sight_time := 6.0
 ## Segundos de búsqueda en SEARCH antes de volver a PATROL.
 @export var search_duration := 8.0
 ## Distancia a la que captura al jugador.
@@ -173,6 +190,10 @@ var _time_since_seen := 0.0
 var _perception_timer := 0.0
 var _search_target := Vector3.ZERO
 var _has_search_target := false
+## Dirección del último movimiento visto del jugador (memoria de
+## percepción) y objetivo de empuje al perderlo tras un obstáculo.
+var _last_seen_dir := Vector3.ZERO
+var _push_target := Vector3.ZERO
 
 
 ## El mapa de navegación aún no hizo su primera sincronización: consultar
@@ -232,15 +253,25 @@ func _hear(sound_position: Vector3, intensity: float) -> void:
 
 ## El jugador fue visto (lo decide _perception_tick con línea de vista real).
 func player_spotted(spotted_position: Vector3) -> void:
+	# Inercia del rastro: la dirección del último movimiento VISTO
+	# (entre dos avistamientos seguidos) es memoria de percepción
+	# legítima — la usa _chase() para no quedarse ciego al llegar
+	# a la última posición conocida (ajuste T5, 2026-12-20).
+	var delta_pos := spotted_position - last_known_position
+	delta_pos.y = 0.0
+	if delta_pos.length() > 0.4:
+		_last_seen_dir = delta_pos.normalized()
 	last_known_position = spotted_position
 	_time_since_seen = 0.0
 	suspicion = 1.0
+	_push_target = Vector3.ZERO
 	_set_state(State.CHASE)
 
 
 ## Se perdió el rastro tras la persecución: a buscar en la última zona.
 func player_lost() -> void:
 	_has_search_target = false
+	_push_target = Vector3.ZERO
 	_set_state(State.SEARCH)
 
 
@@ -444,7 +475,35 @@ func _chase(delta: float) -> void:
 	# posición mágica: si pierde el rastro, _perception_tick lo pasa a SEARCH.
 	# Con intercepción aprendida (fase 3), el objetivo puede ser la
 	# salida de la ventana favorita cuando el jugador está cerca de ella.
-	_move_to(get_chase_target(), chase_speed * room_speed_multiplier)
+	var target := get_chase_target()
+	var arrived := _move_to(target, chase_speed * room_speed_multiplier)
+	# «Llegado» a efectos del empuje incluye estar a la distancia
+	# mínima que la navmesh permite del objetivo: si la última
+	# posición conocida cae dentro del margen de un obstáculo
+	# (un pilar, p. ej.), is_navigation_finished() no llega a
+	# ser verdad nunca y el Banco se quedaría empujando la pared
+	# (medido en el 001: se clavaba a 1,12 m del objetivo con
+	# target_desired_distance 0,8).
+	if not arrived and _time_since_seen > 0.4 \
+			and nav_agent.distance_to_target() <= 1.4:
+		arrived = true
+	# Seguir la inercia del rastro (ajuste T5, 2026-12-20): si ya
+	# llegó a la última posición conocida y aún no vuelve a ver al
+	# jugador, NO se queda quieto — avanza en la dirección del
+	# último movimiento visto, como haría un perseguidor que rodea
+	# el obstáculo que le rompió la vista. Medido antes del arreglo:
+	# un pilar bastaba para matar toda persecución a los ~5 s
+	# (el Banco llegaba, se detenía y esperaba a ciegas el
+	# lose_sight). La predicción es limitada y sale solo de lo
+	# percibido: 7 m desde la última posición conocida.
+	# La intercepción NO se empuja: llegar a ella y esperar ES su
+	# diseño (emboscada).
+	if arrived and target.is_equal_approx(last_known_position) \
+			and _time_since_seen > 0.4 and _last_seen_dir != Vector3.ZERO:
+		if _push_target == Vector3.ZERO \
+				or global_position.distance_to(_push_target) < 1.5:
+			_push_target = last_known_position + _last_seen_dir * 7.0
+		_move_to(_push_target, chase_speed * room_speed_multiplier)
 
 
 ## TODO (Fase 3): activar bloqueos, sensores y unidades de seguridad reales
