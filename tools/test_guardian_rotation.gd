@@ -16,12 +16,14 @@ extends Node
 ##      (los Scouts y los Guardianes de nodo no cambian);
 ##   4. un ruido fuerte CANCELA la espera: el Guardian sale a
 ##      investigar la posición DEL EVENTO, como siempre;
-##   5. el nivel real: el 001 aplica los 20 s a su Guardian de
-##      la Zona K (ruta tesorería ↔ esclusa a 3,6 m/s), sus
-##      Scouts quedan sin espera, el Guardian arranca su
-##      cobertura en la tesorería con telemetría del puesto, y
-##      con una espera corta de prueba cumple el ciclo entero
-##      tesorería → esclusa → tesorería en el nivel.
+##   5. [RETIRADO el 2026-12-20] el nivel real: el 001 ya no
+##      aplica la espera a ningún Guardian — el bloque queda
+##      sin drones por decisión de Sr. Stone
+##      (DECISION-DRONES-DEL-WATCHER-2026-12-20.md: los
+##      drones son el poder de The Watcher, bloques 004–006).
+##      La aplicación al nivel se verificará en su tramo;
+##      aquí quedan las secciones de SISTEMA (1–4), que es
+##      lo que se conserva.
 
 var _assert: TestAssert
 
@@ -163,71 +165,14 @@ func _ready() -> void:
 	remove_child(m_g)
 	m_g.free()
 
-	# --- 5. El nivel real -------------------------------------------
-	# La telemetría se cuenta desde ANTES de instanciar el nivel:
-	# el tick real del nivel registra el puesto en cuanto el
-	# Guardian arranca su espera, sin esperar a esta prueba.
-	var posts_before := Telemetry.count("guardian_post")
-	var packed: PackedScene = load("res://scenes/levels/level_01.tscn")
-	var level: Node = packed.instantiate()
-	add_child(level)
-	await get_tree().physics_frame
-	await get_tree().physics_frame
-	var guardian: Node = level.get_node_or_null("DroneGuardianK")
-	_assert.check(guardian != null, "guardian 001: el nivel tiene su Guardian de la Zona K")
-	if guardian:
-		_assert.check(is_equal_approx(float(guardian.get("patrol_wait_time")), 20.0),
-			"guardian 001: el nivel le aplica la espera de diseño (20 s)")
-		_assert.check(is_equal_approx(float(guardian.get("patrol_speed")), 3.6),
-			"guardian 001: su velocidad sigue siendo 3,6 m/s (§4.6)")
-		var points: Array = guardian.get("patrol_points")
-		_assert.check(points.size() == 4,
-			"guardian 001: su ruta son 2 puestos + el carril que rodea el rack R3 (4 puntos)")
-		if points.size() == 4:
-			_assert.check((points[0] as Node3D).position.is_equal_approx(Vector3(40, 2.3, -22)),
-				"guardian 001: el puesto 0 es la tesorería (40, -22)")
-			_assert.check((points[2] as Node3D).position.is_equal_approx(Vector3(40, 2.3, -2)),
-				"guardian 001: el puesto 2 es la esclusa (40, -2)")
-			_assert.check((points[1] as Node3D).position.is_equal_approx(Vector3(37, 2.3, -12)),
-				"guardian 001: el carril oeste (37, -12) rodea el rack R3 (el eje x=40 choca con él)")
-		var wait_idx: Array = guardian.get("patrol_wait_indices")
-		_assert.check(wait_idx == [0, 2],
-			"guardian 001: solo espera en los puestos (índices 0 y 2), el carril es tránsito")
-	var scout1: Node = level.get_node_or_null("DroneScout1")
-	_assert.check(scout1 != null
-		and is_equal_approx(float(scout1.get("patrol_wait_time")), 0.0),
-		"guardian 001: los Scouts del bloque quedan SIN espera")
-	# El Guardian nace en la tesorería: su cobertura arranca ahí
-	# y el ciclo del nivel la anota en telemetría.
-	for i in 30:
-		(level as BaseLevel).call("_tick_level_systems", 0.05)
-		await get_tree().physics_frame
-		if bool(guardian.call("is_patrol_waiting")):
-			break
-	_assert.check(bool(guardian.call("is_patrol_waiting")),
-		"guardian 001: nace en la tesorería y arranca su espera ahí")
-	(level as BaseLevel).call("_tick_level_systems", 0.05)
-	_assert.check(Telemetry.count("guardian_post") == posts_before + 1,
-		"guardian 001: la telemetría anota el puesto que empieza a cubrir")
-	# Ciclo entero con espera corta de prueba (el valor de diseño
-	# ya quedó verificado arriba; reajustar el valor acorta la
-	# espera en curso por el setter del cuerpo): tesorería →
-	# esclusa → tesorería.
-	guardian.set("patrol_wait_time", 0.4)
-	var saw_airlock_wait := false
-	var back_at_treasury := false
-	for i in 1200:
-		await get_tree().physics_frame
-		if bool(guardian.call("is_patrol_waiting")):
-			if int(guardian.call("current_patrol_index")) == 2:
-				saw_airlock_wait = true
-			elif saw_airlock_wait:
-				back_at_treasury = true
-				break
-	_assert.check(saw_airlock_wait,
-		"guardian 001: cumplida la espera, cubre la esclusa")
-	_assert.check(back_at_treasury,
-		"guardian 001: y de la esclusa rota de vuelta a la tesorería (ciclo cerrado)")
-	remove_child(level)
-	level.free()
+	# --- 5. El nivel real: RETIRADO (2026-12-20) --------------
+	# Esta sección verificaba que el 001 aplicaba la espera
+	# al Guardian de su Zona K. Por decisión de Sr. Stone
+	# (DECISION-DRONES-DEL-WATCHER-2026-12-20.md) el bloque
+	# queda SIN drones — son el poder de The Watcher — y la
+	# aplicación de la rotativa al nivel se verificará en
+	# su tramo (004–006). Quedan las secciones de SISTEMA
+	# (1–4): el cuerpo GuardianDrone y su espera se
+	# conservan intactos en scripts/drones/.
+
 	_assert.finish()

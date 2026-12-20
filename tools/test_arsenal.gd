@@ -23,6 +23,29 @@ extends Node
 var _assert: TestAssert
 
 const ArsenalScript := preload("res://scripts/player/arsenal.gd")
+const ScoutScript := preload("res://scripts/drones/scout_drone.gd")
+
+
+## Dron de apoyo de la suite (mismo patrón que test_run): el
+## bloque ya no despliega drones (decisión de Sr. Stone,
+## 2026-12-20), así que los blancos de práctica de la
+## PEACEMAKER los construye la propia prueba.
+func _make_scout_fixture(parent_level: Node, fixture_name: String,
+		pos: Vector3) -> CharacterBody3D:
+	var drone := ScoutScript.new() as CharacterBody3D
+	drone.name = fixture_name
+	var cs := CollisionShape3D.new()
+	var sphere := SphereShape3D.new()
+	sphere.radius = 0.45
+	cs.shape = sphere
+	drone.add_child(cs)
+	var no_points: Array[Node3D] = []
+	drone.set("patrol_points", no_points)
+	parent_level.add_child(drone)
+	if not drone.is_in_group("electronic_enemies"):
+		drone.add_to_group("electronic_enemies")
+	drone.global_position = pos
+	return drone
 
 
 func _frames(n: int) -> void:
@@ -100,8 +123,17 @@ func _ready() -> void:
 	_assert.check_eq(int(pm.get("ammo_in_chamber")), 2,
 		"001 arsenal: sin blanco en rango no se gasta cartucho")
 	# Con un dron en rango: dispara, incapacita y gasta 1.
+	# El bloque no despliega drones (decisión de Sr. Stone,
+	# 2026-12-20): los blancos los construye la propia prueba.
 	var drones := get_tree().get_nodes_in_group("electronic_enemies")
-	_assert.check(drones.size() > 0, "001 arsenal: hay drones en el bloque")
+	_assert.check_eq(drones.size(), 0,
+		"001 arsenal: el bloque no despliega drones (decisión 2026-12-20)")
+	_make_scout_fixture(level, "FixtureScoutA", Vector3(0, 2.3, 20))
+	_make_scout_fixture(level, "FixtureScoutB", Vector3(4, 2.3, 20))
+	_make_scout_fixture(level, "FixtureScoutC", Vector3(-4, 2.3, 20))
+	drones = get_tree().get_nodes_in_group("electronic_enemies")
+	_assert.check_eq(drones.size(), 3,
+		"001 arsenal: tres blancos de apoyo construidos por la prueba")
 	var d0 := drones[0] as Node3D
 	d0.global_position = player.global_position + Vector3(3, 0, 0)
 	pm.set("global_position", player.global_position)
