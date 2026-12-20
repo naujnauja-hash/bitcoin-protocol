@@ -101,8 +101,103 @@ func _test_crouch_pose() -> void:
 	await _step_frames(2)
 
 
+# --- 2. La salida del escondite rota con el escondite -------
+
+func _test_hiding_exit() -> void:
+	var spot := HidingSpot.new()
+	spot.position = Vector3(-20, 0, -20)
+	spot.rotation.y = PI / 2.0
+	spot.exit_offset = Vector3(0, 0, 1.6)
+	add_child(spot)
+	await _step_frames(2)
+	# Con rotación Y de 90°, el +Z local del escondite apunta
+	# al +X del mundo: la salida cae 1,6 m en +X, no en +Z.
+	_assert.check(spot.exit_position().distance_to(
+		Vector3(-20 + 1.6, 0, -20)) < 0.01,
+		"escondites: la salida rota con el escondite (90° → +X)")
+	# Sin rotación, la conducta de siempre: +Z global.
+	var spot2 := HidingSpot.new()
+	spot2.position = Vector3(-24, 0, -20)
+	spot2.exit_offset = Vector3(0, 0, 1.6)
+	add_child(spot2)
+	await _step_frames(2)
+	_assert.check(spot2.exit_position().distance_to(
+		Vector3(-24, 0, -20 + 1.6)) < 0.01,
+		"escondites: sin rotación, la salida es la de siempre (+Z)")
+	spot.queue_free()
+	spot2.queue_free()
+	await _step_frames(2)
+
+
+# --- 3. La puerta no se materializa sobre el jugador --------
+
+func _make_door() -> ChaseDoor:
+	var door := ChaseDoor.new()
+	var body := StaticBody3D.new()
+	body.name = "DoorBody"
+	body.collision_mask = 0
+	var panel := MeshInstance3D.new()
+	panel.name = "DoorPanelMesh"
+	var pm := BoxMesh.new()
+	pm.size = Vector3(5.2, 3.2, 0.3)
+	panel.mesh = pm
+	panel.position = Vector3(5.4, 1.6, 0)
+	body.add_child(panel)
+	var shape := CollisionShape3D.new()
+	shape.name = "DoorShape"
+	var box := BoxShape3D.new()
+	box.size = Vector3(5.2, 3.2, 0.3)
+	shape.shape = box
+	shape.position = Vector3(5.4, 1.6, 0)
+	body.add_child(shape)
+	door.add_child(body)
+	return door
+
+
+func _test_door_deferred_close() -> void:
+	var door := _make_door()
+	door.position = Vector3(20, 0, 20)
+	add_child(door)
+	var fake := Node3D.new()
+	fake.add_to_group("player")
+	add_child(fake)
+	await _step_frames(3)
+	# Vano libre: el cierre es inmediato, como siempre.
+	fake.global_position = door.global_position + Vector3(10, 0, 0)
+	door.set_closed(true)
+	_assert.check(door.is_closed,
+		"puertas: con el vano libre, cerrar es inmediato")
+	door.set_closed(false)
+	_assert.check(not door.is_closed,
+		"puertas: abrir es inmediato")
+	# Jugador EN el vano: el cierre queda pendiente — el panel
+	# no se materializa dentro de su cápsula.
+	fake.global_position = door.global_position
+	door.set_closed(true)
+	_assert.check(not door.is_closed,
+		"puertas: con el jugador en el vano, el cierre se difiere")
+	await _step_frames(6)
+	_assert.check(not door.is_closed,
+		"puertas: el cierre sigue pendiente mientras el vano esté ocupado")
+	# Al salir el jugador, el cierre se completa solo.
+	fake.global_position = door.global_position + Vector3(0, 0, 6)
+	var completed := false
+	for i in 15:
+		await get_tree().physics_frame
+		if door.is_closed:
+			completed = true
+			break
+	_assert.check(completed,
+		"puertas: al liberarse el vano, el cierre pendiente se completa")
+	door.queue_free()
+	fake.queue_free()
+	await _step_frames(2)
+
+
 func _ready() -> void:
 	_assert = TestAssert.new()
 	add_child(_assert)
 	await _test_crouch_pose()
+	await _test_hiding_exit()
+	await _test_door_deferred_close()
 	_assert.finish()

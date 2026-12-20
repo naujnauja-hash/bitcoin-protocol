@@ -28,6 +28,10 @@ var is_closed := false
 var lock_remaining := 0.0
 
 var _bank_timer := 0.0
+## Cierre pedido con el jugador en el vano: se completa en
+## cuanto el vano quede libre (arreglo del playtest
+## 2026-12-20, ver set_closed).
+var _close_pending := false
 var _panel: Node3D = null
 var _shape: CollisionShape3D = null
 
@@ -61,12 +65,46 @@ func toggle() -> bool:
 
 
 func set_closed(value: bool) -> void:
+	if not value:
+		# Abrir (o reafirmar la apertura) cancela un cierre
+		# pendiente: la última orden manda.
+		_close_pending = false
 	if is_closed == value:
 		return
+	if value and _player_in_doorway():
+		# Arreglo del playtest 2026-12-20: el panel se desliza
+		# al vano de forma instantánea; si el jugador está en
+		# el vano, la forma se materializaba dentro de su
+		# cápsula y la despenetración lo expulsaba a un lado
+		# aleatorio — también al otro lado del muro. El cierre
+		# queda PENDIENTE y se completa cuando el vano quede
+		# libre: nunca se empuja al jugador a través del muro.
+		_close_pending = true
+		return
+	_close_pending = false
 	is_closed = value
 	_bank_timer = 0.0
 	_apply()
 	state_changed.emit(self, is_closed)
+
+
+## ¿Está el jugador dentro del vano que el panel ocuparía al
+## cerrar? El vano es la posición cerrada del panel (x local 0
+## en el espacio de DoorBody), crecida por el radio del
+## jugador (0,35 m). Sin forma de panel no hay vano que
+## proteger: no bloquea.
+func _player_in_doorway() -> bool:
+	if _shape == null or not (_shape.shape is BoxShape3D):
+		return false
+	var body := _shape.get_parent() as Node3D
+	var player := get_tree().get_first_node_in_group("player") as Node3D
+	if body == null or player == null:
+		return false
+	var local := body.global_transform.affine_inverse() \
+		* player.global_position
+	var size := (_shape.shape as BoxShape3D).size
+	return absf(local.x) <= size.x * 0.5 + 0.35 \
+		and absf(local.z - _shape.position.z) <= size.z * 0.5 + 0.35
 
 
 func _apply() -> void:
@@ -78,6 +116,9 @@ func _apply() -> void:
 
 
 func _physics_process(delta: float) -> void:
+	if _close_pending and not _player_in_doorway():
+		_close_pending = false
+		set_closed(true)
 	if lock_remaining > 0.0:
 		lock_remaining = maxf(lock_remaining - delta, 0.0)
 	if not is_closed:
