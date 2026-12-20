@@ -207,7 +207,11 @@ func _route_level(block: int, level: Node, player: Node3D) -> String:
 
 func _sorted_nodes() -> Array:
 	var nodes := get_tree().get_nodes_in_group("bitcoin_nodes")
-	var order := {"NodeB": 0, "NodeD": 1, "NodeF": 2, "NodeH": 3, "NodeK": 4}
+	# NodeJ/NodeI: los dos terminales de la cáscara del 001
+	# (cinco computadoras, 2026-12-20), tras los del núcleo y
+	# antes de H/K en los bloques que los tengan.
+	var order := {"NodeB": 0, "NodeD": 1, "NodeF": 2, "NodeJ": 3,
+		"NodeI": 4, "NodeH": 5, "NodeK": 6}
 	nodes.sort_custom(func(a: Node, b: Node) -> bool:
 		return int(order.get(a.name, 99)) < int(order.get(b.name, 99)))
 	return nodes
@@ -273,6 +277,24 @@ func _solve_puzzle(pz: RefCounted) -> void:
 			while _level.get("_puzzle") != null and guard < 600:
 				_level.call("_on_puzzle_option", idx)
 				guard += 1
+		"signal":
+			# Signal Decryption (001): en cada paso, el ajuste
+			# que más acerca el desplazamiento al objetivo.
+			var guard2 := 0
+			while _level.get("_puzzle") != null and guard2 < 100:
+				var best := -1
+				var best_dist := 999
+				for i in pz.get("options").size():
+					var d := int(pz.get("options")[i]["delta"])
+					var dist := absi(int(pz.get("signal_target"))
+						- (int(pz.get("signal_current")) + d))
+					if dist < best_dist:
+						best_dist = dist
+						best = i
+				if best < 0:
+					break
+				_level.call("_on_puzzle_option", best)
+				guard2 += 1
 
 
 func _solve_final_code() -> void:
@@ -285,10 +307,12 @@ func _solve_final_code() -> void:
 	if fz == null:
 		return
 	# FRAGMENTS es un diccionario nodo -> fragmento; el orden del
-	# código final es el de los nodos B, D, F, H, K.
+	# código final es el de los nodos B, D, F, J, I, H, K (J e I
+	# son los terminales de la cáscara del 001, en su orden
+	# canónico de cadena; los bloques sin ellos no cambian).
 	var frag_map: Dictionary = _level.get("FRAGMENTS")
 	var fragments: Array = []
-	for key in ["NodeB", "NodeD", "NodeF", "NodeH", "NodeK"]:
+	for key in ["NodeB", "NodeD", "NodeF", "NodeJ", "NodeI", "NodeH", "NodeK"]:
 		if frag_map.has(key):
 			fragments.append(frag_map[key])
 	for frag in fragments:

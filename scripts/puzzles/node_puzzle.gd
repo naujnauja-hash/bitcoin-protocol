@@ -37,6 +37,12 @@ var nonce_start: int = 0
 var nonce_current: int = 0
 var nonce_target: int = 0
 var nonce_attempts: int = 0
+## Estado del Signal Decryption (Bloque 001, terminal de la
+## Cisterna): desplazamiento de frecuencia actual y objetivo
+## determinista por semilla (nunca 0: la señal nace desalineada).
+var signal_current: int = 0
+var signal_target: int = 0
+var signal_attempts: int = 0
 
 
 static func sha256_hex(text: String) -> String:
@@ -63,6 +69,8 @@ static func create(type: String, seed_value: int) -> NodePuzzle:
 			p._make_routing(rng)
 		"nonce":
 			p._make_nonce(rng)
+		"signal":
+			p._make_signal(rng)
 		_:
 			p._make_hash(rng)
 			p.puzzle_type = "hash"
@@ -154,6 +162,22 @@ func _make_nonce(rng: RandomNumberGenerator) -> void:
 			"label": "+%d  →  probar nonce %d" % [d, nonce_start + d]})
 
 
+func _make_signal(rng: RandomNumberGenerator) -> void:
+	# Signal Decryption (Bloque 001, terminal de la Cisterna;
+	# sistema de las cinco computadoras, 2026-12-20): sintonizar
+	# una señal sumando ajustes de frecuencia hasta alcanzar el
+	# desplazamiento objetivo, determinista por semilla y nunca 0.
+	signal_current = 0
+	signal_target = 0
+	while signal_target == 0:
+		signal_target = rng.randi_range(-6, 6)
+	signal_attempts = 0
+	options.clear()
+	for d in [-3, -1, 1, 3]:
+		options.append({"id": "%+d" % d, "delta": d,
+			"label": "%+d  →  desplazamiento %+d" % [d, d]})
+
+
 ## Hash del nonce actualmente en pantalla (Nonce Challenge).
 func current_hash() -> String:
 	return sha256_hex(HASH_SALT + str(nonce_current))
@@ -172,6 +196,8 @@ func title() -> String:
 			return "TRANSACTION ROUTING — ENRUTA LA CADENA"
 		"nonce":
 			return "NONCE CHALLENGE — MINA EL BLOQUE"
+		"signal":
+			return "SIGNAL DECRYPTION — SINTONIZA LA SEÑAL"
 	return puzzle_type.to_upper()
 
 
@@ -188,6 +214,8 @@ func instructions() -> String:
 			return "Pulsa los saltos siguiendo la ruta: empieza en ORIGEN\ny encadena cada destino con el origen del siguiente.\nUn error deshace el ultimo salto colocado."
 		"nonce":
 			return "Mina: suma incrementos al nonce hasta que su hash\nempiece por %s. Cada intento hace ruido de hackeo." % NONCE_PREFIX
+		"signal":
+			return "Sintoniza: suma ajustes hasta alinear el desplazamiento\ncon la frecuencia objetivo. Cada ajuste hace ruido de hackeo."
 	return ""
 
 
@@ -214,6 +242,12 @@ func choose(option_index: int) -> Dictionary:
 			nonce_attempts += 1
 			var solved := current_hash().begins_with(NONCE_PREFIX)
 			return {"ok": true, "solved": solved, "progress": progress()}
+		"signal":
+			var opt: Dictionary = options[option_index]
+			signal_current += int(opt["delta"])
+			signal_attempts += 1
+			var solved := signal_current == signal_target
+			return {"ok": true, "solved": solved, "progress": progress()}
 		"block_sequence", "key_chain", "transaction_routing":
 			var opt: Dictionary = options[option_index]
 			var id = opt["id"]
@@ -239,6 +273,11 @@ func progress() -> float:
 				return 1.0
 			var span := maxi(nonce_target - nonce_start, 1)
 			return clampf(float(nonce_current - nonce_start) / float(span), 0.0, 0.97)
+		"signal":
+			if signal_current == signal_target and signal_attempts > 0:
+				return 1.0
+			return clampf(1.0 - float(absi(signal_target - signal_current)) / 12.0,
+				0.0, 0.97)
 	return 0.0
 
 
@@ -249,7 +288,7 @@ func placed_count() -> int:
 func is_placed(option_index: int) -> bool:
 	if option_index < 0 or option_index >= options.size():
 		return false
-	if puzzle_type == "hash":
-		return false  # el hash no coloca piezas: acierta o falla
+	if puzzle_type == "hash" or puzzle_type == "signal":
+		return false  # ni el hash ni la señal colocan piezas
 	var opt: Dictionary = options[option_index]
 	return opt["id"] in _placed

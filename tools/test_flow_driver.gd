@@ -211,7 +211,10 @@ func _step_menu_return() -> void:
 
 func _sorted_nodes() -> Array:
 	var nodes := get_tree().get_nodes_in_group("bitcoin_nodes")
-	var order := {"NodeB": 0, "NodeD": 1, "NodeF": 2, "NodeH": 3, "NodeK": 4}
+	# NodeJ/NodeI: terminales de la cáscara del 001 (cinco
+	# computadoras, 2026-12-20), en su orden canónico.
+	var order := {"NodeB": 0, "NodeD": 1, "NodeF": 2, "NodeJ": 3,
+		"NodeI": 4, "NodeH": 5, "NodeK": 6}
 	nodes.sort_custom(func(a: Node, b: Node) -> bool:
 		return int(order.get(a.name, 99)) < int(order.get(b.name, 99)))
 	return nodes
@@ -262,6 +265,24 @@ func _solve_puzzle(pz: RefCounted) -> void:
 			while _lvl.get("_puzzle") != null and guard < 600:
 				_lvl.call("_on_puzzle_option", idx)
 				guard += 1
+		"signal":
+			# Signal Decryption (001): el ajuste que más
+			# acerca el desplazamiento al objetivo, por paso.
+			var guard2 := 0
+			while _lvl.get("_puzzle") != null and guard2 < 100:
+				var best := -1
+				var best_dist := 999
+				for i in pz.get("options").size():
+					var d := int(pz.get("options")[i]["delta"])
+					var dist := absi(int(pz.get("signal_target"))
+						- (int(pz.get("signal_current")) + d))
+					if dist < best_dist:
+						best_dist = dist
+						best = i
+				if best < 0:
+					break
+				_lvl.call("_on_puzzle_option", best)
+				guard2 += 1
 
 
 func _solve_final_code() -> void:
@@ -275,7 +296,7 @@ func _solve_final_code() -> void:
 		return
 	var frag_map: Dictionary = _lvl.get("FRAGMENTS")
 	var fragments: Array = []
-	for key in ["NodeB", "NodeD", "NodeF", "NodeH", "NodeK"]:
+	for key in ["NodeB", "NodeD", "NodeF", "NodeJ", "NodeI", "NodeH", "NodeK"]:
 		if frag_map.has(key):
 			fragments.append(frag_map[key])
 	for frag in fragments:

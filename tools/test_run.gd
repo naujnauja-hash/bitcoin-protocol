@@ -69,7 +69,10 @@ func _physics_process(delta: float) -> void:
 		var nodes := get_tree().get_nodes_in_group("bitcoin_nodes")
 		var drones := get_tree().get_nodes_in_group("electronic_enemies")
 		print("TEST nodes=", nodes.size(), " drones=", drones.size())
-		_assert.check_eq(nodes.size(), 3, "001 nodos")
+		# Cinco computadoras (decisión de Sr. Stone, 2026-12-20):
+		# el 001 tiene 5 nodos — B/D/F del núcleo y J/I de la
+		# cáscara (Archivo y Cisterna).
+		_assert.check_eq(nodes.size(), 5, "001 nodos")
 		# El bloque NO despliega drones: son el poder de The
 		# Watcher (decisión de Sr. Stone, 2026-12-20,
 		# DECISION-DRONES-DEL-WATCHER-2026-12-20.md) y el
@@ -930,7 +933,10 @@ func _test_final_code(nodes: Array) -> void:
 		" panel=", _level.get("_final_panel").visible if fz else false)
 	if fz == null:
 		return
-	for frag in ["7F", "A3", "9C"]:
+	# El código final del 001 es de CINCO fragmentos (decisión
+	# de las cinco computadoras, 2026-12-20): la maestra
+	# 7F-A3-9C-E1-4B en el orden canónico de la cadena.
+	for frag in ["7F", "A3", "9C", "E1", "4B"]:
 		for i in fz.options.size():
 			if String(fz.options[i]["id"]) == frag:
 				_level._on_final_option(i)
