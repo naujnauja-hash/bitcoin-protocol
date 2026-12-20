@@ -630,6 +630,29 @@ else
 	printf "%-16s %10s %7s %7ss %s\n" "test_shell_cameras" "$SC_PASSES" "0" "$((SC_END - SC_START))" "OK"
 fi
 rm -f "$SC_LOG"
+# Tránsito por conductos (Etapa 2 del Bloque 001, diseño §4.2):
+# 2 enlaces (bombas→C y técnico→J); de pie no se entra (boca de
+# 1,1 m), agachado sí; gateo lento temporizado (1,0 m/s, 4,0 s
+# por enlace) con el jugador en el vano del muro y ocultación
+# total; salida por la otra boca con telemetría de entrada y
+# salida; solo en el 001.
+DC_LOG="$(mktemp)"
+DC_START=$(date +%s)
+timeout 300 "$GODOT" --headless --path . "res://tools/test_ducts.tscn" > "$DC_LOG" 2>&1
+DC_CODE=$?
+DC_END=$(date +%s)
+DC_PASSES=$(grep -c "^PASS " "$DC_LOG" || true)
+DC_FAILS=$(grep -c "^FAIL " "$DC_LOG" || true)
+DC_SCRIPTERR=$(grep -c "SCRIPT ERROR" "$DC_LOG" || true)
+if [ "$DC_CODE" -ne 0 ] || [ "$DC_FAILS" -ne 0 ] || [ "$DC_SCRIPTERR" -ne 0 ]; then
+	printf "%-16s %10s %7s %7ss %s\n" "test_ducts" "$((DC_PASSES + DC_FAILS))" "$DC_FAILS" "$((DC_END - DC_START))" "FALLA (exit=$DC_CODE fail=$DC_FAILS script_error=$DC_SCRIPTERR)"
+	cp "$DC_LOG" "/tmp/run_tests-ducts.log"
+	echo "  registro de la falla: /tmp/run_tests-ducts.log"
+	TOTAL_FAIL=1
+else
+	printf "%-16s %10s %7s %7ss %s\n" "test_ducts" "$DC_PASSES" "0" "$((DC_END - DC_START))" "OK"
+fi
+rm -f "$DC_LOG"
 # Cerebro del Banquero (Etapa 2, sesión 1 — T1/T2 reescritas):
 # percepción unificada (matriz de visión con negativas: pared,
 # cono, distancia, ocultación, agachado tras pared baja; anillos
