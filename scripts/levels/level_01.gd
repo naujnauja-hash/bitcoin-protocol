@@ -122,6 +122,21 @@ var _active_duct: DuctLink = null
 ## temporizador de muerte.
 var _extraction: ExtractionGate = null
 
+## --- Etapa 4 · LOS HALLAZGOS: las 5 piezas de LA HALVIN-GUN --
+## El sistema HalvinPieces (valores y colocación en un solo
+## lugar) coloca las 5 piezas en sus escondites aprobados
+## (propuesta de Sr. Stone, 2026-12-20): taller de C, armario
+## de D, bombas de I, casilleros de L, Ledger de J — cada una
+## con su coste distinto y la señal única (destello cálido de
+## cerca). Este nivel las registra al verse, concede el
+## componente a Frankenstein al recogerse, vuelca el registro
+## en la rueda y retiene la salida de la esclusa si quedan
+## piezas sin recoger (aviso + confirmación deliberada).
+var _halvin_pieces: HalvinPieces = null
+## El aviso de la esclusa ya se mostró: la segunda acción
+## deliberada (tecla junto al punto o reentrada) confirma.
+var _departure_warned := false
+
 ## --- Etapa 3 · EL JUGADOR: el arsenal y la PEACEMAKER inicial --
 ## El sistema ArsenalSystem (valores en un solo lugar) lleva el
 ## inventario del bloque: en el 001 la PEACEMAKER es equipo
@@ -220,6 +235,13 @@ func _register_level_systems() -> void:
 		trap.cut_free.connect(_on_coin_bag_cut_free)
 		add_child(trap)
 		_coin_bags.append(trap)
+	# Etapa 4: las 5 piezas de LA HALVIN-GUN en sus escondites.
+	_halvin_pieces = HalvinPieces.new()
+	_halvin_pieces.name = "HalvinPieces"
+	add_child(_halvin_pieces)
+	_halvin_pieces.setup(_player)
+	_halvin_pieces.piece_seen.connect(_on_halvin_piece_seen)
+	_halvin_pieces.piece_collected.connect(_on_halvin_piece_collected)
 
 
 func _tick_level_systems(delta: float) -> void:
@@ -229,6 +251,9 @@ func _tick_level_systems(delta: float) -> void:
 		_peacemaker.global_position = _player.global_position
 	if _extraction != null:
 		_extraction.tick(delta)
+	if _halvin_pieces != null:
+		_halvin_pieces.tick(delta)
+	_tick_departure_confirmation()
 	if _active_duct != null:
 		# Gateando: el resto de sistemas del nivel espera — el
 		# jugador no está en ninguna zona transitable, está en
@@ -383,6 +408,51 @@ func _on_sensor_disabled(sensor: FloorSensor) -> void:
 	_show_message("Sensor de suelo desactivado desde su consola.", 3.0)
 
 
+## Etapa 4: recoger una pieza de LA HALVIN-GUN va en el gancho
+## FIRST de la cadena — antes que los recogibles comunes y las
+## estaciones: llegar al mueble de un escondite y pulsar [E] es
+## primero la pieza (la estación del taller sigue a un segundo
+## [E], ya sin la pieza en medio). La concesión del componente
+## la hace _on_halvin_piece_collected al escuchar la señal.
+func _try_level_interact_first() -> bool:
+	if _halvin_pieces == null or _player == null:
+		return false
+	var piece_id := _halvin_pieces.nearest_collectable(
+		_player.global_position)
+	if piece_id == "":
+		return false
+	return _halvin_pieces.collect(piece_id)
+
+
+## La pieza entró en el registro como VISTA (distancia y línea
+## de visión reales, canal justo del sistema): se anota y se
+## dice una sola vez — el registro la guarda con su zona.
+func _on_halvin_piece_seen(piece_id: String) -> void:
+	Telemetry.record("halvin_piece_seen", {
+		"id": piece_id, "zone": _halvin_pieces.zone_of(piece_id)})
+	_show_message("Pieza vista: %s — %s. El registro la anota como VISTA: queda por recoger." % [
+		_halvin_pieces.name_of(piece_id),
+		_halvin_pieces.zone_of(piece_id)], 4.0)
+
+
+## La pieza se recogió: el componente pasa a Frankenstein por
+## el camino de siempre, la telemetría lo anota y el objetivo
+## se refresca (PIEZAS n/5 sale del conteo de Frankenstein).
+func _on_halvin_piece_collected(piece_id: String) -> void:
+	if _frank != null:
+		_frank.collect_component(piece_id)
+	Telemetry.record("halvin_piece_collected", {
+		"id": piece_id, "zone": _halvin_pieces.zone_of(piece_id)})
+	var msg := "Pieza de LA HALVIN-GUN: %s (%d/5) — recogida en %s." % [
+		_halvin_pieces.name_of(piece_id),
+		_halvin_pieces.collected_count(),
+		_halvin_pieces.zone_of(piece_id)]
+	if _halvin_pieces.all_collected():
+		msg += " Ya están las 5: ensambla LA HALVIN-GUN en el TALLER (oeste)."
+	_show_message(msg, 4.5)
+	_update_objective()
+
+
 ## Derribar un rack es herramienta de huida: va en el gancho
 ## mid de la cadena de interacción, en la misma posición que
 ## la guía manda (tras las estaciones, antes de las puertas de
@@ -502,6 +572,53 @@ func _on_final_reconstruction_started_level() -> void:
 	_show_message("CONTENCIÓN: el Banco sella la puerta del Archivo. La esclusa conserva sus dos accesos: el portal y la antesala.", 5.0)
 
 
+## Etapa 4 · la retención de la esclusa (propuesta aprobada):
+## con la salida abierta y piezas SIN recoger, la primera
+## llegada al punto de extracción NO completa el bloque: se
+## muestra el aviso del registro (qué queda, dónde se vio lo
+## visto, cuántas faltan por localizar — nunca el mapa de lo
+## no visto) y la salida queda retenida. La confirmación es
+## una SEGUNDA acción deliberada: pulsar [E] junto al punto
+## (ver _tick_departure_confirmation) o entrar de nuevo en la
+## zona tras el aviso. Con las 5 recogidas, no hay retención.
+func _extraction_departure_blocked() -> bool:
+	if _halvin_pieces == null or _extraction == null or not _exit_open:
+		return false
+	if _halvin_pieces.all_collected() or _extraction.departure_confirmed:
+		return false
+	if _departure_warned:
+		_extraction.confirm_departure()
+		Telemetry.record("extraction_departure_confirmed",
+			{"via": "reentrada"})
+		return false
+	_departure_warned = true
+	var rep := _halvin_pieces.missing_report()
+	Telemetry.record("extraction_departure_warned", {
+		"vistas": (rep["seen"] as Array).size(),
+		"sin_localizar": int(rep["unseen_count"])})
+	_show_message(_halvin_pieces.warning_text(), 9.0)
+	return true
+
+
+## La confirmación por tecla: avisado y junto al punto de
+## extracción, [E] confirma la salida y el cierre sigue su
+## curso normal (la extracción completa en _finish_escape).
+func _tick_departure_confirmation() -> void:
+	if not _departure_warned or _finished or _extraction == null:
+		return
+	if _extraction.departure_confirmed or _player == null:
+		return
+	if _player.global_position.distance_to(
+			ExtractionGate.DESIGN_POSITION) > 3.5:
+		return
+	if Input.is_action_just_pressed("interact"):
+		_extraction.confirm_departure()
+		Telemetry.record("extraction_departure_confirmed",
+			{"via": "tecla"})
+		_show_message("Sales sin todas las piezas de LA HALVIN-GUN. El registro conserva cuáles quedaron vistas.", 4.0)
+		_finish_escape()
+
+
 ## La salida se abrió: la extracción se ACTIVA (su puerta se
 ## abre en el tick del sistema y su resplandor se enciende).
 ## Cruzar el portal ya no basta: hay que cruzar la esclusa
@@ -513,6 +630,20 @@ func _on_exit_opened_level() -> void:
 
 
 func _extra_prompts() -> String:
+	# Etapa 4: la confirmación de salida retenida manda junto
+	# al punto de extracción; recoger una pieza manda en su
+	# mueble. Ambos prompts van antes que los de la Etapa 2.
+	if _departure_warned and _extraction != null \
+			and not _extraction.departure_confirmed \
+			and _player != null \
+			and _player.global_position.distance_to(
+				ExtractionGate.DESIGN_POSITION) <= 3.5:
+		return "[E] Salir igualmente — quedan piezas de LA HALVIN-GUN sin recoger"
+	if _halvin_pieces != null and _player != null:
+		var pid := _halvin_pieces.nearest_collectable(
+			_player.global_position)
+		if pid != "":
+			return "[E] Recoger: %s" % _halvin_pieces.name_of(pid)
 	var term := _nearest_usable_terminal()
 	if term != null:
 		return term.get_prompt()
@@ -597,8 +728,17 @@ func _arsenal_snapshot() -> Array:
 			live["halvin"] = {"state": "FUEL %d" % int(
 				_frank.get("scrap_fuel"))}
 		else:
-			live["halvin"] = {"state": "PIEZAS %d/5" % int(
-				_frank.call("components_collected"))}
+			# Sin ensamblar, la rueda muestra el registro de la
+			# cacería (Etapa 4): cuántas van y en qué zonas se ha
+			# VISTO alguna sin recoger — el registro en la rueda,
+			# sin marcadores en el mundo para lo no visto.
+			var st := "PIEZAS %d/5" % int(
+				_frank.call("components_collected"))
+			if _halvin_pieces != null:
+				var seen_txt := _halvin_pieces.seen_zones_text()
+				if seen_txt != "":
+					st += " · VISTA: " + seen_txt
+			live["halvin"] = {"state": st}
 	if _peacemaker:
 		live["peacemaker"] = {
 			"ammo": int(_peacemaker.get("ammo_in_chamber")),

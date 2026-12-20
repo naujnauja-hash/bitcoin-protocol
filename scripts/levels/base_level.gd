@@ -891,6 +891,11 @@ func _on_extraction_body_entered(body: Node3D) -> void:
 	if not _uses_extraction_gate():
 		return
 	if body.is_in_group("player"):
+		# El bloque puede RETENER esta salida (aviso + confirmación
+		# deliberada, Etapa 4 del 001): el gancho decide y avisa;
+		# por defecto ningún bloque retiene nada.
+		if _extraction_departure_blocked():
+			return
 		_finish_escape()
 
 
@@ -1433,6 +1438,15 @@ func _on_exit_opened_level() -> void:
 ## su esclusa (el 001, Etapa 2, §4.9), en vez de completarse al
 ## cruzar el portal. Por defecto, no: el portal es el cierre.
 func _uses_extraction_gate() -> bool:
+	return false
+
+
+## Si el bloque RETIENE la salida en el punto de extracción
+## esta vez (el 001 con piezas de LA HALVIN-GUN sin recoger,
+## Etapa 4): el nivel que lo sobrescribe muestra su aviso y
+## arma su confirmación ANTES de devolver true. Por defecto,
+## ninguna retención: la extracción completa como siempre.
+func _extraction_departure_blocked() -> bool:
 	return false
 
 

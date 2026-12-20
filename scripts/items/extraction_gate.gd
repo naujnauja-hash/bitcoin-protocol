@@ -58,6 +58,13 @@ const DOOR_RISE_SPEED := 1.6
 
 ## La extracción ya acepta al jugador (código reconstruido).
 var is_active := false
+## Salida confirmada a sabiendas (Etapa 4, propuesta de
+## escondites aprobada 2026-12-20): el nivel puede RETENER la
+## primera llegada al punto si quedan piezas de LA HALVIN-GUN
+## sin recoger — avisa y exige una confirmación deliberada.
+## Este sistema solo guarda el hecho; qué retiene y qué avisa
+## lo decide el nivel (gancho _extraction_departure_blocked).
+var departure_confirmed := false
 ## Momento 1 cumplido: SEARCH sostenido del Banco en marcha.
 var pressure_started := false
 ## Momento 2 cumplido: la escalada de contención ya se ejecutó
@@ -99,6 +106,15 @@ func activate() -> bool:
 	if _light:
 		_light.light_color = Color(1.0, 0.55, 0.1)
 		_light.light_energy = 3.0
+	return true
+
+
+## La confirmación deliberada de salida (segunda acción del
+## jugador tras el aviso): una sola vez, no se deshace.
+func confirm_departure() -> bool:
+	if departure_confirmed:
+		return false
+	departure_confirmed = true
 	return true
 
 
