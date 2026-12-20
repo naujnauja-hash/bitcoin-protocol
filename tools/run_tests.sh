@@ -491,6 +491,31 @@ else
 	printf "%-16s %10s %7s %7ss %s\n" "test_zone_l" "$ZL_PASSES" "0" "$((ZL_END - ZL_START))" "OK"
 fi
 rm -f "$ZL_LOG"
+# Cerebro del Banquero (Etapa 2, sesión 1 — T1/T2 reescritas):
+# percepción unificada (matriz de visión con negativas: pared,
+# cono, distancia, ocultación, agachado tras pared baja; anillos
+# 32/16/8) y telemetría (registro, informe, guardado), con el
+# Banco REAL del 001: patrulla sin saber dónde está el jugador,
+# oye un evento y va a su posición (no a la del jugador), ve y
+# caza, y al perder el rastro no aprende la nueva posición.
+PC_LOG="$(mktemp)"
+PC_START=$(date +%s)
+timeout 300 "$GODOT" --headless --path . "res://tools/test_perception.tscn" > "$PC_LOG" 2>&1
+PC_CODE=$?
+PC_END=$(date +%s)
+PC_PASSES=$(grep -c "^PASS " "$PC_LOG" || true)
+PC_FAILS=$(grep -c "^FAIL " "$PC_LOG" || true)
+PC_SCRIPTERR=$(grep -c "SCRIPT ERROR" "$PC_LOG" || true)
+PC_NAVERR=$(grep -c "before first map synchronization" "$PC_LOG" || true)
+if [ "$PC_CODE" -ne 0 ] || [ "$PC_FAILS" -ne 0 ] || [ "$PC_SCRIPTERR" -ne 0 ] || [ "$PC_NAVERR" -ne 0 ]; then
+	printf "%-16s %10s %7s %7ss %s\n" "test_perception" "$((PC_PASSES + PC_FAILS))" "$PC_FAILS" "$((PC_END - PC_START))" "FALLA (exit=$PC_CODE fail=$PC_FAILS script_error=$PC_SCRIPTERR nav_error=$PC_NAVERR)"
+	cp "$PC_LOG" "/tmp/run_tests-perception.log"
+	echo "  registro de la falla: /tmp/run_tests-perception.log"
+	TOTAL_FAIL=1
+else
+	printf "%-16s %10s %7s %7ss %s\n" "test_perception" "$PC_PASSES" "0" "$((PC_END - PC_START))" "OK"
+fi
+rm -f "$PC_LOG"
 # Flujo completo de la Tarea 7 (menú → 001 → pausa → transición
 # → 002 → menú → Continuar): cierra la suite porque recorre el
 # arranque real del juego de principio a fin.
