@@ -76,6 +76,22 @@ var coin_bag_attached := false
 
 func set_coin_bag_attached(attached: bool) -> void:
 	coin_bag_attached = attached
+## Conducto (Etapa 2 del Bloque 001, §4.2): mientras in_duct, el
+## jugador gatea dentro del vano — inmóvil para la física, en
+## silencio y con ocultación total (DuctLink.CONCEALMENT); el
+## nivel lo mueve de boca a boca al completar el tránsito. El
+## Banco Central no cabe en el conducto: no hay captura dentro.
+var in_duct := false
+
+
+func enter_duct() -> void:
+	in_duct = true
+	velocity = Vector3.ZERO
+	current_noise_level = 0.0
+
+
+func exit_duct() -> void:
+	in_duct = false
 ## Verdadero mientras la cámara está en modo cerrado (escondido o el
 ## brazo colapsó contra una pared): el modelo no se renderiza.
 var camera_close_active := false
@@ -156,6 +172,14 @@ func get_camera() -> Camera3D:
 
 
 func _physics_process(delta: float) -> void:
+	if in_duct:
+		# Gateando dentro del vano: sin movimiento físico ni
+		# ruido; el nivel avanza el tránsito y lo saca por la
+		# otra boca. La cámara sigue libre, como escondido.
+		velocity = Vector3.ZERO
+		current_noise_level = 0.0
+		_update_camera(delta)
+		return
 	if is_hiding:
 		# Inmóvil y en silencio dentro del escondite; la cámara sigue libre.
 		velocity = Vector3.ZERO
@@ -276,6 +300,8 @@ func stamina_fraction() -> float:
 ## suma su bono ambiental (fase 4) solo si no se corre. Fuera de un
 ## escondite nunca llega a ocultación total: tope 0.85.
 func effective_concealment() -> float:
+	if in_duct:
+		return DuctLink.CONCEALMENT
 	if is_hiding:
 		return hiding_concealment
 	var base := 0.3 if is_crouching else 0.0
