@@ -9,7 +9,7 @@ extends Node
 ##   1. cada acción jugable tiene evento de teclado Y de mando
 ##      (botón o eje), salvo look_* (solo mando: el ratón es la
 ##      cámara de teclado) y el ratón mismo;
-##   2. los botones concretos del mando: interactuar ✕/A (0),
+##   2. los botones concretos del mando: interactuar □/X (2),
 ##      agacharse ○/B (1), EMP □/X (2), Flipper △/Y (3), correr
 ##      L3 (7), pausa Options/Menu (6);
 ##   3. la rueda del arsenal: «inventory» responde a Tab, al
@@ -24,10 +24,15 @@ extends Node
 ##      BaseLevel usa para abrir y confirmar la rueda).
 ##   7. el brinco del jugador (decisión de Sr. Stone, 2026-12-20):
 ##      «jump» con Espacio en teclado y el botón estándar de
-##      brinco de cada mando, ✕/A (botón 0) — el mismo botón que
-##      «interact», tal como manda la especificación; un evento
-##      sintético de Espacio y otro de botón 0 se reconocen
-##      como «jump» pulsada.
+##      brinco de cada mando, ✕/A (botón 0); un evento sintético
+##      de Espacio y otro de botón 0 se reconocen como «jump»
+##      pulsada;
+##   8. la separación brinco/interactuar (decisión de Sr. Stone,
+##      2026-12-20): «interact» deja el botón 0 y pasa al botón 2
+##      (□ en PlayStation, X en Xbox) — el teclado no cambia (E);
+##      un evento sintético de botón 2 se reconoce como
+##      «interact» pulsada y uno de botón 0 ya NO se reconoce
+##      como «interact».
 
 var _assert: TestAssert
 
@@ -76,8 +81,8 @@ func _ready() -> void:
 		_assert.check(_has_joy(action), "controles: %s tiene mando" % action)
 
 	# --- 2. Botones concretos del mando ---------------------------
-	_assert.check(_has_joy_button("interact", JOY_BUTTON_A), "controles: interactuar = botón 0 (✕/A)")
-	_assert.check(_has_joy_button("jump", JOY_BUTTON_A), "controles: brincar = botón 0 (✕/A, el estándar de brinco; compartido con interactuar por especificación)")
+	_assert.check(_has_joy_button("interact", JOY_BUTTON_X), "controles: interactuar = botón 2 (□/X, separado del brinco por decisión de Sr. Stone 2026-12-20)")
+	_assert.check(_has_joy_button("jump", JOY_BUTTON_A), "controles: brincar = botón 0 (✕/A, el estándar de brinco)")
 	_assert.check(_has_joy_button("crouch", JOY_BUTTON_B), "controles: agacharse = botón 1 (○/B)")
 	_assert.check(_has_joy_button("emp", JOY_BUTTON_X), "controles: EMP = botón 2 (□/X)")
 	_assert.check(_has_joy_button("flipper", JOY_BUTTON_Y), "controles: Flipper = botón 3 (△/Y)")
@@ -115,5 +120,12 @@ func _ready() -> void:
 	cross.button_index = JOY_BUTTON_A
 	cross.pressed = true
 	_assert.check(cross.is_action_pressed("jump"), "controles: botón 0 (✕/A) se reconoce como «jump» pulsada")
+
+	# --- 8. Separación: botón 2 = «interact», botón 0 ya no ------
+	var square := InputEventJoypadButton.new()
+	square.button_index = JOY_BUTTON_X
+	square.pressed = true
+	_assert.check(square.is_action_pressed("interact"), "controles: botón 2 (□/X) se reconoce como «interact» pulsada")
+	_assert.check(not cross.is_action_pressed("interact"), "controles: botón 0 (✕/A) ya NO se reconoce como «interact» (es solo del brinco)")
 
 	_assert.finish()
