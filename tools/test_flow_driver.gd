@@ -170,9 +170,17 @@ func _play_level_001() -> void:
 	_lvl.call("_on_exit_body_entered", _player)
 	A.ok(not bool(_lvl.get("_finished")),
 		"el portal del 001 ya no completa el bloque: da a la esclusa")
+	# Etapa 4 (propuesta de escondites APROBADA por Sr. Stone,
+	# 2026-12-20): esta ruta no recoge ninguna pieza de LA
+	# HALVIN-GUN, así que la esclusa primero AVISA y retiene la
+	# salida; la confirmación deliberada del jugador (aquí, la
+	# reentrada tras el aviso) es la que completa el bloque.
+	_lvl.call("_on_extraction_body_entered", _player)
+	A.ok(not bool(_lvl.get("_finished")),
+		"sin piezas, la esclusa avisa y retiene la salida del 001")
 	_lvl.call("_on_extraction_body_entered", _player)
 	A.ok(bool(_lvl.get("_finished")),
-		"el punto de extracción sí completa el bloque 001")
+		"el punto de extracción sí completa el bloque 001 (salida confirmada)")
 	_set_state("wait_transition", 15.0)
 
 
