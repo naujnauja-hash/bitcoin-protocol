@@ -963,6 +963,27 @@ else
 	printf "%-16s %10s %7s %7ss %s\n" "test_quaternius" "$QT_PASSES" "0" "$((QT_END - QT_START))" "OK"
 fi
 rm -f "$QT_LOG"
+# Avisos según el dispositivo (Paso 2, punto 2 — la capa de
+# retroalimentación): los prompts del HUD muestran el glifo
+# del dispositivo en uso, derivado del InputMap real; en
+# teclado el texto sale idéntico (huella dorada intacta).
+IP_LOG="$(mktemp)"
+IP_START=$(date +%s)
+timeout 120 "$GODOT" --headless --path . "res://tools/test_input_prompts.tscn" > "$IP_LOG" 2>&1
+IP_CODE=$?
+IP_END=$(date +%s)
+IP_PASSES=$(grep -c "^PASS " "$IP_LOG" || true)
+IP_FAILS=$(grep -c "^FAIL " "$IP_LOG" || true)
+IP_SCRIPTERR=$(grep -c "SCRIPT ERROR" "$IP_LOG" || true)
+if [ "$IP_CODE" -ne 0 ] || [ "$IP_FAILS" -ne 0 ] || [ "$IP_SCRIPTERR" -ne 0 ]; then
+	printf "%-16s %10s %7s %7ss %s\n" "test_input_prompts" "$((IP_PASSES + IP_FAILS))" "$IP_FAILS" "$((IP_END - IP_START))" "FALLA (exit=$IP_CODE fail=$IP_FAILS script_error=$IP_SCRIPTERR)"
+	cp "$IP_LOG" "/tmp/run_tests-input-prompts.log"
+	echo "  registro de la falla: /tmp/run_tests-input-prompts.log"
+	TOTAL_FAIL=1
+else
+	printf "%-16s %10s %7s %7ss %s\n" "test_input_prompts" "$IP_PASSES" "0" "$((IP_END - IP_START))" "OK"
+fi
+rm -f "$IP_LOG"
 if [ "$TOTAL_FAIL" -ne 0 ]; then
 	echo "SUITE: FALLO"
 	exit 1
