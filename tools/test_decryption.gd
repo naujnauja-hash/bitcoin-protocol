@@ -144,6 +144,53 @@ func _ready() -> void:
 	_assert.check(String(entries[4]["world_text"]) == "B4",
 		"inventario: conserva el texto del mundo junto a la pieza real")
 
+	# --- 6. Integración en el Bloque 001 (paso 2, 2026-12-20) ----
+	# Los datos del bloque (level_01.gd) reflejan el registro del
+	# sistema: fragmento, puzzle y semilla de cada terminal salen
+	# de TERMINALS_001, y el orden del código final del nivel es
+	# el canónico con la transformación aplicada.
+	var lvl_script := load("res://scripts/levels/level_01.gd") as GDScript
+	var consts := lvl_script.get_script_constant_map()
+	var l_frags: Dictionary = consts["FRAGMENTS"]
+	var l_puzzles: Dictionary = consts["PUZZLES"]
+	var l_seeds: Dictionary = consts["PUZZLE_SEEDS"]
+	var data_ok := l_frags.size() == 5 and l_puzzles.size() == 5 \
+		and l_seeds.size() == 5
+	for t in DecryptionSystem.TERMINALS_001:
+		var nid := String(t["node_id"])
+		if String(l_frags.get(nid, "")) != String(t["piece"]) \
+				or String(l_puzzles.get(nid, "")) != String(t["puzzle_type"]) \
+				or int(l_seeds.get(nid, -1)) != int(t["seed"]):
+			data_ok = false
+	_assert.check(data_ok,
+		"integración: level_01 registra los 5 terminales del sistema (pieza, puzzle y semilla)")
+	var lvl_node: Node = lvl_script.new()
+	_assert.check(lvl_node.call("_ordered_fragments")
+		== ["7F", "A3", "9C", "E1", "4B"],
+		"integración: el orden del código final del 001 es el canónico de 5")
+	lvl_node.free()
+	# La escena del nivel coloca los dos terminales nuevos en el
+	# grupo de nodos, en las posiciones del diseño (§2).
+	var packed: PackedScene = load("res://scenes/levels/level_01.tscn")
+	var inst: Node = packed.instantiate()
+	var in_group := 0
+	for child in inst.get_children():
+		if child.is_in_group("bitcoin_nodes"):
+			in_group += 1
+	_assert.check(in_group == 5,
+		"integración: la escena del 001 tiene 5 nodos en el grupo bitcoin_nodes")
+	var node_j := inst.get_node_or_null("NodeJ") as Node3D
+	_assert.check(node_j != null
+		and node_j.position.is_equal_approx(Vector3(18, 0, -37))
+		and String(node_j.get("puzzle_type")) == "transaction_routing",
+		"integración: NodeJ está en el Archivo (18,0,-37) con Network Reconstruction")
+	var node_i := inst.get_node_or_null("NodeI") as Node3D
+	_assert.check(node_i != null
+		and node_i.position.is_equal_approx(Vector3(12, 0, 20.5))
+		and String(node_i.get("puzzle_type")) == "signal",
+		"integración: NodeI está en la Cisterna (12,0,20,5) con Signal Decryption")
+	inst.free()
+
 	_assert.finish()
 
 
