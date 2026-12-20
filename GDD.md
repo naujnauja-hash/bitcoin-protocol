@@ -2299,6 +2299,30 @@ y las cinemáticas de la historia). En el juego es **rastro, no escenario**:
 una pantalla con tickers, un cartel, un documento sobre el hormigón;
 ningún nivel adopta el casino como espacio de juego.
 
+### (g) Señalética y gradiente de materiales (directivas de Sr. Stone, 2026-12-20)
+
+**(i) La cara pública de la institución es CENTRAL BANK + CBDC:** la placa
+del banco dice «Central Bank»; las banderas, estandartes y pantallas
+llevan **CBDC** (y el motivo de los tres bloques dorados ascendentes de
+«la Ascensión de la economía»). **Lo único con marca Bitcoin es LA
+BÓVEDA** — la cámara donde el régimen acumula el bitcoin confiscado: su
+puerta en la Zona J lleva el ₿ porque es la puerta de la bóveda. Esto es
+señalética y marca, no la regla de paleta: el naranja Bitcoin sigue
+siendo la única luz cálida y la señal de juego (§12d). Un punto queda
+**ABIERTO** para la Etapa 5: qué pasa con el panel ₿ de la Zona F bajo
+esta regla.
+
+**(ii) El gradiente deterioro/lujo:** la decadencia de (b) vive en las
+**zonas de tránsito y del pueblo** (donde circula la gente: muelle,
+pasillos, ductos, anillo de mantenimiento — grime, humedad, desgaste);
+**donde están ELLOS, todo es lujo y mantenimiento**: las zonas del poder
+— el despacho del Banker en la Zona J, la Tesorería y la Esclusa en la
+Zona K — son **mármol, imponentes, cuidadas como un banco central real:
+tenebrosas, pero nunca arruinadas**. El contraste entre ambos mundos es
+deliberado y es parte del lenguaje del juego. Directivas íntegras:
+`DIRECTIVA-SENALETICA-CENTRAL-BANK-CBDC-2026-12-20.md` y
+`DIRECTIVA-CONTRASTE-DETERIORO-Y-LUJO-2026-12-20.md`.
+
 ---
 
 ## 13. Arquitectura técnica
