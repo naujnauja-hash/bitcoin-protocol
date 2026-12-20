@@ -152,12 +152,20 @@ func _physics_process(delta: float) -> void:
 					# con una caza extra de ~0 s).
 					_verdict()
 					return
+				# Limpieza SIN ventana de reavistamiento: primero
+				# el Banco vuelve al origen en PATROL, después el
+				# jugador sale del escondite y EN EL MISMO FRAME
+				# queda teletransportado lejos (47 m): entre
+				# partidas el Banco no puede abrir una persecución
+				# fantasma que contamine la telemetría medida
+				# (visto en la suite en las transiciones 1→2).
+				_reset_bank()
 				_level.call("_exit_hiding")
+				_player.global_position = Vector3(0, 0.95, 47)
 				_run += 1
 				if _run >= 3:
 					_verdict()
 				else:
-					_reset_bank()
 					_stage = 0
 					_t = 0.0
 
