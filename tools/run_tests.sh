@@ -769,6 +769,27 @@ else
 	printf "%-16s %10s %7s %7ss %s\n" "test_flow" "$FL_PASSES" "0" "$((FL_END - FL_START))" "OK"
 fi
 rm -f "$FL_LOG"
+# Arsenal y PEACEMAKER inicial (Etapa 3, EL JUGADOR): el sistema
+# ArsenalSystem con sus valores en un solo lugar y el ciclo del
+# 001 — empieza con 2 cartuchos y 0 de reserva, dispara con el
+# flujo del nivel, gasta 1 por disparo y sin reserva no pasa nada.
+AR_LOG="$(mktemp)"
+AR_START=$(date +%s)
+timeout 300 "$GODOT" --headless --path . "res://tools/test_arsenal.tscn" > "$AR_LOG" 2>&1
+AR_CODE=$?
+AR_END=$(date +%s)
+AR_PASSES=$(grep -c "^PASS " "$AR_LOG" || true)
+AR_FAILS=$(grep -c "^FAIL " "$AR_LOG" || true)
+AR_SCRIPTERR=$(grep -c "SCRIPT ERROR" "$AR_LOG" || true)
+if [ "$AR_CODE" -ne 0 ] || [ "$AR_FAILS" -ne 0 ] || [ "$AR_SCRIPTERR" -ne 0 ]; then
+	printf "%-16s %10s %7s %7ss %s\n" "test_arsenal" "$((AR_PASSES + AR_FAILS))" "$AR_FAILS" "$((AR_END - AR_START))" "FALLA (exit=$AR_CODE fail=$AR_FAILS script_error=$AR_SCRIPTERR)"
+	cp "$AR_LOG" "/tmp/run_tests-arsenal.log"
+	echo "  registro de la falla: /tmp/run_tests-arsenal.log"
+	TOTAL_FAIL=1
+else
+	printf "%-16s %10s %7s %7ss %s\n" "test_arsenal" "$AR_PASSES" "0" "$((AR_END - AR_START))" "OK"
+fi
+rm -f "$AR_LOG"
 if [ "$TOTAL_FAIL" -ne 0 ]; then
 	echo "SUITE: FALLO"
 	exit 1

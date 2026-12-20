@@ -139,12 +139,31 @@ var _guardian_was_waiting := false
 ## se fija en la esclusa. Sin temporizador de muerte.
 var _extraction: ExtractionGate = null
 
+## --- Etapa 3 · EL JUGADOR: el arsenal y la PEACEMAKER inicial --
+## El sistema ArsenalSystem (valores en un solo lugar) lleva el
+## inventario del bloque: en el 001 la PEACEMAKER es equipo
+## INICIAL con 2 cartuchos y SIN reserva (decisión de Sr. Stone,
+## 2026-12-19) — no se recoge del suelo como en el 011: se lleva
+## puesta desde la entrada y se dispara con [V] (weapon_fire),
+## con su ruido extremo de siempre y jamás contra el Banco.
+## GHOST nace bloqueada en la rueda (se encuentra) y LA
+## HALVIN-GUN sin construir (se ensambla en el taller).
+var _arsenal: ArsenalSystem = null
+var _peacemaker: Node = null
+
 
 func _uses_extraction_gate() -> bool:
 	return true
 
 
 func _register_level_systems() -> void:
+	_arsenal = ArsenalSystem.new()
+	_arsenal.apply_starting_loadout_001()
+	_peacemaker = Node3D.new()
+	_peacemaker.name = "PeacemakerWeapon"
+	_peacemaker.set_script(load("res://scripts/items/found_weapon.gd"))
+	add_child(_peacemaker)
+	_peacemaker.setup("peacemaker", ArsenalSystem.PEACEMAKER_START_RESERVE)
 	_extraction = ExtractionGate.new()
 	_extraction.name = "ExtractionGate"
 	add_child(_extraction)
@@ -227,6 +246,8 @@ func _register_level_systems() -> void:
 func _tick_level_systems(delta: float) -> void:
 	if _player == null:
 		return
+	if _peacemaker != null:
+		_peacemaker.global_position = _player.global_position
 	if _extraction != null:
 		_extraction.tick(delta)
 	if _active_duct != null:
@@ -601,3 +622,43 @@ func _on_coin_bag_triggered(_body: Node3D, trap: CoinBagTrap) -> void:
 func _on_coin_bag_cut_free(_body: Node3D) -> void:
 	_attached_bag = null
 	_show_message("Bolsa cortada. Pierna libre.", 3.0)
+
+
+## Disparo de la PEACEMAKER inicial con [V] (acción weapon_fire),
+## el mismo gesto que en los bloques donde se encuentra (008/011).
+func _handle_level_input(event: InputEvent) -> void:
+	if event.is_action_pressed("weapon_fire"):
+		_try_peacemaker_fire()
+
+
+## PEACEMAKER inicial (Etapa 3): sin blanco en rango no gasta
+## cartucho; sin cartuchos y sin reserva, [V] lo dice y no pasa
+## nada más. El disparo hace su ruido extremo por el Sound
+## Manager, se registra en el Director y en telemetría, e
+## incapacita drones/secuaces — jamás al Banco Central
+## (FoundWeapon lo excluye por grupo).
+func _try_peacemaker_fire() -> void:
+	if _arsenal == null or not _arsenal.has_piece("peacemaker"):
+		return
+	if _peacemaker == null or _finished:
+		return
+	if bool(_player.get("is_hiding")) or _active_node != null \
+			or _final_puzzle != null:
+		return
+	if _peacemaker.is_reloading():
+		return
+	if int(_peacemaker.get("ammo_in_chamber")) <= 0:
+		if _peacemaker.start_reload():
+			_show_message("PEACEMAKER: recargando...", 2.0)
+		else:
+			_show_message("PEACEMAKER sin munición: llevabas 2 cartuchos y no hay reserva en este bloque.", 2.5)
+		return
+	var target: Node3D = _peacemaker.fire()
+	if target == null:
+		_show_message("PEACEMAKER: ningún secuaz en rango (12 m).", 2.0)
+		return
+	Telemetry.record("peacemaker_fire", {"target": String(target.name)})
+	_emit_noise("peacemaker", _player.global_position, 1.0)
+	if _director and _director.has_method("register_weapon_use"):
+		_director.register_weapon_use("peacemaker")
+	_show_message("PEACEMAKER: %s incapacitado. TODO el bloque oyó ese disparo." % target.name, 3.5)
