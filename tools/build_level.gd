@@ -648,6 +648,16 @@ func _build_level() -> Node3D:
 	level.add_child(_build_chase_door("ChaseDoorEast", "puerta_este_z16", Vector3(4, 0, -16)))
 	level.add_child(_build_vault_window("VaultWindowWest", "ventana_oeste_z16", Vector3(-20, 0, -16)))
 	level.add_child(_build_vault_window("VaultWindowEast", "ventana_este_z16", Vector3(20, 0, -16)))
+	# SALVEDAD registrada (mínimo M5 del estudio de cobertura,
+	# 2026-12-20): esta ventana y la E<->K (28.5, -8) distan
+	# 11,7 m, bajo la regla interna de 14 m entre cortadores de
+	# la misma clase. Las recolocaciones que propone el estudio
+	# no cuadran con el nivel construido: llevar la E<->K a
+	# z=-14 las ACERCA (8,7 m), llevar esta a z=-20.5 la deja sin
+	# muro (en plena cámara norte, a 3 m del Nodo D), y el único
+	# vano libre de la columnata (x=12) ya lleva la trampa de
+	# bolsas (12, -16), que no se mueve. La pareja queda a 11,7 m
+	# como punto abierto para Sr. Stone; no se fuerza la cifra.
 
 	# Escondites (GDD §3G): armario oeste (C), mesa central-sur, armario este (E)
 	level.add_child(_build_hiding_spot("HideLockerWest", "armario_oeste_c", "locker", Vector3(-24, 0, 8)))
@@ -844,6 +854,29 @@ func _build_level() -> Node3D:
 	var zone_i := zone_i_ps.instantiate()
 	zone_i.name = "ZoneI"
 	level.add_child(zone_i)
+
+	# Mínimo M5 del estudio de cobertura (2026-12-20): el frente
+	# sur del núcleo solo tenía vanos abiertos. El vano E<->I
+	# gana su ventana saltable (barrera baja en el vano x=20 del
+	# muro sur; el Banco paga su salto o rodea por el corredor):
+	# la Cisterna suma su segundo cortador y el frente deja de
+	# ser un arco libre. Sin enlace de navegación, como las
+	# ventanas C<->L y E<->K: la malla la lee como obstáculo.
+	level.add_child(_build_vault_window("VaultWindowSouthI", "ventana_sur_i", Vector3(20, 0, 16.5)))
+
+	# Mínimo M5: LA SEGUNDA COMPUERTA del diseño (DISENO §4.4:
+	# «Canal de I · mamparo de la espina de L»). La del canal
+	# sellaba el paso K<->I mientras K no existía y la sesión de
+	# la Zona K la retiró al abrir el paso; vuelve ahora como lo
+	# que el diseño manda: una compuerta pesada FUNCIONAL en el
+	# vano x en [38, 42] del muro norte de I — el jugador la
+	# cruza libre y el Banco tarda 6,0 s en forzarla, como la de
+	# la espina de L. Su dintel propio queda embebido en el
+	# dintel de la zona (DintelNorteK), como el panel abierto
+	# queda embebido en el muro este del paso.
+	var compuerta_i := _build_chase_door("CompuertaCanalI", "compuerta_canal_i", Vector3(40, 0, 16.5))
+	compuerta_i.set("bank_force_delay", 6.0)
+	level.add_child(compuerta_i)
 
 	# Escondites de I (DISENO §4.2): armario del cuarto de bombas
 	# (+12, 19) y zona oscura bajo la pasarela (+30, 36).
