@@ -984,6 +984,28 @@ else
 	printf "%-16s %10s %7s %7ss %s\n" "test_input_prompts" "$IP_PASSES" "0" "$((IP_END - IP_START))" "OK"
 fi
 rm -f "$IP_LOG"
+# Arreglos del playtest 2026-12-20 (Paquete 1): la pose visual
+# agachada contra el suelo, la salida rotada de los escondites,
+# el cierre diferido de las puertas de persecución, el cruce
+# validado de las ventanas y el EMP contra sensores de suelo
+# (con su regla de no gastar la carga sin blancos).
+PF_LOG="$(mktemp)"
+PF_START=$(date +%s)
+timeout 300 "$GODOT" --headless --path . "res://tools/test_playtest_fixes.tscn" > "$PF_LOG" 2>&1
+PF_CODE=$?
+PF_END=$(date +%s)
+PF_PASSES=$(grep -c "^PASS " "$PF_LOG" || true)
+PF_FAILS=$(grep -c "^FAIL " "$PF_LOG" || true)
+PF_SCRIPTERR=$(grep -c "SCRIPT ERROR" "$PF_LOG" || true)
+if [ "$PF_CODE" -ne 0 ] || [ "$PF_FAILS" -ne 0 ] || [ "$PF_SCRIPTERR" -ne 0 ]; then
+	printf "%-16s %10s %7s %7ss %s\n" "test_playtest_fixes" "$((PF_PASSES + PF_FAILS))" "$PF_FAILS" "$((PF_END - PF_START))" "FALLA (exit=$PF_CODE fail=$PF_FAILS script_error=$PF_SCRIPTERR)"
+	cp "$PF_LOG" "/tmp/run_tests-playtest-fixes.log"
+	echo "  registro de la falla: /tmp/run_tests-playtest-fixes.log"
+	TOTAL_FAIL=1
+else
+	printf "%-16s %10s %7s %7ss %s\n" "test_playtest_fixes" "$PF_PASSES" "0" "$((PF_END - PF_START))" "OK"
+fi
+rm -f "$PF_LOG"
 if [ "$TOTAL_FAIL" -ne 0 ]; then
 	echo "SUITE: FALLO"
 	exit 1
