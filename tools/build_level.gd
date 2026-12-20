@@ -609,6 +609,13 @@ func _build_level() -> Node3D:
 	level.add_child(_build_node("NodeB", Vector3(-20, 0, -23.5), "hash"))
 	level.add_child(_build_node("NodeD", Vector3(20, 0, -23.5), "block_sequence"))
 	level.add_child(_build_node("NodeF", Vector3(0, 0, -25.0), "nonce"))
+	# Cinco computadoras (decisión de Sr. Stone, 2026-12-20): el
+	# Bloque 001 suma NodeJ en el Archivo (callejón central, hueco
+	# de las cámaras J-1/J-2) y NodeI en el cuarto de bombas de la
+	# Cisterna. Posiciones y tipos: DecryptionSystem.TERMINALS_001
+	# y DISENO-SISTEMA-CINCO-COMPUTADORAS-001-2026-12-20.md §2.
+	level.add_child(_build_node("NodeJ", Vector3(18, 0, -37), "transaction_routing"))
+	level.add_child(_build_node("NodeI", Vector3(12, 0, 20.5), "signal"))
 
 	# SIN drones en el Bloque 001 (decisión de Sr. Stone,
 	# 2026-12-20, DECISION-DRONES-DEL-WATCHER-2026-12-20.md):
