@@ -653,6 +653,29 @@ else
 	printf "%-16s %10s %7s %7ss %s\n" "test_ducts" "$DC_PASSES" "0" "$((DC_END - DC_START))" "OK"
 fi
 rm -f "$DC_LOG"
+# Espera rotativa del Guardian (Etapa 2 del Bloque 001, diseño
+# §4.6): 20 s por puesto en la ruta corta de la Zona K
+# (tesorería ↔ esclusa), nunca atrincherado; el mecanismo de
+# espera del cuerpo compartido solo actúa con patrol_wait_time
+# > 0 (Scouts y Guardianes de nodo no cambian), un ruido fuerte
+# la cancela y el nivel anota cada puesto en telemetría.
+GR_LOG="$(mktemp)"
+GR_START=$(date +%s)
+timeout 300 "$GODOT" --headless --path . "res://tools/test_guardian_rotation.tscn" > "$GR_LOG" 2>&1
+GR_CODE=$?
+GR_END=$(date +%s)
+GR_PASSES=$(grep -c "^PASS " "$GR_LOG" || true)
+GR_FAILS=$(grep -c "^FAIL " "$GR_LOG" || true)
+GR_SCRIPTERR=$(grep -c "SCRIPT ERROR" "$GR_LOG" || true)
+if [ "$GR_CODE" -ne 0 ] || [ "$GR_FAILS" -ne 0 ] || [ "$GR_SCRIPTERR" -ne 0 ]; then
+	printf "%-16s %10s %7s %7ss %s\n" "test_guardian_rotation" "$((GR_PASSES + GR_FAILS))" "$GR_FAILS" "$((GR_END - GR_START))" "FALLA (exit=$GR_CODE fail=$GR_FAILS script_error=$GR_SCRIPTERR)"
+	cp "$GR_LOG" "/tmp/run_tests-guardian_rotation.log"
+	echo "  registro de la falla: /tmp/run_tests-guardian_rotation.log"
+	TOTAL_FAIL=1
+else
+	printf "%-16s %10s %7s %7ss %s\n" "test_guardian_rotation" "$GR_PASSES" "0" "$((GR_END - GR_START))" "OK"
+fi
+rm -f "$GR_LOG"
 # Cerebro del Banquero (Etapa 2, sesión 1 — T1/T2 reescritas):
 # percepción unificada (matriz de visión con negativas: pared,
 # cono, distancia, ocultación, agachado tras pared baja; anillos
