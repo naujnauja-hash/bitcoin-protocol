@@ -12,6 +12,25 @@ extends CharacterBody3D
 ## NavigationAgent3D (ver PROPUESTA-CUERPOS-TAREA6.md §2.2).
 
 @export var patrol_points: Array[Node3D] = []
+## Espera al llegar a cada punto de patrulla (s). 0 = sin espera
+## (el comportamiento de siempre: Scouts, Hunters y Guardianes de
+## nodo no esperan). El Guardian de la esclusa del Bloque 001 lo
+## pone a GuardianDrone.COVERAGE_WAIT_SECONDS desde el nivel:
+## su cobertura es ROTATIVA (diseño del mapa §4.6) — 20 s en la
+## tesorería y 20 s en la esclusa, nunca atrincherado.
+@export var patrol_wait_time := 0.0:
+	set(value):
+		patrol_wait_time = value
+		# Reajustar el valor con una espera en curso la acorta
+		# hasta el nuevo valor (nunca la alarga): la espera
+		# restante no puede quedar por encima del valor vigente.
+		if _patrol_waiting:
+			_patrol_wait_left = minf(_patrol_wait_left, value)
+## Índices de la ruta donde SÍ se espera (si la lista no está
+## vacía): los demás puntos son pasos de tránsito que se cruzan
+## sin esperar — p. ej. el carril que rodea un obstáculo entre
+## dos puestos de cobertura. Vacía = se espera en todos.
+@export var patrol_wait_indices: Array[int] = []
 @export var patrol_speed := 2.2
 @export var chase_speed := 3.4
 @export var view_distance := 11.0
@@ -37,6 +56,9 @@ var _noise_timer := 0.0
 var _player: Node3D
 var _bank: Node3D
 var _patrol_index := 0
+## Espera rotativa en curso en el punto de patrulla actual.
+var _patrol_waiting := false
+var _patrol_wait_left := 0.0
 var _disable_timer := 0.0
 var _detect_timer := 0.0
 var _alert_cooldown := 0.0
@@ -201,6 +223,28 @@ func get_noise_target() -> Vector3:
 	return _noise_target
 
 
+## Espera rotativa (patrulla con espera): ¿está quieto en su
+## puesto cumpliendo la espera de cobertura?
+func is_patrol_waiting() -> bool:
+	return _patrol_waiting
+
+
+## Segundos que le quedan de espera en el puesto actual.
+func patrol_wait_remaining() -> float:
+	return _patrol_wait_left
+
+
+## Índice del punto de patrulla vigente (el puesto donde espera
+## o hacia el que vuela).
+func current_patrol_index() -> int:
+	return _patrol_index
+
+
+func _cancel_patrol_wait() -> void:
+	_patrol_waiting = false
+	_patrol_wait_left = 0.0
+
+
 func _physics_process(delta: float) -> void:
 	_bob += delta
 	_noise_timer = maxf(_noise_timer - delta, 0.0)
@@ -225,6 +269,7 @@ func _physics_process(delta: float) -> void:
 	var target := Vector3.ZERO
 	var speed := patrol_speed
 	if sees or detection > 0.4:
+		_cancel_patrol_wait()
 		# Se acerca al jugador manteniendo ~3 m: presión sin tocarlo.
 		if _player:
 			var to_p := _player.global_position - global_position
@@ -235,6 +280,7 @@ func _physics_process(delta: float) -> void:
 				target = global_position
 			speed = chase_speed
 	elif _noise_timer > 0.0:
+		_cancel_patrol_wait()
 		# Investigar el último ruido oído hasta llegar a su origen.
 		target = _noise_target
 		if Vector2(global_position.x - target.x, global_position.z - target.z).length() < 1.2:
@@ -243,9 +289,29 @@ func _physics_process(delta: float) -> void:
 		var p := patrol_points[_patrol_index]
 		if p:
 			target = p.global_position
-			if Vector2(global_position.x - target.x, global_position.z - target.z).length() < 1.0:
-				_patrol_index = (_patrol_index + 1) % patrol_points.size()
-				target = patrol_points[_patrol_index].global_position
+			var flat_dist := Vector2(global_position.x - target.x,
+				global_position.z - target.z).length()
+			if _patrol_waiting:
+				# Cobertura rotativa: quieto en el puesto hasta que
+				# la espera se cumple; solo entonces rota al otro.
+				_patrol_wait_left -= delta
+				target = global_position
+				if _patrol_wait_left <= 0.0:
+					_patrol_waiting = false
+					_patrol_wait_left = 0.0
+					_patrol_index = (_patrol_index + 1) % patrol_points.size()
+					target = patrol_points[_patrol_index].global_position
+			elif flat_dist < 1.0:
+				var waits_here := patrol_wait_time > 0.0 and (
+					patrol_wait_indices.is_empty()
+					or patrol_wait_indices.has(_patrol_index))
+				if waits_here:
+					_patrol_waiting = true
+					_patrol_wait_left = patrol_wait_time
+					target = global_position
+				else:
+					_patrol_index = (_patrol_index + 1) % patrol_points.size()
+					target = patrol_points[_patrol_index].global_position
 
 	if target != Vector3.ZERO:
 		var dest := Vector3(target.x, hover_height + sin(_bob * 2.0) * 0.15, target.z)
