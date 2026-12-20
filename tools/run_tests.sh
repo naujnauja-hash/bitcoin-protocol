@@ -579,6 +579,31 @@ else
 	printf "%-16s %10s %7s %7ss %s\n" "test_racks" "$RK_PASSES" "0" "$((RK_END - RK_START))" "OK"
 fi
 rm -f "$RK_LOG"
+# Terminales del Ledger (Etapa 2 del Bloque 001, diseño §4.8):
+# constantes 3 s / ruido 0,5, posiciones J (0,−44) y K (+44,−26),
+# consulta sostenida con reinicio al soltar o alejarse, el
+# Director anotando la costumbre y el calor por zona
+# (fría/templada/caliente), el informe SOLO con estados por
+# zona (sin coordenadas ni posiciones), el ciclo del 001
+# ([E] sostenido consulta, telemetría cuenta) y ningún
+# terminal en el 002.
+LD_LOG="$(mktemp)"
+LD_START=$(date +%s)
+timeout 300 "$GODOT" --headless --path . "res://tools/test_ledger.tscn" > "$LD_LOG" 2>&1
+LD_CODE=$?
+LD_END=$(date +%s)
+LD_PASSES=$(grep -c "^PASS " "$LD_LOG" || true)
+LD_FAILS=$(grep -c "^FAIL " "$LD_LOG" || true)
+LD_SCRIPTERR=$(grep -c "SCRIPT ERROR" "$LD_LOG" || true)
+if [ "$LD_CODE" -ne 0 ] || [ "$LD_FAILS" -ne 0 ] || [ "$LD_SCRIPTERR" -ne 0 ]; then
+	printf "%-16s %10s %7s %7ss %s\n" "test_ledger" "$((LD_PASSES + LD_FAILS))" "$LD_FAILS" "$((LD_END - LD_START))" "FALLA (exit=$LD_CODE fail=$LD_FAILS script_error=$LD_SCRIPTERR)"
+	cp "$LD_LOG" "/tmp/run_tests-ledger.log"
+	echo "  registro de la falla: /tmp/run_tests-ledger.log"
+	TOTAL_FAIL=1
+else
+	printf "%-16s %10s %7s %7ss %s\n" "test_ledger" "$LD_PASSES" "0" "$((LD_END - LD_START))" "OK"
+fi
+rm -f "$LD_LOG"
 # Cerebro del Banquero (Etapa 2, sesión 1 — T1/T2 reescritas):
 # percepción unificada (matriz de visión con negativas: pared,
 # cono, distancia, ocultación, agachado tras pared baja; anillos

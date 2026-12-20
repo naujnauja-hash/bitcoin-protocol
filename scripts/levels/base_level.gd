@@ -789,6 +789,12 @@ func _on_node_completed(n: Node3D) -> void:
 		if _puzzle_started_msec > 0:
 			secs = float(Time.get_ticks_msec() - _puzzle_started_msec) / 1000.0
 		_director.register_puzzle_completed(String(n.name), secs)
+		# El Ledger (Bloque 001, §4.8) lee la actividad por zona
+		# del Director: completar un nodo suma a SU zona (evento
+		# recibido por el canal normal, nunca posición del
+		# jugador).
+		if _sound and _director.has_method("register_zone_activity"):
+			_director.register_zone_activity(_sound.zone_at(n.global_position))
 	fragments_collected += 1
 	_set_screen(n, Color(0.2, 1.0, 0.45))
 	_show_message("NODO %s COMPLETADO - Fragmento del codigo: %s  (%d/%d)" % [
@@ -809,6 +815,8 @@ func _on_node_exploded(n: Node3D) -> void:
 	_on_node_exploded_level(String(n.name))
 	if _director and _director.has_method("register_computer_explosion"):
 		_director.register_computer_explosion()
+		if _sound and _director.has_method("register_zone_activity"):
+			_director.register_zone_activity(_sound.zone_at(n.global_position))
 	_set_screen(n, Color(1.0, 0.1, 0.1))
 	_cooldowns[n.name] = 10.0
 	_alarm_timer = 5.0
