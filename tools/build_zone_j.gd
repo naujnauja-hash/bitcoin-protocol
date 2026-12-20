@@ -143,6 +143,23 @@ func _ready() -> void:
 	_block(root, "Fila3EsteCentro", AABB(Vector3(12, 0, -44.6), Vector3(16, 3, 1.2)), _mat_pillar)
 	_block(root, "Fila3Este", AABB(Vector3(41, 0, -44.6), Vector3(5, 3, 1.2)), _mat_pillar)
 
+	# Filas transversales del callejón central (mínimos M6/M7
+	# del estudio de cobertura, 2026-12-20): el callejón entre
+	# las filas 1 y 2 corría ~92 m sin romper la línea de visión
+	# — el tramo recto más largo del mapa, el doble del techo
+	# sano (~40 m). Dos estanterías perpendiculares lo parten en
+	# tramos de 30,4 / 31,8 / 27,4 m, y de paso acortan su loop
+	# a vueltas de decisión. Cada una se planta sobre un hueco
+	# alineado de las filas (oeste: el de x en [-18, -10] de las
+	# filas 1 y 2; este: el de x en [14, 22] de la fila 2) y deja
+	# DOS pasos a sus lados dentro del propio hueco, como los
+	# gyms de DbD: recurso sin fortín. SALVEDAD frente al
+	# estudio: pedía UNA fila; una sola dejaba tramos de ~45 m,
+	# todavía sobre el mínimo M6 — van dos y los tramos quedan
+	# todos <= 35 m.
+	_block(root, "FilaTransversalOeste", AABB(Vector3(-15.6, 0, -38.4), Vector3(1.2, 3, 3.8)), _mat_pillar)
+	_block(root, "FilaTransversalEste", AABB(Vector3(17.4, 0, -38.4), Vector3(1.2, 3, 3.8)), _mat_pillar)
+
 	# El despacho del Banquero, SELLADO (DISENO §2.3/§4.8):
 	# ~8 x 6 m en el centro-norte; el muro norte de la zona es su
 	# fondo. Sin ningún vano: la puerta de bóveda es un panel
