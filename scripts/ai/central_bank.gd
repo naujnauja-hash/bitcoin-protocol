@@ -25,9 +25,18 @@ enum State {
 	CONTAINMENT,
 }
 
-@export var patrol_speed := 2.0
-@export var chase_speed := 4.5
-@export var search_speed := 2.8
+## Velocidades de la fila «Banco Central» de la tabla aprobada
+## («NUESTROS NÚMEROS» §7): patrulla 3,2 — debe poder evitarse con
+## ruta y sigilo; su amenaza es la red, no las piernas —,
+## investigación 3,8 — acercarse a mirar no es perseguir — y
+## persecución 4,6 — la brecha íntegra de 0,6 m/s sobre el jugador
+## que corre (4,0): en campo abierto alcanza, en los loops manda
+## la arquitectura. (La clase 4,4 de THE BANKER es de SU cuerpo:
+## Perception.BANKER_CLASS_SPEED; no se mezcla con esta fila.)
+@export var patrol_speed := 3.2
+@export var investigate_speed := 3.8
+@export var chase_speed := 4.6
+@export var search_speed := 3.8
 ## Distancia máxima a la que un sonido puede llegarle (antes de intensidad).
 @export var hearing_range := 30.0
 ## Visión: distancia y semiángulo del cono visual, en grados.
@@ -218,7 +227,7 @@ func _physics_process(delta: float) -> void:
 		State.PATROL:
 			_patrol()
 		State.INVESTIGATE:
-			if _move_to(last_known_position, patrol_speed * patrol_speed_multiplier * room_speed_multiplier):
+			if _move_to(last_known_position, investigate_speed * patrol_speed_multiplier * room_speed_multiplier):
 				_set_state(State.SEARCH)
 		State.SEARCH:
 			_search(delta)
@@ -239,10 +248,32 @@ func _perception_tick(delta: float) -> void:
 
 	if _perception_timer <= 0.0:
 		_perception_timer = 0.15
-		if _can_see_player():
-			player_spotted(_player.global_position)
+		var sense := _sense_player()
+		if bool(sense.get("visible", false)):
+			var exposure := float(sense.get("exposure", 0.0))
+			if current_state == State.CHASE or exposure >= 0.99:
+				# Cuerpo entero a la vista (o ya en persecución, donde
+				# cualquier vistazo refresca el rastro): detección
+				# inmediata, como siempre.
+				player_spotted(_player.global_position)
+			else:
+				# Detección GRADUAL por exposición (T1 de la guía):
+				# ver una parte del cuerpo expone poco y solo levanta
+				# sospecha; la sospecha llena caza, y a mitad de
+				# sospecha el Banco va a mirar (INVESTIGATE) sin saber
+				# aún qué ha visto.
+				suspicion = minf(suspicion + exposure * SIGHT_GAIN, 1.0)
+				if suspicion >= 1.0:
+					player_spotted(_player.global_position)
+				elif suspicion >= 0.45 and current_state == State.PATROL:
+					last_known_position = _player.global_position
+					_set_state(State.INVESTIGATE)
 		elif current_state == State.CHASE and _time_since_seen > lose_sight_time:
 			player_lost()
+		elif current_state == State.PATROL:
+			# Lo no visto se olvida despacio: la sospecha visual se
+			# enfría en patrulla (la del oído la gestiona _hear).
+			suspicion = maxf(suspicion - SIGHT_DECAY, 0.0)
 
 	# Captura: solo si está persiguiendo y realmente alcanza al jugador
 	# (nunca a un jugador escondido: no lo ha visto; atraparlo exige
@@ -254,7 +285,19 @@ func _perception_tick(delta: float) -> void:
 			player_caught.emit()
 
 
-func _can_see_player() -> bool:
+## Ganancia de sospecha por tick de percepción (0,15 s) cuando la
+## exposición es parcial: a exposición 2/3 la caza tarda ~0,45 s de
+## exposición sostenida; a 1/3, ~0,9 s. La exposición total (3/3)
+## detecta al instante y no pasa por aquí.
+const SIGHT_GAIN := 0.34
+## Enfriamiento de la sospecha visual por tick en patrulla.
+const SIGHT_DECAY := 0.03
+
+
+## La vista del Banco ES Perception.check (T1: un solo sistema de
+## visión; ningún enemigo traza su propio rayo). Devuelve el
+## Dictionary completo {visible, exposure, distance, ...}.
+func _sense_player() -> Dictionary:
 	# Escondites (GDD §3G; corrección 2026-12-19): mientras el jugador
 	# está escondido, el Banco NO lo ve — en ningún escondite.
 	# Esconderse rompe la detección visual. Antes solo el armario
@@ -266,31 +309,22 @@ func _can_see_player() -> bool:
 	# pasa a SEARCH y puede inspeccionar el escondite (búsqueda
 	# física, no visión a través del escondite).
 	if _player.get("is_hiding"):
-		return false
+		return {"visible": false, "exposure": 0.0}
 	var concealment := 0.0
 	if _player.has_method("effective_concealment"):
 		concealment = float(_player.effective_concealment())
 	elif _player.get("is_crouching"):
 		concealment = 0.3
-	var effective_view := view_distance * view_multiplier * room_view_multiplier * (1.0 - concealment * 0.7)
-	var to_player := _player.global_position - global_position
-	if to_player.length() > effective_view:
-		return false
-	var forward := -global_transform.basis.z
-	forward.y = 0.0
-	var flat := Vector3(to_player.x, 0.0, to_player.z)
-	if flat.length() < 0.01:
-		return true
-	if rad_to_deg(forward.normalized().angle_to(flat.normalized())) > view_angle_degrees:
-		return false
-	# Línea de vista: raycast desde "los ojos" hasta el jugador.
-	var query := PhysicsRayQueryParameters3D.create(
+	var view := view_distance * view_multiplier * room_view_multiplier
+	return Perception.check(
+		get_world_3d().direct_space_state,
 		global_position + Vector3.UP * 1.6,
-		_player.global_position + Vector3.UP * 1.2
-	)
-	query.exclude = [get_rid()]
-	var hit := get_world_3d().direct_space_state.intersect_ray(query)
-	return hit.is_empty() or hit.get("collider") == _player
+		-global_transform.basis.z,
+		_player, view, view_angle_degrees, [get_rid()], concealment)
+
+
+func _can_see_player() -> bool:
+	return bool(_sense_player().get("visible", false))
 
 
 # --- Comportamientos por estado (implementaciones mínimas funcionales) ------
