@@ -984,6 +984,28 @@ else
 	printf "%-16s %10s %7s %7ss %s\n" "test_input_prompts" "$IP_PASSES" "0" "$((IP_END - IP_START))" "OK"
 fi
 rm -f "$IP_LOG"
+# Locomoción Quaternius del jugador (Paso 4, paso 1 — conectar
+# la locomoción al jugador): el cuerpo animado responde al
+# estado real del controlador (Idle/Walk/Jog/Sprint/Crouch) y
+# los pies quedan plantados (fondo >= −0,05 m) de pie,
+# corriendo y agachado, medido sobre el jugador real.
+LC_LOG="$(mktemp)"
+LC_START=$(date +%s)
+timeout 120 "$GODOT" --headless --path . "res://tools/test_locomocion.tscn" > "$LC_LOG" 2>&1
+LC_CODE=$?
+LC_END=$(date +%s)
+LC_PASSES=$(grep -c "^PASS " "$LC_LOG" || true)
+LC_FAILS=$(grep -c "^FAIL " "$LC_LOG" || true)
+LC_SCRIPTERR=$(grep -c "SCRIPT ERROR" "$LC_LOG" || true)
+if [ "$LC_CODE" -ne 0 ] || [ "$LC_FAILS" -ne 0 ] || [ "$LC_SCRIPTERR" -ne 0 ]; then
+	printf "%-16s %10s %7s %7ss %s\n" "test_locomocion" "$((LC_PASSES + LC_FAILS))" "$LC_FAILS" "$((LC_END - LC_START))" "FALLA (exit=$LC_CODE fail=$LC_FAILS script_error=$LC_SCRIPTERR)"
+	cp "$LC_LOG" "/tmp/run_tests-locomocion.log"
+	echo "  registro de la falla: /tmp/run_tests-locomocion.log"
+	TOTAL_FAIL=1
+else
+	printf "%-16s %10s %7s %7ss %s\n" "test_locomocion" "$LC_PASSES" "0" "$((LC_END - LC_START))" "OK"
+fi
+rm -f "$LC_LOG"
 if [ "$TOTAL_FAIL" -ne 0 ]; then
 	echo "SUITE: FALLO"
 	exit 1
