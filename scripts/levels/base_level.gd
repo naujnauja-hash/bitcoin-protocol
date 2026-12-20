@@ -507,7 +507,13 @@ func _try_interact() -> void:
 		return
 	var win := _nearest_vault_window()
 	if win != null:
-		var target: Vector3 = win.cross_position(_player.global_position)
+		var target: Vector3 = win.validated_cross_position(_player.global_position)
+		if target == Vector3.INF:
+			# El otro lado está ocupado por un sólido: cruzar
+			# materializaría al jugador dentro de la geometría.
+			# Se cancela con aviso, sin coste ni teletransporte.
+			_show_message("El otro lado de la ventana está bloqueado.", 2.5)
+			return
 		Telemetry.record("vault", {"id": String(win.get("window_id"))})
 		_player.global_position = target
 		if _director and _director.has_method("register_vault"):

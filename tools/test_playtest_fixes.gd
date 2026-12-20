@@ -194,10 +194,68 @@ func _test_door_deferred_close() -> void:
 	await _step_frames(2)
 
 
+# --- 4. El cruce de ventana se valida contra los sólidos ----
+
+func _solid_box(size: Vector3, pos: Vector3) -> StaticBody3D:
+	var body := StaticBody3D.new()
+	var shape := CollisionShape3D.new()
+	var box := BoxShape3D.new()
+	box.size = size
+	shape.shape = box
+	body.add_child(shape)
+	body.position = pos
+	add_child(body)
+	return body
+
+
+func _test_vault_validation() -> void:
+	# Escenario: ventana en el origen (cruce en Z, 3,4 m), su
+	# barrera baja, y tres destinos distintos según la X.
+	_solid_box(Vector3(60, 1, 60), Vector3(0, -0.5, 0)) # suelo
+	_solid_box(Vector3(4.4, 1.05, 0.3), Vector3(0, 0.525, 0)) # barrera
+	# X=0: un muro ocupa el destino nominal (z −4,2..−3,0).
+	_solid_box(Vector3(6, 3, 1.2), Vector3(0, 1.5, -3.6))
+	# X=40: un muro ancho ocupa TODOS los destinos (−4,5..−1,5).
+	_solid_box(Vector3(6, 3, 3.0), Vector3(40, 1.5, -3.0))
+	var win := VaultWindow.new()
+	win.position = Vector3.ZERO
+	add_child(win)
+	var win_free := VaultWindow.new()
+	win_free.position = Vector3(20, 0, 0)
+	add_child(win_free)
+	var win_blocked := VaultWindow.new()
+	win_blocked.position = Vector3(40, 0, 0)
+	add_child(win_blocked)
+	await _step_frames(5)
+
+	# Destino libre: se devuelve el nominal, como siempre.
+	var free_target := win_free.validated_cross_position(
+		Vector3(20, 0.9, 1.2))
+	_assert.check(free_target.distance_to(Vector3(20, 0.9, -3.4)) < 0.01,
+		"ventanas: destino libre → el aterrizaje nominal de siempre")
+	# Destino nominal ocupado: el punto libre más cercano
+	# sobre la línea de cruce (2,6 m; el de 3,0 aún toca el muro).
+	var near_target := win.validated_cross_position(Vector3(0, 0.9, 1.2))
+	_assert.check(near_target != Vector3.INF
+		and absf(near_target.z - (-2.6)) < 0.01,
+		"ventanas: destino ocupado → punto libre más cercano (z = %.2f)"
+		% near_target.z)
+	# Todo ocupado: se cancela (Vector3.INF), sin aterrizaje.
+	var blocked := win_blocked.validated_cross_position(
+		Vector3(40, 0.9, 1.2))
+	_assert.check(blocked == Vector3.INF,
+		"ventanas: sin ningún punto libre → cruce cancelado (INF)")
+	win.queue_free()
+	win_free.queue_free()
+	win_blocked.queue_free()
+	await _step_frames(2)
+
+
 func _ready() -> void:
 	_assert = TestAssert.new()
 	add_child(_assert)
 	await _test_crouch_pose()
 	await _test_hiding_exit()
 	await _test_door_deferred_close()
+	await _test_vault_validation()
 	_assert.finish()
