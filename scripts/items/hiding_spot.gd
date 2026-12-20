@@ -73,4 +73,10 @@ func hide_position() -> Vector3:
 
 
 func exit_position() -> Vector3:
-	return global_position + exit_offset
+	# Arreglo del playtest 2026-12-20: el offset de salida se
+	# rota con la orientación del escondite. Antes se sumaba en
+	# ejes globales: en un escondite girado contra un muro, la
+	# salida depositaba al jugador dentro del muro o detrás de
+	# él, y la despenetración lo expulsaba a cualquier lado —
+	# una de las vías del «traspasa paredes».
+	return global_position + global_transform.basis * exit_offset
