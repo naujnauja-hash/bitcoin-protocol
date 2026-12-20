@@ -1,0 +1,181 @@
+extends Node
+## PRUEBA DE AVISOS SEGÚN EL DISPOSITIVO — Paso 2 del plan de
+## cierre de brechas, punto 2: los textos de ayuda muestran
+## los botones del dispositivo en uso (diseño de avisos §3).
+##
+## Verifica:
+##   1. la familia por nombre de mando (DualSense/Sony ->
+##      PlayStation; Xbox/XInput y desconocido -> Xbox);
+##   2. los glifos derivados del InputMap real: con los
+##      bindings vigentes (decisiones de Sr. Stone del
+##      2026-12-20) interactuar es □/X (botón 2), el EMP y el
+##      Flipper son △/Y (botón 3), cargar es L2/LT y disparar
+##      R2/RT; en teclado, las teclas históricas E/R/F/V/Q;
+##   3. la reescritura de prompts: en teclado el texto sale
+##      byte a byte idéntico (la huella dorada no se mueve);
+##      en PlayStation/Xbox solo cambia el glifo, nunca el
+##      texto, y no quedan tokens de teclado;
+##   4. la memoria de dispositivo: tecla/clic -> teclado,
+##      botón/gatillo -> la familia del mando, movimiento de
+##      stick NO cambia la familia (diseño §3.2 pieza 2);
+##   5. en el Bloque 001 real: el prompt del HUD sale con el
+##      glifo de la familia vigente y vuelve a [E] en teclado.
+
+var _assert: TestAssert
+
+
+func _key_event() -> InputEventKey:
+	var ev := InputEventKey.new()
+	ev.physical_keycode = KEY_E
+	ev.pressed = true
+	return ev
+
+
+func _joy_button_event(button: int) -> InputEventJoypadButton:
+	var ev := InputEventJoypadButton.new()
+	ev.button_index = button
+	ev.pressed = true
+	ev.device = -1
+	return ev
+
+
+func _joy_motion_event(axis: int, value: float) -> InputEventJoypadMotion:
+	var ev := InputEventJoypadMotion.new()
+	ev.axis = axis
+	ev.axis_value = value
+	ev.device = -1
+	return ev
+
+
+func _ready() -> void:
+	_assert = TestAssert.new()
+	add_child(_assert)
+	const PS := InputPrompts.KIND_PLAYSTATION
+	const XB := InputPrompts.KIND_XBOX
+	const KB := InputPrompts.KIND_KEYBOARD
+
+	# --- 1. Familia por nombre de mando -------------------------
+	_assert.check_eq(InputPrompts.kind_for_joy_name(
+		"Sony DualSense Wireless Controller"), PS,
+		"avisos: DualSense -> PlayStation")
+	_assert.check_eq(InputPrompts.kind_for_joy_name(
+		"DualShock 4"), PS, "avisos: DualShock -> PlayStation")
+	_assert.check_eq(InputPrompts.kind_for_joy_name(
+		"Xbox Wireless Controller"), XB, "avisos: Xbox -> Xbox")
+	_assert.check_eq(InputPrompts.kind_for_joy_name(
+		"XInput Gamepad"), XB, "avisos: XInput -> Xbox")
+	_assert.check_eq(InputPrompts.kind_for_joy_name(
+		"Mando generico"), XB,
+		"avisos: nombre desconocido -> Xbox (genérico PC)")
+
+	# --- 2. Glifos derivados del InputMap -----------------------
+	_assert.check_eq(InputPrompts.label_for_action("interact", KB),
+		"E", "avisos: interactuar en teclado = E")
+	_assert.check_eq(InputPrompts.label_for_action("interact", PS),
+		"□", "avisos: interactuar en PlayStation = □ (botón 2)")
+	_assert.check_eq(InputPrompts.label_for_action("interact", XB),
+		"X", "avisos: interactuar en Xbox = X (botón 2)")
+	_assert.check_eq(InputPrompts.label_for_action("emp", PS),
+		"△", "avisos: EMP en PlayStation = △ (botón 3)")
+	_assert.check_eq(InputPrompts.label_for_action("emp", XB),
+		"Y", "avisos: EMP en Xbox = Y (botón 3)")
+	_assert.check_eq(InputPrompts.label_for_action("flipper", KB),
+		"R", "avisos: Flipper en teclado = R")
+	_assert.check_eq(InputPrompts.label_for_action("flipper", PS),
+		"△", "avisos: Flipper en PlayStation = △ (botón 3)")
+	_assert.check_eq(InputPrompts.label_for_action("weapon_charge", PS),
+		"L2", "avisos: cargar en PlayStation = L2 (gatillo)")
+	_assert.check_eq(InputPrompts.label_for_action("weapon_charge", XB),
+		"LT", "avisos: cargar en Xbox = LT (gatillo)")
+	_assert.check_eq(InputPrompts.label_for_action("weapon_fire", PS),
+		"R2", "avisos: disparar en PlayStation = R2 (gatillo)")
+	_assert.check_eq(InputPrompts.label_for_action("weapon_fire", XB),
+		"RT", "avisos: disparar en Xbox = RT (gatillo)")
+	_assert.check_eq(InputPrompts.label_for_action("jump", PS),
+		"✕", "avisos: brincar en PlayStation = ✕ (botón 0)")
+	_assert.check_eq(InputPrompts.label_for_action("jump", XB),
+		"A", "avisos: brincar en Xbox = A (botón 0)")
+
+	# --- 3. Reescritura de prompts ------------------------------
+	var base := "[E] Hackear nodo NodeB"
+	_assert.check_eq(InputPrompts.rewrite_prompt(base, KB), base,
+		"avisos: en teclado el prompt sale idéntico")
+	_assert.check_eq(InputPrompts.rewrite_prompt(base, PS),
+		"[□] Hackear nodo NodeB",
+		"avisos: el mismo prompt en PlayStation solo cambia el glifo")
+	_assert.check_eq(InputPrompts.rewrite_prompt(base, XB),
+		"[X] Hackear nodo NodeB",
+		"avisos: el mismo prompt en Xbox solo cambia el glifo")
+	_assert.check_eq(InputPrompts.rewrite_prompt(
+		"[R] Flipper: dominar ScoutDrone", PS),
+		"[△] Flipper: dominar ScoutDrone",
+		"avisos: el prompt del Flipper se reescribe a △")
+	_assert.check_eq(InputPrompts.rewrite_prompt(
+		"[R] Flipper: dominar ScoutDrone", XB),
+		"[Y] Flipper: dominar ScoutDrone",
+		"avisos: el prompt del Flipper se reescribe a Y")
+	_assert.check_eq(InputPrompts.rewrite_prompt(
+		"Puerta bloqueada electrónicamente (8 s)", PS),
+		"Puerta bloqueada electrónicamente (8 s)",
+		"avisos: un texto sin token no se toca")
+	_assert.check_eq(InputPrompts.rewrite_prompt("", PS), "",
+		"avisos: el prompt vacío sigue vacío")
+
+	# --- 4. Memoria de dispositivo ------------------------------
+	InputPrompts.reset()
+	_assert.check_eq(InputPrompts.current_kind(), KB,
+		"avisos: la memoria arranca en teclado")
+	InputPrompts.note_event(_joy_button_event(JOY_BUTTON_X))
+	# Sin mando conectado, device -1 cae al genérico Xbox.
+	_assert.check_eq(InputPrompts.current_kind(), XB,
+		"avisos: un botón de mando fija la familia del mando")
+	InputPrompts.note_event(_joy_motion_event(JOY_AXIS_LEFT_X, 0.9))
+	_assert.check_eq(InputPrompts.current_kind(), XB,
+		"avisos: mover el stick no roba la familia")
+	InputPrompts.note_event(_key_event())
+	_assert.check_eq(InputPrompts.current_kind(), KB,
+		"avisos: una tecla devuelve la familia a teclado")
+	InputPrompts.note_event(_joy_motion_event(
+		JOY_AXIS_TRIGGER_RIGHT, 0.8))
+	_assert.check_eq(InputPrompts.current_kind(), XB,
+		"avisos: un gatillo sí fija la familia del mando")
+	InputPrompts.reset()
+
+	# --- 5. El 001 real: el HUD obedece a la familia ------------
+	var packed := load("res://scenes/levels/level_01.tscn") \
+		as PackedScene
+	_assert.check(packed != null, "avisos: el Bloque 001 carga")
+	if packed:
+		var level := packed.instantiate()
+		add_child(level)
+		await get_tree().process_frame
+		await get_tree().physics_frame
+		var hud := level.get_node_or_null("HUD") as CanvasLayer
+		_assert.check(hud != null, "avisos: el 001 tiene HUD")
+		var prompt_label := hud.get_node_or_null("PromptLabel") \
+			as Label if hud else null
+		_assert.check(prompt_label != null,
+			"avisos: el 001 tiene PromptLabel")
+		if prompt_label:
+			# El embudo del HUD reescribe según la familia.
+			var hud_comp = level.get("_hud")
+			InputPrompts.set_kind(PS)
+			hud_comp.set_prompt("[E] Hackear nodo NodeB")
+			_assert.check_eq(prompt_label.text,
+				"[□] Hackear nodo NodeB",
+				"avisos: el HUD del 001 muestra □ en PlayStation")
+			InputPrompts.set_kind(XB)
+			hud_comp.set_prompt("[R] Flipper: dominar dron")
+			_assert.check_eq(prompt_label.text,
+				"[Y] Flipper: dominar dron",
+				"avisos: el HUD del 001 muestra Y en Xbox")
+			InputPrompts.reset()
+			hud_comp.set_prompt("[E] Hackear nodo NodeB")
+			_assert.check_eq(prompt_label.text,
+				"[E] Hackear nodo NodeB",
+				"avisos: el HUD del 001 vuelve a [E] en teclado")
+		level.queue_free()
+		await get_tree().process_frame
+
+	InputPrompts.reset()
+	_assert.finish()
