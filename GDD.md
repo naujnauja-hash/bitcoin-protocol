@@ -233,7 +233,7 @@ No es un soldado profesional ni un superhéroe: es un infiltrado especializado e
 informáticos.
 
 - No es un combatiente: su primera opción es siempre el sigilo. Aun así, puede
-  defenderse con el arsenal de la §3J (FRANKENSTEIN, PEACEMAKER, GHOST) contra los
+  defenderse con el arsenal de la §3J (LA HALVIN-GUN, PEACEMAKER, GHOST) contra los
   secuaces del Banco Central — nunca como un soldado, y ninguna arma puede eliminar
   permanentemente al Banco Central.
 - Puede correr, esconderse y utilizar herramientas.
@@ -415,8 +415,9 @@ en paredes.
 3. **La hipocresía descubrible.** Documentos y terminales con órdenes de
    confiscación «por su seguridad» que enrutan el BTC confiscado a la
    «Reserva Estratégica» de la élite. Las **bóvedas secretas de acumulación**
-   de cada casa — la primera, la del BANK BOSS tras su archivo (Bloque 003)
-   — y la **gran reserva final** de WHO KNOWS WHO sobre el Bloque 021. El
+   de cada casa — la primera, tras el archivo de la deuda del Bloque 003,
+   en el tramo de THE BANKER — y la **gran reserva final** de WHO KNOWS
+   WHO sobre el Bloque 021. El
    jugador no se lo cuentan: lo encuentra.
 4. **La vigilancia es el sistema que ya existe.** Drones (§3E), cámaras y
    el registro total de pagos: la stablecoin no se puede gastar sin dejar
@@ -431,11 +432,11 @@ en paredes.
 - **001 LA BÓVEDA DE LOS DEUDORES:** frases semilla escritas en las paredes inundadas;
   un cartel de la prohibición pudriéndose bajo el agua.
 - **003 THE PAPER ARCHIVES:** tras el archivo de la deuda, la bóveda de
-  acumulación del BANK BOSS; órdenes de confiscación firmadas «por su
+  acumulación; órdenes de confiscación firmadas «por su
   seguridad».
 - **006 THE PACKET HALL:** una pantalla de fondo con los tickers de meme
   coins del régimen, como detalle ambiental entre el enrutamiento de datos
-  — rastro ligero; el espectáculo completo de la señal de THE BROADCASTER
+  — rastro ligero; el espectáculo completo de la señal del régimen
   vendiendo el casino es material de las cinemáticas.
 - **007 THE WIRETAP:** el centro de escucha es, en la práctica, el registro
   en vivo de cada pago con ONE.
@@ -445,7 +446,7 @@ en paredes.
 - **013 THE FREEZE:** las cuentas congeladas de la gente que intentó salir
   del sistema.
 - **015 THE LEDGER:** el gran libro: cada pago de cada persona, para
-  siempre — el libro de raciones de THE HARVEST LORD es solo su versión en
+  siempre — el libro de raciones del Bloque 015 es solo su versión en
   papel.
 - **017 THE MIRROR VAULT:** el corazón de la vigilancia: el mundo oficial
   entero, reflejado y grabado.
