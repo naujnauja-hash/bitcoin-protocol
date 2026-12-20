@@ -853,6 +853,26 @@ else
 	printf "%-16s %10s %7s %7ss %s\n" "test_controls_parity" "$CP_PASSES" "0" "$((CP_END - CP_START))" "OK"
 fi
 rm -f "$CP_LOG"
+# Brinco del jugador (Etapa 3, decisión de Sr. Stone 2026-12-20):
+# despega, ápex útil ~1 m, aterriza con ruido leve; agachado y
+# escondido no brinca.
+JP_LOG="$(mktemp)"
+JP_START=$(date +%s)
+timeout 120 "$GODOT" --headless --path . "res://tools/test_jump.tscn" > "$JP_LOG" 2>&1
+JP_CODE=$?
+JP_END=$(date +%s)
+JP_PASSES=$(grep -c "^PASS " "$JP_LOG" || true)
+JP_FAILS=$(grep -c "^FAIL " "$JP_LOG" || true)
+JP_SCRIPTERR=$(grep -c "SCRIPT ERROR" "$JP_LOG" || true)
+if [ "$JP_CODE" -ne 0 ] || [ "$JP_FAILS" -ne 0 ] || [ "$JP_SCRIPTERR" -ne 0 ]; then
+	printf "%-16s %10s %7s %7ss %s\n" "test_jump" "$((JP_PASSES + JP_FAILS))" "$JP_FAILS" "$((JP_END - JP_START))" "FALLA (exit=$JP_CODE fail=$JP_FAILS script_error=$JP_SCRIPTERR)"
+	cp "$JP_LOG" "/tmp/run_tests-jump.log"
+	echo "  registro de la falla: /tmp/run_tests-jump.log"
+	TOTAL_FAIL=1
+else
+	printf "%-16s %10s %7s %7ss %s\n" "test_jump" "$JP_PASSES" "0" "$((JP_END - JP_START))" "OK"
+fi
+rm -f "$JP_LOG"
 if [ "$TOTAL_FAIL" -ne 0 ]; then
 	echo "SUITE: FALLO"
 	exit 1
