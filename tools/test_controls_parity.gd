@@ -10,7 +10,7 @@ extends Node
 ##      (botón o eje), salvo look_* (solo mando: el ratón es la
 ##      cámara de teclado) y el ratón mismo;
 ##   2. los botones concretos del mando: interactuar □/X (2),
-##      agacharse ○/B (1), EMP □/X (2), Flipper △/Y (3), correr
+##      agacharse ○/B (1), EMP △/Y (3), Flipper △/Y (3), correr
 ##      L3 (7), pausa Options/Menu (6);
 ##   3. la rueda del arsenal: «inventory» responde a Tab, al
 ##      panel/View (4) Y a L1/LB (9) — el gesto del diseño de la
@@ -32,7 +32,17 @@ extends Node
 ##      (□ en PlayStation, X en Xbox) — el teclado no cambia (E);
 ##      un evento sintético de botón 2 se reconoce como
 ##      «interact» pulsada y uno de botón 0 ya NO se reconoce
-##      como «interact».
+##      como «interact»;
+##   9. el EMP a su botón propio (decisión de Sr. Stone,
+##      2026-12-20): tras la separación del punto 8, «emp» quedó
+##      compartiendo el botón 2 (□/X) con «interact»; Sr. Stone
+##      ordenó moverlo al botón 3 (△ en PlayStation, Y en
+##      Xbox) — el teclado no cambia (F). Un evento sintético
+##      de botón 3 se reconoce como «emp» pulsada y uno de
+##      botón 2 ya NO se reconoce como «emp». Ojo: el botón 3
+##      ya era el de «flipper» (△/Y), así que «emp» y
+##      «flipper» quedan compartiendo △/Y — registrado en
+##      MAPA-CONTROLES-PS5-XBOX.md, pendiente de decisión.
 
 var _assert: TestAssert
 
@@ -84,7 +94,7 @@ func _ready() -> void:
 	_assert.check(_has_joy_button("interact", JOY_BUTTON_X), "controles: interactuar = botón 2 (□/X, separado del brinco por decisión de Sr. Stone 2026-12-20)")
 	_assert.check(_has_joy_button("jump", JOY_BUTTON_A), "controles: brincar = botón 0 (✕/A, el estándar de brinco)")
 	_assert.check(_has_joy_button("crouch", JOY_BUTTON_B), "controles: agacharse = botón 1 (○/B)")
-	_assert.check(_has_joy_button("emp", JOY_BUTTON_X), "controles: EMP = botón 2 (□/X)")
+	_assert.check(_has_joy_button("emp", JOY_BUTTON_Y), "controles: EMP = botón 3 (△/Y, botón propio por decisión de Sr. Stone 2026-12-20)")
 	_assert.check(_has_joy_button("flipper", JOY_BUTTON_Y), "controles: Flipper = botón 3 (△/Y)")
 	_assert.check(_has_joy_button("run", JOY_BUTTON_LEFT_STICK), "controles: correr = botón 7 (L3)")
 	_assert.check(_has_joy_button("pause", JOY_BUTTON_START), "controles: pausa = botón 6 (Options/Menu)")
@@ -127,5 +137,12 @@ func _ready() -> void:
 	square.pressed = true
 	_assert.check(square.is_action_pressed("interact"), "controles: botón 2 (□/X) se reconoce como «interact» pulsada")
 	_assert.check(not cross.is_action_pressed("interact"), "controles: botón 0 (✕/A) ya NO se reconoce como «interact» (es solo del brinco)")
+
+	# --- 9. EMP en su botón: botón 3 = «emp», botón 2 ya no -------
+	var triangle := InputEventJoypadButton.new()
+	triangle.button_index = JOY_BUTTON_Y
+	triangle.pressed = true
+	_assert.check(triangle.is_action_pressed("emp"), "controles: botón 3 (△/Y) se reconoce como «emp» pulsada")
+	_assert.check(not square.is_action_pressed("emp"), "controles: botón 2 (□/X) ya NO se reconoce como «emp» (es solo de interactuar)")
 
 	_assert.finish()
