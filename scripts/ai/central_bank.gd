@@ -43,7 +43,20 @@ enum State {
 ## y luego el Banco recupera: la huida exige romper la línea de
 ## vista, no solo correr recto. Propuesta del plan §5, verificada
 ## por test_chase_tuning.
-@export var chase_speed := 5.0
+## RE-MEDICIÓN DEL PAQUETE DE ESCAPE (2026-12-20, sonda
+## tools/probe_escape): el 5,0 era el parche de un modelo SIN
+## ataque — con captura instantánea por contacto, la única
+## presión posible era velocidad. Con el ataque DbD (lunge,
+## recuperaciones, impulso del golpeado), la sonda midió los
+## DOS lados a 5,0 y a 4,4: a 4,4 el caso del pilar NO vuelve
+## (atasco 0,0 s; persecución 13,3 s — el lose_sight 6,0 y la
+## inercia de rastro, que se quedan, son los que lo sostienen)
+## y en campo abierto las persecuciones quedan en banda
+## (10,0–19,2 s) sin que el jugador que camina reciba ni un
+## golpe en los casos medidos (a 5,0 recibía el primero a los
+## 10,4 s). Veredicto: se adopta la clase aprobada 4,4; el 5,0
+## queda superado. Detalle: MEDICION-PAQUETE-ESCAPE-2026-12-20.
+@export var chase_speed := 4.4
 @export var search_speed := 3.8
 ## Distancia máxima a la que un sonido puede llegarle (antes de intensidad).
 @export var hearing_range := 30.0

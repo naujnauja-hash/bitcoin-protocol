@@ -34,3 +34,17 @@ concretas. En nuestra v8 faltan dos de las principales y una tercera está desaj
 
 Estado: registrado y en ejecución el 2026-12-20. La v8 publicada hoy todavía tiene el
 defecto; el arreglo entra en la próxima versión.
+
+## Resultado (2026-12-20, rama etapa2/paquete-escape)
+
+CONSTRUIDO: el impulso del golpeado (+50 % × 1,8 s) y los estados de salud
+(Saludable → Herido → Crítico → Captura, 1 golpe = 1 estado, −10 %/−25 % por
+estado) en el jugador; el ataque del Banco con toque y lunge estandarizado
+(×1,5, piso 4,6, ≈6 m), recuperación 2,7 s/1,5 s con movimiento reducido
+(×0,35, valor propio declarado: la wiki no publica el %) y captura SOLO con
+el golpe que cae sobre un jugador en Crítico — fuera la captura por
+proximidad. RE-MEDIDO con sonda (MEDICION-PAQUETE-ESCAPE-2026-12-20): la
+clase 4,4 pasa las dos mediciones (el pilar no vuelve: atasco 0,0 s con el
+lose_sight 6,0 y la inercia del T5 intactos; campo abierto en banda
+10,0–19,2 s con más aire para el jugador) y queda ADOPTADA como
+`chase_speed` (script y Bloque 001); el 5,0 del T5 queda superado.
