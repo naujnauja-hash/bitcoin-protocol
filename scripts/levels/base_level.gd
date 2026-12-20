@@ -216,6 +216,13 @@ func _ready() -> void:
 	var exit_zone := get_node_or_null("ExitPortal/ExitZone") as Area3D
 	if exit_zone:
 		exit_zone.body_entered.connect(_on_exit_body_entered)
+	# Punto de extracción (Bloque 001, Etapa 2): solo los bloques
+	# que declaran _uses_extraction_gate() lo tienen como cierre;
+	# en el resto la zona ni se conecta.
+	var extraction_zone := get_node_or_null(
+		"ExtractionPoint/ExtractionZone") as Area3D
+	if extraction_zone:
+		extraction_zone.body_entered.connect(_on_extraction_body_entered)
 	_door_panel = get_node_or_null("ExitPortal/DoorPanel")
 	_door_shape = get_node_or_null("ExitPortal/DoorBody/DoorShape")
 	_door_light = get_node_or_null("ExitPortal/DoorLight")
@@ -806,6 +813,7 @@ func _on_node_completed(n: Node3D) -> void:
 	_on_node_completed_level(String(n.name))
 	if fragments_collected >= _total_fragments() and not _code_ready:
 		_code_ready = true
+		_on_code_ready_level()
 		_show_message("FRAGMENTOS COMPLETOS (%d/%d). Ve a la puerta del ESTE y pulsa E para reconstruir el codigo final." % [_total_fragments(), _total_fragments()], 7.0)
 	_update_objective()
 
@@ -844,35 +852,58 @@ func _open_exit() -> void:
 
 
 func _on_exit_body_entered(body: Node3D) -> void:
-	if _finished or not _exit_open or not _can_exit():
+	# Un bloque con punto de extracción (el 001, Etapa 2) NO se
+	# completa en el portal: el portal da a la esclusa y el cierre
+	# es la extracción (ver _on_extraction_body_entered).
+	if _uses_extraction_gate():
 		return
 	if body.is_in_group("player"):
-		_finished = true
-		Telemetry.record("level_done", {"block": _get_campaign_block()})
-		Telemetry.save()
-		# Marco de campaña (GDD §5): el bloque queda completado en el
-		# estado persistido y se anuncia el siguiente de la cadena.
-		var next_label := "FIN DE LA CADENA"
-		if _campaign:
-			_campaign_result = _campaign.complete_block(_get_campaign_block())
-			_campaign.save_to(CAMPAIGN_SAVE_PATH)
-			var nb := int(_campaign_result.get("next_block", 0))
-			if nb > 0:
-				var info := Campaign.block_info(nb)
-				next_label = "SIGUIENTE: %s %s (ACTO %s)" % [
-					info["label"], info["title"], info["act_roman"]]
-		_hud.show_big("ESCAPASTE\nBLOQUE %03d COMPLETADO\n%s" % [_get_campaign_block(), next_label])
-		# Flujo real (Tarea 7): si el nivel ES la escena en curso,
-		# se pasa a la pantalla de transición, que presenta el
-		# siguiente bloque y lo carga. En las escenas de prueba el
-		# nivel va embebido en otra escena y se conserva el
-		# comportamiento de siempre (reinicio del nivel).
-		if get_tree().current_scene == self:
-			GameFlow.register_escape(_get_campaign_block(), _campaign_result)
-			get_tree().call_deferred("change_scene_to_file",
-				GameFlow.TRANSITION_SCENE)
-		else:
-			_restart_timer = 5.0
+		_finish_escape()
+
+
+## La zona del punto de extracción recibió un cuerpo: en un
+## bloque con extracción, SOLO aquí se completa el bloque, y
+## solo con la salida abierta (el código reconstruido es lo que
+## activa la extracción; entrar antes en la esclusa es legal e
+## inútil, §4.9).
+func _on_extraction_body_entered(body: Node3D) -> void:
+	if not _uses_extraction_gate():
+		return
+	if body.is_in_group("player"):
+		_finish_escape()
+
+
+## El cierre del escape, compartido por el portal (la mayoría
+## de bloques) y por el punto de extracción (el 001).
+func _finish_escape() -> void:
+	if _finished or not _exit_open or not _can_exit():
+		return
+	_finished = true
+	Telemetry.record("level_done", {"block": _get_campaign_block()})
+	Telemetry.save()
+	# Marco de campaña (GDD §5): el bloque queda completado en el
+	# estado persistido y se anuncia el siguiente de la cadena.
+	var next_label := "FIN DE LA CADENA"
+	if _campaign:
+		_campaign_result = _campaign.complete_block(_get_campaign_block())
+		_campaign.save_to(CAMPAIGN_SAVE_PATH)
+		var nb := int(_campaign_result.get("next_block", 0))
+		if nb > 0:
+			var info := Campaign.block_info(nb)
+			next_label = "SIGUIENTE: %s %s (ACTO %s)" % [
+				info["label"], info["title"], info["act_roman"]]
+	_hud.show_big("ESCAPASTE\nBLOQUE %03d COMPLETADO\n%s" % [_get_campaign_block(), next_label])
+	# Flujo real (Tarea 7): si el nivel ES la escena en curso,
+	# se pasa a la pantalla de transición, que presenta el
+	# siguiente bloque y lo carga. En las escenas de prueba el
+	# nivel va embebido en otra escena y se conserva el
+	# comportamiento de siempre (reinicio del nivel).
+	if get_tree().current_scene == self:
+		GameFlow.register_escape(_get_campaign_block(), _campaign_result)
+		get_tree().call_deferred("change_scene_to_file",
+			GameFlow.TRANSITION_SCENE)
+	else:
+		_restart_timer = 5.0
 
 
 func _on_player_caught() -> void:
@@ -1166,6 +1197,7 @@ func _open_final() -> void:
 	if not _can_open_final():
 		return
 	_final_puzzle = FinalCodePuzzle.create_with_fragments(_get_final_code_seed(), _ordered_fragments())
+	_on_final_reconstruction_started_level()
 	if _panels:
 		_panels.refresh_final(_final_puzzle, "Coloca los %d fragmentos en orden." % _total_fragments())
 		_panels.set_final_visible(true)
@@ -1373,6 +1405,25 @@ func _on_node_exploded_level(_node_id: String) -> void:
 
 ## Efecto propio tras abrirse la salida.
 func _on_exit_opened_level() -> void:
+	pass
+
+
+## Si el bloque se cierra en un PUNTO DE EXTRACCIÓN tras cruzar
+## su esclusa (el 001, Etapa 2, §4.9), en vez de completarse al
+## cruzar el portal. Por defecto, no: el portal es el cierre.
+func _uses_extraction_gate() -> bool:
+	return false
+
+
+## Efecto propio al completarse el ÚLTIMO fragmento (el código
+## queda listo). Por defecto, ninguno.
+func _on_code_ready_level() -> void:
+	pass
+
+
+## Efecto propio al INICIARSE la reconstrucción del código
+## final en la puerta. Por defecto, ninguno.
+func _on_final_reconstruction_started_level() -> void:
 	pass
 
 
