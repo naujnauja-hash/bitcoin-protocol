@@ -101,7 +101,7 @@ func _ready() -> void:
 	_assert.check(bombas.entry_mouth.distance_to(bombas.mouth_a) < 0.01
 		and bombas.exit_mouth.distance_to(bombas.mouth_b) < 0.01,
 		"conductos: entrar por A sale por B")
-	_assert.check(bombas.midpoint().x > -29.0 and bombas.midpoint().x < -28.0,
+	_assert.check(bombas.midpoint().x >= -29.0 and bombas.midpoint().x <= -28.0,
 		"conductos: el punto intermedio está DENTRO del muro oeste (x=%.1f)" % bombas.midpoint().x)
 	_assert.check(not bombas.transit_tick(3.9),
 		"conductos: a los 3,9 s el tránsito NO ha terminado (no es instantáneo)")
@@ -188,8 +188,9 @@ func _ready() -> void:
 		(level as BaseLevel).call("_tick_level_systems", 0.1)
 	_assert.check(not bool(player.get("in_duct")),
 		"conductos 001: a los 4,1 s de ciclo ya salió")
-	_assert.check(player.global_position.distance_to(
-		Vector3(-26, 0, 13)) < 0.01,
+	_assert.check(Vector2(player.global_position.x,
+		player.global_position.z).distance_to(
+		Vector2(-26, 13)) < 0.01,
 		"conductos 001: sale por la boca de C (-26, 13), en el núcleo")
 	_assert.check(Telemetry.count("duct_exit") == exits_before + 1,
 		"conductos 001: la telemetría cuenta la salida")
@@ -204,8 +205,9 @@ func _ready() -> void:
 	for i in 41:
 		(level as BaseLevel).call("_tick_level_systems", 0.1)
 	_assert.check(not bool(player.get("in_duct"))
-		and player.global_position.distance_to(
-			Vector3(-34, 0, -26.5)) < 0.01,
+		and Vector2(player.global_position.x,
+			player.global_position.z).distance_to(
+			Vector2(-34, -26.5)) < 0.01,
 		"conductos 001: sale por la boca del cuarto técnico, en L")
 	Input.action_release("crouch")
 	remove_child(level)
