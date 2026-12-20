@@ -941,6 +941,28 @@ else
 	printf "%-16s %10s %7s %7ss %s\n" "test_proximity_pulse" "$PP_PASSES" "0" "$((PP_END - PP_START))" "OK"
 fi
 rm -f "$PP_LOG"
+# Base Quaternius (Paso 4 — cuerpos y animación, ruta aprobada
+# por Sr. Stone el 2026-12-20): la Universal Animation Library
+# (CC0) carga sobre el esqueleto base del proyecto y reproduce
+# la locomoción (Idle/Walk/Jog/Sprint/Crouch) por AnimationPlayer
+# y por AnimationTree.
+QT_LOG="$(mktemp)"
+QT_START=$(date +%s)
+timeout 120 "$GODOT" --headless --path . "res://tools/test_quaternius.tscn" > "$QT_LOG" 2>&1
+QT_CODE=$?
+QT_END=$(date +%s)
+QT_PASSES=$(grep -c "^PASS " "$QT_LOG" || true)
+QT_FAILS=$(grep -c "^FAIL " "$QT_LOG" || true)
+QT_SCRIPTERR=$(grep -c "SCRIPT ERROR" "$QT_LOG" || true)
+if [ "$QT_CODE" -ne 0 ] || [ "$QT_FAILS" -ne 0 ] || [ "$QT_SCRIPTERR" -ne 0 ]; then
+	printf "%-16s %10s %7s %7ss %s\n" "test_quaternius" "$((QT_PASSES + QT_FAILS))" "$QT_FAILS" "$((QT_END - QT_START))" "FALLA (exit=$QT_CODE fail=$QT_FAILS script_error=$QT_SCRIPTERR)"
+	cp "$QT_LOG" "/tmp/run_tests-quaternius.log"
+	echo "  registro de la falla: /tmp/run_tests-quaternius.log"
+	TOTAL_FAIL=1
+else
+	printf "%-16s %10s %7s %7ss %s\n" "test_quaternius" "$QT_PASSES" "0" "$((QT_END - QT_START))" "OK"
+fi
+rm -f "$QT_LOG"
 if [ "$TOTAL_FAIL" -ne 0 ]; then
 	echo "SUITE: FALLO"
 	exit 1
