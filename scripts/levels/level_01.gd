@@ -624,6 +624,37 @@ func _on_coin_bag_cut_free(_body: Node3D) -> void:
 	_show_message("Bolsa cortada. Pierna libre.", 3.0)
 
 
+## Rueda radial del arsenal (Etapa 3): la foto sale del
+## ArsenalSystem con el estado VIVO de cada cuerpo — munición de
+## la PEACEMAKER, cargas del EMP y cadencia del FLIPPER — sin
+## inventar conteos de lo que no se tiene (GHOST/HALVIN salen
+## bloqueadas en su hueco, como manda el diseño de la rueda).
+func _arsenal_snapshot() -> Array:
+	if _arsenal == null:
+		return []
+	var live := {}
+	if _peacemaker:
+		live["peacemaker"] = {
+			"ammo": int(_peacemaker.get("ammo_in_chamber")),
+			"reserve": int(_peacemaker.get("reserve_ammo")),
+		}
+	if _emp:
+		live["emp"] = {"charges": int(_emp.get("charges"))}
+	if _flipper:
+		live["flipper"] = {"state": "LISTO" if _flipper.can_use() else "EN CADENCIA"}
+	return _arsenal.wheel_snapshot(live)
+
+
+## Confirmación de la rueda: solo se puede seleccionar lo que se
+## tiene (ArsenalSystem lo valida); avisar solo si cambia la pieza.
+func _on_wheel_piece_selected(piece: String) -> void:
+	if _arsenal == null:
+		return
+	var prev := _arsenal.selected
+	if _arsenal.select_piece(piece) and piece != prev:
+		_show_message("Arsenal: %s seleccionada." % piece.to_upper(), 1.5)
+
+
 ## Disparo de la PEACEMAKER inicial con [V] (acción weapon_fire),
 ## el mismo gesto que en los bloques donde se encuentra (008/011).
 func _handle_level_input(event: InputEvent) -> void:
