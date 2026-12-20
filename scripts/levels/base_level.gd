@@ -124,6 +124,12 @@ var _sound: Node = null
 var _current_zone := ""
 var _bank_zone := ""
 
+## Señal de proximidad de vigilancia (T4 de la guía; NN #21/#22):
+## la calcula ProximitySignal solo con distancias — sin línea de
+## vista y sin dirección — y el HUD muestra solo el anillo.
+var _proximity: ProximitySignal = null
+var _proximity_ring := 0
+
 var _hiding_spots: Array = []
 var _chase_doors: Array = []
 var _vault_windows: Array = []
@@ -203,6 +209,8 @@ func _ready() -> void:
 	# persecuciones y capturas entran solas). Informe con F10.
 	Telemetry.reset()
 	Telemetry.record("level_start", {"block": _get_campaign_block()})
+	_proximity = ProximitySignal.new()
+	_proximity.ring_changed.connect(_on_proximity_ring_changed)
 	if _bank:
 		Telemetry.attach_bank(_bank)
 	var exit_zone := get_node_or_null("ExitPortal/ExitZone") as Area3D
@@ -1044,6 +1052,44 @@ func _update_status() -> void:
 	if extra_status != "":
 		extra_status = "  -  " + extra_status
 	_hud.set_status("BANCO CENTRAL: %s%s%s%s%s" % [names[clampi(idx, 0, 4)], zone_txt, stam_txt, charge_txt, extra_status], idx >= 3)
+	_update_proximity()
+
+
+## Señal de proximidad (T4): emisores del nivel — el Banco en
+## régimen estándar y los Scout puros en su anillo interior
+## débil (12 m). Hunter no tiene anillo en patrulla y el
+## Guardian solo presagia dentro de su zona (diseño de sonido
+## §1.4): no entran como emisores aquí. Un Scout desactivado,
+## incapacitado o destruido no emite. La señal usa SOLO
+## distancias: ni línea de vista ni dirección (NN #21).
+func _update_proximity() -> void:
+	if _hud == null or _player == null or _proximity == null:
+		return
+	var emitters: Array = []
+	if _bank != null:
+		emitters.append({"pos": _bank.global_position,
+			"regime": ProximitySignal.Regime.STANDARD})
+	for d in get_tree().get_nodes_in_group("electronic_enemies"):
+		var script := (d as Node).get_script() as Script
+		if script == null or not script.resource_path.ends_with("scout_drone.gd"):
+			continue
+		if bool(d.get("disabled")) or bool(d.get("incapacitated")) \
+				or bool(d.get("destroyed")):
+			continue
+		emitters.append({"pos": (d as Node3D).global_position,
+			"regime": ProximitySignal.Regime.SCOUT})
+	_proximity_ring = _proximity.update(_player.global_position, emitters)
+	if _proximity_ring == ProximitySignal.Ring.NONE:
+		_hud.set_proximity("")
+	else:
+		_hud.set_proximity("SEÑAL DE VIGILANCIA: "
+			+ ProximitySignal.ring_label(_proximity_ring))
+
+
+func _on_proximity_ring_changed(new_ring: int, distance: float) -> void:
+	Telemetry.record("proximity_ring", {
+		"ring": ProximitySignal.ring_label(new_ring),
+		"dist": snappedf(distance, 0.1) if not is_inf(distance) else -1.0})
 
 
 ## --- Rompecabezas criptográficos (paneles del componente PuzzlePanel) ---

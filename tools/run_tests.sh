@@ -532,6 +532,29 @@ else
 	printf "%-16s %10s %7s %7ss %s\n" "test_floor_sensors" "$FS_PASSES" "0" "$((FS_END - FS_START))" "OK"
 fi
 rm -f "$FS_LOG"
+# Señal de proximidad de vigilancia (Etapa 2 del Bloque 001,
+# T4 de la guía; NN #21/#22): geometría de anillos 32/16/8,
+# reducida 24/12/6, sigilo 0 y Scout interior a 12 m; distancia
+# sin dirección (el mismo anillo desde +X, −X y −Z); en el 001
+# real, el Banco a 5 m y el Scout a 10 m alimentan el interior
+# y el Scout desactivado deja de emitir.
+PX_LOG="$(mktemp)"
+PX_START=$(date +%s)
+timeout 300 "$GODOT" --headless --path . "res://tools/test_proximity.tscn" > "$PX_LOG" 2>&1
+PX_CODE=$?
+PX_END=$(date +%s)
+PX_PASSES=$(grep -c "^PASS " "$PX_LOG" || true)
+PX_FAILS=$(grep -c "^FAIL " "$PX_LOG" || true)
+PX_SCRIPTERR=$(grep -c "SCRIPT ERROR" "$PX_LOG" || true)
+if [ "$PX_CODE" -ne 0 ] || [ "$PX_FAILS" -ne 0 ] || [ "$PX_SCRIPTERR" -ne 0 ]; then
+	printf "%-16s %10s %7s %7ss %s\n" "test_proximity" "$((PX_PASSES + PX_FAILS))" "$PX_FAILS" "$((PX_END - PX_START))" "FALLA (exit=$PX_CODE fail=$PX_FAILS script_error=$PX_SCRIPTERR)"
+	cp "$PX_LOG" "/tmp/run_tests-proximity.log"
+	echo "  registro de la falla: /tmp/run_tests-proximity.log"
+	TOTAL_FAIL=1
+else
+	printf "%-16s %10s %7s %7ss %s\n" "test_proximity" "$PX_PASSES" "0" "$((PX_END - PX_START))" "OK"
+fi
+rm -f "$PX_LOG"
 # Cerebro del Banquero (Etapa 2, sesión 1 — T1/T2 reescritas):
 # percepción unificada (matriz de visión con negativas: pared,
 # cono, distancia, ocultación, agachado tras pared baja; anillos
