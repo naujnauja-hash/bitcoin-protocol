@@ -610,11 +610,21 @@ func _build_level() -> Node3D:
 	level.add_child(_build_node("NodeD", Vector3(20, 0, -23.5), "block_sequence"))
 	level.add_child(_build_node("NodeF", Vector3(0, 0, -25.0), "nonce"))
 	# Cinco computadoras (decisión de Sr. Stone, 2026-12-20): el
-	# Bloque 001 suma NodeJ en el Archivo (callejón central, hueco
-	# de las cámaras J-1/J-2) y NodeI en el cuarto de bombas de la
-	# Cisterna. Posiciones y tipos: DecryptionSystem.TERMINALS_001
-	# y DISENO-SISTEMA-CINCO-COMPUTADORAS-001-2026-12-20.md §2.
-	level.add_child(_build_node("NodeJ", Vector3(18, 0, -37), "transaction_routing"))
+	# Bloque 001 suma NodeJ en el Archivo y NodeI en el cuarto de
+	# bombas de la Cisterna. Posiciones y tipos:
+	# DecryptionSystem.TERMINALS_001 y
+	# DISENO-SISTEMA-CINCO-COMPUTADORAS-001-2026-12-20.md §2.
+	# NodeJ se mueve del callejón central (18, -37) al callejón
+	# sur (28, -41.5) por el mínimo M3 del estudio de cobertura
+	# (ESTUDIO-COBERTURA-ESCONDITES-COD-DBD-2026-12-20.md): en su
+	# sitio viejo quedaba a 13,6 m del NodeD — el único «doble
+	# nodo» del mapa, vigilable desde un solo punto. En el nuevo:
+	# D-J = 19,7 m y F-J = 32,5 m, todos los pares >= 18 m.
+	# SALVEDAD frente a la cifra del estudio (~(8, -40)): esa
+	# posición dejaba F-J en 17,0 m (bajo el propio mínimo M3) y
+	# caía a 1,9 m de la pieza 5 de la Halvin-Gun (6.4, -40.8);
+	# se sigue el nivel construido, no la cifra.
+	level.add_child(_build_node("NodeJ", Vector3(28, 0, -41.5), "transaction_routing"))
 	# NodeI va a (15,5, 0, 19) y no a la coordenada primera del
 	# diseño (12, 0, 20,5): allí su escritorio tapaba el armario
 	# del cuarto de bombas (corrección registrada en

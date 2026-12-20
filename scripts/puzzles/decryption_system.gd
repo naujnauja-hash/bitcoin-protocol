@@ -73,7 +73,7 @@ const TERMINALS_001: Array = [
 	{
 		"node_id": "NodeJ", "kind": KIND_NETWORK,
 		"puzzle_type": "transaction_routing",
-		"zone": "J", "position": Vector3(18, 0, -37),
+		"zone": "J", "position": Vector3(28, 0, -41.5),
 		"clue_kind": CLUE_ORDER, "piece": "E1", "world_piece": "E1",
 		"seed": 7712,
 	},
