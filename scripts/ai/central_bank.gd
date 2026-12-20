@@ -101,11 +101,61 @@ var _intercept_cooldown := 0.0
 var _stun_left := 0.0
 var _hold_left := 0.0
 
+## --- Ataque (PAQUETE DE ESCAPE 2026-12-20; constantes
+## universales DbD de CONSTANTES-UNIVERSALES-KILLER-DBD-2026-12-20
+## y estudio §7 filas 7-8 y 11-12) --------------------------------
+## El Banco YA NO captura por contacto: ATACA, como todo killer.
+## Dos formas: toque corto (cerca) y embestida/lunge (mantener:
+## velocidad ×1,5 con piso de base 4,6 → hasta 6,9 m/s, alcance
+## típico ≈6 m, ventana 0,5 s). El golpe se resuelve si el
+## jugador está al alcance de impacto durante la ventana — la
+## embestida se compromete y se puede esquivar rompiendo la
+## distancia, igual que en DbD.
+## Al acertar: el golpe baja UN estado de salud del jugador
+## (player.apply_hit) y el Banco entra en recuperación de 2,7 s
+## con el movimiento reducido (la ventana de escape del herido,
+## que además sale con su impulso de +50 % × 1,8 s). Al fallar:
+## recuperación de 1,5 s. La CAPTURA solo ocurre cuando un golpe
+## cae sobre un jugador ya en Crítico (tercer golpe): ahí se
+## emite player_caught, la captura de siempre.
+## catch_distance queda como dato de escena heredado; el alcance
+## que manda ahora es ATTACK_HIT_REACH.
+const ATTACK_QUICK_RANGE := 2.4 ## distancia que dispara el toque
+const ATTACK_QUICK_TIME := 0.3 ## ventana del toque (sin embestida)
+const ATTACK_HIT_REACH := 2.6 ## alcance de impacto de ambos ataques
+const LUNGE_RANGE := 6.0 ## distancia que dispara la embestida
+const LUNGE_TIME := 0.5 ## ventana de la embestida
+const LUNGE_SPEED_MULT := 1.5
+const LUNGE_BASE_FLOOR := 4.6 ## piso del estándar killer en el lunge
+const LUNGE_SIGHT_FRESH := 0.35 ## el lunge exige rastro fresco (visto hace ≤ esto)
+const RECOVERY_HIT_TIME := 2.7
+const RECOVERY_MISS_TIME := 1.5
+## Movimiento durante la recuperación: la wiki no publica el %
+## exacto («notablemente reducido»); valor PROPIO declarado.
+const RECOVERY_SPEED_MULT := 0.35
+var _attack_left := 0.0
+var _attack_is_lunge := false
+var _attack_hit_done := false
+var _recovery_left := 0.0
+
+
+## ¿Está el Banco a mitad de un ataque (toque o embestida)?
+func is_attacking() -> bool:
+	return _attack_left > 0.0
+
+
+## ¿Está el Banco recuperándose de un ataque (acertado o fallado)?
+func is_in_recovery() -> bool:
+	return _recovery_left > 0.0
+
 
 ## Aturde al Banco durante `seconds` (un rack que cae pegado a
 ## él). Se queda con el mayor valor si ya estaba aturdido.
+## Un rack que cae CANCELA el ataque en curso: ni el toque ni
+## la embestida sobreviven a tener un rack encima.
 func apply_stun(seconds: float) -> void:
 	_stun_left = maxf(_stun_left, seconds)
+	_attack_left = 0.0
 	velocity = Vector3.ZERO
 
 
@@ -114,6 +164,7 @@ func apply_stun(seconds: float) -> void:
 ## cada tick mientras sigue pegado a la barrera.
 func apply_obstacle_hold(seconds: float) -> void:
 	_hold_left = maxf(_hold_left, seconds)
+	_attack_left = 0.0
 	velocity = Vector3.ZERO
 
 
@@ -343,14 +394,14 @@ func _perception_tick(delta: float) -> void:
 			# enfría en patrulla (la del oído la gestiona _hear).
 			suspicion = maxf(suspicion - SIGHT_DECAY, 0.0)
 
-	# Captura: solo si está persiguiendo y realmente alcanza al jugador
-	# (nunca a un jugador escondido: no lo ha visto; atraparlo exige
-	# encontrarlo físicamente — inspección en SEARCH o flush del
-	# Hunter —, no proximidad a ciegas tras el escondite).
-	if current_state == State.CHASE:
-		var player_hiding: bool = _player.get("is_hiding")
-		if not player_hiding and global_position.distance_to(_player.global_position) <= catch_distance:
-			player_caught.emit()
+	# Captura: YA NO es por proximidad (paquete de escape
+	# 2026-12-20). Alcanzar al jugador en CHASE dispara un ATAQUE
+	# (ver _chase y la sección de constantes): la captura solo la
+	# produce el golpe que cae sobre un jugador en Crítico.
+	# Nunca se ataca a un jugador escondido: no lo ha visto;
+	# atraparlo exige encontrarlo físicamente — inspección en
+	# SEARCH o flush del Hunter —, no proximidad a ciegas tras
+	# el escondite.
 
 
 ## Ganancia de sospecha por tick de percepción (0,15 s) cuando la
@@ -471,6 +522,42 @@ func _search(delta: float) -> void:
 
 
 func _chase(delta: float) -> void:
+	# Recuperación tras un ataque (paquete de escape): el Banco
+	# sigue tras la última posición conocida pero REDUCIDO
+	# (RECOVERY_SPEED_MULT) y sin poder atacar de nuevo. Es la
+	# ventana que el golpe le regala al jugador.
+	if _recovery_left > 0.0:
+		_recovery_left = maxf(_recovery_left - delta, 0.0)
+		_move_to(get_chase_target(),
+			chase_speed * RECOVERY_SPEED_MULT * room_speed_multiplier)
+		return
+	# Ataque en curso: la embestida avanza a su velocidad hacia
+	# la última posición conocida (ruta de navegación, sin
+	# atravesar la arquitectura); el toque espera plantado su
+	# ventana corta. El impacto se resuelve durante la ventana.
+	if _attack_left > 0.0:
+		_attack_left = maxf(_attack_left - delta, 0.0)
+		if _attack_is_lunge:
+			var lunge_speed := maxf(chase_speed, LUNGE_BASE_FLOOR) \
+				* LUNGE_SPEED_MULT
+			_move_to(get_chase_target(), lunge_speed)
+		else:
+			_move_to(global_position, 0.0)
+		_resolve_attack_hit()
+		if _attack_left <= 0.0 and not _attack_hit_done:
+			_begin_recovery(false)
+		return
+	# ¿Toca atacar? Solo sobre el jugador REALMENTE localizado:
+	# nada de ataques a ciegas tras un escondite ni con el rastro
+	# frío (la embestida exige haberlo visto hace ≤ LUNGE_SIGHT_FRESH).
+	if _player != null and not bool(_player.get("is_hiding")):
+		var dist := global_position.distance_to(_player.global_position)
+		if dist <= ATTACK_QUICK_RANGE:
+			_start_attack(false)
+			return
+		if dist <= LUNGE_RANGE and _time_since_seen <= LUNGE_SIGHT_FRESH:
+			_start_attack(true)
+			return
 	# Persigue hacia la ÚLTIMA posición conocida/ vista, no hacia una
 	# posición mágica: si pierde el rastro, _perception_tick lo pasa a SEARCH.
 	# Con intercepción aprendida (fase 3), el objetivo puede ser la
@@ -504,6 +591,48 @@ func _chase(delta: float) -> void:
 				or global_position.distance_to(_push_target) < 1.5:
 			_push_target = last_known_position + _last_seen_dir * 7.0
 		_move_to(_push_target, chase_speed * room_speed_multiplier)
+
+
+## Arranca un ataque: toque (corto, plantado) o embestida
+## (con su velocidad y su ventana). El impacto NO se resuelve
+## al arrancar: se resuelve durante la ventana, contra la
+## posición real del jugador en ese momento — por eso la
+## embestida comprometida se puede esquivar.
+func _start_attack(lunge: bool) -> void:
+	_attack_is_lunge = lunge
+	_attack_hit_done = false
+	_attack_left = LUNGE_TIME if lunge else ATTACK_QUICK_TIME
+	Telemetry.record("bank_attack", {"lunge": lunge})
+
+
+## Resuelve el impacto del ataque en curso: conecta si el
+## jugador está dentro del alcance de impacto y no escondido.
+## Al conectar: baja un estado (player.apply_hit), telemetría
+## «player_hit» y recuperación de acierto; si el golpe captura
+## (jugador en Crítico), se emite la captura de siempre.
+func _resolve_attack_hit() -> void:
+	if _attack_hit_done or _player == null:
+		return
+	if bool(_player.get("is_hiding")):
+		return
+	if global_position.distance_to(_player.global_position) > ATTACK_HIT_REACH:
+		return
+	_attack_hit_done = true
+	_attack_left = 0.0
+	var captured := false
+	if _player.has_method("apply_hit"):
+		captured = bool(_player.apply_hit())
+	Telemetry.record("player_hit", {"captured": captured})
+	_begin_recovery(true)
+	if captured:
+		player_caught.emit()
+
+
+## Entra en recuperación: 2,7 s si el ataque acertó, 1,5 s si
+## falló (constantes DbD). Durante la recuperación _chase se
+## mueve reducido y no puede volver a atacar.
+func _begin_recovery(hit: bool) -> void:
+	_recovery_left = RECOVERY_HIT_TIME if hit else RECOVERY_MISS_TIME
 
 
 ## TODO (Fase 3): activar bloqueos, sensores y unidades de seguridad reales
@@ -557,4 +686,9 @@ func _set_state(new_state: State) -> void:
 		return
 	current_state = new_state
 	_state_time = 0.0
+	if new_state != State.CHASE:
+		# Fuera de persecución no queda ataque ni recuperación
+		# pendientes: cada persecución empieza limpia.
+		_attack_left = 0.0
+		_recovery_left = 0.0
 	state_changed.emit(new_state)
