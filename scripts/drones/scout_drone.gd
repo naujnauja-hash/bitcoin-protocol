@@ -298,13 +298,17 @@ func _update_detection(delta: float) -> bool:
 	var effective_view := view_distance * director_view_multiplier
 	var dist := global_position.distance_to(_player.global_position)
 	if dist <= effective_view:
-		var query := PhysicsRayQueryParameters3D.create(
+		# T1 (Etapa 2): la visión del dron ES Perception.check, el
+		# mismo sistema que la del Banco — sin cono (el dron mira en
+		# todas direcciones, como hasta ahora) y con las tres
+		# muestras del cuerpo; su medidor `detection` sigue siendo
+		# su forma de exposición gradual.
+		var r := Perception.check(
+			get_world_3d().direct_space_state,
 			global_position + Vector3(0, 0.1, 0),
-			_player.global_position + Vector3(0, 1.0, 0)
-		)
-		query.exclude = [get_rid()]  # Tarea 6: su propio cuerpo no tapa su visión
-		var hit := get_world_3d().direct_space_state.intersect_ray(query)
-		seen = hit.is_empty() or hit.get("collider") == _player
+			-global_transform.basis.z,
+			_player, effective_view, 180.0, [get_rid()])
+		seen = bool(r.get("visible", false))
 	if seen:
 		detection = minf(detection + 0.35, 1.0)
 		if detection >= 1.0 and _alert_cooldown <= 0.0 and _bank and _bank.has_method("player_spotted"):
