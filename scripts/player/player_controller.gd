@@ -93,6 +93,28 @@ const HIT_BURST_MULT := 1.5
 const HIT_BURST_DURATION := 1.8
 const INJURED_SPEED_MULT := 0.9
 const CRITICAL_SPEED_MULT := 0.75
+## Brinco del jugador (decisión de Sr. Stone, 2026-12-20;
+## DECISION-SALTO-DEL-JUGADOR-2026-12-20.md): brinco libre desde
+## parado, caminando o corriendo; NO agachado ni escondido (el
+## escondite y el conducto salen antes en _physics_process).
+## JUMP_VELOCITY da un ápex de ~1,18 m con la gravedad del
+## proyecto (9,8 m/s²): supera obstáculos bajos (~1 m). A esta
+## escala no hay daño por caída (no existe daño por caída).
+const JUMP_VELOCITY := 4.8
+## Ruido leve al caer (misma decisión): el aterrizaje levanta el
+## nivel de ruido continuo a nivel de paso (0,3) durante una
+## ventana corta; el puente del nivel (emit_player_noise) lo
+## convierte en evento por el canal justo de siempre — el mundo
+## reacciona a lo que oye, como con el resto de acciones.
+const LAND_NOISE_LEVEL := 0.3
+const LAND_NOISE_DURATION := 0.4
+var _land_noise_left := 0.0
+var _was_on_floor := true
+
+
+## Verdadero mientras dura el ruido leve del aterrizaje.
+func landing_noise_active() -> bool:
+	return _land_noise_left > 0.0
 
 
 func set_coin_bag_attached(attached: bool) -> void:
@@ -141,6 +163,8 @@ func enter_duct() -> void:
 	in_duct = true
 	velocity = Vector3.ZERO
 	current_noise_level = 0.0
+	_was_on_floor = true
+	_land_noise_left = 0.0
 
 
 func exit_duct() -> void:
@@ -167,6 +191,8 @@ func enter_hiding(spot: Node3D, concealment: float) -> void:
 	current_hiding_spot = spot
 	velocity = Vector3.ZERO
 	current_noise_level = 0.0
+	_was_on_floor = true
+	_land_noise_left = 0.0
 
 
 func exit_hiding() -> void:
@@ -229,6 +255,7 @@ func _physics_process(delta: float) -> void:
 	# si el jugador se esconde recién golpeado, el impulso se
 	# consume igual — no se guarda para después).
 	_hit_burst_left = maxf(_hit_burst_left - delta, 0.0)
+	_land_noise_left = maxf(_land_noise_left - delta, 0.0)
 	if in_duct:
 		# Gateando dentro del vano: sin movimiento físico ni
 		# ruido; el nivel avanza el tránsito y lo saca por la
@@ -272,12 +299,25 @@ func _physics_process(delta: float) -> void:
 	var cam_basis := Basis(Vector3.UP, _yaw)
 	var direction := (cam_basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
 
+	# Brinco (decisión 2026-12-20): solo desde el suelo y sin
+	# estar agachado; escondido o en conducto ya salió arriba,
+	# así que aquí nunca se brinca en esos estados.
+	if is_on_floor() and not is_crouching \
+			and Input.is_action_just_pressed("jump"):
+		velocity.y = JUMP_VELOCITY
+
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 
 	velocity.x = direction.x * speed
 	velocity.z = direction.z * speed
 	move_and_slide()
+
+	# Aterrizaje: venía en el aire y este frame toca el suelo →
+	# se abre la ventana de ruido leve (ver _update_noise_level).
+	if not _was_on_floor and is_on_floor():
+		_land_noise_left = LAND_NOISE_DURATION
+	_was_on_floor = is_on_floor()
 
 	# El modelo gira hacia donde camina; en reposo conserva la orientación.
 	if input_dir != Vector2.ZERO:
@@ -325,6 +365,12 @@ func _update_noise_level(input_dir: Vector2) -> void:
 	if input_dir != Vector2.ZERO and coin_bag_attached:
 		current_noise_level = maxf(current_noise_level,
 			CoinBagTrap.ATTACHED_NOISE)
+	# Aterrizaje del brinco: ruido leve durante su ventana, por
+	# encima del silencio de estar quieto pero sin tapar un
+	# ruido mayor en curso (correr, cargar el arma).
+	if _land_noise_left > 0.0:
+		current_noise_level = maxf(current_noise_level,
+			LAND_NOISE_LEVEL)
 
 
 ## Resistencia (GDD §3I): correr en movimiento drena; cualquier otro
