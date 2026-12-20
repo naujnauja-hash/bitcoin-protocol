@@ -198,6 +198,13 @@ func _ready() -> void:
 		_cooldowns[n.name] = 0.0
 	if _bank and _bank.has_signal("player_caught"):
 		_bank.player_caught.connect(_on_player_caught)
+	# Telemetría del bloque (Etapa 2, T2 reescrita): el registro de
+	# la partida arranca con el nivel y se engancha al Banco (sus
+	# persecuciones y capturas entran solas). Informe con F10.
+	Telemetry.reset()
+	Telemetry.record("level_start", {"block": _get_campaign_block()})
+	if _bank:
+		Telemetry.attach_bank(_bank)
 	var exit_zone := get_node_or_null("ExitPortal/ExitZone") as Area3D
 	if exit_zone:
 		exit_zone.body_entered.connect(_on_exit_body_entered)
@@ -227,6 +234,16 @@ func _ready() -> void:
 	_update_objective()
 	if not _show_welcome():
 		_show_message("Infiltra los %d nodos. Evita al Banco Central y a los drones." % _total_fragments(), 6.0)
+
+
+## Informe de telemetría (T2): F10 lo muestra en pantalla, lo
+## imprime y lo guarda en user://telemetry_last.json.
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_F10:
+		var rep := Telemetry.report()
+		_show_message(rep, 8.0)
+		print(rep)
+		print("Guardado en: ", Telemetry.save())
 
 
 func _input(event: InputEvent) -> void:
@@ -323,6 +340,7 @@ func _enter_hiding(spot: Node3D) -> void:
 		_director.register_hide_after_chase(String(spot.get("spot_id")))
 		_since_chase_ended = -1.0
 	_current_spot = spot
+	Telemetry.record("hide_enter", {"id": String(spot.get("spot_id"))})
 	_hide_duration = 0.0
 	var p: Vector3 = spot.hide_position()
 	_player.global_position = Vector3(p.x, _player.global_position.y, p.z)
@@ -375,6 +393,7 @@ func _nearest_vault_window() -> Node3D:
 
 
 func _on_door_forced_open(door: Node3D) -> void:
+	Telemetry.record("door", {"id": String(door.get("door_id")), "forced": true})
 	_emit_noise("door", door.global_position, 0.4)
 	_show_message("El Banco Central forzó la puerta %s." % door.get("door_id"), 3.0)
 
@@ -417,6 +436,7 @@ func _try_interact() -> void:
 	var door := _nearest_chase_door()
 	if door != null:
 		if door.toggle():
+			Telemetry.record("door", {"id": String(door.get("door_id"))})
 			if _director and _director.has_method("register_door_use"):
 				_director.register_door_use(String(door.get("door_id")))
 			_on_chase_route_used(String(door.get("door_id")))
@@ -428,6 +448,7 @@ func _try_interact() -> void:
 	var win := _nearest_vault_window()
 	if win != null:
 		var target: Vector3 = win.cross_position(_player.global_position)
+		Telemetry.record("vault", {"id": String(win.get("window_id"))})
 		_player.global_position = target
 		if _director and _director.has_method("register_vault"):
 			_director.register_vault(String(win.get("window_id")))
@@ -753,6 +774,7 @@ func _process(delta: float) -> void:
 
 
 func _on_node_completed(n: Node3D) -> void:
+	Telemetry.record("node_done", {"id": n.name})
 	_emit_noise("node_complete", n.global_position, 0.4)
 	if _director and _director.has_method("register_puzzle_completed"):
 		var secs := 0.0
@@ -775,6 +797,7 @@ func _on_node_completed(n: Node3D) -> void:
 
 
 func _on_node_exploded(n: Node3D) -> void:
+	Telemetry.record("node_fail", {"id": n.name})
 	_on_node_exploded_level(String(n.name))
 	if _director and _director.has_method("register_computer_explosion"):
 		_director.register_computer_explosion()
@@ -809,6 +832,8 @@ func _on_exit_body_entered(body: Node3D) -> void:
 		return
 	if body.is_in_group("player"):
 		_finished = true
+		Telemetry.record("level_done", {"block": _get_campaign_block()})
+		Telemetry.save()
 		# Marco de campaña (GDD §5): el bloque queda completado en el
 		# estado persistido y se anuncia el siguiente de la cadena.
 		var next_label := "FIN DE LA CADENA"
