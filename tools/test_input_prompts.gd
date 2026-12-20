@@ -26,7 +26,12 @@ extends Node
 ##      embudo (LevelHud.show_message) y se reescriben;
 ##   8. la línea de estado ya no lleva formato de
 ##      depuración: la resistencia se lee en bloques de
-##      terminal, sin porcentajes ni etiqueta «[LOOPING]».
+##      terminal, sin porcentajes ni etiqueta «[LOOPING]»;
+##   9. el aviso de disparo: sin prompt contextual y con
+##      arma y munición, el 001 enseña [V]/[R2]/[RT] según
+##      la familia, y la rueda del arsenal enseña el mismo
+##      gesto al destacar un arma de fuego (y no al
+##      destacar una herramienta).
 
 var _assert: TestAssert
 
@@ -264,8 +269,54 @@ func _ready() -> void:
 			_assert.check(not status_label.text.contains(
 				"[LOOPING]"),
 				"avisos: la línea de estado no lleva la etiqueta de estilo")
+
+		# --- 9. Aviso de disparo según el dispositivo ------
+		if prompt_label:
+			InputPrompts.reset()
+			level.call("_update_prompt")
+			_assert.check_eq(prompt_label.text,
+				"[V] Disparar: PEACEMAKER",
+				"avisos: sin prompt contextual, el 001 enseña a disparar con V")
+			InputPrompts.set_kind(PS)
+			level.call("_update_prompt")
+			_assert.check_eq(prompt_label.text,
+				"[R2] Disparar: PEACEMAKER",
+				"avisos: el aviso de disparo sale con R2 en PlayStation")
+			InputPrompts.set_kind(XB)
+			level.call("_update_prompt")
+			_assert.check_eq(prompt_label.text,
+				"[RT] Disparar: PEACEMAKER",
+				"avisos: el aviso de disparo sale con RT en Xbox")
+			InputPrompts.reset()
 		level.queue_free()
 		await get_tree().process_frame
+
+	# --- 10. La rueda enseña el disparo de la pieza --------
+	var wheel := ArsenalWheel.new()
+	add_child(wheel)
+	var snap: Array = [
+		{"piece": "peacemaker", "owned": true, "selected": true,
+			"ammo": 2, "reserve": 0, "charges": -1, "state": ""},
+		{"piece": "emp", "owned": true, "selected": false,
+			"ammo": -1, "reserve": -1, "charges": 2, "state": ""},
+	]
+	InputPrompts.reset()
+	wheel.open_wheel(snap)
+	_assert.check_eq(String(wheel.get("_hint_label").get("text")),
+		"[V] Disparar",
+		"avisos: la rueda enseña [V] con la PEACEMAKER destacada")
+	InputPrompts.set_kind(PS)
+	wheel.call("_refresh")
+	_assert.check_eq(String(wheel.get("_hint_label").get("text")),
+		"[R2] Disparar",
+		"avisos: la rueda enseña [R2] en PlayStation")
+	wheel.highlight_from_vector(Vector2(-0.588, 0.809))
+	_assert.check_eq(String(wheel.get("_hint_label").get("text")),
+		"",
+		"avisos: la rueda no enseña disparo con el EMP destacado")
+	wheel.close_wheel(false)
+	InputPrompts.reset()
+	wheel.queue_free()
 
 	InputPrompts.reset()
 	_assert.finish()
