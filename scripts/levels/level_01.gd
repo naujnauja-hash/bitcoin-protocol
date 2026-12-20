@@ -56,8 +56,28 @@ func _get_node_titles() -> Dictionary:
 var _coin_bags: Array[CoinBagTrap] = []
 var _attached_bag: CoinBagTrap = null
 
+## --- Etapa 2 · la capa de vigilancia: sensores de suelo -------
+## Las 5 zonas del diseño (§4.5) viven en FloorSensor (valores en
+## un solo lugar); el nivel las coloca y mueve su ciclo: cruzar
+## de pie registra un paso en el Director, agachado no; la
+## consola de cada zona la desactiva en 4 s agachado, y la
+## quietud de 60 s cerca despierta al sensor dormido.
+var _floor_sensors: Array[FloorSensor] = []
+
 
 func _register_level_systems() -> void:
+	for zone in FloorSensor.ZONES_001:
+		var sensor := FloorSensor.new()
+		sensor.sensor_id = String(zone["id"])
+		sensor.zone_radius = float(zone["radius"])
+		sensor.console_position = zone["console"]
+		sensor.name = "FloorSensor_" + sensor.sensor_id
+		sensor.position = zone["center"]
+		sensor.step_registered.connect(_on_sensor_step)
+		sensor.woke.connect(_on_sensor_woke)
+		sensor.disabled.connect(_on_sensor_disabled)
+		add_child(sensor)
+		_floor_sensors.append(sensor)
 	for i in CoinBagTrap.FIELD_POSITIONS_001.size():
 		var trap := CoinBagTrap.new()
 		trap.name = "CoinBag%d" % (i + 1)
@@ -71,6 +91,7 @@ func _register_level_systems() -> void:
 func _tick_level_systems(delta: float) -> void:
 	if _player == null:
 		return
+	_tick_floor_sensors(delta)
 	if _attached_bag != null:
 		# Cortar exige quedarse quieto y expuesto con la hoja en
 		# la mano ([E] sostenido); moverse pierde el progreso.
@@ -86,6 +107,44 @@ func _tick_level_systems(delta: float) -> void:
 	for trap in _coin_bags:
 		if trap.attach_to(_player):
 			break
+
+
+func _tick_floor_sensors(delta: float) -> void:
+	var pos := _player.global_position
+	var flat_speed := Vector2(_player.velocity.x,
+		_player.velocity.z).length()
+	var moving := flat_speed >= 0.1
+	var crouching := bool(_player.get("is_crouching"))
+	var hiding := bool(_player.get("is_hiding"))
+	for sensor in _floor_sensors:
+		# Escondido no se cruza zona alguna; la quietud, en cambio,
+		# es justo lo que el sensor dormido vigila (§4.5, #26).
+		if not hiding:
+			sensor.step_check(pos, crouching)
+		sensor.still_tick(delta, pos, moving)
+		# Desactivar en la consola: agachado, quieto y con [E].
+		if not hiding and Input.is_action_pressed("interact"):
+			sensor.disable_tick(delta, pos, crouching, moving)
+		elif sensor.disable_progress > 0.0 \
+				and (moving or not sensor.is_at_console(pos)):
+			sensor.interrupt_disable()
+
+
+func _on_sensor_step(sensor: FloorSensor) -> void:
+	if _director != null and _director.has_method("register_sensor_step"):
+		_director.register_sensor_step(sensor.sensor_id)
+	Telemetry.record("sensor_step", {"id": sensor.sensor_id})
+	_show_message("Un sensor de suelo registró tu paso. El Banco suma el dato a sus hábitos.", 4.0)
+
+
+func _on_sensor_woke(sensor: FloorSensor) -> void:
+	Telemetry.record("sensor_wake", {"id": sensor.sensor_id})
+	_show_message("Llevas demasiado tiempo quieto: un sensor cercano despertó y registró tu paso.", 4.0)
+
+
+func _on_sensor_disabled(sensor: FloorSensor) -> void:
+	Telemetry.record("sensor_disabled", {"id": sensor.sensor_id})
+	_show_message("Sensor de suelo desactivado desde su consola.", 3.0)
 
 
 func _on_coin_bag_triggered(_body: Node3D, trap: CoinBagTrap) -> void:
