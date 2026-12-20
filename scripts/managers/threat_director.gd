@@ -48,6 +48,21 @@ var hides_after_chase := 0
 # posición revelada: el Director solo suma que alguien cruzó.
 var sensor_steps := 0
 var sensor_by_id: Dictionary = {}
+# Terminales del Ledger del Bloque 001 (Etapa 2, diseño §4.8):
+# actividad registrada POR ZONA (eventos que el Director recibe
+# por sus canales normales: pasos de sensor, derribos, trampas,
+# nodos completados o explotados, consultas del propio Ledger).
+# Es un conteo de ESTADO por zona — jamás una posición: el
+# Director suma que algo pasó EN una zona, igual que suma que
+# alguien cruzó un sensor. Las consultas del Ledger también se
+# anotan como costumbre: usar el libro del Banquero deja firma.
+var zone_activity: Dictionary = {}
+var ledger_consults := 0
+var ledger_by_terminal: Dictionary = {}
+## Actividad que hace a una zona TEMPLADA en el Ledger.
+const ZONE_HEAT_WARM := 1
+## Actividad que hace a una zona CALIENTE en el Ledger.
+const ZONE_HEAT_HOT := 3
 
 # --- Límites por nivel -------------------------------------------------------
 
@@ -172,6 +187,46 @@ func register_hide_after_chase(spot_id: String) -> void:
 func register_sensor_step(sensor_id: String) -> void:
 	sensor_steps += 1
 	sensor_by_id[sensor_id] = int(sensor_by_id.get(sensor_id, 0)) + 1
+
+
+## Suma actividad a una zona (terminales del Ledger, §4.8).
+## `zone_id` es la letra de zona del SoundManager; una zona
+## vacía no suma nada. Solo cuenta el evento: no guarda quién,
+## dónde dentro de la zona, ni cuándo con precisión reutilizable.
+func register_zone_activity(zone_id: String, amount: int = 1) -> void:
+	if zone_id == "":
+		return
+	zone_activity[zone_id] = int(zone_activity.get(zone_id, 0)) + amount
+
+
+## Una consulta completada a un terminal del Ledger: el
+## Director anota la costumbre (el libro es del Banquero y
+## consultar su libro te apunta en él).
+func register_ledger_consult(terminal_id: String) -> void:
+	ledger_consults += 1
+	ledger_by_terminal[terminal_id] = \
+		int(ledger_by_terminal.get(terminal_id, 0)) + 1
+
+
+## Nivel de calor de UNA zona según su actividad registrada:
+## 0 = fría · 1 = templada · 2 = caliente. Es el dato que el
+## Ledger muestra: estado, nunca posición.
+func zone_heat_level(zone_id: String) -> int:
+	var count := int(zone_activity.get(zone_id, 0))
+	if count >= ZONE_HEAT_HOT:
+		return 2
+	if count >= ZONE_HEAT_WARM:
+		return 1
+	return 0
+
+
+## Mapa zona -> nivel de calor (0/1/2) de todas las zonas con
+## actividad registrada. Lo consume el informe del Ledger.
+func zone_heat() -> Dictionary:
+	var out: Dictionary = {}
+	for zid in zone_activity:
+		out[zid] = zone_heat_level(String(zid))
+	return out
 
 
 func register_computer_explosion() -> void:
@@ -371,6 +426,8 @@ func get_profile() -> Dictionary:
 		"usos_puerta": door_uses_total,
 		"escondites_tras_persecucion": hides_after_chase,
 		"pasos_sensor": sensor_steps,
+		"consultas_ledger": ledger_consults,
+		"actividad_por_zona": zone_activity.duplicate(),
 		"orden_predecible": _hack_order_is_predictable(),
 		"tiempo_medio_puzzle": _average_puzzle_time(),
 		"adaptacion_maxima": int(adaptation_caps.get(current_level, 1)),
@@ -397,6 +454,9 @@ func reset_stats() -> void:
 	hides_after_chase = 0
 	sensor_steps = 0
 	sensor_by_id.clear()
+	zone_activity.clear()
+	ledger_consults = 0
+	ledger_by_terminal.clear()
 	puzzle_times.clear()
 	hack_order.clear()
 	active_adaptations.clear()
