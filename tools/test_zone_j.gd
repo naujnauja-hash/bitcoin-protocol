@@ -5,27 +5,30 @@ extends Node
 ## §3.4/§3.5/§4.2/§4.3/§4.6/§4.8) está construido con Cyclops
 ## 1.0.2 y convertido a malla estándar. Esta prueba verifica,
 ## sobre el nivel 001 ya integrado:
-##   1. la zona llega como malla estándar: 28 MeshInstance3D +
-##      28 StaticBody3D y NINGÚN nodo Cyclops (29 en su sesión:
-##      el sello del paso J<->K se retiró en la sesión de la Zona K);
+##   1. la zona llega como malla estándar: 29 MeshInstance3D +
+##      29 StaticBody3D y NINGÚN nodo Cyclops (29 en su sesión:
+##      el sello del paso J<->K se retiró en la sesión de la
+##      Zona K; en la de la Zona L se retiró el sello J<->L y
+##      se abrió la boca de conducto del cuarto técnico);
 ##   2. el Sound Manager reconoce la zona J sin tocar el núcleo
 ##      ni las zonas H/I;
-##   3. los escondites del nivel son 14 (los 3 nuevos de J y los
-##      2 de K) y las puertas de corredera 5 (la sellable F<->J
-##      incluida, con su retardo de forzado de 4,0 s);
+##   3. los escondites del nivel son 16 (los 3 nuevos de J, los
+##      2 de K y los 2 de L) y las puertas de corredera 7 (la
+##      sellable F<->J incluida, con su retardo de 4,0 s);
 ##   4. el Scout 3 y el rack R2 existen, y la patrulla del Banco
-##      tiene 8 puntos (el de J y el de la tesorería de K);
+##      tiene 9 puntos (el de J, el de la tesorería de K y el de
+##      la sala de bombas de L);
 ##   5. un cuerpo de prueba cruza los arcos B<->J y D<->J y la
 ##      puerta sellable F<->J en los dos sentidos, y recorre los
 ##      callejones del Archivo hasta la zona oscura;
 ##   6. el despacho del Banquero está SELLADO: el cuerpo no entra
 ##      por su cara sur (panel de la bóveda y muro), ni por el
 ##      oeste, ni por el este — no hay vano practicable;
-##   7. el cuerpo NO atraviesa el muro norte, el oeste, el este,
-##      el tramo sólido del muro sur ni el sello del paso J<->L
-##      (cerrado hasta que exista L: ningún vano al vacío,
-##      doctrina de las Zonas H e I); el paso J<->K quedó ABIERTO
-##      en la sesión de la Zona K y se cruza;
+##   7. el cuerpo NO atraviesa el muro norte, el oeste, el este
+##      ni el tramo sólido del muro sur; los pasos J<->K y
+##      J<->L quedaron ABIERTOS (el de K en su sesión; el de L
+##      en la sesión de la Zona L, al retirar su sello) y se
+##      cruzan;
 ##   8. la navmesh horneada conecta el muelle con la zona oscura
 ##      del Archivo, el Nodo F con el armario este y el Nodo B
 ##      con el punto de patrulla de J.
@@ -100,10 +103,10 @@ func _ready() -> void:
 	var zone_j: Node = level.get_node_or_null("ZoneJ")
 	_assert.check(zone_j != null, "zona J: el nivel instancia ZoneJ")
 	if zone_j:
-		_assert.check_eq(_count_class(zone_j, "MeshInstance3D"), 28,
-			"zona J: 28 MeshInstance3D estándar (el sello J<->K se retiró con la Zona K)")
-		_assert.check_eq(_count_class(zone_j, "StaticBody3D"), 28,
-			"zona J: 28 StaticBody3D estándar")
+		_assert.check_eq(_count_class(zone_j, "MeshInstance3D"), 29,
+			"zona J: 29 MeshInstance3D estándar (el sello J<->K se retiró con la Zona K; con la Zona L se retiró el J<->L y se abrió la boca de conducto)")
+		_assert.check_eq(_count_class(zone_j, "StaticBody3D"), 29,
+			"zona J: 29 StaticBody3D estándar")
 		var cyclops_left := 0
 		for n in zone_j.find_children("*", "", true, false):
 			if n is CyclopsBlock:
@@ -122,10 +125,10 @@ func _ready() -> void:
 		"zona J: el muelle sigue siendo la zona H")
 
 	# --- 3 y 4: piezas registradas -------------------------------------
-	_assert.check_eq(get_tree().get_nodes_in_group("hiding_spots").size(), 14,
-		"zona J: 14 escondites en el 001 (9 previos + 3 de J + 2 de K)")
-	_assert.check_eq(get_tree().get_nodes_in_group("chase_doors").size(), 5,
-		"zona J: 5 puertas de corredera en el 001 (2 núcleo + muelle + sellable F<->J + sellable E<->K)")
+	_assert.check_eq(get_tree().get_nodes_in_group("hiding_spots").size(), 16,
+		"zona J: 16 escondites en el 001 (9 previos + 3 de J + 2 de K + 2 de L)")
+	_assert.check_eq(get_tree().get_nodes_in_group("chase_doors").size(), 7,
+		"zona J: 7 puertas de corredera en el 001 (2 núcleo + muelle + sellable F<->J + sellable E<->K + sellable C<->L + compuerta)")
 	var sealable: Node = level.get_node_or_null("SealableDoorFJ")
 	_assert.check(sealable != null
 		and is_equal_approx(float(sealable.get("bank_force_delay")), 4.0),
@@ -136,9 +139,9 @@ func _ready() -> void:
 		"zona J: el rack R2 corta el callejón central")
 	var bank: Node = level.get_node("CentralBank")
 	var patrol: Array = bank.get("patrol_points")
-	_assert.check_eq(patrol.size(), 8,
-		"zona J: la patrulla del Banco tiene 8 puntos (el de J y el de la tesorería)")
-	if patrol.size() == 8:
+	_assert.check_eq(patrol.size(), 9,
+		"zona J: la patrulla del Banco tiene 9 puntos (el de J, el de la tesorería y el de la sala de bombas de L)")
+	if patrol.size() == 9:
 		_assert.check((patrol[6] as Node3D).position.is_equal_approx(Vector3(0, 0, -35.5)),
 			"zona J: el punto de patrulla de J está de frente al R2 (0, -35.5)")
 
@@ -195,7 +198,7 @@ func _ready() -> void:
 	_assert.check(fin_oficina_este.x >= 5.15 and fin_oficina_este.x <= 5.45,
 		"zona J: el muro este del despacho detiene al cuerpo en su cara (x=%.2f)" % fin_oficina_este.x)
 
-	# --- 7: perímetro y sellos --------------------------------------------
+	# --- 7: perímetro y pasos --------------------------------------------
 	var fin_norte := await _push(Vector3(30, 0.9, -44), Vector3(0, 0, -1), 150)
 	_assert.check(fin_norte.z >= -47.85 and fin_norte.z <= -47.55,
 		"zona J: el muro norte detiene al cuerpo en su cara (z=%.2f)" % fin_norte.z)
@@ -210,9 +213,10 @@ func _ready() -> void:
 	var fin_sur := await _push(Vector3(-33, 0.9, -31), Vector3(0, 0, 1), 150)
 	_assert.check(fin_sur.z >= -29.45 and fin_sur.z <= -29.15,
 		"zona J: el tramo sólido del muro sur detiene al cuerpo en su cara (z=%.2f)" % fin_sur.z)
-	var fin_sello_l := await _push(Vector3(-40, 0.9, -31), Vector3(0, 0, 1), 150)
-	_assert.check(fin_sello_l.z >= -29.45 and fin_sello_l.z <= -29.15,
-		"zona J: el sello del paso J<->L detiene al cuerpo en su cara (z=%.2f)" % fin_sello_l.z)
+	_body.global_position = Vector3(-40, 0.9, -31)
+	await get_tree().physics_frame
+	_assert.check(await _drive_to(Vector3(-40, 0, -24), 300),
+		"zona J: el paso J<->L es transitable hacia el cuarto técnico (abierto con la Zona L)")
 	_body.global_position = Vector3(40, 0.9, -31)
 	await get_tree().physics_frame
 	_assert.check(await _drive_to(Vector3(40, 0, -24), 300),

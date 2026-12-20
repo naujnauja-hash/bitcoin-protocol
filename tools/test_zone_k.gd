@@ -132,10 +132,10 @@ func _ready() -> void:
 		"zona K: el Archivo sigue siendo la zona J")
 
 	# --- 3: piezas registradas -----------------------------------------
-	_assert.check_eq(get_tree().get_nodes_in_group("hiding_spots").size(), 14,
-		"zona K: 14 escondites en el 001 (12 previos + 2 de K)")
-	_assert.check_eq(get_tree().get_nodes_in_group("chase_doors").size(), 5,
-		"zona K: 5 puertas de corredera en el 001 (la sellable E<->K incluida)")
+	_assert.check_eq(get_tree().get_nodes_in_group("hiding_spots").size(), 16,
+		"zona K: 16 escondites en el 001 (12 previos + 2 de K + 2 de L)")
+	_assert.check_eq(get_tree().get_nodes_in_group("chase_doors").size(), 7,
+		"zona K: 7 puertas de corredera en el 001 (la sellable E<->K, la sellable C<->L y la compuerta incluidas)")
 	var sealable: Node = level.get_node_or_null("SealableDoorEK")
 	_assert.check(sealable != null
 		and is_equal_approx(float(sealable.get("bank_force_delay")), 4.0),
@@ -160,9 +160,9 @@ func _ready() -> void:
 		"zona K: el punto de extracción y su zona están en el muro este (+50, 0)")
 	var bank: Node = level.get_node("CentralBank")
 	var patrol: Array = bank.get("patrol_points")
-	_assert.check_eq(patrol.size(), 8,
-		"zona K: la patrulla del Banco tiene 8 puntos (el de la tesorería, el último)")
-	if patrol.size() == 8:
+	_assert.check_eq(patrol.size(), 9,
+		"zona K: la patrulla del Banco tiene 9 puntos (el de la tesorería y el de la sala de bombas de L)")
+	if patrol.size() == 9:
 		_assert.check((patrol[7] as Node3D).position.is_equal_approx(Vector3(40, 0, -18)),
 			"zona K: el punto de patrulla de K está en la tesorería (40, -18)")
 

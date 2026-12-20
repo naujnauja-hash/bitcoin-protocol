@@ -75,8 +75,12 @@ func _ready() -> void:
 	# Muros perimetrales (12 m, grosor 1).
 	_block(root, "MuroSur", AABB(Vector3(-52.5, 0, 48), Vector3(59, 12, 1)), _mat_concrete)
 	_block(root, "MuroOeste", AABB(Vector3(-53, 0, 16), Vector3(1, 12, 33)), _mat_concrete)
-	# Frontera con L (solida por ahora; el paso L<->H se abre con L).
-	_block(root, "MuroNorteL", AABB(Vector3(-52, 0, 16), Vector3(24, 12, 1)), _mat_concrete)
+	# Frontera con L: nacio solida en la sesion de H; la sesion de
+	# la Zona L la segmenta con el paso L<->H del diseno (DISENO
+	# §3.5: paso SO en x~-40, vano de 4 m x 3,2 m con dintel).
+	_block(root, "MuroNorteLOeste", AABB(Vector3(-52, 0, 16), Vector3(10, 12, 1)), _mat_concrete)
+	_block(root, "DintelNorteL", AABB(Vector3(-42, 3.2, 16), Vector3(4, 8.8, 1)), _mat_concrete)
+	_block(root, "MuroNorteLEste", AABB(Vector3(-38, 0, 16), Vector3(10, 12, 1)), _mat_concrete)
 	# Frontera con I: nacio solida en la sesion de H; la sesion de la
 	# Zona I la segmenta con las dos puertas del diseno (DISENO §3.5:
 	# galeria z~20 y muelle z~42, vanos de 4 m x 3,2 m con dintel).

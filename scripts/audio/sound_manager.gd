@@ -150,6 +150,14 @@ const ZONES := {
 	# zona K): sin cobertura constante, como J; en K, si te oyen,
 	# te oyeron a ti.
 	"K": {"name": "LA TESORERÍA Y LA ESCLUSA", "rect": Rect2(28.5, -28.5, 23.5, 45.0), "cover": 0.0, "echo": 1.0, "splash": false},
+	# L (Etapa 1): el anillo cierra la cáscara. Penumbra de
+	# servicio: maquinaria pequeña y bombas viejas intermitentes
+	# (DISENO-SONIDO §5, zona L) sin cobertura constante en el
+	# diseño — como J y K, sin cifra inventada. Lo propio de L
+	# no es tapar: es que la espina CONDUCE el sonido de punta a
+	# punta (enmascara la posición, delata el tránsito), y eso
+	# es propagación entre sectores, no cobertura.
+	"L": {"name": "EL ANILLO DE MANTENIMIENTO", "rect": Rect2(-52.0, -28.5, 23.5, 45.0), "cover": 0.0, "echo": 1.0, "splash": false},
 }
 
 ## Tono procedural por tipo: [frecuencia Hz, duración s, volumen 0..1].

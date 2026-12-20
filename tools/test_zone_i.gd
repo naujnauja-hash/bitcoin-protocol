@@ -112,8 +112,8 @@ func _ready() -> void:
 		"zona I: el salón este sigue siendo la zona E")
 
 	# --- 3: escondites --------------------------------------------------
-	_assert.check_eq(get_tree().get_nodes_in_group("hiding_spots").size(), 14,
-		"zona I: 14 escondites en el 001 (7 previos + 2 de I + 3 de J + 2 de K)")
+	_assert.check_eq(get_tree().get_nodes_in_group("hiding_spots").size(), 16,
+		"zona I: 16 escondites en el 001 (7 previos + 2 de I + 3 de J + 2 de K + 2 de L)")
 
 	# --- 4 a 6: caminatas con cuerpo de prueba --------------------------
 	_body = _make_body()

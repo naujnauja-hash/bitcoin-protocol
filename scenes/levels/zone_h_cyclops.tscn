@@ -1,10 +1,10 @@
-[gd_scene load_steps=26 format=3]
+[gd_scene load_steps=28 format=3]
 
-[ext_resource type="Script" path="res://addons/cyclops_level_builder/nodes/cyclops_block.gd" id="1_qx5ks"]
-[ext_resource type="Script" path="res://addons/cyclops_level_builder/resources/convex_block_data.gd" id="2_i8v7o"]
+[ext_resource type="Script" path="res://addons/cyclops_level_builder/nodes/cyclops_block.gd" id="1_bmlnh"]
+[ext_resource type="Script" path="res://addons/cyclops_level_builder/resources/convex_block_data.gd" id="2_x2na5"]
 
-[sub_resource type="Resource" id="Resource_jsbq8"]
-script = ExtResource("2_i8v7o")
+[sub_resource type="Resource" id="Resource_v4u35"]
+script = ExtResource("2_x2na5")
 selected = false
 active = false
 collsion = true
@@ -27,12 +27,12 @@ face_selected = PackedByteArray(0, 0, 0, 0, 0, 0)
 active_face = -1
 face_ids = PackedInt32Array(0, 1, 2, 3, 4, 5)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lwqbd"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7qad2"]
 albedo_color = Color(0.1, 0.1, 0.12, 1)
 roughness = 0.85
 
-[sub_resource type="Resource" id="Resource_l2plr"]
-script = ExtResource("2_i8v7o")
+[sub_resource type="Resource" id="Resource_hll4b"]
+script = ExtResource("2_x2na5")
 selected = false
 active = false
 collsion = true
@@ -55,8 +55,8 @@ face_selected = PackedByteArray(0, 0, 0, 0, 0, 0)
 active_face = -1
 face_ids = PackedInt32Array(0, 1, 2, 3, 4, 5)
 
-[sub_resource type="Resource" id="Resource_rrm1r"]
-script = ExtResource("2_i8v7o")
+[sub_resource type="Resource" id="Resource_8qd3s"]
+script = ExtResource("2_x2na5")
 selected = false
 active = false
 collsion = true
@@ -79,8 +79,8 @@ face_selected = PackedByteArray(0, 0, 0, 0, 0, 0)
 active_face = -1
 face_ids = PackedInt32Array(0, 1, 2, 3, 4, 5)
 
-[sub_resource type="Resource" id="Resource_s4orf"]
-script = ExtResource("2_i8v7o")
+[sub_resource type="Resource" id="Resource_vc6vq"]
+script = ExtResource("2_x2na5")
 selected = false
 active = false
 collsion = true
@@ -103,12 +103,12 @@ face_selected = PackedByteArray(0, 0, 0, 0, 0, 0)
 active_face = -1
 face_ids = PackedInt32Array(0, 1, 2, 3, 4, 5)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wowft"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_525j2"]
 albedo_color = Color(0.16, 0.16, 0.18, 1)
 roughness = 0.85
 
-[sub_resource type="Resource" id="Resource_mv0ws"]
-script = ExtResource("2_i8v7o")
+[sub_resource type="Resource" id="Resource_r6jss"]
+script = ExtResource("2_x2na5")
 selected = false
 active = false
 collsion = true
@@ -131,14 +131,14 @@ face_selected = PackedByteArray(0, 0, 0, 0, 0, 0)
 active_face = -1
 face_ids = PackedInt32Array(0, 1, 2, 3, 4, 5)
 
-[sub_resource type="Resource" id="Resource_yrgfk"]
-script = ExtResource("2_i8v7o")
+[sub_resource type="Resource" id="Resource_a111c"]
+script = ExtResource("2_x2na5")
 selected = false
 active = false
 collsion = true
 physics_layer = 0
 physics_mask = 0
-vertex_points = PackedVector3Array(0, 12, 0, 0, 12, 1, 0, 0, 1, 0, 0, 0, 24, 12, 0, 24, 12, 1, 24, 0, 1, 24, 0, 0)
+vertex_points = PackedVector3Array(0, 12, 0, 0, 12, 1, 0, 0, 1, 0, 0, 0, 10, 12, 0, 10, 12, 1, 10, 0, 1, 10, 0, 0)
 vertex_selected = PackedByteArray(0, 0, 0, 0, 0, 0, 0, 0)
 active_vertex = -1
 edge_vertex_indices = PackedInt32Array(0, 1, 1, 2, 2, 3, 3, 0, 7, 6, 6, 5, 5, 4, 4, 7, 0, 4, 5, 1, 6, 2, 7, 3)
@@ -155,8 +155,56 @@ face_selected = PackedByteArray(0, 0, 0, 0, 0, 0)
 active_face = -1
 face_ids = PackedInt32Array(0, 1, 2, 3, 4, 5)
 
-[sub_resource type="Resource" id="Resource_je0k8"]
-script = ExtResource("2_i8v7o")
+[sub_resource type="Resource" id="Resource_hnar7"]
+script = ExtResource("2_x2na5")
+selected = false
+active = false
+collsion = true
+physics_layer = 0
+physics_mask = 0
+vertex_points = PackedVector3Array(0, 8.8, 0, 0, 8.8, 1, 0, 0, 1, 0, 0, 0, 4, 8.8, 0, 4, 8.8, 1, 4, 0, 1, 4, 0, 0)
+vertex_selected = PackedByteArray(0, 0, 0, 0, 0, 0, 0, 0)
+active_vertex = -1
+edge_vertex_indices = PackedInt32Array(0, 1, 1, 2, 2, 3, 3, 0, 7, 6, 6, 5, 5, 4, 4, 7, 0, 4, 5, 1, 6, 2, 7, 3)
+edge_selected = PackedByteArray(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+active_edge = -1
+edge_face_indices = PackedInt32Array(0, 2, 0, 3, 0, 4, 0, 5, 1, 4, 1, 3, 1, 2, 1, 5, 2, 5, 2, 3, 3, 4, 4, 5)
+face_vertex_count = PackedInt32Array(4, 4, 4, 4, 4, 4)
+face_vertex_indices = PackedInt32Array(0, 1, 2, 3, 7, 6, 5, 4, 1, 0, 4, 5, 2, 1, 5, 6, 3, 2, 6, 7, 0, 3, 7, 4)
+face_material_indices = PackedInt32Array(0, 0, 0, 0, 0, 0)
+face_uv_transform = Array[Transform2D]([Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0)])
+face_visible = PackedByteArray(1, 1, 1, 1, 1, 1)
+face_color = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1)
+face_selected = PackedByteArray(0, 0, 0, 0, 0, 0)
+active_face = -1
+face_ids = PackedInt32Array(0, 1, 2, 3, 4, 5)
+
+[sub_resource type="Resource" id="Resource_540gv"]
+script = ExtResource("2_x2na5")
+selected = false
+active = false
+collsion = true
+physics_layer = 0
+physics_mask = 0
+vertex_points = PackedVector3Array(0, 12, 0, 0, 12, 1, 0, 0, 1, 0, 0, 0, 10, 12, 0, 10, 12, 1, 10, 0, 1, 10, 0, 0)
+vertex_selected = PackedByteArray(0, 0, 0, 0, 0, 0, 0, 0)
+active_vertex = -1
+edge_vertex_indices = PackedInt32Array(0, 1, 1, 2, 2, 3, 3, 0, 7, 6, 6, 5, 5, 4, 4, 7, 0, 4, 5, 1, 6, 2, 7, 3)
+edge_selected = PackedByteArray(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+active_edge = -1
+edge_face_indices = PackedInt32Array(0, 2, 0, 3, 0, 4, 0, 5, 1, 4, 1, 3, 1, 2, 1, 5, 2, 5, 2, 3, 3, 4, 4, 5)
+face_vertex_count = PackedInt32Array(4, 4, 4, 4, 4, 4)
+face_vertex_indices = PackedInt32Array(0, 1, 2, 3, 7, 6, 5, 4, 1, 0, 4, 5, 2, 1, 5, 6, 3, 2, 6, 7, 0, 3, 7, 4)
+face_material_indices = PackedInt32Array(0, 0, 0, 0, 0, 0)
+face_uv_transform = Array[Transform2D]([Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0)])
+face_visible = PackedByteArray(1, 1, 1, 1, 1, 1)
+face_color = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1)
+face_selected = PackedByteArray(0, 0, 0, 0, 0, 0)
+active_face = -1
+face_ids = PackedInt32Array(0, 1, 2, 3, 4, 5)
+
+[sub_resource type="Resource" id="Resource_0q2bg"]
+script = ExtResource("2_x2na5")
 selected = false
 active = false
 collsion = true
@@ -179,8 +227,8 @@ face_selected = PackedByteArray(0, 0, 0, 0, 0, 0)
 active_face = -1
 face_ids = PackedInt32Array(0, 1, 2, 3, 4, 5)
 
-[sub_resource type="Resource" id="Resource_aqkel"]
-script = ExtResource("2_i8v7o")
+[sub_resource type="Resource" id="Resource_cxpg7"]
+script = ExtResource("2_x2na5")
 selected = false
 active = false
 collsion = true
@@ -203,8 +251,8 @@ face_selected = PackedByteArray(0, 0, 0, 0, 0, 0)
 active_face = -1
 face_ids = PackedInt32Array(0, 1, 2, 3, 4, 5)
 
-[sub_resource type="Resource" id="Resource_ao3d6"]
-script = ExtResource("2_i8v7o")
+[sub_resource type="Resource" id="Resource_5rkfv"]
+script = ExtResource("2_x2na5")
 selected = false
 active = false
 collsion = true
@@ -227,8 +275,8 @@ face_selected = PackedByteArray(0, 0, 0, 0, 0, 0)
 active_face = -1
 face_ids = PackedInt32Array(0, 1, 2, 3, 4, 5)
 
-[sub_resource type="Resource" id="Resource_kgw1b"]
-script = ExtResource("2_i8v7o")
+[sub_resource type="Resource" id="Resource_l1rkx"]
+script = ExtResource("2_x2na5")
 selected = false
 active = false
 collsion = true
@@ -251,8 +299,8 @@ face_selected = PackedByteArray(0, 0, 0, 0, 0, 0)
 active_face = -1
 face_ids = PackedInt32Array(0, 1, 2, 3, 4, 5)
 
-[sub_resource type="Resource" id="Resource_oct3i"]
-script = ExtResource("2_i8v7o")
+[sub_resource type="Resource" id="Resource_0f7vs"]
+script = ExtResource("2_x2na5")
 selected = false
 active = false
 collsion = true
@@ -275,8 +323,8 @@ face_selected = PackedByteArray(0, 0, 0, 0, 0, 0)
 active_face = -1
 face_ids = PackedInt32Array(0, 1, 2, 3, 4, 5)
 
-[sub_resource type="Resource" id="Resource_ngf3e"]
-script = ExtResource("2_i8v7o")
+[sub_resource type="Resource" id="Resource_f3k5u"]
+script = ExtResource("2_x2na5")
 selected = false
 active = false
 collsion = true
@@ -299,8 +347,8 @@ face_selected = PackedByteArray(0, 0, 0, 0, 0, 0)
 active_face = -1
 face_ids = PackedInt32Array(0, 1, 2, 3, 4, 5)
 
-[sub_resource type="Resource" id="Resource_qs3d2"]
-script = ExtResource("2_i8v7o")
+[sub_resource type="Resource" id="Resource_fy02w"]
+script = ExtResource("2_x2na5")
 selected = false
 active = false
 collsion = true
@@ -323,8 +371,8 @@ face_selected = PackedByteArray(0, 0, 0, 0, 0, 0)
 active_face = -1
 face_ids = PackedInt32Array(0, 1, 2, 3, 4, 5)
 
-[sub_resource type="Resource" id="Resource_s1pww"]
-script = ExtResource("2_i8v7o")
+[sub_resource type="Resource" id="Resource_hq2y7"]
+script = ExtResource("2_x2na5")
 selected = false
 active = false
 collsion = true
@@ -347,8 +395,8 @@ face_selected = PackedByteArray(0, 0, 0, 0, 0, 0)
 active_face = -1
 face_ids = PackedInt32Array(0, 1, 2, 3, 4, 5)
 
-[sub_resource type="Resource" id="Resource_44cda"]
-script = ExtResource("2_i8v7o")
+[sub_resource type="Resource" id="Resource_uv06l"]
+script = ExtResource("2_x2na5")
 selected = false
 active = false
 collsion = true
@@ -371,8 +419,8 @@ face_selected = PackedByteArray(0, 0, 0, 0, 0, 0)
 active_face = -1
 face_ids = PackedInt32Array(0, 1, 2, 3, 4, 5)
 
-[sub_resource type="Resource" id="Resource_tgpxr"]
-script = ExtResource("2_i8v7o")
+[sub_resource type="Resource" id="Resource_t5i86"]
+script = ExtResource("2_x2na5")
 selected = false
 active = false
 collsion = true
@@ -395,8 +443,8 @@ face_selected = PackedByteArray(0, 0, 0, 0, 0, 0)
 active_face = -1
 face_ids = PackedInt32Array(0, 1, 2, 3, 4, 5)
 
-[sub_resource type="Resource" id="Resource_i7ht1"]
-script = ExtResource("2_i8v7o")
+[sub_resource type="Resource" id="Resource_pyfrq"]
+script = ExtResource("2_x2na5")
 selected = false
 active = false
 collsion = true
@@ -419,8 +467,8 @@ face_selected = PackedByteArray(0, 0, 0, 0, 0, 0)
 active_face = -1
 face_ids = PackedInt32Array(0, 1, 2, 3, 4, 5)
 
-[sub_resource type="Resource" id="Resource_wr5jx"]
-script = ExtResource("2_i8v7o")
+[sub_resource type="Resource" id="Resource_i5v31"]
+script = ExtResource("2_x2na5")
 selected = false
 active = false
 collsion = true
@@ -443,12 +491,12 @@ face_selected = PackedByteArray(0, 0, 0, 0, 0, 0)
 active_face = -1
 face_ids = PackedInt32Array(0, 1, 2, 3, 4, 5)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uh6hm"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3twmk"]
 albedo_color = Color(0.13, 0.13, 0.15, 1)
 roughness = 0.85
 
-[sub_resource type="Resource" id="Resource_x6a1k"]
-script = ExtResource("2_i8v7o")
+[sub_resource type="Resource" id="Resource_ledn7"]
+script = ExtResource("2_x2na5")
 selected = false
 active = false
 collsion = true
@@ -471,8 +519,8 @@ face_selected = PackedByteArray(0, 0, 0, 0, 0, 0)
 active_face = -1
 face_ids = PackedInt32Array(0, 1, 2, 3, 4, 5)
 
-[sub_resource type="Resource" id="Resource_x1gis"]
-script = ExtResource("2_i8v7o")
+[sub_resource type="Resource" id="Resource_b60r1"]
+script = ExtResource("2_x2na5")
 selected = false
 active = false
 collsion = true
@@ -499,180 +547,198 @@ face_ids = PackedInt32Array(0, 1, 2, 3, 4, 5)
 
 [node name="SueloOeste" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -52, -1, 16)
-script = ExtResource("1_qx5ks")
+script = ExtResource("1_bmlnh")
 collision_type = 1
-block_data = SubResource("Resource_jsbq8")
-materials = Array[Material]([SubResource("StandardMaterial3D_lwqbd")])
+block_data = SubResource("Resource_v4u35")
+materials = Array[Material]([SubResource("StandardMaterial3D_7qad2")])
 collision_layer = 1
 collision_mask = 0
 
 [node name="SueloEste" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, -1, 16)
-script = ExtResource("1_qx5ks")
+script = ExtResource("1_bmlnh")
 collision_type = 1
-block_data = SubResource("Resource_l2plr")
-materials = Array[Material]([SubResource("StandardMaterial3D_lwqbd")])
+block_data = SubResource("Resource_hll4b")
+materials = Array[Material]([SubResource("StandardMaterial3D_7qad2")])
 collision_layer = 1
 collision_mask = 0
 
 [node name="SueloSur" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, -1, 32)
-script = ExtResource("1_qx5ks")
+script = ExtResource("1_bmlnh")
 collision_type = 1
-block_data = SubResource("Resource_rrm1r")
-materials = Array[Material]([SubResource("StandardMaterial3D_lwqbd")])
+block_data = SubResource("Resource_8qd3s")
+materials = Array[Material]([SubResource("StandardMaterial3D_7qad2")])
 collision_layer = 1
 collision_mask = 0
 
 [node name="MuroSur" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -52.5, 0, 48)
-script = ExtResource("1_qx5ks")
+script = ExtResource("1_bmlnh")
 collision_type = 1
-block_data = SubResource("Resource_s4orf")
-materials = Array[Material]([SubResource("StandardMaterial3D_wowft")])
+block_data = SubResource("Resource_vc6vq")
+materials = Array[Material]([SubResource("StandardMaterial3D_525j2")])
 collision_layer = 1
 collision_mask = 0
 
 [node name="MuroOeste" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -53, 0, 16)
-script = ExtResource("1_qx5ks")
+script = ExtResource("1_bmlnh")
 collision_type = 1
-block_data = SubResource("Resource_mv0ws")
-materials = Array[Material]([SubResource("StandardMaterial3D_wowft")])
+block_data = SubResource("Resource_r6jss")
+materials = Array[Material]([SubResource("StandardMaterial3D_525j2")])
 collision_layer = 1
 collision_mask = 0
 
-[node name="MuroNorteL" type="Node3D" parent="."]
+[node name="MuroNorteLOeste" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -52, 0, 16)
-script = ExtResource("1_qx5ks")
+script = ExtResource("1_bmlnh")
 collision_type = 1
-block_data = SubResource("Resource_yrgfk")
-materials = Array[Material]([SubResource("StandardMaterial3D_wowft")])
+block_data = SubResource("Resource_a111c")
+materials = Array[Material]([SubResource("StandardMaterial3D_525j2")])
+collision_layer = 1
+collision_mask = 0
+
+[node name="DintelNorteL" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -42, 3.2, 16)
+script = ExtResource("1_bmlnh")
+collision_type = 1
+block_data = SubResource("Resource_hnar7")
+materials = Array[Material]([SubResource("StandardMaterial3D_525j2")])
+collision_layer = 1
+collision_mask = 0
+
+[node name="MuroNorteLEste" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -38, 0, 16)
+script = ExtResource("1_bmlnh")
+collision_type = 1
+block_data = SubResource("Resource_540gv")
+materials = Array[Material]([SubResource("StandardMaterial3D_525j2")])
 collision_layer = 1
 collision_mask = 0
 
 [node name="MuroEsteINorte" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 0, 16)
-script = ExtResource("1_qx5ks")
+script = ExtResource("1_bmlnh")
 collision_type = 1
-block_data = SubResource("Resource_je0k8")
-materials = Array[Material]([SubResource("StandardMaterial3D_wowft")])
+block_data = SubResource("Resource_0q2bg")
+materials = Array[Material]([SubResource("StandardMaterial3D_525j2")])
 collision_layer = 1
 collision_mask = 0
 
 [node name="DintelEsteIGaleria" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 3.2, 18)
-script = ExtResource("1_qx5ks")
+script = ExtResource("1_bmlnh")
 collision_type = 1
-block_data = SubResource("Resource_aqkel")
-materials = Array[Material]([SubResource("StandardMaterial3D_wowft")])
+block_data = SubResource("Resource_cxpg7")
+materials = Array[Material]([SubResource("StandardMaterial3D_525j2")])
 collision_layer = 1
 collision_mask = 0
 
 [node name="MuroEsteICentro" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 0, 22)
-script = ExtResource("1_qx5ks")
+script = ExtResource("1_bmlnh")
 collision_type = 1
-block_data = SubResource("Resource_ao3d6")
-materials = Array[Material]([SubResource("StandardMaterial3D_wowft")])
+block_data = SubResource("Resource_5rkfv")
+materials = Array[Material]([SubResource("StandardMaterial3D_525j2")])
 collision_layer = 1
 collision_mask = 0
 
 [node name="DintelEsteIMuelle" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 3.2, 40)
-script = ExtResource("1_qx5ks")
+script = ExtResource("1_bmlnh")
 collision_type = 1
-block_data = SubResource("Resource_kgw1b")
-materials = Array[Material]([SubResource("StandardMaterial3D_wowft")])
+block_data = SubResource("Resource_l1rkx")
+materials = Array[Material]([SubResource("StandardMaterial3D_525j2")])
 collision_layer = 1
 collision_mask = 0
 
 [node name="MuroEsteISur" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 0, 44)
-script = ExtResource("1_qx5ks")
+script = ExtResource("1_bmlnh")
 collision_type = 1
-block_data = SubResource("Resource_oct3i")
-materials = Array[Material]([SubResource("StandardMaterial3D_wowft")])
+block_data = SubResource("Resource_0f7vs")
+materials = Array[Material]([SubResource("StandardMaterial3D_525j2")])
 collision_layer = 1
 collision_mask = 0
 
 [node name="TabiqueMuelleOeste" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -52, 0, 36.5)
-script = ExtResource("1_qx5ks")
+script = ExtResource("1_bmlnh")
 collision_type = 1
-block_data = SubResource("Resource_ngf3e")
-materials = Array[Material]([SubResource("StandardMaterial3D_wowft")])
+block_data = SubResource("Resource_f3k5u")
+materials = Array[Material]([SubResource("StandardMaterial3D_525j2")])
 collision_layer = 1
 collision_mask = 0
 
 [node name="TabiqueMuelleCentro" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 0, 36.5)
-script = ExtResource("1_qx5ks")
+script = ExtResource("1_bmlnh")
 collision_type = 1
-block_data = SubResource("Resource_qs3d2")
-materials = Array[Material]([SubResource("StandardMaterial3D_wowft")])
+block_data = SubResource("Resource_fy02w")
+materials = Array[Material]([SubResource("StandardMaterial3D_525j2")])
 collision_layer = 1
 collision_mask = 0
 
 [node name="TabiqueGaleriaNorte" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.5, 0, 17)
-script = ExtResource("1_qx5ks")
+script = ExtResource("1_bmlnh")
 collision_type = 1
-block_data = SubResource("Resource_s1pww")
-materials = Array[Material]([SubResource("StandardMaterial3D_wowft")])
+block_data = SubResource("Resource_hq2y7")
+materials = Array[Material]([SubResource("StandardMaterial3D_525j2")])
 collision_layer = 1
 collision_mask = 0
 
 [node name="TabiqueGaleriaSur" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.5, 0, 31)
-script = ExtResource("1_qx5ks")
+script = ExtResource("1_bmlnh")
 collision_type = 1
-block_data = SubResource("Resource_44cda")
-materials = Array[Material]([SubResource("StandardMaterial3D_wowft")])
+block_data = SubResource("Resource_uv06l")
+materials = Array[Material]([SubResource("StandardMaterial3D_525j2")])
 collision_layer = 1
 collision_mask = 0
 
 [node name="VigaMuelle" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -52, 11.5, 41)
-script = ExtResource("1_qx5ks")
+script = ExtResource("1_bmlnh")
 collision_type = 1
-block_data = SubResource("Resource_tgpxr")
-materials = Array[Material]([SubResource("StandardMaterial3D_wowft")])
+block_data = SubResource("Resource_t5i86")
+materials = Array[Material]([SubResource("StandardMaterial3D_525j2")])
 collision_layer = 1
 collision_mask = 0
 
 [node name="VigaRecepcion" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 11.5, 20)
-script = ExtResource("1_qx5ks")
+script = ExtResource("1_bmlnh")
 collision_type = 1
-block_data = SubResource("Resource_i7ht1")
-materials = Array[Material]([SubResource("StandardMaterial3D_wowft")])
+block_data = SubResource("Resource_pyfrq")
+materials = Array[Material]([SubResource("StandardMaterial3D_525j2")])
 collision_layer = 1
 collision_mask = 0
 
 [node name="CajaMuelle1" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40, 0, 41.5)
-script = ExtResource("1_qx5ks")
+script = ExtResource("1_bmlnh")
 collision_type = 1
-block_data = SubResource("Resource_wr5jx")
-materials = Array[Material]([SubResource("StandardMaterial3D_uh6hm")])
+block_data = SubResource("Resource_i5v31")
+materials = Array[Material]([SubResource("StandardMaterial3D_3twmk")])
 collision_layer = 1
 collision_mask = 0
 
 [node name="CajaMuelle2" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36.8, 0, 42)
-script = ExtResource("1_qx5ks")
+script = ExtResource("1_bmlnh")
 collision_type = 1
-block_data = SubResource("Resource_x6a1k")
-materials = Array[Material]([SubResource("StandardMaterial3D_uh6hm")])
+block_data = SubResource("Resource_ledn7")
+materials = Array[Material]([SubResource("StandardMaterial3D_3twmk")])
 collision_layer = 1
 collision_mask = 0
 
 [node name="CajaMuelle3" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -39, 1.6, 42)
-script = ExtResource("1_qx5ks")
+script = ExtResource("1_bmlnh")
 collision_type = 1
-block_data = SubResource("Resource_x1gis")
-materials = Array[Material]([SubResource("StandardMaterial3D_uh6hm")])
+block_data = SubResource("Resource_b60r1")
+materials = Array[Material]([SubResource("StandardMaterial3D_3twmk")])
 collision_layer = 1
 collision_mask = 0

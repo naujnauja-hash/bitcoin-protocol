@@ -39,10 +39,12 @@ extends Node
 ##   (SelloPasoJL/SelloPasoJK) mientras L y K no existían — la
 ##   doctrina de la Zona I: ningún vano a una zona sin construir
 ##   queda abierto al vacío. La sesión de la Zona K retiró
-##   SelloPasoJK y el paso J<->K queda abierto y caminable; el
-##   SelloPasoJL sigue en su sitio hasta que exista L. El suelo
-##   de J llega hasta z=-28 para que los pasos no tengan hueco
-##   bajo el dintel.
+##   SelloPasoJK y el paso J<->K queda abierto y caminable; la
+##   sesión de la Zona L retiró SelloPasoJL y el paso J<->L
+##   queda abierto y caminable, y abrió la boca de conducto del
+##   cuarto técnico en el tramo centro-oeste del mismo muro. El
+##   suelo de J llega hasta z=-28 para que los pasos no tengan
+##   hueco bajo el dintel.
 
 const OUT_PATH := "res://scenes/levels/zone_j_cyclops.tscn"
 
@@ -100,13 +102,19 @@ func _ready() -> void:
 	# Muro sur propio (|x| > 28,5; el tramo central es el muro
 	# norte del núcleo, que build_level.gd segmenta para los
 	# arcos y la puerta sellable): pasos J<->L (x en [-42, -38])
-	# y J<->K (x en [38, 42]) segmentados con su dintel. El de L
-	# sigue SELLADO; el de K quedó abierto en la sesión de la
-	# Zona K (su sello se retiró).
+	# y J<->K (x en [38, 42]) segmentados con su dintel. El de K
+	# quedó abierto en la sesión de la Zona K (su sello se
+	# retiró); el de L se abre en la sesión de la Zona L: el
+	# SelloPasoJL se retira y el paso J<->L queda abierto y
+	# caminable. En el tramo centro-oeste se abre además la BOCA
+	# DE CONDUCTO del cuarto técnico de L (DISENO §4.2): abertura
+	# baja de 1,4 m x 1,1 m en x en [-34.7, -33.3] — el cuerpo de
+	# pie no cabe; su tránsito entra como sistema en la Etapa 2.
 	_block(root, "MuroSurJOeste", AABB(Vector3(-52, 0, -29), Vector3(10, 12, 1)), _mat_concrete)
 	_block(root, "DintelPasoJL", AABB(Vector3(-42, 3.2, -29), Vector3(4, 8.8, 1)), _mat_concrete)
-	_block(root, "SelloPasoJL", AABB(Vector3(-42, 0, -29), Vector3(4, 3.2, 1)), _mat_concrete)
-	_block(root, "MuroSurJCentroOeste", AABB(Vector3(-38, 0, -29), Vector3(9.5, 12, 1)), _mat_concrete)
+	_block(root, "MuroSurJCentroOesteA", AABB(Vector3(-38, 0, -29), Vector3(3.3, 12, 1)), _mat_concrete)
+	_block(root, "SobreBocaTecnico", AABB(Vector3(-34.7, 1.1, -29), Vector3(1.4, 10.9, 1)), _mat_concrete)
+	_block(root, "MuroSurJCentroOesteB", AABB(Vector3(-33.3, 0, -29), Vector3(4.8, 12, 1)), _mat_concrete)
 	_block(root, "MuroSurJCentroEste", AABB(Vector3(28.5, 0, -29), Vector3(9.5, 12, 1)), _mat_concrete)
 	_block(root, "DintelPasoJK", AABB(Vector3(38, 3.2, -29), Vector3(4, 8.8, 1)), _mat_concrete)
 	_block(root, "MuroSurJEste", AABB(Vector3(42, 0, -29), Vector3(10, 12, 1)), _mat_concrete)

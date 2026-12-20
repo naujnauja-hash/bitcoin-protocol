@@ -105,10 +105,10 @@ func _ready() -> void:
 	var zone_h: Node = level.get_node_or_null("ZoneH")
 	_assert.check(zone_h != null, "zona H: el nivel instancia ZoneH")
 	if zone_h:
-		_assert.check_eq(_count_class(zone_h, "MeshInstance3D"), 20,
-			"zona H: 20 MeshInstance3D estándar (16 + 4 de la segmentación H<->I)")
-		_assert.check_eq(_count_class(zone_h, "StaticBody3D"), 20,
-			"zona H: 20 StaticBody3D estándar")
+		_assert.check_eq(_count_class(zone_h, "MeshInstance3D"), 22,
+			"zona H: 22 MeshInstance3D estándar (16 + 4 de la segmentación H<->I + 2 de la segmentación L<->H)")
+		_assert.check_eq(_count_class(zone_h, "StaticBody3D"), 22,
+			"zona H: 22 StaticBody3D estándar")
 		var cyclops_left := 0
 		for n in zone_h.find_children("*", "", true, false):
 			if n is CyclopsBlock:
@@ -125,10 +125,10 @@ func _ready() -> void:
 		"zona H: el corredor sigue siendo la zona A")
 
 	# --- 5: piezas interactivas registradas --------------------------
-	_assert.check_eq(get_tree().get_nodes_in_group("hiding_spots").size(), 14,
-		"zona H: 14 escondites en el 001 (5 del núcleo + 2 de H + 2 de I + 3 de J + 2 de K)")
-	_assert.check_eq(get_tree().get_nodes_in_group("chase_doors").size(), 5,
-		"zona H: 5 puertas de corredera en el 001 (2 del núcleo + 1 de H + la sellable F<->J + la sellable E<->K)")
+	_assert.check_eq(get_tree().get_nodes_in_group("hiding_spots").size(), 16,
+		"zona H: 16 escondites en el 001 (5 del núcleo + 2 de H + 2 de I + 3 de J + 2 de K + 2 de L)")
+	_assert.check_eq(get_tree().get_nodes_in_group("chase_doors").size(), 7,
+		"zona H: 7 puertas de corredera en el 001 (2 del núcleo + 1 de H + la sellable F<->J + la sellable E<->K + la sellable C<->L + la compuerta)")
 
 	# --- 6 a 8: caminatas con cuerpo de prueba -----------------------
 	_body = _make_body()
