@@ -20,3 +20,8 @@ el brinco libre entra como evolución propia, y el vault de obstáculos sigue si
 sistema aparte cuando llegue.
 
 Estado: decidido y en construcción el 2026-12-20; entra en la próxima versión publicada.
+
+**Addenda (Sr. Stone, 2026-12-20 14:42 AST):** el brinco quedó construido compartiendo
+botón con interactuar (✕/A, botón 0), y Sr. Stone ordenó SEPARARLOS: brincar se queda
+en ✕/A e **interactuar pasa al botón □ (Square) en PlayStation y X en Xbox** (botón 2).
+El teclado no cambia. La separación entra en la versión de esta noche.
