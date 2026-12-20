@@ -1674,6 +1674,28 @@ a poco, uno a uno. Nada de frentes paralelos de producción entre
 bloques: un nivel terminado de verdad vale más que veintiuno a medias.
 Decisión íntegra: `DECISION-ORDEN-POR-CAPITULOS-2026-12-19.md`.
 
+**Actualización 2026-12-20 — el agua, el tramo de llegada y el área
+abierta (decisiones de Sr. Stone):**
+
+- **La regla del agua:** el agua **sí va** — hay áreas con agua y su
+  código y sistemas se conservan —, pero **nunca dentro del banco**: las
+  áreas del Banco y del dominio bancario (el despacho del Banker, la
+  Tesorería, la Esclusa, las salas de poder) son **secas**. El agua vive
+  en **el camino**: los pasillos y los alrededores mientras se llega. En
+  el mapa del 001, la Cisterna (Zona I) y los puntos bajos húmedos de
+  tránsito leen como infraestructura y acceso, y se quedan como están.
+- **El tramo de llegada (futuro, no es un nivel):** antes del Bloque 001
+  habrá un tramo de llegada — lo que el jugador hace para llegar al
+  primer nivel — que diseñará Sr. Stone cuando llegue su momento (§1).
+  Su relación con la cinemática «BLOQUE CERO» queda **ABIERTA**.
+- **El área abierta de paso (futura, bloque SIN ASIGNAR):** un área
+  abierta al cielo dentro del complejo — un patio/hangar interior con
+  niebla y un árbol muerto como hito central — que se cruza para pasar
+  de una parte del edificio a la otra, y en la que se desarrolla **uno
+  de los bloques**. Qué bloque será lo decide Sr. Stone cuando le toque
+  su turno; queda en papel y no cambia el foco en el Bloque 001
+  (`AREA-ABIERTA-PASAJE-2026-12-20.md`).
+
 ### Acto I — THE UNDERGROUND (Bloques 001–004)
 
 El vientre inundado de la institución: mantenimiento, agua y oscuridad, lo que el
@@ -1681,9 +1703,15 @@ poder monumental de arriba esconde debajo. **Objetivo del acto: aprender a
 sobrevivir.**
 
 - **Bloque 001 — LA BÓVEDA DE LOS DEUDORES** (nombre decidido por Sr. Stone el 2026-12-19; THE UNDERGROUND queda como nombre del Acto I)**.** Zona: el nivel de mantenimiento inundado
-  (zonas A–G del vertical slice). Novedad: tutorial de sigilo, hackeo y EMP;
-  solo drones Scout; el Banco Central empieza a investigar. Rompecabezas
-  dominante: **Hash Puzzle**.
+  (el núcleo de zonas A–G del vertical slice, ampliado por cáscara a las
+  12 zonas A–L, 10.012 m²). Novedad: tutorial de sigilo, hackeo y EMP;
+  **sin drones** (son del Watcher, §3E); el Banco Central empieza a
+  investigar; **MISS BUNNY** recibe en la entrada (Zona H) y está en la
+  salida; **THE BANKER se manifiesta en persona** en la Zona J (§3K).
+  Rompecabezas: las **cinco computadoras** con los cinco tipos del
+  Sistema de Descripción (§3B) y la contraseña maestra de la Esclusa
+  (§3H). Aquí se encuentran también las **5 piezas de LA HALVIN-GUN**
+  (§3J).
 - **Bloque 002 — THE FLOODGATES.** Zona: sala de bombas y canales de
   inundación. Novedad: el ruido de la maquinaria tapa tus pasos, pero chapotear
   te delata; el Banco patrulla con rutas variables. Rompecabezas dominante:
@@ -1696,7 +1724,8 @@ sobrevivir.**
   tres niveles, y su encuentro cierra el tramo en este bloque (§3K).
 - **Bloque 004 — THE ASCENT.** Zona: pozos de ascensores y conductos verticales
   hacia el piso de red. Novedad: verticalidad — escaleras, conductos y ventanas
-  como rutas de loop; al final aparece el primer dron **Hunter**. Rompecabezas
+  como rutas de loop; **al final aparece el primer dron del juego, el
+  Hunter**: es el territorio de THE WATCHER empezando (§3E). Rompecabezas
   dominante: **Nonce Challenge** (introducción).
 
 ### Acto II — THE NETWORK (Bloques 005–008)
@@ -1714,9 +1743,11 @@ El sistema nervioso de la institución: servidores, datos y comunicaciones.
   es la interceptación de señal, y su encuentro cierra el tramo aquí
   (§3K).
 - **Bloque 007 — THE WIRETAP.** Zona: el centro de escucha y vigilancia.
-  Novedad: la capa digital del Banco (cámaras y sensores) entra en juego pleno,
-  y el jugador puede alimentarla con señales falsas. Rompecabezas dominante:
-  **Block Sequence** bajo cámaras.
+  Novedad: la capa digital del Banco (los **sensores**) entra en juego pleno,
+  y el jugador puede alimentarla con señales falsas. Las cámaras de este
+  tramo son **solo visuales** — el Presidente no es uno de los dos killers
+  con cámaras funcionales (§3D). Rompecabezas dominante:
+  **Block Sequence** bajo sensores.
 - **Bloque 008 — THE UPLINK.** Zona: la torre interna de comunicaciones.
   Novedad: aparecen los primeros **secuaces** (Auditores) y se encuentra la
   **GHOST**: el combate silencioso se abre como opción. Rompecabezas dominante:
@@ -1735,8 +1766,11 @@ poder. **Objetivo del acto: sobrevivir a la adaptación.**
   bloqueos dinámicos nacen como su arma, el racionamiento de sectores — y
   su encuentro cierra el tramo aquí (§3K).
 - **Bloque 010 — THE SETTLEMENT VAULT.** Zona: bóvedas de liquidación.
-  Novedad: drones **Guardian** protegen los nodos; aparecen los primeros
-  componentes de FRANKENSTEIN (bobina de cobre, placa electrónica). Rompecabezas
+  Novedad: los nodos bajo custodia reforzada del tramo del Technocrat.
+  *(Armonización 2026-12-20: los componentes de LA HALVIN-GUN **ya no
+  aparecen aquí** — se encuentran en el Bloque 001 (§3J); el contenido
+  que hereda este bloque en su lugar se definirá en su capa de
+  producción.)* Rompecabezas
   dominante: **Private Key Fragment** (introducción).
 - **Bloque 011 — THE TRADING FLOOR.** Zona: el piso de operaciones algorítmicas
   abandonado, pantallas por todas partes. Novedad: caos sonoro — alarmas y
@@ -1751,8 +1785,11 @@ poder. **Objetivo del acto: sobrevivir a la adaptación.**
   crece con el ruido del nivel — y su encuentro cierra el tramo aquí
   (§3K).
 - **Bloque 013 — THE FREEZE.** Zona: la reserva de liquidez. Novedad: oleadas
-  de bloqueo recorren el nivel por sectores; hay un taller completo —
-  **FRANKENSTEIN puede ensamblarse aquí** si se reunieron sus componentes.
+  de bloqueo recorren el nivel por sectores; hay un taller completo.
+  *(Armonización 2026-12-20: su papel como sede del ensamblaje de LA
+  HALVIN-GUN queda **SUPERADO** — los componentes se encuentran en el
+  Bloque 001 y el ensamblaje sigue a los componentes (§3J); qué hereda
+  el taller del 013 se definirá en su capa de producción.)*
   Rompecabezas dominante: **Nonce Challenge** (difícil).
 
 ### Acto IV — THE CORE (Bloques 014–018)
@@ -1761,10 +1798,14 @@ La infraestructura principal: máxima vigilancia y persecución constante.
 **Objetivo del acto: intervenir la infraestructura principal.**
 
 - **Bloque 014 — THE CORE.** Zona: el anillo exterior del núcleo. Novedad:
-  todos los tipos de dron a la vez y nodos de **dos etapas**. Rompecabezas
+  todas las clases de secuaces de élite a la vez y nodos de **dos etapas**.
+  *(Armonización 2026-12-20: los drones no son entorno de este bloque —
+  son el poder del Watcher (§3E); su presencia fuera de su tramo solo
+  ocurre como ayudantes desplegados por su dueño o por WHO KNOWS WHO.)*
+  Rompecabezas
   dominantes: **combinados**.
 - **Bloque 015 — THE LEDGER.** Zona: el archivo del gran libro contable.
-  Novedad: Guardianes en pareja sobre los nodos clave. Rompecabezas dominante:
+  Novedad: custodia en pareja sobre los nodos clave. Rompecabezas dominante:
   **Private Key Fragment** (avanzado, en varias partes). **Killer: THE
   33RD DEGREE MASON** — dueño del tramo 013–015; la mecánica construida
   del bloque es el libro maestro de raciones y remedios — al arder, el
@@ -1776,7 +1817,11 @@ La infraestructura principal: máxima vigilancia y persecución constante.
   Puzzle** (máxima dificultad).
 - **Bloque 017 — THE MIRROR VAULT.** Zona: el corazón de la vigilancia, donde
   el Banco se mira a sí mismo. Novedad: el jugador puede volver la capa digital
-  contra los drones por ventanas breves; mejoras de FRANKENSTEIN. Rompecabezas
+  contra los drones por ventanas breves; mejoras de LA HALVIN-GUN.
+  *(Armonización 2026-12-20: la premisa de estas mejoras — componentes
+  que aparecen a lo largo de la campaña — queda **superada** en ese
+  punto por la cacería del Bloque 001 (§3J); el contenido de mejoras de
+  este bloque se redefine en su capa de producción.)* Rompecabezas
   dominantes: **combinados** (Routing + Nonce).
 - **Bloque 018 — THE DECISION CHAMBER.** Zona: la cámara ceremonial donde se
   fijan las tasas. Novedad: el cuerpo físico del Banco Central guarda en
