@@ -491,6 +491,26 @@ else
 	printf "%-16s %10s %7s %7ss %s\n" "test_zone_l" "$ZL_PASSES" "0" "$((ZL_END - ZL_START))" "OK"
 fi
 rm -f "$ZL_LOG"
+# Bolsas de monedas de THE BANKER (Etapa 2 del Bloque 001):
+# constantes aprobadas, lógica por distancia, el campo de 8 en
+# el 001 (y ninguno en el 002) y el ciclo pisar → atada → corte.
+CB_LOG="$(mktemp)"
+CB_START=$(date +%s)
+timeout 300 "$GODOT" --headless --path . "res://tools/test_coin_bags.tscn" > "$CB_LOG" 2>&1
+CB_CODE=$?
+CB_END=$(date +%s)
+CB_PASSES=$(grep -c "^PASS " "$CB_LOG" || true)
+CB_FAILS=$(grep -c "^FAIL " "$CB_LOG" || true)
+CB_SCRIPTERR=$(grep -c "SCRIPT ERROR" "$CB_LOG" || true)
+if [ "$CB_CODE" -ne 0 ] || [ "$CB_FAILS" -ne 0 ] || [ "$CB_SCRIPTERR" -ne 0 ]; then
+	printf "%-16s %10s %7s %7ss %s\n" "test_coin_bags" "$((CB_PASSES + CB_FAILS))" "$CB_FAILS" "$((CB_END - CB_START))" "FALLA (exit=$CB_CODE fail=$CB_FAILS script_error=$CB_SCRIPTERR)"
+	cp "$CB_LOG" "/tmp/run_tests-coin_bags.log"
+	echo "  registro de la falla: /tmp/run_tests-coin_bags.log"
+	TOTAL_FAIL=1
+else
+	printf "%-16s %10s %7s %7ss %s\n" "test_coin_bags" "$CB_PASSES" "0" "$((CB_END - CB_START))" "OK"
+fi
+rm -f "$CB_LOG"
 # Flujo completo de la Tarea 7 (menú → 001 → pausa → transición
 # → 002 → menú → Continuar): cierra la suite porque recorre el
 # arranque real del juego de principio a fin.
