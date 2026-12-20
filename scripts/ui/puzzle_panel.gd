@@ -64,6 +64,13 @@ func refresh_puzzle(puzzle: NodePuzzle, feedback: String) -> void:
 	if puzzle.puzzle_type == "nonce":
 		_puzzle_info.text += "\nNONCE ACTUAL: %d  →  %s…" % [
 			puzzle.nonce_current, puzzle.current_hash().substr(0, 20)]
+	if puzzle.puzzle_type == "signal":
+		# Signal Decryption (Bloque 001, Cisterna): la señal
+		# resultante se OBSERVA tras cada ajuste (diseño del
+		# sistema de cinco computadoras §3): desplazamiento
+		# actual frente a la frecuencia objetivo.
+		_puzzle_info.text += "\nDESPLAZAMIENTO ACTUAL: %+d  →  FRECUENCIA OBJETIVO: %+d" % [
+			puzzle.signal_current, puzzle.signal_target]
 	_puzzle_feedback.text = feedback
 	for i in _puzzle_buttons.size():
 		var b := _puzzle_buttons[i]

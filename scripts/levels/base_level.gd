@@ -1200,6 +1200,15 @@ func _on_puzzle_option(idx: int) -> void:
 			_emit_noise("hack", n.global_position, 0.35)
 			_refresh_puzzle_ui("Intento %d: nonce %d sin prefijo valido. Sigue minando." % [
 				_puzzle.nonce_attempts, _puzzle.nonce_current])
+		elif _puzzle.puzzle_type == "signal":
+			# Signal Decryption (Bloque 001): cada ajuste hace
+			# ruido de hackeo por el canal de siempre, como el
+			# Nonce Challenge (diseño de las cinco computadoras
+			# §3), y el panel muestra la señal resultante.
+			_emit_noise("hack", n.global_position, 0.35)
+			_refresh_puzzle_ui("Ajuste %d: desplazamiento %+d (objetivo %+d). Sigue sintonizando." % [
+				_puzzle.signal_attempts, _puzzle.signal_current,
+				_puzzle.signal_target])
 		else:
 			_refresh_puzzle_ui("Correcto. %d de 4 pasos." % _puzzle.placed_count())
 	else:
