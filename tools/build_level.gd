@@ -652,11 +652,13 @@ func _build_level() -> Node3D:
 	# SCRAP FUEL, el taller en el pasillo oeste (C) y el procesador en
 	# el este (E). PEACEMAKER y GHOST no se colocan: en la campaña se
 	# encuentran en los Bloques 011 y 008.
-	level.add_child(_build_pickup("PickupCoil", "copper_coil", "component", "Bobina de cobre", Vector3(-25, 0, -20)))
-	level.add_child(_build_pickup("PickupBoard", "circuit_board", "component", "Placa electrónica", Vector3(25, 0, -20)))
-	level.add_child(_build_pickup("PickupFrame", "wooden_frame", "component", "Estructura de madera", Vector3(-25, 0, 13)))
-	level.add_child(_build_pickup("PickupCables", "cables", "component", "Cables y conectores", Vector3(25, 0, 13)))
-	level.add_child(_build_pickup("PickupParts", "industrial_parts", "component", "Piezas industriales", Vector3(6, 0, -21)))
+	# Los 5 componentes de LA HALVIN-GUN ya NO son recogibles de
+	# escena: desde la Etapa 4 (propuesta de escondites aprobada
+	# por Sr. Stone, 2026-12-20) los coloca el sistema
+	# HalvinPieces en tiempo de ejecución, en sus cinco escondites
+	# del diseño (taller de C, armario de D, bombas de I,
+	# casilleros de L, Ledger de J), con su registro y su señal.
+	# Aquí solo queda la basura (SCRAP) como recogible de escena.
 	level.add_child(_build_pickup("ScrapEntry", "scrap", "scrap", "Basura recuperable", Vector3(2.5, 0, 24), 2))
 	level.add_child(_build_pickup("ScrapCentralWest", "scrap", "scrap", "Basura recuperable", Vector3(-8, 0, 5), 2))
 	level.add_child(_build_pickup("ScrapCentralEast", "scrap", "scrap", "Basura recuperable", Vector3(8, 0, -11), 2))
