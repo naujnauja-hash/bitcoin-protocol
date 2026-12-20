@@ -1204,12 +1204,15 @@ y nada construido se pierde ni se mueve por un cambio de nombre.
   pilares: **la banca, la señal, la energía, las armas y la cosecha**.
   Dinastías ficticias que se heredan — referencia a la teoría de las
   familias poderosas que controlan el mundo (ficción: nombres inventados,
-  nunca familias reales). Sus cinco personas son **THE BANK BOSS** (banca),
-  **THE BROADCASTER** (medios y comunicaciones), **THE OIL KING** (energía),
-  **THE ARMS BROKER** (armas) y **THE HARVEST LORD** (alimentos y
-  medicinas): ya **no son jefes individuales de capítulo** — son los cinco
-  miembros del consejo, y su imagen oficial de conjunto (las cinco figuras
-  enmascaradas) es su retrato. **Habilidad — DICTADA POR SR. STONE,
+  nunca familias reales). Sus cinco personas son las **figuras
+  enmascaradas de las cinco casas** — banca, señal, energía, armas y
+  cosecha —: **no son jefes individuales de capítulo ni llevan nombres
+  individuales fijados**; son los cinco miembros del consejo, un solo
+  killer, y su imagen oficial de conjunto (las cinco figuras enmascaradas
+  de la casa) es su retrato. Los nombres individuales que el escalafón
+  prototipo anterior les daba quedan **retirados por orden de Sr. Stone**:
+  dentro del consejo no hay figuras con nombre propio — hay cinco casas
+  y una sola voluntad. **Habilidad — DICTADA POR SR. STONE,
   DEFINITIVA (2026-12-19 10:48 AST):** THE FAMILY es como **un solo
   killer — siempre se mueven juntos**; tienen **cadenas que pueden lanzar y
   acercarte a ellos, tipo Scorpion**; pueden **crear niebla que dificulta la
@@ -1278,8 +1281,10 @@ y nada construido se pierde ni se mueve por un cambio de nombre.
   que entre en vigor — fue diseñada para el Bloque 018 y **queda en ese
   bloque**, que por el dictado de tramos pertenece hoy al tramo de THE
   FAMILY; el diseño fino de su encuentro en el 009 se escribe en su capa
-  de producción. Detecta por su aparato: la escolta, las cámaras y los
-  reportes que le llegan a la mesa, todo con el retardo de lo ceremonial.
+  de producción. Detecta por su aparato: la escolta y los
+  reportes que le llegan a la mesa, todo con el retardo de lo ceremonial
+  (las cámaras no le sirven: no es uno de los dos killers con cámaras
+  funcionales, §3D).
   **Qué cambia con su caída:** WHO KNOWS WHO pierde a su **firmante** — en
   lo que queda de campaña **nadie puede firmar autorizaciones nuevas**; la
   instalación corre solo con lo ya firmado.
@@ -1322,13 +1327,28 @@ y nada construido se pierde ni se mueve por un cambio de nombre.
   gafas y puro, reclinado entre fajos de billetes, tarjetas holográficas
   **CBDC** en la mano y una puerta de bóveda rotulada **BITCOIN** detrás;
   anillos y gemelos con el templo del banco. Es una **figura propia, con
-  rostro propio**: no es el Banco Central hecho persona ni el mismo hombre
-  que THE BANK BOSS — el Bank Boss es la persona de la casa bancaria dentro
-  de THE FAMILY, y espera con el consejo. **Habilidad — APROBADA POR
+  rostro propio**: no es el Banco Central hecho persona; dentro de THE
+  FAMILY, la figura de la casa bancaria es **otra persona**, que espera
+  con el consejo. **Habilidad — APROBADA POR
   SR. STONE COMO DEFINITIVA (2026-12-19 11:26 AST):** golpes que **reducen
   un 15 % la velocidad de reparar computadoras** + **trampas de bolsas de
   monedas atadas a la pierna** del jugador hasta que las corta con una
-  cuchilla. **Andamiaje construido (Bloque 003 — THE PAPER ARCHIVES):** su
+  cuchilla. **Sin drones**: los drones no están entre sus poderes — son
+  de THE WATCHER (§3E). **Manifestación en el Bloque 001 — OPCIÓN A
+  APROBADA (2026-12-20):** el Banquero **sale en persona** en el primer
+  bloque: una **aparición guionizada de ≈42 s en la Zona J** (El Archivo
+  de la Deuda) — sale de su despacho sellado, inspecciona su archivo con
+  el puro y las tarjetas CBDC, cuenta dinero y vuelve a entrar; la puerta
+  se sella tras él. Es **presentación sin combate**: en el 001 no golpea,
+  no persigue y no puede caer; tiene **tres variantes** según canales
+  declarados (no percibido / percibido por visión o ruido / una bolsa
+  pisada durante la escena), ocurre **una sola vez por partida** del
+  bloque y es **saltable en repeticiones**. En el 001 cobra por su
+  sistema: el **campo de 8 trampas de bolsas** está activo (cortar una
+  bolsa: 3,5 s en solitario / 1,5 s con un compañero; penalización −40 %
+  de velocidad y ruido continuo mientras tanto); el **−15 %** se ejerce
+  donde él golpea: su **encuentro del 003**. Y **también aparece en la
+  cinemática de apertura «BLOQUE CERO»** (§1, addenda 2026-12-20). **Andamiaje construido (Bloque 003 — THE PAPER ARCHIVES):** su
   arena es el archivo en papel, a oscuras — el registro físico de **la deuda
   del mundo**, porque el papel no se borra a distancia. El papel manda:
   tormentas de papel que ciegan la línea de visión de ambos y hacen ruido,
@@ -1344,15 +1364,20 @@ y nada construido se pierde ni se mueve por un cambio de nombre.
   archivo. **Qué cambia:** la banca deja de responderle a WHO KNOWS WHO — el
   registro de la deuda queda desordenado y sellado, y en niveles posteriores
   **nadie lee el rastro físico del jugador**: las búsquedas vuelven a ser
-  solo del Banco y sus drones.
+  solo del Banco Central.
 
 - **THE WATCHER — la vigilancia hecha persona.** La figura más joven del
   roster: **aún no tiene imagen oficial de Sr. Stone** — la máscara pálida
   de un solo lente de cámara que lleva en la hoja de conjunto es una
   invención provisional de Jarvis, no su rostro. **Habilidad — descrita,
-  PENDIENTE de aprobación de Sr. Stone:** las cámaras del mapa solo lo ven
-  **estando él quieto** (su red de cámaras es su cuerpo extendido) + drones
-  de vigilancia que **marcan la ubicación del jugador en tiempo real**.
+  PENDIENTE de aprobación de Sr. Stone, con una parte ya DEFINITIVA:** los
+  **drones de vigilancia son su poder** — su despliegue de drones, que
+  **marcan la ubicación del jugador** cuando realmente lo están viendo —
+  **RATIFICADO por Sr. Stone el 2026-12-20**: los drones se guardan para
+  él y debutan en su territorio (§3E). El resto de lo descrito sigue
+  **pendiente**: las cámaras del mapa solo lo ven
+  **estando él quieto** (su red de cámaras es su cuerpo extendido — y su
+  tramo es uno de los dos donde las cámaras son funcionales, §3D).
   *Ojo de regla:* la marca en tiempo real solo puede valer cuando el dron o
   la cámara realmente están viendo al jugador; si marcara siempre, rompería
   la regla de que nadie sabe la posición por magia. **Andamiaje construido
@@ -1470,8 +1495,8 @@ de su dominio, y su material queda aquí para no perder el trabajo:
 
 **Los killers en cooperativo 1–5:** la resistencia base de cada killer es la
 misma para 1 o para 5 jugadores — **nada de barras de vida infladas**. Lo que
-escala es su **presión**: secuaces de apoyo adicionales (Auditores, drones de
-escolta), ciclos más rápidos (el racionamiento del aparato del 009, las
+escala es su **presión**: secuaces de apoyo adicionales (Auditores; drones de
+escolta en el tramo del Watcher), ciclos más rápidos (el racionamiento del aparato del 009, las
 intercepciones construidas en el 006), el expediente del 012 creciendo con el
 ruido **total del equipo**, y más frentes simultáneos que atender. Cada
 killer se enfrenta igual en equipo que en solitario — su encuentro es suyo,
