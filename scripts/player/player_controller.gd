@@ -177,6 +177,118 @@ func enter_duct() -> void:
 
 func exit_duct() -> void:
 	in_duct = false
+## Salto de ventana ANIMADO (dictado de Sr. Stone, 2026-12-20:
+## al pasar por una ventana el personaje «desaparece y aparece
+## en el otro lado — eso no está bien; debe hacer el MOVIMIENTO
+## como en Dead by Daylight»). El teletransporte murió: el
+## nivel valida el destino (VaultWindow.validated_cross_position
+## — esa validación es la puerta de entrada y manda aunque algo
+## se cierre a mitad de salto) y llama a begin_vault; el
+## controlador conduce el cuerpo por una trayectoria continua
+## a través del vano — sube, pasa por la abertura y aterriza —
+## y durante el salto el jugador está COMPROMETIDO: no puede
+## cancelar, disparar, agacharse ni interactuar (este branch
+## sale antes de leer el input, y el nivel traga los gestos de
+## juego en su _input mientras is_vaulting).
+## Duraciones del estudio DbD (ESTUDIO-DBD-NUMEROS-Y-SISTEMAS
+## §«NUESTROS NÚMEROS» fila 9): rápido 0,5 s llegando en
+## carrera, medio 0,9 s llegando andando, lento 1,5 s llegando
+## agachado; rápido y medio hacen ruido y el lento es
+## silencioso (el evento de ruido lo emite el nivel al empezar
+## salvo en el lento; el aterrizaje abre la ventana de ruido
+## leve del brinco, salvo en el lento).
+const VAULT_FAST_DURATION := 0.5
+const VAULT_MEDIUM_DURATION := 0.9
+const VAULT_SLOW_DURATION := 1.5
+## Altura del arco: la barrera mide 1,05 m y la base de la
+## cápsula queda 0,9 m bajo el origen; el pico (+1,1 m sobre
+## la línea de cruce) deja la base por encima de la barrera
+## al pasar por el plano del vano — la trayectoria pasa POR
+## la abertura, no a través del marco.
+const VAULT_ARC_HEIGHT := 1.1
+var is_vaulting := false
+## Duración del salto en curso (la fija begin_vault según el
+## nivel de llegada; la lee la prueba del salto animado).
+var vault_duration := 0.0
+var _vault_from := Vector3.ZERO
+var _vault_to := Vector3.ZERO
+var _vault_elapsed := 0.0
+var _vault_tier := ""
+var _vault_noise := 0.0
+
+
+## Tipo de salto según el nivel de llegada (estudio DbD):
+## agachado → lento, corriendo → rápido, el resto → medio.
+func vault_tier() -> String:
+	if is_crouching:
+		return "slow"
+	if is_running:
+		return "fast"
+	return "medium"
+
+
+## Inicia el salto hacia un destino YA VALIDADO por el nivel.
+## Devuelve el tipo ("fast"/"medium"/"slow") para que el nivel
+## decida el ruido; si ya hay un salto en curso no hace nada y
+## devuelve "".
+func begin_vault(target: Vector3) -> String:
+	if is_vaulting:
+		return ""
+	_vault_tier = vault_tier()
+	match _vault_tier:
+		"fast":
+			vault_duration = VAULT_FAST_DURATION
+			_vault_noise = 0.8
+		"slow":
+			vault_duration = VAULT_SLOW_DURATION
+			_vault_noise = 0.0
+		_:
+			vault_duration = VAULT_MEDIUM_DURATION
+			_vault_noise = 0.3
+	_vault_from = global_position
+	_vault_to = target
+	_vault_elapsed = 0.0
+	is_vaulting = true
+	velocity = Vector3.ZERO
+	return _vault_tier
+
+
+## Avance del salto: trayectoria continua desde el origen al
+## destino validado, con el arco que libra la barrera. El
+## movimiento lo conduce el sistema, no el input; la posición
+## se asigna por frame (como el nivel coloca al jugador en el
+## conducto) y la velocidad instantánea se publica para que
+## el cuerpo visible se mueva con su animación de salto.
+func _advance_vault(delta: float) -> void:
+	_vault_elapsed += delta
+	var t := clampf(_vault_elapsed / vault_duration, 0.0, 1.0)
+	var prev := global_position
+	var pos := _vault_from.lerp(_vault_to, t)
+	pos.y = lerpf(_vault_from.y, _vault_to.y, t) \
+		+ sin(PI * t) * VAULT_ARC_HEIGHT
+	global_position = pos
+	if delta > 0.0:
+		velocity = (pos - prev) / delta
+	current_noise_level = _vault_noise
+	# El modelo mira hacia donde cruza.
+	var flat := Vector2(_vault_to.x - _vault_from.x,
+		_vault_to.z - _vault_from.z)
+	if flat.length() > 0.01:
+		var target_facing := atan2(-flat.x, -flat.y)
+		_facing = lerp_angle(_facing, target_facing,
+			1.0 - exp(-14.0 * delta))
+		visual.rotation.y = _facing
+	if t >= 1.0:
+		is_vaulting = false
+		global_position = _vault_to
+		velocity = Vector3.ZERO
+		current_noise_level = 0.0
+		_was_on_floor = true
+		# Aterrizaje: la ventana de ruido leve del brinco
+		# (LAND_NOISE), salvo en el salto lento, que el
+		# estudio DbD define silencioso de principio a fin.
+		if _vault_tier != "slow":
+			_land_noise_left = LAND_NOISE_DURATION
 ## Verdadero mientras la cámara está en modo cerrado (escondido o el
 ## brazo colapsó contra una pared): el modelo no se renderiza.
 var camera_close_active := false
@@ -264,6 +376,13 @@ func _physics_process(delta: float) -> void:
 	# consume igual — no se guarda para después).
 	_hit_burst_left = maxf(_hit_burst_left - delta, 0.0)
 	_land_noise_left = maxf(_land_noise_left - delta, 0.0)
+	if is_vaulting:
+		# Saltando una ventana: el sistema conduce el cuerpo
+		# por la trayectoria; el input no se lee (compromiso
+		# total hasta aterrizar) y la cámara sigue libre.
+		_advance_vault(delta)
+		_update_camera(delta)
+		return
 	if in_duct:
 		# Gateando dentro del vano: sin movimiento físico ni
 		# ruido; el nivel avanza el tránsito y lo saca por la
