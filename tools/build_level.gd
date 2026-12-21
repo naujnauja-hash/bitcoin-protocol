@@ -674,6 +674,82 @@ func _dress_zone_h(level: Node3D) -> void:
 	_dust(root, Vector3(-30, 5.6, 43))
 
 
+func _dress_zone_a(level: Node3D) -> void:
+	# Vestido de la Zona A · ENTRY (Etapa 5, estándar aprobado
+	# 2026-12-20): el corredor inundado entre la recepción de H y el
+	# salón G (x en [-4, 4], z en [16.5, 32.5], muros de 12 m).
+	# TODO el vestido es VISUAL y va pegado a los muros o al techo:
+	# el corredor es una ruta de paso (H<->G) y ni su geometría, ni
+	# sus colisiones ni su navegación cambian — ningún cuerpo nuevo.
+	var root := Node3D.new()
+	root.name = "ZoneADressing"
+	level.add_child(root)
+	var hormigon: Material = load("res://assets/materials/muelle/mat_hormigon_frio.tres")
+	var acero: Material = load("res://assets/materials/muelle/mat_acero_oscuro.tres")
+	var dark := _mat(Color(0.05, 0.06, 0.07), Color(0, 0, 0), 0.0, 0.5)
+	var sign_panel := _mat(Color(0.05, 0.065, 0.08), Color(0.35, 0.48, 0.62), 0.5, 0.3)
+	var lamp_panel := _mat(Color(0.10, 0.11, 0.12), Color(0.8, 0.9, 1.0), 1.5)
+	var marking := _mat(Color(0.30, 0.32, 0.30))
+	var wet := StandardMaterial3D.new()
+	wet.albedo_color = Color(0.035, 0.055, 0.05)
+	wet.roughness = 0.07
+	wet.metallic = 0.1
+	var shaft_mat := StandardMaterial3D.new()
+	shaft_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	shaft_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	shaft_mat.albedo_color = Color(0.66, 0.80, 0.73, 0.045)
+	shaft_mat.depth_draw_mode = BaseMaterial3D.DEPTH_DRAW_DISABLED
+
+	# --- Techo: el corredor deja de abrirse al vacío ------------------
+	_visual_box(root, Vector3(10.5, 0.4, 17.5), Vector3(0, 12.2, 24.5), hormigon)
+	for bz in [19.0, 24.5, 30.0]:
+		_visual_box(root, Vector3(9.6, 1.1, 0.8), Vector3(0, 11.45, bz), acero)
+	_visual_box(root, Vector3(3.2, 0.12, 1.1), Vector3(0, 11.96, 24.5), lamp_panel)
+
+	# --- El agua: lámina continua hasta el tobillo ---------------------
+	# Visual solamente (y = 0,012): el chapoteo ya lo gobierna la
+	# zona de sonido A; la lámina no frena ni colisiona.
+	var lamina := _visual_box(root, Vector3(7.9, 0.012, 15.8), Vector3(0, 0.012, 24.5), wet)
+	lamina.name = "LaminaAguaA"
+	# Charcos más oscuros donde el agua se asienta contra los muros.
+	_visual_box(root, Vector3(1.6, 0.008, 3.4), Vector3(-3.0, 0.02, 20.0), dark)
+	_visual_box(root, Vector3(1.4, 0.008, 2.6), Vector3(3.1, 0.02, 28.6), dark)
+
+	# --- Drenaje: la infraestructura que mantiene el corredor a flote ---
+	# Carreras de tubería contra ambos muros con bajantes valvulados:
+	# es la red que bombea el corredor hacia la Cisterna.
+	_pipe(root, "z", Vector2(3.84, 3.1), 17.2, 31.8, 0.13, acero)
+	_pipe(root, "z", Vector2(3.90, 2.66), 17.2, 31.8, 0.09, acero)
+	_pipe(root, "z", Vector2(-3.84, 3.1), 17.2, 31.8, 0.13, acero)
+	for sx in [-3.84, 3.84]:
+		for bz2 in [20.0, 29.0]:
+			_pipe(root, "y", Vector2(sx, bz2), 0.3, 3.1, 0.13, acero, false)
+			_elbow(root, 0.14, Vector3(sx, 3.1, bz2), acero)
+			_valve(root, Vector3(sx, 1.4, bz2), Vector3(-signf(sx), 0, 0), acero)
+	# Bandeja de cables alta contra el muro oeste, con sus cajas.
+	_visual_box(root, Vector3(0.45, 0.22, 15.0), Vector3(-3.72, 5.3, 24.5), acero)
+	for bz3 in [19.5, 24.5, 29.5]:
+		_visual_box(root, Vector3(0.3, 0.45, 0.6), Vector3(-3.68, 4.95, bz3), dark)
+	# Rejillas de drenaje del suelo: una ante cada boca del corredor.
+	for gz in [18.2, 30.8]:
+		_visual_box(root, Vector3(2.6, 0.015, 1.1), Vector3(0, 0.02, gz), dark)
+		for i in 5:
+			_visual_box(root, Vector3(2.5, 0.008, 0.07), Vector3(0, 0.03, gz - 0.44 + i * 0.22), acero)
+	# Marcas de suelo desgastadas: los carriles del paso, contra los muros.
+	for mx in [-3.3, 3.3]:
+		_visual_box(root, Vector3(0.14, 0.006, 14.6), Vector3(mx, 0.026, 24.5), marking)
+
+	# --- Señalética fría del Banco --------------------------------------
+	_sign(root, "ENTRY · ACCESO", Vector3(3.94, 3.1, 24.5), -90.0, Vector2(4.2, 0.85), 96, sign_panel)
+	_sign(root, "RECEPCIÓN · MUELLE", Vector3(-3.94, 3.1, 24.5), 90.0, Vector2(4.2, 0.85), 96, sign_panel)
+
+	# --- Atmósfera --------------------------------------------------------
+	_caged_lamp(root, Vector3(0, 8.3, 20.5), 11.9, lamp_panel, acero)
+	_caged_lamp(root, Vector3(0, 8.3, 28.5), 11.9, lamp_panel, acero)
+	_light_shaft(root, Vector3(0, 5.8, 24.5), shaft_mat)
+	_dust(root, Vector3(0, 5.6, 24.5))
+
+
 # --- Escena del jugador -------------------------------------------------------
 
 func _build_player() -> Node3D:
@@ -1889,6 +1965,11 @@ func _build_level() -> Node3D:
 	# ya construido, como en la calibración aprobada; la geometría
 	# jugable de la zona no se toca.
 	_dress_zone_h(level)
+
+	# Vestido completo de la Zona A (Etapa 5: techo, agua, drenaje,
+	# señalética y atmósfera — ver _dress_zone_a). Solo visual, pegado
+	# a muros y techo: la ruta del corredor no se toca.
+	_dress_zone_a(level)
 
 	# HUD (nombres fijos: los lee level_01.gd)
 	var canvas := CanvasLayer.new()
