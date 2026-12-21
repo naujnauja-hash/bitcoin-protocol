@@ -32,7 +32,12 @@ PAD = 18        # aire horizontal para el resplandor
 PAD_Y = 10      # aire vertical: el justo para el resplandor,
                 # para que el panel llene el hueco del botón
                 # y no asome el dibujado por arriba ni abajo
-SLANT = 30      # desplazamiento del borde superior (el ángulo)
+SLANT = 40      # desplazamiento del borde superior (el ángulo):
+                # medido sobre el arte oficial el 2026-12-20, el
+                # borde superior de cada panel va ≈13 px a la
+                # derecha del inferior en ≈52 px de alto
+                # (dx/dy ≈ 0,25); sobre los 156 px útiles de
+                # esta textura: 0,25 × 156 ≈ 39 → 40
 ORANGE = (255, 140, 26)
 OUT = os.path.join(os.path.dirname(__file__), "..", "assets", "ui", "menu")
 

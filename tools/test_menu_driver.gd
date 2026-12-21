@@ -15,7 +15,7 @@ const MENU := "res://scenes/main/main.tscn"
 const LEVEL_01 := "res://scenes/levels/level_01.tscn"
 const SETTINGS_PATH := "user://settings.cfg"
 const OFFICIAL_ART := \
-	"res://assets/concepto-final/menu-principal-oficial-2026-12-20.jpg"
+	"res://assets/concepto-final/menu-fondo-limpio-2026-12-20.webp"
 
 var A: TestAssert
 var _state := "boot"
@@ -117,12 +117,16 @@ func _step_menu() -> void:
 		and menu.has_method("ui_continue"),
 		"menú: la escena de arranque es el menú principal")
 
-	# El fondo es la imagen oficial del 2026-12-20.
+	# El fondo es el arte oficial LIMPIO del 2026-12-20: la
+	# misma imagen sin los botones dibujados (el arte con
+	# botones queda de referencia de concepto; si el fondo
+	# volviera a traer paneles pintados, asomarían bajo los
+	# botones reales — el fantasma que Sr. Stone cazó).
 	var bg := menu.find_child("FondoOficial", true, false) \
 		as TextureRect
 	A.ok(bg != null and bg.texture != null
 		and bg.texture.resource_path == OFFICIAL_ART,
-		"menú: el fondo es la imagen oficial (banderas CBDC)")
+		"menú: el fondo es el arte oficial limpio (sin botones dibujados, banderas CBDC)")
 
 	# Los cinco botones reales, con sus textos exactos.
 	var expected := {
