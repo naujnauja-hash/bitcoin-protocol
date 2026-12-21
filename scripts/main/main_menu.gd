@@ -9,9 +9,20 @@ extends Control
 ## y el protagonista ya vienen en el arte) y los cinco botones
 ## DIBUJADOS en ella quedan cubiertos por botones REALES en
 ## sus mismos huecos — CAMPAÑA · ONLINE · WALLET · SETTINGS ·
-## QUIT — con su mismo aspecto (cristal oscuro, borde, y el
-## foco en naranja Bitcoin como el CAMPAÑA del arte). No queda
-## ninguna interfaz falsa visible: lo que se ve, funciona.
+## QUIT. El aspecto de los botones reales reproduce el de los
+## dibujados (corrección de Sr. Stone del 2026-12-20: «No se
+## ven como su UI»): paneles PARALELOGRAMO inclinados de
+## cristal oscuro con degradado, un icono por botón a la
+## izquierda de la etiqueta y, en el botón con el foco, el
+## borde y el resplandor NARANJA BITCOIN con el icono en
+## naranja — como el CAMPAÑA del arte. Las texturas se
+## generan con tools/generar_texturas_menu.py y viven en
+## assets/ui/menu/; el foco es una textura de solo borde y
+## resplandor que se dibuja sobre el estado base. Los
+## paneles secundarios heredan el mismo lenguaje (los
+## botones de panel usan las mismas texturas; el contenedor
+## lleva el borde naranja coherente). No queda ninguna
+## interfaz falsa visible: lo que se ve, funciona.
 ##
 ## Conducta honesta de cada botón (la auditoría del
 ## 2026-12-20 prohibió la deuda de presentación):
@@ -37,6 +48,27 @@ const ORANGE := Color(1.0, 0.55, 0.1)
 const INK := Color(0.88, 0.91, 0.94)
 const FAINT := Color(0.45, 0.52, 0.58)
 const PANEL_BG := Color(0.004, 0.010, 0.020, 0.93)
+
+# Texturas del lenguaje visual del arte (generadas por
+# tools/generar_texturas_menu.py): panel paralelogramo en
+# estado base y hover, overlay de foco (borde y resplandor
+# naranja, centro transparente) y los cinco iconos en trazo
+# blanco — el color del icono lo da el tema del botón
+# (icon_*_color): claro en reposo, naranja con el foco.
+const TEX_PANEL := preload("res://assets/ui/menu/panel_normal.png")
+const TEX_PANEL_HOVER := preload("res://assets/ui/menu/panel_hover.png")
+const TEX_PANEL_FOCO := preload("res://assets/ui/menu/panel_foco.png")
+const ICON_CAMPANA := preload("res://assets/ui/menu/icon_campana.png")
+const ICON_ONLINE := preload("res://assets/ui/menu/icon_online.png")
+const ICON_WALLET := preload("res://assets/ui/menu/icon_wallet.png")
+const ICON_SETTINGS := preload("res://assets/ui/menu/icon_settings.png")
+const ICON_QUIT := preload("res://assets/ui/menu/icon_quit.png")
+
+# Márgenes nine-patch de las texturas de panel: dentro de
+# ellos viven completas las esquinas anguladas y el
+# resplandor; el centro (degradado) se estira sin deformar.
+const TEX_MARGIN_X := 64.0
+const TEX_MARGIN_Y := 18.0
 
 # Huecos de los botones dibujados en la imagen oficial
 # (medidos sobre el arte; el botón real cubre el dibujo).
@@ -80,14 +112,50 @@ func _ready() -> void:
 func _panel_style() -> StyleBoxFlat:
 	var s := StyleBoxFlat.new()
 	s.bg_color = PANEL_BG
-	s.border_color = Color(0.45, 0.55, 0.68, 0.6)
+	# El contenedor hereda el lenguaje del arte con su borde
+	# naranja coherente (tenue: cubre media pantalla) y las
+	# esquinas casi rectas de los paneles angulados.
+	s.border_color = Color(1.0, 0.55, 0.1, 0.35)
 	s.set_border_width_all(1)
-	s.set_corner_radius_all(6)
+	s.set_corner_radius_all(2)
 	s.content_margin_left = 30
 	s.content_margin_right = 30
 	s.content_margin_top = 26
 	s.content_margin_bottom = 26
 	return s
+
+
+## StyleBox con una textura de panel del arte. Con
+## draw_center=false la textura es el overlay de foco: solo
+## el borde naranja y su resplandor, sobre el estado base.
+func _tex_style(tex: Texture2D, draw_center: bool,
+		margin_left: float) -> StyleBoxTexture:
+	var s := StyleBoxTexture.new()
+	s.texture = tex
+	s.draw_center = draw_center
+	s.texture_margin_left = TEX_MARGIN_X
+	s.texture_margin_right = TEX_MARGIN_X
+	s.texture_margin_top = TEX_MARGIN_Y
+	s.texture_margin_bottom = TEX_MARGIN_Y
+	s.content_margin_left = margin_left
+	s.content_margin_right = 22
+	s.content_margin_top = 6
+	s.content_margin_bottom = 6
+	return s
+
+
+## Los cinco estados de un botón con el lenguaje del arte:
+## panel base, panel hover, y con el foco el resplandor
+## naranja dibujado encima por el propio Button.
+func _apply_panel_styles(b: Button, margin_left: float) -> void:
+	var normal := _tex_style(TEX_PANEL, true, margin_left)
+	var hover := _tex_style(TEX_PANEL_HOVER, true, margin_left)
+	var foco := _tex_style(TEX_PANEL_FOCO, false, margin_left)
+	b.add_theme_stylebox_override("normal", normal)
+	b.add_theme_stylebox_override("hover", hover)
+	b.add_theme_stylebox_override("focus", foco)
+	b.add_theme_stylebox_override("pressed", hover)
+	b.add_theme_stylebox_override("disabled", normal)
 
 
 func _label(text: String, size: int, color: Color,
@@ -100,9 +168,11 @@ func _label(text: String, size: int, color: Color,
 	return l
 
 
-func _main_button(text: String, rect: Rect2) -> Button:
+func _main_button(text: String, rect: Rect2,
+		icon: Texture2D) -> Button:
 	var b := Button.new()
 	b.text = text
+	b.icon = icon
 	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	b.add_theme_font_size_override("font_size", 34)
@@ -110,29 +180,16 @@ func _main_button(text: String, rect: Rect2) -> Button:
 	b.add_theme_color_override("font_hover_color", Color.WHITE)
 	b.add_theme_color_override("font_focus_color", Color.WHITE)
 	b.add_theme_color_override("font_disabled_color", FAINT)
-	var normal := StyleBoxFlat.new()
-	normal.bg_color = Color(0.008, 0.014, 0.026, 1.0)
-	normal.border_color = Color(0.45, 0.55, 0.68, 0.55)
-	normal.set_border_width_all(1)
-	normal.set_corner_radius_all(3)
-	normal.content_margin_left = 58
-	var hover := StyleBoxFlat.new()
-	hover.bg_color = Color(0.030, 0.048, 0.078, 1.0)
-	hover.border_color = Color(0.70, 0.78, 0.88, 0.9)
-	hover.set_border_width_all(1)
-	hover.set_corner_radius_all(3)
-	hover.content_margin_left = 58
-	var focus := StyleBoxFlat.new()
-	focus.bg_color = Color(0.145, 0.075, 0.016, 1.0)
-	focus.border_color = ORANGE
-	focus.set_border_width_all(2)
-	focus.set_corner_radius_all(3)
-	focus.content_margin_left = 58
-	b.add_theme_stylebox_override("normal", normal)
-	b.add_theme_stylebox_override("hover", hover)
-	b.add_theme_stylebox_override("focus", focus)
-	b.add_theme_stylebox_override("pressed", focus)
-	b.add_theme_stylebox_override("disabled", normal)
+	# El icono va en trazo blanco: claro en reposo y al
+	# pasar el ratón, NARANJA con el foco o al pulsar —
+	# como el icono del CAMPAÑA encendido del arte.
+	b.add_theme_color_override("icon_normal_color", INK)
+	b.add_theme_color_override("icon_hover_color", Color.WHITE)
+	b.add_theme_color_override("icon_focus_color", ORANGE)
+	b.add_theme_color_override("icon_pressed_color", ORANGE)
+	b.add_theme_color_override("icon_disabled_color", FAINT)
+	b.add_theme_constant_override("h_separation", 22)
+	_apply_panel_styles(b, 34)
 	b.set_anchors_preset(Control.PRESET_TOP_LEFT)
 	b.anchor_left = rect.position.x
 	b.anchor_top = rect.position.y
@@ -157,21 +214,10 @@ func _panel_button(text: String, height := 54.0) -> Button:
 	b.add_theme_color_override("font_hover_color", Color.WHITE)
 	b.add_theme_color_override("font_focus_color", Color.WHITE)
 	b.add_theme_color_override("font_disabled_color", FAINT)
-	var normal := StyleBoxFlat.new()
-	normal.bg_color = Color(0, 0, 0, 0)
-	normal.content_margin_left = 18
-	var hover := StyleBoxFlat.new()
-	hover.bg_color = Color(1.0, 0.55, 0.1, 0.10)
-	hover.border_color = ORANGE
-	hover.border_width_left = 3
-	hover.content_margin_left = 18
-	var focus := hover.duplicate() as StyleBoxFlat
-	focus.bg_color = Color(1.0, 0.55, 0.1, 0.16)
-	b.add_theme_stylebox_override("normal", normal)
-	b.add_theme_stylebox_override("hover", hover)
-	b.add_theme_stylebox_override("focus", focus)
-	b.add_theme_stylebox_override("pressed", focus)
-	b.add_theme_stylebox_override("disabled", normal)
+	# Los botones de los paneles secundarios hablan el mismo
+	# idioma que los principales: panel angulado de cristal
+	# y el resplandor naranja con el foco.
+	_apply_panel_styles(b, 26)
 	return b
 
 
@@ -186,23 +232,28 @@ func _build_ui() -> void:
 	add_child(bg)
 
 	# --- Los cinco botones reales sobre los huecos del arte --
-	var campana := _main_button("CAMPAÑA", BTN_RECTS["campana"])
+	var campana := _main_button("CAMPAÑA", BTN_RECTS["campana"],
+		ICON_CAMPANA)
 	campana.name = "BtnCampana"
 	campana.pressed.connect(ui_open_campaign)
 	_main_buttons["campana"] = campana
-	var online := _main_button("ONLINE", BTN_RECTS["online"])
+	var online := _main_button("ONLINE", BTN_RECTS["online"],
+		ICON_ONLINE)
 	online.name = "BtnOnline"
 	online.pressed.connect(ui_open_online)
 	_main_buttons["online"] = online
-	var wallet := _main_button("WALLET", BTN_RECTS["wallet"])
+	var wallet := _main_button("WALLET", BTN_RECTS["wallet"],
+		ICON_WALLET)
 	wallet.name = "BtnWallet"
 	wallet.pressed.connect(ui_open_wallet)
 	_main_buttons["wallet"] = wallet
-	var settings := _main_button("SETTINGS", BTN_RECTS["settings"])
+	var settings := _main_button("SETTINGS",
+		BTN_RECTS["settings"], ICON_SETTINGS)
 	settings.name = "BtnSettings"
 	settings.pressed.connect(ui_open_settings)
 	_main_buttons["settings"] = settings
-	var quit := _main_button("QUIT", BTN_RECTS["quit"])
+	var quit := _main_button("QUIT", BTN_RECTS["quit"],
+		ICON_QUIT)
 	quit.name = "BtnQuit"
 	quit.pressed.connect(ui_quit)
 	_main_buttons["quit"] = quit
@@ -438,6 +489,26 @@ func _build_settings_view(v: VBoxContainer) -> void:
 		qb.add_theme_color_override("font_color", INK)
 		qb.add_theme_color_override("font_hover_color", Color.WHITE)
 		qb.add_theme_color_override("font_focus_color", Color.WHITE)
+		# Mismo lenguaje en SETTINGS: cristal oscuro de
+		# esquinas casi rectas; la calidad elegida se marca
+		# con el borde naranja y su tinte.
+		var q_normal := StyleBoxFlat.new()
+		q_normal.bg_color = Color(0.010, 0.016, 0.028, 0.9)
+		q_normal.border_color = Color(0.45, 0.55, 0.68, 0.55)
+		q_normal.set_border_width_all(1)
+		q_normal.set_corner_radius_all(2)
+		var q_hover := q_normal.duplicate() as StyleBoxFlat
+		q_hover.bg_color = Color(0.030, 0.048, 0.078, 0.95)
+		q_hover.border_color = Color(0.70, 0.78, 0.88, 0.9)
+		var q_pressed := q_normal.duplicate() as StyleBoxFlat
+		q_pressed.bg_color = Color(1.0, 0.55, 0.1, 0.16)
+		q_pressed.border_color = ORANGE
+		q_pressed.set_border_width_all(2)
+		qb.add_theme_stylebox_override("normal", q_normal)
+		qb.add_theme_stylebox_override("hover", q_hover)
+		qb.add_theme_stylebox_override("pressed", q_pressed)
+		qb.add_theme_stylebox_override("focus", q_pressed)
+		qb.add_theme_stylebox_override("disabled", q_normal)
 		qb.pressed.connect(_on_quality_pressed.bind(q))
 		qrow.add_child(qb)
 		_quality_buttons[q] = qb
