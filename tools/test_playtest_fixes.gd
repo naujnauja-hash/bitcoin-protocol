@@ -23,6 +23,13 @@ extends Node
 ##   5. EMP: desactiva sensores de suelo en su radio (ruta que
 ##      no existía) y, sin ningún blanco en rango, NO gasta la
 ##      carga.
+##   6. EMP VISIBLE (DECISION-EMP-ANIMACION-RADIO-2026-12-21):
+##      al activarse nace una onda que crece hasta el radio
+##      REAL del aparato (emp_radius, aquí fijado en 6,5 m
+##      para probar que la onda lee ese número y no una
+##      constante), el aparato muestra su activación, el
+##      sensor dentro del radio muestra el golpe y el de
+##      fuera no reacciona ni se apaga.
 
 var _assert: TestAssert
 
@@ -301,6 +308,68 @@ func _test_emp_sensors() -> void:
 	await _step_frames(2)
 
 
+# --- 6. El EMP se ve: onda con su radio, aparato y golpe -----
+
+func _test_emp_visuals() -> void:
+	var sensor_in := FloorSensor.new()
+	sensor_in.position = Vector3(-40, 0, 20)
+	add_child(sensor_in)
+	var sensor_out := FloorSensor.new()
+	sensor_out.position = Vector3(-40, 0, -30)
+	add_child(sensor_out)
+	var emp := Node3D.new()
+	emp.set_script(load("res://scripts/items/emp_device.gd"))
+	emp.position = Vector3(-40, 0, 23)
+	# Radio distinto del de fábrica (8,0): si la onda creciera
+	# hasta una constante decorativa en vez de leer emp_radius,
+	# esta prueba lo cazaría.
+	emp.set("emp_radius", 6.5)
+	emp.set("disable_duration", 5.0)
+	add_child(emp)
+	await _step_frames(3)
+	_assert.check(emp.get("last_wave") == null,
+		"EMP visible: sin pulso, no hay onda")
+	_assert.check(bool(emp.call("activate_emp")),
+		"EMP visible: con un sensor en rango, el pulso se activa")
+	# La onda nace con el radio real del aparato.
+	var wave = emp.get("last_wave")
+	_assert.check(wave != null,
+		"EMP visible: al activarse nace la onda del pulso")
+	_assert.check(absf(float(wave.get("target_radius")) - 6.5) < 0.01,
+		"EMP visible: la onda crece hasta emp_radius (6,5 m), no a una constante")
+	# El aparato muestra su activación en el mismo instante.
+	_assert.check(bool(emp.call("is_showing_activation")),
+		"EMP visible: el aparato muestra su activación al dispararse")
+	# El blanco dentro del radio muestra el golpe; el de fuera, no.
+	_assert.check(sensor_in.is_emp_disabled(),
+		"EMP visible: el sensor dentro del radio queda apagado")
+	_assert.check(sensor_in.is_showing_emp_hit(),
+		"EMP visible: el sensor dentro del radio muestra el golpe")
+	_assert.check(not sensor_out.is_emp_disabled(),
+		"EMP visible: el sensor fuera del radio NO se apaga")
+	_assert.check(not sensor_out.is_showing_emp_hit(),
+		"EMP visible: el sensor fuera del radio NO muestra golpe")
+	# La onda crece de verdad y luego se disipa y se libera.
+	await _step_frames(15)
+	_assert.check(is_instance_valid(wave),
+		"EMP visible: la onda sigue viva a mitad de su expansión")
+	var mid_radius := float(wave.call("current_radius"))
+	_assert.check(mid_radius > 0.5 and mid_radius <= 6.51,
+		"EMP visible: la onda crece hacia su radio (medido %.2f m)" % mid_radius)
+	var freed := false
+	for i in 240:
+		await get_tree().physics_frame
+		if not is_instance_valid(wave):
+			freed = true
+			break
+	_assert.check(freed,
+		"EMP visible: la onda se disipa y se libera al terminar")
+	sensor_in.queue_free()
+	sensor_out.queue_free()
+	emp.queue_free()
+	await _step_frames(2)
+
+
 func _ready() -> void:
 	_assert = TestAssert.new()
 	add_child(_assert)
@@ -309,4 +378,5 @@ func _ready() -> void:
 	await _test_door_deferred_close()
 	await _test_vault_validation()
 	await _test_emp_sensors()
+	await _test_emp_visuals()
 	_assert.finish()
