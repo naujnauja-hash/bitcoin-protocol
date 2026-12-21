@@ -37,7 +37,8 @@ extends Control
 ## 2026-12-20 prohibió la deuda de presentación):
 ## - CAMPAÑA: abre las dos formas de jugar la cadena —
 ##   «CAMPAÑA» (en solitario: continuar / nueva partida /
-##   elegir bloque, el flujo real de siempre) y «CAMPAÑA EN
+##   elegir bloque, el flujo real de siempre; al bloque 001 se
+##   entra por su tramo de llegada, su apertura) y «CAMPAÑA EN
 ##   COOPERATIVO» (la MISMA campaña en grupo de 1–5, decisión
 ##   de Sr. Stone: la campaña ES el cooperativo, sin modos
 ##   separados). Hoy el cooperativo muestra su panel de «en
@@ -766,32 +767,35 @@ func _refresh() -> void:
 
 # ------------------------------------------------------------------ acciones
 
-## Continuar: entra al bloque en curso del guardado.
+## Continuar: entra al bloque en curso del guardado (al 001 se
+## entra por su tramo de llegada: GameFlow.entry_scene_for_block).
 func ui_continue() -> void:
 	_campaign = GameFlow.load_campaign()
 	var cur := _campaign.current_block()
 	if cur == 0:
 		return
-	var scene := GameFlow.scene_for_block(cur)
+	var scene := GameFlow.entry_scene_for_block(cur)
 	if scene != "":
 		get_tree().change_scene_to_file(scene)
 
 
-## Nueva partida: campaña virgen guardada y entrada al bloque 001.
+## Nueva partida: campaña virgen guardada y entrada al bloque 001
+## por su tramo de llegada (la apertura del bloque: la calle, el
+## portón y el Salón Redondo preceden a la puerta del Banco).
 func ui_new_chain() -> void:
 	var fresh := Campaign.new()
 	fresh.save_to(GameFlow.SAVE_PATH)
 	GameFlow.reset()
-	get_tree().change_scene_to_file(GameFlow.scene_for_block(1))
+	get_tree().change_scene_to_file(GameFlow.entry_scene_for_block(1))
 
 
 ## Selección de bloque desde la cadena: solo bloques
-## desbloqueados y con escena construida.
+## desbloqueados y con escena construida (el 001, por su llegada).
 func ui_select_block(n: int) -> void:
 	_campaign = GameFlow.load_campaign()
 	if not _campaign.is_unlocked(n):
 		return
-	var scene := GameFlow.scene_for_block(n)
+	var scene := GameFlow.entry_scene_for_block(n)
 	if scene != "":
 		get_tree().change_scene_to_file(scene)
 

@@ -6,12 +6,16 @@ extends Node
 ## CAMPAÑA con sus dos opciones (solitario / cooperativo
 ## en desarrollo), los paneles honestos de ONLINE y
 ## WALLET, SETTINGS con ajustes que se aplican de verdad
-## — y cierra entrando al bloque 001 con NEW CHAIN.
+## — y cierra entrando al bloque 001 con NEW CHAIN,
+## que desde la conexión del flujo (2026-12-21) entra
+## por el tramo de llegada: cruzada la puerta del Banco
+## de la llegada, el bloque 001 inicia.
 ##
 ## Respalda y restaura el guardado de campaña y el
 ## archivo de ajustes: la prueba no deja rastro.
 
 const MENU := "res://scenes/main/main.tscn"
+const ARRIVAL := "res://scenes/levels/arrival_001.tscn"
 const LEVEL_01 := "res://scenes/levels/level_01.tscn"
 const SETTINGS_PATH := "user://settings.cfg"
 const OFFICIAL_ART := \
@@ -97,10 +101,18 @@ func _process(delta: float) -> void:
 		"wait_menu":
 			if _scene_path() == MENU:
 				_step_menu()
+		"wait_arrival":
+			if _scene_path() == ARRIVAL:
+				A.ok(true,
+					"menú: CAMPAÑA (NEW CHAIN) entra al 001 por su tramo de llegada")
+				var player := get_tree().current_scene.get_node(
+					"Player") as Node3D
+				player.global_position = Vector3(0, 0.95, -57)
+				_set_state("wait_level1", 30.0)
 		"wait_level1":
 			if _scene_path() == LEVEL_01:
 				A.ok(true,
-					"menú: CAMPAÑA (NEW CHAIN) inicia el bloque 001")
+					"menú: cruzada la puerta del Banco, el bloque 001 inicia")
 				_finish()
 
 
@@ -269,4 +281,4 @@ func _step_menu() -> void:
 
 	# CAMPAÑA inicia partida de verdad.
 	menu.call("ui_new_chain")
-	_set_state("wait_level1", 30.0)
+	_set_state("wait_arrival", 30.0)

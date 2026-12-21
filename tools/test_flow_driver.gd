@@ -1,11 +1,13 @@
 class_name FlowDriver
 extends Node
 ## Conductor de la prueba de flujo (Tarea 7): recorre el juego
-## como un jugador — menú principal → NEW CHAIN → bloque 001 →
-## pausa (abrir y reanudar) → salida → pantalla de transición →
-## bloque 002 → pausa → VOLVER AL MENÚ → CONTINUE CHAIN → bloque
-## 002 otra vez — y verifica en cada paso la escena en curso y el
-## guardado de campaña (el 001 queda registrado como completado).
+## como un jugador — menú principal → NEW CHAIN → tramo de
+## llegada del 001 (su apertura: al cruzar la puerta del Banco
+## carga el bloque) → bloque 001 → pausa (abrir y reanudar) →
+## salida → pantalla de transición → bloque 002 → pausa →
+## VOLVER AL MENÚ → CONTINUE CHAIN → bloque 002 otra vez — y
+## verifica en cada paso la escena en curso y el guardado de
+## campaña (el 001 queda registrado como completado).
 ##
 ## Vive fuera de cualquier escena (hijo de la raíz) y con
 ## PROCESS_MODE_ALWAYS: ni los cambios de escena ni la pausa del
@@ -16,6 +18,7 @@ extends Node
 
 const MENU := "res://scenes/main/main.tscn"
 const TRANSITION := "res://scenes/main/transition.tscn"
+const ARRIVAL := "res://scenes/levels/arrival_001.tscn"
 const LEVEL_01 := "res://scenes/levels/level_01.tscn"
 const LEVEL_02 := "res://scenes/levels/level_02.tscn"
 
@@ -88,10 +91,13 @@ func _process(delta: float) -> void:
 		"wait_menu":
 			if _scene_path() == MENU:
 				_step_menu()
+		"wait_arrival":
+			if _scene_path() == ARRIVAL:
+				_step_arrival()
 		"wait_level1":
 			if _scene_path() == LEVEL_01:
 				_level = get_tree().current_scene
-				A.ok(true, "NEW CHAIN carga el bloque 001")
+				A.ok(true, "la puerta del Banco de la llegada carga el bloque 001")
 				_press_pause()
 				_set_state("wait_paused", 5.0)
 		"wait_paused":
@@ -149,7 +155,22 @@ func _step_menu() -> void:
 	var cont := menu.get("_continue_button") as Button
 	A.ok(cont != null and cont.disabled,
 		"sin guardado, CONTINUE CHAIN está deshabilitado")
+	A.ok(GameFlow.entry_scene_for_block(1) == ARRIVAL
+		and GameFlow.entry_scene_for_block(2) == LEVEL_02,
+		"la entrada al 001 es su tramo de llegada; la del 002, su escena")
 	menu.call("ui_new_chain")
+	_set_state("wait_arrival", 30.0)
+
+
+## La llegada es la apertura del 001: el conductor deja al
+## jugador en el vestíbulo, tras la puerta del Banco — el
+## AdvanceTrigger de la escena hace el resto (cambio real de
+## escena, sin debug_hold_scene: el flujo completo, como un
+## jugador que cruza el umbral).
+func _step_arrival() -> void:
+	A.ok(true, "NEW CHAIN entra al 001 por su tramo de llegada")
+	var player := get_tree().current_scene.get_node("Player") as Node3D
+	player.global_position = Vector3(0, 0.95, -57)
 	_set_state("wait_level1", 30.0)
 
 
