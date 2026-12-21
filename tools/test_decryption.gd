@@ -189,9 +189,9 @@ func _ready() -> void:
 		"integración: la escena del 001 tiene 5 nodos en el grupo bitcoin_nodes")
 	var node_j := inst.get_node_or_null("NodeJ") as Node3D
 	_assert.check(node_j != null
-		and node_j.position.is_equal_approx(Vector3(18, 0, -37))
+		and node_j.position.is_equal_approx(Vector3(28, 0, -41.5))
 		and String(node_j.get("puzzle_type")) == "transaction_routing",
-		"integración: NodeJ está en el Archivo (18,0,-37) con Network Reconstruction")
+		"integración: NodeJ está en el Archivo (28,0,-41.5) con Network Reconstruction")
 	var node_i := inst.get_node_or_null("NodeI") as Node3D
 	_assert.check(node_i != null
 		and node_i.position.is_equal_approx(Vector3(15.5, 0, 19))

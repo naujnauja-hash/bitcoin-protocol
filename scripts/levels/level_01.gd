@@ -122,7 +122,8 @@ var _attached_bag: CoinBagTrap = null
 var _floor_sensors: Array[FloorSensor] = []
 
 ## --- Etapa 2 · T3: los racks derribables -----------------------
-## Los 4 racks del diseño (§4.3) viven en ChaseRack (valores en
+## Los racks (4 del diseño §4.3 + R5/R6 del mínimo M4 del
+## estudio de cobertura) viven en ChaseRack (valores en
 ## un solo lugar); el nivel los coloca, les enlaza su prop de
 ## escena cuando existe (RackR2/R3/R4, de las zonas J/K/H) y
 ## mueve su ciclo: [E] derriba → ruido real → el Banco pierde

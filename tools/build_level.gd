@@ -610,11 +610,21 @@ func _build_level() -> Node3D:
 	level.add_child(_build_node("NodeD", Vector3(20, 0, -23.5), "block_sequence"))
 	level.add_child(_build_node("NodeF", Vector3(0, 0, -25.0), "nonce"))
 	# Cinco computadoras (decisión de Sr. Stone, 2026-12-20): el
-	# Bloque 001 suma NodeJ en el Archivo (callejón central, hueco
-	# de las cámaras J-1/J-2) y NodeI en el cuarto de bombas de la
-	# Cisterna. Posiciones y tipos: DecryptionSystem.TERMINALS_001
-	# y DISENO-SISTEMA-CINCO-COMPUTADORAS-001-2026-12-20.md §2.
-	level.add_child(_build_node("NodeJ", Vector3(18, 0, -37), "transaction_routing"))
+	# Bloque 001 suma NodeJ en el Archivo y NodeI en el cuarto de
+	# bombas de la Cisterna. Posiciones y tipos:
+	# DecryptionSystem.TERMINALS_001 y
+	# DISENO-SISTEMA-CINCO-COMPUTADORAS-001-2026-12-20.md §2.
+	# NodeJ se mueve del callejón central (18, -37) al callejón
+	# sur (28, -41.5) por el mínimo M3 del estudio de cobertura
+	# (ESTUDIO-COBERTURA-ESCONDITES-COD-DBD-2026-12-20.md): en su
+	# sitio viejo quedaba a 13,6 m del NodeD — el único «doble
+	# nodo» del mapa, vigilable desde un solo punto. En el nuevo:
+	# D-J = 19,7 m y F-J = 32,5 m, todos los pares >= 18 m.
+	# SALVEDAD frente a la cifra del estudio (~(8, -40)): esa
+	# posición dejaba F-J en 17,0 m (bajo el propio mínimo M3) y
+	# caía a 1,9 m de la pieza 5 de la Halvin-Gun (6.4, -40.8);
+	# se sigue el nivel construido, no la cifra.
+	level.add_child(_build_node("NodeJ", Vector3(28, 0, -41.5), "transaction_routing"))
 	# NodeI va a (15,5, 0, 19) y no a la coordenada primera del
 	# diseño (12, 0, 20,5): allí su escritorio tapaba el armario
 	# del cuarto de bombas (corrección registrada en
@@ -638,6 +648,16 @@ func _build_level() -> Node3D:
 	level.add_child(_build_chase_door("ChaseDoorEast", "puerta_este_z16", Vector3(4, 0, -16)))
 	level.add_child(_build_vault_window("VaultWindowWest", "ventana_oeste_z16", Vector3(-20, 0, -16)))
 	level.add_child(_build_vault_window("VaultWindowEast", "ventana_este_z16", Vector3(20, 0, -16)))
+	# SALVEDAD registrada (mínimo M5 del estudio de cobertura,
+	# 2026-12-20): esta ventana y la E<->K (28.5, -8) distan
+	# 11,7 m, bajo la regla interna de 14 m entre cortadores de
+	# la misma clase. Las recolocaciones que propone el estudio
+	# no cuadran con el nivel construido: llevar la E<->K a
+	# z=-14 las ACERCA (8,7 m), llevar esta a z=-20.5 la deja sin
+	# muro (en plena cámara norte, a 3 m del Nodo D), y el único
+	# vano libre de la columnata (x=12) ya lleva la trampa de
+	# bolsas (12, -16), que no se mueve. La pareja queda a 11,7 m
+	# como punto abierto para Sr. Stone; no se fuerza la cifra.
 
 	# Escondites (GDD §3G): armario oeste (C), mesa central-sur, armario este (E)
 	level.add_child(_build_hiding_spot("HideLockerWest", "armario_oeste_c", "locker", Vector3(-24, 0, 8)))
@@ -649,6 +669,21 @@ func _build_level() -> Node3D:
 	# persecución (mesa de loop: el jugador y el Banco la circulan).
 	level.add_child(_build_hiding_spot("HideDarkWest", "zona_oscura_oeste_c", "dark_zone", Vector3(-20, 0, 0)))
 	level.add_child(_build_hiding_spot("HideDarkEast", "zona_oscura_este_e", "dark_zone", Vector3(20, 0, 0)))
+	# Mínimos M1 del estudio de cobertura (2026-12-20): los 3
+	# escondites que DISENO §4.2 preveía para la cámara norte y
+	# nunca se construyeron — la cámara entera (B+D+F, 3 de los 5
+	# nodos) no tenía ningún escondite y hackear sin ruptura de
+	# visión en la zona era una trampa de diseño. Posiciones del
+	# papel: sombras de racks en (-25, -27) y (+25, -27) y la mesa
+	# bajo la consola en (+8, -27). SALVEDAD de las sombras: van
+	# 0,5 m más al norte (-27.5) porque en -27 la cápsula del
+	# jugador (r = 0,35) solapaba la fila de racks (su cara norte
+	# llega a -26.95); en -27.5 la cápsula cabe exacta en el hueco
+	# de 1,05 m entre los racks y el muro. Distancias al nodo:
+	# B 6,4 m · D 6,4 m · F 8,2 m — todas <= 12 m (mínimo M1).
+	level.add_child(_build_hiding_spot("HideDarkServerB", "sombra_racks_b", "dark_zone", Vector3(-25, 0, -27.5)))
+	level.add_child(_build_hiding_spot("HideDarkServerD", "sombra_racks_d", "dark_zone", Vector3(25, 0, -27.5)))
+	level.add_child(_build_hiding_spot("HideDeskConsoleF", "mesa_consola_f", "desk", Vector3(8, 0, -27)))
 	var loop_body := StaticBody3D.new()
 	loop_body.collision_layer = 1  # Tarea 5: mundo_estatico
 	loop_body.collision_mask = 0
@@ -657,6 +692,23 @@ func _build_level() -> Node3D:
 	_box(loop_body, Vector3(7.0, 1.1, 2.6), Vector3(0, 0.55, -4), rack_mat)
 	_visual_box(level, Vector3(7.0, 0.08, 0.05), Vector3(0, 0.9, -2.68), strip_mat)
 	_visual_box(level, Vector3(7.0, 0.08, 0.05), Vector3(0, 0.9, -5.32), strip_mat)
+
+	# Mínimo M8 del estudio de cobertura (2026-12-20): el frente
+	# sur del salón central era el otro vacío de cobertura del
+	# mapa. Pareja espejo de cobertura media (~1,2 m) a ambos
+	# lados del eje sur: una maquinaria baja y una pila de cajas
+	# de suministro que suman 1,2 m, a 14 m una de otra y sin
+	# cerrar el paso del salón (la mesa-escondite central queda
+	# libre entre ambas).
+	var cover_g := StaticBody3D.new()
+	cover_g.collision_layer = 1  # mundo_estatico
+	cover_g.collision_mask = 0
+	cover_g.name = "CoberturaSurG"
+	level.add_child(cover_g)
+	_box(cover_g, Vector3(2.6, 1.2, 1.1), Vector3(-7, 0.6, 12), rack_mat)
+	_box(cover_g, Vector3(2.2, 0.65, 1.0), Vector3(7, 0.325, 12), rack_mat)
+	_box(cover_g, Vector3(1.8, 0.55, 0.9), Vector3(7, 0.925, 12), rack_mat)
+	_visual_box(level, Vector3(2.6, 0.08, 0.05), Vector3(-7, 1.05, 11.42), strip_mat)
 
 	# Arsenal (GDD §3J): los 5 componentes de FRANKENSTEIN repartidos
 	# por las salas de los nodos y los pasillos, 3 pilas de basura para
@@ -793,6 +845,11 @@ func _build_level() -> Node3D:
 	# junto a la desembocadura, que es su sitio en el flujo.
 	level.add_child(_build_hiding_spot("HideLockerDock", "taquillas_muelle_h", "locker", Vector3(-30, 0, 44)))
 	level.add_child(_build_hiding_spot("HideDeskReception", "mostrador_recepcion_h", "desk", Vector3(-2, 0, 35)))
+	# Mínimo M2 del estudio de cobertura (2026-12-20): H era la
+	# zona con menos refugios del mapa (1 cada 914 m2). La
+	# galería gana las taquillas del personal junto al paso
+	# L<->H: 1 refugio más sin tocar el muelle ni la recepción.
+	level.add_child(_build_hiding_spot("HideLockerGallery", "taquillas_galeria_h", "locker", Vector3(-45, 0, 19)))
 
 	# Luces del muelle y de la recepción (DISENO §4.10): prácticos
 	# fríos como los del salón, colgando de las vigas de la zona.
@@ -815,10 +872,37 @@ func _build_level() -> Node3D:
 	zone_i.name = "ZoneI"
 	level.add_child(zone_i)
 
+	# Mínimo M5 del estudio de cobertura (2026-12-20): el frente
+	# sur del núcleo solo tenía vanos abiertos. El vano E<->I
+	# gana su ventana saltable (barrera baja en el vano x=20 del
+	# muro sur; el Banco paga su salto o rodea por el corredor):
+	# la Cisterna suma su segundo cortador y el frente deja de
+	# ser un arco libre. Sin enlace de navegación, como las
+	# ventanas C<->L y E<->K: la malla la lee como obstáculo.
+	level.add_child(_build_vault_window("VaultWindowSouthI", "ventana_sur_i", Vector3(20, 0, 16.5)))
+
+	# Mínimo M5: LA SEGUNDA COMPUERTA del diseño (DISENO §4.4:
+	# «Canal de I · mamparo de la espina de L»). La del canal
+	# sellaba el paso K<->I mientras K no existía y la sesión de
+	# la Zona K la retiró al abrir el paso; vuelve ahora como lo
+	# que el diseño manda: una compuerta pesada FUNCIONAL en el
+	# vano x en [38, 42] del muro norte de I — el jugador la
+	# cruza libre y el Banco tarda 6,0 s en forzarla, como la de
+	# la espina de L. Su dintel propio queda embebido en el
+	# dintel de la zona (DintelNorteK), como el panel abierto
+	# queda embebido en el muro este del paso.
+	var compuerta_i := _build_chase_door("CompuertaCanalI", "compuerta_canal_i", Vector3(40, 0, 16.5))
+	compuerta_i.set("bank_force_delay", 6.0)
+	level.add_child(compuerta_i)
+
 	# Escondites de I (DISENO §4.2): armario del cuarto de bombas
 	# (+12, 19) y zona oscura bajo la pasarela (+30, 36).
 	level.add_child(_build_hiding_spot("HideLockerPumpRoom", "armario_bombas_i", "locker", Vector3(12, 0, 19)))
 	level.add_child(_build_hiding_spot("HideDarkCatwalk", "zona_oscura_pasarela_i", "dark_zone", Vector3(30, 0, 36)))
+	# Mínimo M2 del estudio de cobertura (2026-12-20): el vaso
+	# este de la Cisterna no tenía ningún refugio (I iba a 1 cada
+	# 724 m2). Armario de mantenimiento contra el muro este.
+	level.add_child(_build_hiding_spot("HideLockerTankEast", "armario_vaso_este_i", "locker", Vector3(50, 0, 24)))
 
 	# Luces de la cisterna (DISENO §4.10): prácticos fríos sobre el
 	# vaso; el del este cuelga libre (la viga solo cubre z en [30,33]).
@@ -888,6 +972,11 @@ func _build_level() -> Node3D:
 	level.add_child(_build_hiding_spot("HideLockerArchiveWest", "armario_archivo_oeste_j", "locker", Vector3(-34, 0, -44)))
 	level.add_child(_build_hiding_spot("HideLockerArchiveEast", "armario_archivo_este_j", "locker", Vector3(34, 0, -44)))
 	level.add_child(_build_hiding_spot("HideDarkArchive", "zona_oscura_archivo_j", "dark_zone", Vector3(-14, 0, -41)))
+	# Mínimo M1 del estudio de cobertura (2026-12-20): el Nodo J
+	# (movido al callejón sur, ver NodeJ arriba) gana su zona
+	# oscura en el mismo callejón, a 8 m del nodo (<= 12 m); el
+	# armario este del archivo queda además a 6,5 m tras la fila 3.
+	level.add_child(_build_hiding_spot("HideDarkSouthAlley", "zona_oscura_callejon_sur_j", "dark_zone", Vector3(20, 0, -41.5)))
 
 	# Luces del Archivo (DISENO §4.10): haces fríos entre
 	# estanterías y la lámpara de la sala del Ledger.
@@ -1014,6 +1103,25 @@ func _build_level() -> Node3D:
 	_box(rack_r3, Vector3(1.2, 2.6, 3.1), Vector3(40, 1.3, -12), rack_mat)
 	_visual_box(level, Vector3(0.05, 0.08, 0.9), Vector3(39.35, 2.0, -12), strip_mat)
 	_visual_box(level, Vector3(0.05, 0.08, 0.9), Vector3(39.35, 1.4, -12), strip_mat)
+
+	# Mínimo M8 del estudio de cobertura (2026-12-20): cobertura
+	# media en PAREJA ESPEJO frente a la Esclusa. El vano de la
+	# extracción era un pasillo liso de 23 m sin nada entre el
+	# jugador y cualquier línea larga; dos consolas de
+	# verificación de 1,2 m (la altura estándar de la cobertura
+	# media: cubre al jugador agachado y deja ver por encima) se
+	# miran a 6,2 m de paso libre — el flujo de la esclusa no se
+	# estrecha (M9) y ninguna es un fortín: su pareja de enfrente
+	# la contesta.
+	var cover_k := StaticBody3D.new()
+	cover_k.collision_layer = 1  # mundo_estatico
+	cover_k.collision_mask = 0
+	cover_k.name = "CoberturaEsclusaK"
+	level.add_child(cover_k)
+	_box(cover_k, Vector3(2.4, 1.2, 0.8), Vector3(45, 0.6, -3.5), rack_mat)
+	_box(cover_k, Vector3(2.4, 1.2, 0.8), Vector3(45, 0.6, 3.5), rack_mat)
+	_visual_box(level, Vector3(2.4, 0.08, 0.05), Vector3(45, 1.05, -3.12), strip_mat)
+	_visual_box(level, Vector3(2.4, 0.08, 0.05), Vector3(45, 1.05, 3.12), strip_mat)
 
 	# Escondites de K (DISENO §4.2): el armario de la tesorería
 	# (+48, -24) y la mesa-consola de la esclusa (+36, +4) — el
