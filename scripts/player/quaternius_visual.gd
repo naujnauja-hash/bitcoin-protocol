@@ -71,6 +71,7 @@ const ESTADO_ANIM := {
 	"Sprint": "Sprint",
 	"CrouchIdle": "Crouch_Idle",
 	"CrouchFwd": "Crouch_Fwd",
+	"Vault": "Jump",
 }
 
 var _playback: AnimationNodeStateMachinePlayback
@@ -177,6 +178,8 @@ func _controlador() -> Node:
 func _estado_objetivo(p: Node) -> String:
 	var vel: Vector3 = p.get("velocity")
 	var h := Vector2(vel.x, vel.z).length()
+	if bool(p.get("is_vaulting")):
+		return "Vault"
 	if bool(p.get("in_duct")):
 		return "CrouchFwd"
 	if bool(p.get("is_hiding")):

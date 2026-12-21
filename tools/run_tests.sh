@@ -1118,6 +1118,30 @@ else
 	printf "%-16s %10s %7s %7ss %s\n" "test_disparos_mundo" "$DM_PASSES" "0" "$((DM_END - DM_START))" "OK"
 fi
 rm -f "$DM_LOG"
+# Salto de ventana ANIMADO (dictado de Sr. Stone 2026-12-20:
+# el cruce deja de ser un teletransporte y pasa a ser un
+# movimiento continuo a través del vano, como en Dead by
+# Daylight): trayectoria muestreada por el vano con su arco,
+# duraciones del estudio DbD (0,5/0,9/1,5 s), compromiso
+# total durante el salto y la cancelación por aterrizaje
+# bloqueado intacta en el nivel real.
+VA_LOG="$(mktemp)"
+VA_START=$(date +%s)
+timeout 300 "$GODOT" --headless --path . "res://tools/test_vault_animado.tscn" > "$VA_LOG" 2>&1
+VA_CODE=$?
+VA_END=$(date +%s)
+VA_PASSES=$(grep -c "^PASS " "$VA_LOG" || true)
+VA_FAILS=$(grep -c "^FAIL " "$VA_LOG" || true)
+VA_SCRIPTERR=$(grep -c "SCRIPT ERROR" "$VA_LOG" || true)
+if [ "$VA_CODE" -ne 0 ] || [ "$VA_FAILS" -ne 0 ] || [ "$VA_SCRIPTERR" -ne 0 ]; then
+	printf "%-16s %10s %7s %7ss %s\n" "test_vault_animado" "$((VA_PASSES + VA_FAILS))" "$VA_FAILS" "$((VA_END - VA_START))" "FALLA (exit=$VA_CODE fail=$VA_FAILS script_error=$VA_SCRIPTERR)"
+	cp "$VA_LOG" "/tmp/run_tests-vault-animado.log"
+	echo "  registro de la falla: /tmp/run_tests-vault-animado.log"
+	TOTAL_FAIL=1
+else
+	printf "%-16s %10s %7s %7ss %s\n" "test_vault_animado" "$VA_PASSES" "0" "$((VA_END - VA_START))" "OK"
+fi
+rm -f "$VA_LOG"
 if [ "$TOTAL_FAIL" -ne 0 ]; then
 	echo "SUITE: FALLO"
 	exit 1

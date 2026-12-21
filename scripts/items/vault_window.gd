@@ -3,10 +3,15 @@ extends Node3D
 ## Ventana saltable — Protocol Loop (GDD §3I, fase 1).
 ##
 ## Barrera baja (1,05 m) en un paso de la columnata. El jugador la
-## salta con E (vía el nivel) pagando resistencia (fase 2): aparece al
-## otro lado. El Banco Central NO puede saltarla: su cuerpo choca con
-## la barrera y debe rodear por otro paso — esa es la ventaja del
-## loop, y por eso saltarla cuesta energía y hace ruido (§3F).
+## salta con E (vía el nivel) pagando resistencia (fase 2): el
+## nivel valida el aterrizaje (validated_cross_position) y el
+## controlador lo cruza con el SALTO ANIMADO (begin_vault:
+## trayectoria continua a través del vano, como en Dead by
+## Daylight — dictado de Sr. Stone 2026-12-20; nada de
+## desaparecer y aparecer al otro lado). El Banco Central NO
+## puede saltarla: su cuerpo choca con la barrera y debe rodear
+## por otro paso — esa es la ventaja del loop, y por eso
+## saltarla cuesta energía y hace ruido (§3F).
 ##
 ## La barrera es física para todos; el salto del jugador es un cruce
 ## deliberado por interacción, no un agujero en la colisión.
