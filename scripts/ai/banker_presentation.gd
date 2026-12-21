@@ -265,6 +265,12 @@ func _build_door(vault_label: Node) -> void:
 	blocker.name = "BloqueoDespacho"
 	blocker.collision_layer = 1 # mundo_estatico
 	blocker.collision_mask = 0
+	# Es geometría del mundo, no conducta: debe colisionar
+	# SIEMPRE, aunque este nodo quede deshabilitado (las
+	# pruebas de zona apagan los scripts de scripts/ai/ para
+	# congelar al Banco, y sin esto el bloqueo heredaba el
+	# apagado y el vano quedaba franco — lo cazó test_zone_j).
+	blocker.process_mode = Node.PROCESS_MODE_ALWAYS
 	var shape := CollisionShape3D.new()
 	var box := BoxShape3D.new()
 	box.size = Vector3(3.0, 3.4, 0.3)
