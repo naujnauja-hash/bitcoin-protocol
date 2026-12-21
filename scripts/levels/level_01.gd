@@ -103,6 +103,13 @@ func _ordered_fragment_nodes() -> Array:
 var _coin_bags: Array[CoinBagTrap] = []
 var _attached_bag: CoinBagTrap = null
 
+## El cuchillo de las trampas (DECISIÓN de Sr. Stone 2026-12-20):
+## no se lleva encima; al caer alguien en una bolsa aparece en el
+## punto más lejano del mapa (por ruta) y sin él no se corta. El
+## sistema vive en TrapKnifeSystem; este nivel solo lo crea, lo
+## cicla y le pregunta si el jugador lleva la hoja al cortar.
+var _knife_system: TrapKnifeSystem = null
+
 ## --- Etapa 2 · la capa de vigilancia: sensores de suelo -------
 ## Las 5 zonas del diseño (§4.5) viven en FloorSensor (valores en
 ## un solo lugar); el nivel las coloca y mueve su ciclo: cruzar
@@ -309,6 +316,13 @@ func _register_level_systems() -> void:
 		trap.cut_free.connect(_on_coin_bag_cut_free)
 		add_child(trap)
 		_coin_bags.append(trap)
+	# El cuchillo de las trampas: vigila el campo ya colocado —
+	# aparece al dispararse una bolsa y se retira al cortarla.
+	_knife_system = TrapKnifeSystem.new()
+	_knife_system.name = "TrapKnifeSystem"
+	add_child(_knife_system)
+	_knife_system.setup(_player)
+	_knife_system.watch_traps(_coin_bags)
 	# Etapa 4: las 5 piezas de LA HALVIN-GUN en sus escondites.
 	_halvin_pieces = HalvinPieces.new()
 	_halvin_pieces.name = "HalvinPieces"
@@ -327,6 +341,8 @@ func _tick_level_systems(delta: float) -> void:
 		_extraction.tick(delta)
 	if _halvin_pieces != null:
 		_halvin_pieces.tick(delta)
+	if _knife_system != null:
+		_knife_system.tick(delta)
 	_tick_departure_confirmation()
 	if _active_duct != null:
 		# Gateando: el resto de sistemas del nivel espera — el
@@ -341,11 +357,16 @@ func _tick_level_systems(delta: float) -> void:
 	_tick_shell_cameras(delta)
 	if _attached_bag != null:
 		# Cortar exige quedarse quieto y expuesto con la hoja en
-		# la mano ([E] sostenido); moverse pierde el progreso.
+		# la mano ([E] sostenido); moverse pierde el progreso. Y
+		# exige LA HOJA: sin el cuchillo (TrapKnifeSystem) no hay
+		# corte posible — hay que ir a por él, cojeando, o que un
+		# compañero lo traiga (DECISIÓN 2026-12-20).
 		var flat_speed := Vector2(_player.velocity.x,
 			_player.velocity.z).length()
 		if flat_speed < 0.1 and Input.is_action_pressed("interact"):
-			_attached_bag.cut_tick(delta)
+			_attached_bag.cut_tick(delta, false,
+				_knife_system != null
+				and _knife_system.is_held_by(_player))
 		elif flat_speed >= 0.1:
 			_attached_bag.interrupt_cut()
 		return
