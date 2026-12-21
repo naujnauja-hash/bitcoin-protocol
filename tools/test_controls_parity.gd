@@ -43,6 +43,13 @@ extends Node
 ##      ya era el de «flipper» (△/Y), así que «emp» y
 ##      «flipper» quedan compartiendo △/Y — registrado en
 ##      MAPA-CONTROLES-PS5-XBOX.md, pendiente de decisión.
+##  10. apuntar con L2 y disparar con R2 (decisión de
+##      Sr. Stone, 2026-12-21): la acción nueva «weapon_aim»
+##      vive en el eje 4 (L2/LT) y en el clic derecho; el eje 4
+##      se comparte con «weapon_charge» (la mano decide, como
+##      △/Y con EMP/Flipper); «weapon_fire» gana el clic
+##      izquierdo sin perder la V ni el eje 5 (R2/RT), y el
+##      eje 5 no es «weapon_aim».
 
 var _assert: TestAssert
 
@@ -71,6 +78,13 @@ func _has_joy_axis(action: String, axis: int) -> bool:
 func _has_joy(action: String) -> bool:
 	for ev in InputMap.action_get_events(action):
 		if ev is InputEventJoypadButton or ev is InputEventJoypadMotion:
+			return true
+	return false
+
+
+func _has_mouse_button(action: String, button: int) -> bool:
+	for ev in InputMap.action_get_events(action):
+		if ev is InputEventMouseButton and (ev as InputEventMouseButton).button_index == button:
 			return true
 	return false
 
@@ -144,5 +158,43 @@ func _ready() -> void:
 	triangle.pressed = true
 	_assert.check(triangle.is_action_pressed("emp"), "controles: botón 3 (△/Y) se reconoce como «emp» pulsada")
 	_assert.check(not square.is_action_pressed("emp"), "controles: botón 2 (□/X) ya NO se reconoce como «emp» (es solo de interactuar)")
+
+	# --- 10. Apuntar L2 / disparar R2 (decisión de Sr. Stone,
+	# 2026-12-21; DECISION-APUNTAR-L2-DISPARAR-R2-2026-12-21.md):
+	# la acción nueva «weapon_aim» (mantener) vive en el eje 4
+	# (L2/LT) y en el clic derecho del ratón — sin tecla, porque
+	# en teclado el verbo es del ratón, como la cámara. El eje 4
+	# se COMPARTE con «weapon_charge» (cargar LA HALVIN-GUN):
+	# la REGLA DE LA MANO decide en el nivel (pistola en mano =
+	# apuntar; otra pieza = cargar), el mismo patrón que EMP y
+	# Flipper en △/Y. Disparar gana el clic izquierdo como
+	# alternativa sin perder la V ni el eje 5.
+	_assert.check(InputMap.has_action("weapon_aim"), "controles: existe la acción weapon_aim (apuntar)")
+	_assert.check(_has_joy_axis("weapon_aim", JOY_AXIS_TRIGGER_LEFT), "controles: apuntar = eje 4 (L2/LT)")
+	_assert.check(_has_mouse_button("weapon_aim", MOUSE_BUTTON_RIGHT), "controles: apuntar = clic derecho del ratón")
+	_assert.check(_has_mouse_button("weapon_fire", MOUSE_BUTTON_LEFT), "controles: disparar = clic izquierdo del ratón (alternativa nueva)")
+	_assert.check(_has_key("weapon_fire"), "controles: disparar conserva su tecla (V)")
+	var l2 := InputEventJoypadMotion.new()
+	l2.axis = JOY_AXIS_TRIGGER_LEFT
+	l2.axis_value = 1.0
+	_assert.check(l2.is_action_pressed("weapon_aim"), "controles: apretar L2/LT se reconoce como «weapon_aim» pulsada")
+	_assert.check(l2.is_action_pressed("weapon_charge"), "controles: el mismo L2/LT sigue siendo «weapon_charge» (compartido: la mano decide)")
+	var r2 := InputEventJoypadMotion.new()
+	r2.axis = JOY_AXIS_TRIGGER_RIGHT
+	r2.axis_value = 1.0
+	_assert.check(r2.is_action_pressed("weapon_fire"), "controles: apretar R2/RT se reconoce como «weapon_fire» pulsada")
+	_assert.check(not r2.is_action_pressed("weapon_aim"), "controles: R2/RT NO se reconoce como «weapon_aim» (apuntar es solo L2/LT)")
+	var rclick := InputEventMouseButton.new()
+	rclick.button_index = MOUSE_BUTTON_RIGHT
+	rclick.pressed = true
+	_assert.check(rclick.is_action_pressed("weapon_aim"), "controles: clic derecho se reconoce como «weapon_aim» pulsada")
+	var lclick := InputEventMouseButton.new()
+	lclick.button_index = MOUSE_BUTTON_LEFT
+	lclick.pressed = true
+	_assert.check(lclick.is_action_pressed("weapon_fire"), "controles: clic izquierdo se reconoce como «weapon_fire» pulsada")
+	var vkey := InputEventKey.new()
+	vkey.physical_keycode = KEY_V
+	vkey.pressed = true
+	_assert.check(vkey.is_action_pressed("weapon_fire"), "controles: la V sigue reconociéndose como «weapon_fire» pulsada")
 
 	_assert.finish()
