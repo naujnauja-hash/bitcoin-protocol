@@ -506,6 +506,28 @@ else
 	printf "%-16s %10s %7s %7ss %s\n" "test_zone_e" "$ZE_PASSES" "0" "$((ZE_END - ZE_START))" "OK"
 fi
 rm -f "$ZE_LOG"
+# Vestido de la Zona F (Etapa 5 del Bloque 001): nodo de vestido
+# presente con su densidad, cero cuerpos físicos nuevos, placa de
+# la terminal, zona de sonido intacta y la cámara caminable del
+# salón al NodeF por el vano abierto, con el muro norte deteniendo
+# al cuerpo en su cara.
+ZF_LOG="$(mktemp)"
+ZF_START=$(date +%s)
+timeout 300 "$GODOT" --headless --path . "res://tools/test_zone_f.tscn" > "$ZF_LOG" 2>&1
+ZF_CODE=$?
+ZF_END=$(date +%s)
+ZF_PASSES=$(grep -c "^PASS " "$ZF_LOG" || true)
+ZF_FAILS=$(grep -c "^FAIL " "$ZF_LOG" || true)
+ZF_SCRIPTERR=$(grep -c "SCRIPT ERROR" "$ZF_LOG" || true)
+if [ "$ZF_CODE" -ne 0 ] || [ "$ZF_FAILS" -ne 0 ] || [ "$ZF_SCRIPTERR" -ne 0 ]; then
+	printf "%-16s %10s %7s %7ss %s\n" "test_zone_f" "$((ZF_PASSES + ZF_FAILS))" "$ZF_FAILS" "$((ZF_END - ZF_START))" "FALLA (exit=$ZF_CODE fail=$ZF_FAILS script_error=$ZF_SCRIPTERR)"
+	cp "$ZF_LOG" "/tmp/run_tests-zone_f.log"
+	echo "  registro de la falla: /tmp/run_tests-zone_f.log"
+	TOTAL_FAIL=1
+else
+	printf "%-16s %10s %7s %7ss %s\n" "test_zone_f" "$ZF_PASSES" "0" "$((ZF_END - ZF_START))" "OK"
+fi
+rm -f "$ZF_LOG"
 # Caminabilidad de la Zona I (Etapa 1 del Bloque 001): malla
 # estándar sin Cyclops, puertas H<->I, vano E<->I, cuarto de bombas,
 # muros que detienen en su cara y navmesh muelle->vaso.
