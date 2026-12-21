@@ -13,6 +13,15 @@ extends Node
 ##      atada (velocidad ×0,6) → corte interrumpido al moverse →
 ##      corte completo a los 3,5 s → trampa gastada;
 ##   5. el corte con compañero tarda 1,5 s.
+##
+## AJUSTE 2026-12-20 (DECISIÓN del cuchillo, Sr. Stone): cortar
+## EXIGE la hoja del TrapKnifeSystem. Las llamadas de corte de
+## esta prueba pasan ahora has_blade=true (el corte se hace con
+## el cuchillo en la mano, como en el juego) y se añade la
+## aserción contraria: sin hoja, ni con los 3,5 s enteros se
+## corta. Las aserciones de tiempo no cambian ni se debilitan;
+## la conducta nueva es la dictada (su prueba propia y completa
+## es test_trap_knife).
 
 var _assert: TestAssert
 
@@ -81,12 +90,22 @@ func _ready() -> void:
 		walk * CoinBagTrap.SPEED_MULT),
 		"bolsas: velocidad del jugador ×0,6 con la bolsa")
 
+	# Sin la hoja no se corta, ni con los 3,5 s enteros
+	# (DECISIÓN del cuchillo, 2026-12-20): las manos no cortan
+	# la cuerda del Banker y el progreso ni siquiera acumula.
+	_assert.check(not bag1.cut_tick(3.5, false, false),
+		"bolsas: sin el cuchillo no se corta ni en 3,5 s")
+	_assert.check(is_equal_approx(bag1.cut_progress, 0.0),
+		"bolsas: sin el cuchillo el corte no acumula progreso")
+	_assert.check(bool(player.get("coin_bag_attached")),
+		"bolsas: sin el cuchillo la bolsa sigue atada")
+
 	# El corte exige los 3,5 s enteros; interrumpir lo reinicia.
-	_assert.check(not bag1.cut_tick(3.4), "bolsas: 3,4 s no bastan para cortar")
+	_assert.check(not bag1.cut_tick(3.4, false, true), "bolsas: 3,4 s no bastan para cortar")
 	bag1.interrupt_cut()
 	_assert.check(is_equal_approx(bag1.cut_progress, 0.0),
 		"bolsas: moverse reinicia el corte")
-	_assert.check(bag1.cut_tick(3.5), "bolsas: 3,5 s quieto cortan la bolsa")
+	_assert.check(bag1.cut_tick(3.5, false, true), "bolsas: 3,5 s quieto cortan la bolsa")
 	_assert.check(not bool(player.get("coin_bag_attached")),
 		"bolsas: tras cortar, la pierna queda libre")
 	_assert.check(bag1.state == CoinBagTrap.TrapState.SPENT,
@@ -98,9 +117,9 @@ func _ready() -> void:
 	var bag2 := bags[1] as CoinBagTrap
 	player.global_position = bag2.global_position
 	_assert.check(bag2.attach_to(player), "bolsas: la n.º 2 se ata")
-	_assert.check(not bag2.cut_tick(1.4, true),
+	_assert.check(not bag2.cut_tick(1.4, true, true),
 		"bolsas: 1,4 s con compañero no bastan")
-	_assert.check(bag2.cut_tick(0.1, true),
+	_assert.check(bag2.cut_tick(0.1, true, true),
 		"bolsas: 1,5 s con compañero cortan la bolsa")
 	remove_child(level)
 	level.free()

@@ -511,6 +511,30 @@ else
 	printf "%-16s %10s %7s %7ss %s\n" "test_coin_bags" "$CB_PASSES" "0" "$((CB_END - CB_START))" "OK"
 fi
 rm -f "$CB_LOG"
+# El cuchillo de las trampas (DECISIÓN de Sr. Stone 2026-12-20):
+# no se lleva encima; al caer alguien en una bolsa aparece en el
+# punto más lejano de los 4 POR RUTA (extremos L→K y K→L sobre
+# el navmesh real), sin él no se corta, con él sí en los tiempos
+# aprobados, la segunda trampa no lo mueve y tras cortar se
+# retira del mundo. Telemetría knife_spawn/pickup/cut.
+TK_LOG="$(mktemp)"
+TK_START=$(date +%s)
+timeout 300 "$GODOT" --headless --path . "res://tools/test_trap_knife.tscn" > "$TK_LOG" 2>&1
+TK_CODE=$?
+TK_END=$(date +%s)
+TK_PASSES=$(grep -c "^PASS " "$TK_LOG" || true)
+TK_FAILS=$(grep -c "^FAIL " "$TK_LOG" || true)
+TK_SCRIPTERR=$(grep -c "SCRIPT ERROR" "$TK_LOG" || true)
+TK_NAVERR=$(grep -c "before first map synchronization" "$TK_LOG" || true)
+if [ "$TK_CODE" -ne 0 ] || [ "$TK_FAILS" -ne 0 ] || [ "$TK_SCRIPTERR" -ne 0 ] || [ "$TK_NAVERR" -ne 0 ]; then
+	printf "%-16s %10s %7s %7ss %s\n" "test_trap_knife" "$((TK_PASSES + TK_FAILS))" "$TK_FAILS" "$((TK_END - TK_START))" "FALLA (exit=$TK_CODE fail=$TK_FAILS script_error=$TK_SCRIPTERR nav_error=$TK_NAVERR)"
+	cp "$TK_LOG" "/tmp/run_tests-trap_knife.log"
+	echo "  registro de la falla: /tmp/run_tests-trap_knife.log"
+	TOTAL_FAIL=1
+else
+	printf "%-16s %10s %7s %7ss %s\n" "test_trap_knife" "$TK_PASSES" "0" "$((TK_END - TK_START))" "OK"
+fi
+rm -f "$TK_LOG"
 # Sensores de suelo (Etapa 2 del Bloque 001, diseño §4.5):
 # constantes (#26/#29), cruce de pie/agachado, consola de
 # desactivación, sensor dormido, las 5 zonas en el 001 (y
