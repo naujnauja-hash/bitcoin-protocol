@@ -5,7 +5,10 @@ extends Node3D
 ## Habilidad DEFINITIVA de THE BANKER aprobada por Sr. Stone
 ## (2026-12-19, 11:26 AST): la bolsa se ata a la pierna de quien la
 ## pisa — velocidad −40 % y ruido continuo — hasta cortarla con una
-## hoja (3,5 s solo / 1,5 s con compañero). Cifras de la tabla
+## hoja (3,5 s solo / 1,5 s con compañero). La hoja es EL CUCHILLO
+## del sistema TrapKnifeSystem (DECISIÓN de Sr. Stone 2026-12-20:
+## no se lleva encima; al caer alguien en una trampa aparece en
+## el punto más lejano del mapa, y sin él no se corta). Cifras de la tabla
 ## «NUESTROS NÚMEROS» #27–#28 y del diseño del mapa del Bloque 001
 ## (§4.8): radio de disparo 0,9 m, tintineo audible a 3 m, campo de
 ## 8 bolsas en posiciones fijas. En el 001 la bolsa NO aplica el
@@ -128,8 +131,19 @@ func cut_time(helped: bool) -> float:
 ## Avanza el corte `delta` segundos (el llamador solo lo invoca
 ## con el portador quieto y expuesto, cortando). Al completar, la
 ## bolsa se suelta y la trampa queda SPENT. Devuelve si se liberó.
-func cut_tick(delta: float, helped: bool = false) -> bool:
+##
+## DECISIÓN de Sr. Stone (2026-12-20): cortar EXIGE la hoja — el
+## cuchillo del sistema TrapKnifeSystem, que aparece en el punto
+## más lejano del mapa al caer alguien en una trampa. Sin hoja
+## (`has_blade` en falso) no hay corte NI progreso: las manos no
+## cortan la cuerda del Banker. La trampa no conoce al cuchillo;
+## el nivel le dice si quien corta lo lleva (`is_held_by`).
+func cut_tick(delta: float, helped: bool = false,
+		has_blade: bool = false) -> bool:
 	if state != TrapState.ATTACHED:
+		return false
+	if not has_blade:
+		cut_progress = 0.0
 		return false
 	cut_progress += delta
 	if cut_progress < cut_time(helped):
