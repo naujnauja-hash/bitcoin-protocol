@@ -1207,6 +1207,29 @@ else
 	printf "%-16s %10s %7s %7ss %s\n" "test_miss_bunny" "$MB_PASSES" "0" "$((MB_END - MB_START))" "OK"
 fi
 rm -f "$MB_LOG"
+# Tramo de llegada al Bloque 001 (el exterior, el portón y el
+# Salón Redondo): la escena carga con su conexión al 001, el
+# punto de Miss Bunny está en la entrada de todo, las verjas y
+# la puerta se abren, el globo y los seis colosos están en su
+# sitio, no hay sistemas de bloque y un cuerpo de prueba camina
+# el tramo entero hasta el umbral.
+TA_LOG="$(mktemp)"
+TA_START=$(date +%s)
+timeout 300 "$GODOT" --headless --path . "res://tools/test_arrival_001.tscn" > "$TA_LOG" 2>&1
+TA_CODE=$?
+TA_END=$(date +%s)
+TA_PASSES=$(grep -c "^PASS " "$TA_LOG" || true)
+TA_FAILS=$(grep -c "^FAIL " "$TA_LOG" || true)
+TA_SCRIPTERR=$(grep -c "SCRIPT ERROR" "$TA_LOG" || true)
+if [ "$TA_CODE" -ne 0 ] || [ "$TA_FAILS" -ne 0 ] || [ "$TA_SCRIPTERR" -ne 0 ]; then
+	printf "%-16s %10s %7s %7ss %s\n" "test_arrival_001" "$((TA_PASSES + TA_FAILS))" "$TA_FAILS" "$((TA_END - TA_START))" "FALLA (exit=$TA_CODE fail=$TA_FAILS script_error=$TA_SCRIPTERR)"
+	cp "$TA_LOG" "/tmp/run_tests-arrival_001.log"
+	echo "  registro de la falla: /tmp/run_tests-arrival_001.log"
+	TOTAL_FAIL=1
+else
+	printf "%-16s %10s %7s %7ss %s\n" "test_arrival_001" "$TA_PASSES" "0" "$((TA_END - TA_START))" "OK"
+fi
+rm -f "$TA_LOG"
 if [ "$TOTAL_FAIL" -ne 0 ]; then
 	echo "SUITE: FALLO"
 	exit 1
