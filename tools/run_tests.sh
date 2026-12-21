@@ -1163,6 +1163,29 @@ else
 	printf "%-16s %10s %7s %7ss %s\n" "test_locker_doors" "$LD_PASSES" "0" "$((LD_END - LD_START))" "OK"
 fi
 rm -f "$LD_LOG"
+# Miss Bunny (Paso 4, construcción del personaje): su cuerpo
+# sobre el esqueleto base con las piezas de su imagen oficial,
+# el ojo-vórtice que se traga los proyectiles sin que ella
+# reciba daño (con su línea verbatim al segundo disparo) y su
+# recepción del Bloque 001 con el guion cerrado — en unidad y
+# dentro del nivel real.
+MB_LOG="$(mktemp)"
+MB_START=$(date +%s)
+timeout 180 "$GODOT" --headless --path . "res://tools/test_miss_bunny.tscn" > "$MB_LOG" 2>&1
+MB_CODE=$?
+MB_END=$(date +%s)
+MB_PASSES=$(grep -c "^PASS " "$MB_LOG" || true)
+MB_FAILS=$(grep -c "^FAIL " "$MB_LOG" || true)
+MB_SCRIPTERR=$(grep -c "SCRIPT ERROR" "$MB_LOG" || true)
+if [ "$MB_CODE" -ne 0 ] || [ "$MB_FAILS" -ne 0 ] || [ "$MB_SCRIPTERR" -ne 0 ]; then
+	printf "%-16s %10s %7s %7ss %s\n" "test_miss_bunny" "$((MB_PASSES + MB_FAILS))" "$MB_FAILS" "$((MB_END - MB_START))" "FALLA (exit=$MB_CODE fail=$MB_FAILS script_error=$MB_SCRIPTERR)"
+	cp "$MB_LOG" "/tmp/run_tests-miss_bunny.log"
+	echo "  registro de la falla: /tmp/run_tests-miss_bunny.log"
+	TOTAL_FAIL=1
+else
+	printf "%-16s %10s %7s %7ss %s\n" "test_miss_bunny" "$MB_PASSES" "0" "$((MB_END - MB_START))" "OK"
+fi
+rm -f "$MB_LOG"
 if [ "$TOTAL_FAIL" -ne 0 ]; then
 	echo "SUITE: FALLO"
 	exit 1
