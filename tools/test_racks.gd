@@ -15,7 +15,8 @@ extends Node
 ##   4. la ruptura: con el Banco pegado al rack caído, a los
 ##      3 s el rack queda roto y el paso libre; lejos, el
 ##      avance no suma;
-##   5. el nivel real: el 001 coloca los 4 racks del diseño,
+##   5. el nivel real: el 001 coloca los 6 racks (los 4 del
+##      diseño + R5/R6 del mínimo M4 del estudio de cobertura),
 ##      el jugador derriba R1 con [E] por el ciclo del nivel
 ##      (ruido + telemetría) y el 002 no tiene racks.
 
@@ -48,8 +49,8 @@ func _ready() -> void:
 		"racks: el Banco pierde ~3 s rompiendo el rack")
 	_assert.check(is_equal_approx(ChaseRack.STUN_TIME, 1.5),
 		"racks: aturdimiento de 1,5 s si está pegado")
-	_assert.check(ChaseRack.RACKS_001.size() == 4,
-		"racks: el Bloque 001 tiene 4 racks (§4.3)")
+	_assert.check(ChaseRack.RACKS_001.size() == 6,
+		"racks: el Bloque 001 tiene 6 racks (§4.3 + R5/R6 del mínimo M4)")
 	var spacing_ok := true
 	for i in ChaseRack.RACKS_001.size():
 		for j in range(i + 1, ChaseRack.RACKS_001.size()):
@@ -158,9 +159,9 @@ func _ready() -> void:
 	await get_tree().physics_frame
 	await get_tree().physics_frame
 	var racks := get_tree().get_nodes_in_group("chase_racks")
-	_assert.check(racks.size() == 4,
-		"racks 001: 4 racks en el nivel (hay %d)" % racks.size())
-	var positions_ok := racks.size() == 4
+	_assert.check(racks.size() == 6,
+		"racks 001: 6 racks en el nivel (hay %d)" % racks.size())
+	var positions_ok := racks.size() == 6
 	for i in racks.size():
 		var want: Dictionary = ChaseRack.RACKS_001[i]
 		var got := racks[i] as ChaseRack
@@ -168,7 +169,7 @@ func _ready() -> void:
 				or got.global_position.distance_to(want["center"]) > 0.01:
 			positions_ok = false
 	_assert.check(positions_ok,
-		"racks 001: posiciones e ids = diseño §4.3")
+		"racks 001: posiciones e ids = diseño §4.3 + mínimo M4")
 	var r1: ChaseRack = null
 	for r in racks:
 		if (r as ChaseRack).rack_id == "R1":

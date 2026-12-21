@@ -125,10 +125,10 @@ func _ready() -> void:
 		"zona H: el corredor sigue siendo la zona A")
 
 	# --- 5: piezas interactivas registradas --------------------------
-	_assert.check_eq(get_tree().get_nodes_in_group("hiding_spots").size(), 16,
-		"zona H: 16 escondites en el 001 (5 del núcleo + 2 de H + 2 de I + 3 de J + 2 de K + 2 de L)")
-	_assert.check_eq(get_tree().get_nodes_in_group("chase_doors").size(), 7,
-		"zona H: 7 puertas de corredera en el 001 (2 del núcleo + 1 de H + la sellable F<->J + la sellable E<->K + la sellable C<->L + la compuerta)")
+	_assert.check_eq(get_tree().get_nodes_in_group("hiding_spots").size(), 22,
+		"zona H: 22 escondites en el 001 (8 del núcleo + 3 de H + 3 de I + 4 de J + 2 de K + 2 de L — mínimos M1/M2 del estudio de cobertura)")
+	_assert.check_eq(get_tree().get_nodes_in_group("chase_doors").size(), 8,
+		"zona H: 8 puertas de corredera en el 001 (2 del núcleo + 1 de H + la sellable F<->J + la sellable E<->K + la sellable C<->L + la compuerta de L + la compuerta del canal de I, mínimo M5)")
 
 	# --- 6 a 8: caminatas con cuerpo de prueba -----------------------
 	_body = _make_body()
