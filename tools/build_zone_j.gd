@@ -24,10 +24,12 @@ extends Node
 ##   (x en [-12, 12]), abierta al callejón por el hueco central
 ##   de la fila 3, con el despacho al fondo.
 ## - El DESPACHO DEL BANQUERO (DISENO §2.3/§4.8): ~8 x 6 m en el
-##   centro-norte (x en [-4, 4], z en [-48, -42]), SELLADO: muros
-##   completos sin ningún vano practicable y su puerta de bóveda
-##   como panel macizo sobre la cara sur. El espacio existe; su
-##   interior se trabaja con THE BANKER en la Etapa 2.
+##   centro-norte (x en [-4, 4], z en [-48, -42]). Su muro sur
+##   lleva el vano de la puerta de bóveda (la articulada la
+##   pone BankerPresentation en runtime, con su bloqueo: el
+##   despacho sigue inaccesible para el jugador). El espacio
+##   existe; su interior se trabaja con THE BANKER en la
+##   Etapa 2.
 ## Las aperturas de esta sesión:
 ## - B<->J y D<->J (arcos x = -20 y x = +20) y F<->J (puerta
 ##   sellable x = 0) se abren segmentando el muro norte del
@@ -160,16 +162,20 @@ func _ready() -> void:
 	_block(root, "FilaTransversalOeste", AABB(Vector3(-15.6, 0, -38.4), Vector3(1.2, 3, 3.8)), _mat_pillar)
 	_block(root, "FilaTransversalEste", AABB(Vector3(17.4, 0, -38.4), Vector3(1.2, 3, 3.8)), _mat_pillar)
 
-	# El despacho del Banquero, SELLADO (DISENO §2.3/§4.8):
-	# ~8 x 6 m en el centro-norte; el muro norte de la zona es su
-	# fondo. Sin ningún vano: la puerta de bóveda es un panel
-	# macizo de metal oscuro sobre la cara sur, rotulada BITCOIN
-	# (la rotulación la pone build_level.gd). Su interior se
-	# trabaja con THE BANKER en la Etapa 2.
+	# El despacho del Banquero (DISENO §2.3/§4.8): ~8 x 6 m en
+	# el centro-norte; el muro norte de la zona es su fondo. Su
+	# puerta de bóveda queda como VANO REAL (x en [-1.5, 1.5],
+	# 3,4 m de alto) desde la construcción de su aparición
+	# (OPCIÓN A aprobada, 2026-12-20): el panel articulado con
+	# sus dos estados (sellada / abierta) lo pone en runtime
+	# BankerPresentation, con un bloqueo invisible que mantiene
+	# el despacho inaccesible para el jugador — el interior se
+	# trabaja con THE BANKER en la Etapa 2, como quedó escrito.
 	_block(root, "OficinaOeste", AABB(Vector3(-5, 0, -48), Vector3(1, 12, 6)), _mat_concrete)
 	_block(root, "OficinaEste", AABB(Vector3(4, 0, -48), Vector3(1, 12, 6)), _mat_concrete)
-	_block(root, "OficinaSur", AABB(Vector3(-4, 0, -43), Vector3(8, 12, 1)), _mat_concrete)
-	_block(root, "PuertaBovedaDespacho", AABB(Vector3(-1.5, 0, -42), Vector3(3, 3.4, 0.2)), _mat_metal)
+	_block(root, "OficinaSurOeste", AABB(Vector3(-4, 0, -43), Vector3(2.5, 12, 1)), _mat_concrete)
+	_block(root, "OficinaSurEste", AABB(Vector3(1.5, 0, -43), Vector3(2.5, 12, 1)), _mat_concrete)
+	_block(root, "DintelDespacho", AABB(Vector3(-1.5, 3.4, -43), Vector3(3, 8.6, 1)), _mat_concrete)
 
 	# Viga de techo del Archivo, en el lenguaje del salón (las
 	# luces de la zona cuelgan de ella; las pone build_level.gd).
