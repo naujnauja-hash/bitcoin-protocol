@@ -19,7 +19,19 @@ extends Node
 ##      botón/gatillo -> la familia del mando, movimiento de
 ##      stick NO cambia la familia (diseño §3.2 pieza 2);
 ##   5. en el Bloque 001 real: el prompt del HUD sale con el
-##      glifo de la familia vigente y vuelve a [E] en teclado.
+##      glifo de la familia vigente y vuelve a [E] en teclado;
+##   6. los tokens de menús ([ESC] pausa, [ENTER] aceptar) y
+##      la pista del menú de pausa siguen a la familia;
+##   7. los mensajes de ayuda/contexto pasan por el mismo
+##      embudo (LevelHud.show_message) y se reescriben;
+##   8. la línea de estado ya no lleva formato de
+##      depuración: la resistencia se lee en bloques de
+##      terminal, sin porcentajes ni etiqueta «[LOOPING]»;
+##   9. el aviso de disparo: sin prompt contextual y con
+##      arma y munición, el 001 enseña [V]/[R2]/[RT] según
+##      la familia, y la rueda del arsenal enseña el mismo
+##      gesto al destacar un arma de fuego (y no al
+##      destacar una herramienta).
 
 var _assert: TestAssert
 
@@ -141,6 +153,47 @@ func _ready() -> void:
 		"avisos: un gatillo sí fija la familia del mando")
 	InputPrompts.reset()
 
+	# --- 6. Tokens de menús y pista de pausa --------------------
+	_assert.check_eq(InputPrompts.label_for_action("pause", KB),
+		"ESC", "avisos: pausa en teclado = ESC")
+	_assert.check_eq(InputPrompts.label_for_action("pause", PS),
+		"Options", "avisos: pausa en PlayStation = Options")
+	_assert.check_eq(InputPrompts.label_for_action("pause", XB),
+		"Menu", "avisos: pausa en Xbox = Menu")
+	_assert.check_eq(InputPrompts.rewrite_prompt(
+		"[ESC] REANUDAR", KB), "[ESC] REANUDAR",
+		"avisos: la pista de pausa sale idéntica en teclado")
+	_assert.check_eq(InputPrompts.rewrite_prompt(
+		"[ESC] REANUDAR", PS), "[Options] REANUDAR",
+		"avisos: la pista de pausa en PlayStation")
+	_assert.check_eq(InputPrompts.rewrite_prompt(
+		"[ESC] REANUDAR", XB), "[Menu] REANUDAR",
+		"avisos: la pista de pausa en Xbox")
+	var footer := "[ENTER] SELECT          [ESC] BACK"
+	_assert.check_eq(InputPrompts.rewrite_prompt(footer, KB),
+		footer,
+		"avisos: el vocabulario de menús sale idéntico en teclado")
+	_assert.check_eq(InputPrompts.rewrite_prompt(footer, PS),
+		"[✕] SELECT          [Options] BACK",
+		"avisos: el vocabulario de menús en PlayStation")
+	_assert.check_eq(InputPrompts.rewrite_prompt(footer, XB),
+		"[A] SELECT          [Menu] BACK",
+		"avisos: el vocabulario de menús en Xbox")
+	# La pista del menú de pausa nace en la familia vigente y
+	# se redibuja al cambiar.
+	InputPrompts.set_kind(PS)
+	var pm := PauseMenu.new()
+	add_child(pm)
+	_assert.check_eq(String(pm.get("_hint").get("text")),
+		"[Options] REANUDAR",
+		"avisos: la pista de pausa nace en la familia vigente")
+	InputPrompts.reset()
+	pm.call("_refresh_hint")
+	_assert.check_eq(String(pm.get("_hint").get("text")),
+		"[ESC] REANUDAR",
+		"avisos: la pista de pausa se redibuja al cambiar")
+	pm.queue_free()
+
 	# --- 5. El 001 real: el HUD obedece a la familia ------------
 	var packed := load("res://scenes/levels/level_01.tscn") \
 		as PackedScene
@@ -174,8 +227,96 @@ func _ready() -> void:
 			_assert.check_eq(prompt_label.text,
 				"[E] Hackear nodo NodeB",
 				"avisos: el HUD del 001 vuelve a [E] en teclado")
+
+		# --- 7. Mensajes de ayuda por el embudo -------------
+		var message_label := hud.get_node_or_null(
+			"MessageLabel") as Label if hud else null
+		_assert.check(message_label != null,
+			"avisos: el 001 tiene MessageLabel")
+		if message_label:
+			var hud_comp2 = level.get("_hud")
+			InputPrompts.set_kind(PS)
+			hud_comp2.show_message(
+				"Escondido. Pulsa [E] para salir.", 30.0)
+			_assert.check_eq(message_label.text,
+				"Escondido. Pulsa [□] para salir.",
+				"avisos: el mensaje de ayuda sale con □ en PlayStation")
+			InputPrompts.set_kind(XB)
+			hud_comp2.show_message(
+				"Mantén [Q] para cargarla.", 30.0)
+			_assert.check_eq(message_label.text,
+				"Mantén [LT] para cargarla.",
+				"avisos: el mensaje de carga sale con LT en Xbox")
+			InputPrompts.reset()
+			hud_comp2.show_message(
+				"Escondido. Pulsa [E] para salir.", 30.0)
+			_assert.check_eq(message_label.text,
+				"Escondido. Pulsa [E] para salir.",
+				"avisos: el mensaje vuelve a [E] en teclado")
+
+		# --- 8. Estados sin formato de depuración -----------
+		var status_label := hud.get_node_or_null(
+			"StatusLabel") as Label if hud else null
+		_assert.check(status_label != null,
+			"avisos: el 001 tiene StatusLabel")
+		if status_label:
+			level.call("_update_status")
+			_assert.check(status_label.text.contains(
+				"RESISTENCIA ▮▮▮▮▮"),
+				"avisos: la resistencia se lee en bloques, no en porcentaje")
+			_assert.check(not status_label.text.contains("%"),
+				"avisos: la línea de estado no lleva porcentajes")
+			_assert.check(not status_label.text.contains(
+				"[LOOPING]"),
+				"avisos: la línea de estado no lleva la etiqueta de estilo")
+
+		# --- 9. Aviso de disparo según el dispositivo ------
+		if prompt_label:
+			InputPrompts.reset()
+			level.call("_update_prompt")
+			_assert.check_eq(prompt_label.text,
+				"[V] Disparar: PEACEMAKER",
+				"avisos: sin prompt contextual, el 001 enseña a disparar con V")
+			InputPrompts.set_kind(PS)
+			level.call("_update_prompt")
+			_assert.check_eq(prompt_label.text,
+				"[R2] Disparar: PEACEMAKER",
+				"avisos: el aviso de disparo sale con R2 en PlayStation")
+			InputPrompts.set_kind(XB)
+			level.call("_update_prompt")
+			_assert.check_eq(prompt_label.text,
+				"[RT] Disparar: PEACEMAKER",
+				"avisos: el aviso de disparo sale con RT en Xbox")
+			InputPrompts.reset()
 		level.queue_free()
 		await get_tree().process_frame
+
+	# --- 10. La rueda enseña el disparo de la pieza --------
+	var wheel := ArsenalWheel.new()
+	add_child(wheel)
+	var snap: Array = [
+		{"piece": "peacemaker", "owned": true, "selected": true,
+			"ammo": 2, "reserve": 0, "charges": -1, "state": ""},
+		{"piece": "emp", "owned": true, "selected": false,
+			"ammo": -1, "reserve": -1, "charges": 2, "state": ""},
+	]
+	InputPrompts.reset()
+	wheel.open_wheel(snap)
+	_assert.check_eq(String(wheel.get("_hint_label").get("text")),
+		"[V] Disparar",
+		"avisos: la rueda enseña [V] con la PEACEMAKER destacada")
+	InputPrompts.set_kind(PS)
+	wheel.call("_refresh")
+	_assert.check_eq(String(wheel.get("_hint_label").get("text")),
+		"[R2] Disparar",
+		"avisos: la rueda enseña [R2] en PlayStation")
+	wheel.highlight_from_vector(Vector2(-0.588, 0.809))
+	_assert.check_eq(String(wheel.get("_hint_label").get("text")),
+		"",
+		"avisos: la rueda no enseña disparo con el EMP destacado")
+	wheel.close_wheel(false)
+	InputPrompts.reset()
+	wheel.queue_free()
 
 	InputPrompts.reset()
 	_assert.finish()

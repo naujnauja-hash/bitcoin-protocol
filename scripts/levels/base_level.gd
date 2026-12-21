@@ -405,7 +405,7 @@ func _enter_hiding(spot: Node3D) -> void:
 	var p: Vector3 = spot.hide_position()
 	_player.global_position = Vector3(p.x, _player.global_position.y, p.z)
 	_player.enter_hiding(spot, float(spot.concealment()))
-	_show_message("Escondido: %s. Pulsa E para salir." % spot.display_name(), 3.0)
+	_show_message("Escondido: %s. Pulsa [E] para salir." % spot.display_name(), 3.0)
 
 
 func _exit_hiding() -> void:
@@ -596,7 +596,7 @@ func _use_station(station: Node3D) -> void:
 		return
 	if String(station.get("station_kind")) == "workshop":
 		if bool(_frank.get("is_assembled")):
-			_show_message("FRANKENSTEIN ya está ensamblada. Mantén Q para cargarla (3 s) y suelta para la descarga en cadena.", 3.5)
+			_show_message("FRANKENSTEIN ya está ensamblada. Mantén [Q] para cargarla (3 s) y suelta para la descarga en cadena.", 3.5)
 		elif _frank.assemble():
 			_emit_noise("craft", station.global_position, 0.45)
 			_show_message("FRANKENSTEIN ENSAMBLADA. Necesita SCRAP FUEL: procesa basura en el PROCESADOR (este).", 5.0)
@@ -628,13 +628,13 @@ func _try_charge_release() -> void:
 	var was_full: bool = float(_frank.get("charge_fraction")) >= 0.99
 	_frank.release_charge()
 	if not was_full:
-		_show_message("Carga interrumpida: perdiste la mitad de la energía. Mantén Q los 3 s completos.", 3.0)
+		_show_message("Carga interrumpida: perdiste la mitad de la energía. Mantén [Q] los 3 s completos.", 3.0)
 	_update_objective()
 
 
 func _on_frankenstein_charge_started() -> void:
 	_emit_noise("frankenstein_charge", _player.global_position, 0.55)
-	_show_message("CHARGE → HASH → CONNECT… mantén Q: la cadena conecta a los drones cercanos.", 3.0)
+	_show_message("CHARGE → HASH → CONNECT… mantén [Q]: la cadena conecta a los drones cercanos.", 3.0)
 
 
 func _on_frankenstein_discharged(targets: Array) -> void:
@@ -859,7 +859,7 @@ func _on_node_completed(n: Node3D) -> void:
 	if fragments_collected >= _total_fragments() and not _code_ready:
 		_code_ready = true
 		_on_code_ready_level()
-		_show_message("FRAGMENTOS COMPLETOS (%d/%d). Ve a la puerta del ESTE y pulsa E para reconstruir el codigo final." % [_total_fragments(), _total_fragments()], 7.0)
+		_show_message("FRAGMENTOS COMPLETOS (%d/%d). Ve a la puerta del ESTE y pulsa [E] para reconstruir el codigo final." % [_total_fragments(), _total_fragments()], 7.0)
 	_update_objective()
 
 
@@ -1111,7 +1111,53 @@ func _update_prompt() -> void:
 			if d is Node3D and _player.global_position.distance_to(d.global_position) <= 6.0:
 				text = "[R] Flipper: dominar %s" % d.name
 				break
+	if text == "":
+		text = _fire_hint_prompt()
 	_hud.set_prompt(text)
+
+
+## Aviso de disparo (Paso 2, cierre de la capa de avisos):
+## si el jugador lleva un arma de fuego con munición y
+## ningún prompt contextual manda, la línea de prompt
+## enseña el gesto de disparar — hasta hoy nada en el
+## juego nombraba esa tecla/gatillo y el arma no se usaba.
+## Sale de la foto del arsenal (la misma de la rueda): sin
+## arsenal, sin arma propia o sin munición no hay aviso;
+## manda el arma seleccionada y, si no lo es ninguna, la
+## primera con munición. El glifo lo pone el embudo del
+## HUD según el dispositivo ([V] / [R2] / [RT]).
+func _fire_hint_prompt() -> String:
+	var snap := _arsenal_snapshot()
+	if snap.is_empty():
+		return ""
+	var fallback := ""
+	for entry in snap:
+		var piece := String(entry.get("piece", ""))
+		if piece != "peacemaker" and piece != "ghost":
+			continue
+		if not bool(entry.get("owned", false)):
+			continue
+		var ammo := int(entry.get("ammo", -1))
+		var reserve := int(entry.get("reserve", -1))
+		if ammo >= 0 and reserve >= 0 and ammo + reserve <= 0:
+			continue
+		var hint := "[V] Disparar: %s" % piece.to_upper()
+		if bool(entry.get("selected", false)):
+			return hint
+		if fallback == "":
+			fallback = hint
+	return fallback
+
+
+## Barra de terminal de 5 bloques para una fracción 0..1
+## (Paso 2, estados sin formato de depuración): ▮ por cada
+## 20 % y ▯ por el resto. La línea de estado la usa para la
+## resistencia y la carga de FRANKENSTEIN en vez de
+## porcentajes.
+func _bar(frac: float) -> String:
+	var filled := clampi(int(round(
+		clampf(frac, 0.0, 1.0) * 5.0)), 0, 5)
+	return "▮".repeat(filled) + "▯".repeat(5 - filled)
 
 
 func _update_status() -> void:
@@ -1121,21 +1167,28 @@ func _update_status() -> void:
 	var idx: int = _bank.get("current_state")
 	var zone_txt := ""
 	if _sound and _current_zone != "":
-		zone_txt = "  -  ZONA %s [%s]" % [
-			_sound.zone_label(_player.global_position),
-			ChaseRooms.style_for_zone(_current_zone).to_upper()]
+		# Sin formato de depuración (Paso 2): el estilo de
+		# persecución de la zona («[LOOPING]») es vocabulario
+		# interno del Director y no se muestra; el jugador
+		# lee la zona y el estado del Banco, que ya dice la
+		# situación.
+		zone_txt = "  -  ZONA %s" % _sound.zone_label(
+			_player.global_position)
 	var early_status := _extra_status_early()
 	if early_status != "":
 		zone_txt += "  -  " + early_status
 	var stam_txt := ""
 	if _player:
-		stam_txt = "  -  RESISTENCIA %d%%%s" % [
-			int(round(float(_player.get("stamina")))),
+		# Sin porcentajes (Paso 2): la resistencia se lee en
+		# bloques de terminal, como las cargas EMP del
+		# diseño de HUD (§2.2) — 5 bloques, uno por 20 %.
+		stam_txt = "  -  RESISTENCIA %s%s" % [
+			_bar(float(_player.get("stamina")) / 100.0),
 			" AGOTADO" if bool(_player.get("is_exhausted")) else ""]
 	var charge_txt := ""
 	if _frank and bool(_frank.get("is_charging")):
-		charge_txt = "  -  ₿ CARGA %d%% - CADENA: %s" % [
-			int(round(float(_frank.get("charge_fraction")) * 100.0)),
+		charge_txt = "  -  ₿ CARGA %s - CADENA: %s" % [
+			_bar(float(_frank.get("charge_fraction"))),
 			", ".join(_frank.chain_ids()) if not _frank.chain_ids().is_empty() else "sin objetivos"]
 	var extra_status := _extra_status()
 	if extra_status != "":

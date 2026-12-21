@@ -579,6 +579,16 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 
 
+## Memoria de dispositivo (InputPrompts, Paso 2): el menú
+## registra el último dispositivo usado para que el
+## primer aviso de la partida nazca en la familia
+## correcta. Este menú es interfaz de botones y no
+## muestra textos de teclas: aquí no hay nada que
+## reescribir, solo la memoria que alimentar.
+func _input(event: InputEvent) -> void:
+	InputPrompts.note_event(event)
+
+
 # ------------------------------------------------------------------ cadena
 
 func _make_chip(n: int) -> Button:
