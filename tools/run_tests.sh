@@ -1096,6 +1096,28 @@ else
 	printf "%-16s %10s %7s %7ss %s\n" "test_locomocion" "$LC_PASSES" "0" "$((LC_END - LC_START))" "OK"
 fi
 rm -f "$LC_LOG"
+# Disparos al mundo (Paquete 6, decisión de Sr. Stone
+# 2026-12-20): cámaras destruidas que dejan de detectar,
+# la bala dorada (separada, ciega 7 s solo la vista, se
+# gasta una vez; la normal jamás afecta al Banco) y las
+# cadenas que solo un disparo rompe, con su contenido.
+DM_LOG="$(mktemp)"
+DM_START=$(date +%s)
+timeout 300 "$GODOT" --headless --path . "res://tools/test_disparos_mundo.tscn" > "$DM_LOG" 2>&1
+DM_CODE=$?
+DM_END=$(date +%s)
+DM_PASSES=$(grep -c "^PASS " "$DM_LOG" || true)
+DM_FAILS=$(grep -c "^FAIL " "$DM_LOG" || true)
+DM_SCRIPTERR=$(grep -c "SCRIPT ERROR" "$DM_LOG" || true)
+if [ "$DM_CODE" -ne 0 ] || [ "$DM_FAILS" -ne 0 ] || [ "$DM_SCRIPTERR" -ne 0 ]; then
+	printf "%-16s %10s %7s %7ss %s\n" "test_disparos_mundo" "$((DM_PASSES + DM_FAILS))" "$DM_FAILS" "$((DM_END - DM_START))" "FALLA (exit=$DM_CODE fail=$DM_FAILS script_error=$DM_SCRIPTERR)"
+	cp "$DM_LOG" "/tmp/run_tests-disparos-mundo.log"
+	echo "  registro de la falla: /tmp/run_tests-disparos-mundo.log"
+	TOTAL_FAIL=1
+else
+	printf "%-16s %10s %7s %7ss %s\n" "test_disparos_mundo" "$DM_PASSES" "0" "$((DM_END - DM_START))" "OK"
+fi
+rm -f "$DM_LOG"
 if [ "$TOTAL_FAIL" -ne 0 ]; then
 	echo "SUITE: FALLO"
 	exit 1

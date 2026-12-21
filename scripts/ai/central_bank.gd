@@ -189,6 +189,32 @@ func is_held() -> bool:
 	return _hold_left > 0.0
 
 
+## Segundos de ceguera que le quedan (bala dorada, ver abajo).
+var _blind_left := 0.0
+
+
+## Ciega al Banco durante `seconds` (LA BALA DORADA — decisión
+## de Sr. Stone, 2026-12-20, DECISION-DISPAROS-MUNDO-001): su
+## percepción VISUAL cae a cero — no ve al jugador aunque lo
+## tenga enfrente — pero el OÍDO y el resto de sentidos quedan
+## intactos (amenaza justa: el ruido sigue delatando, y si está
+## en persecución pierde el rastro solo por la vista, como
+## cuando deja de ver). Es la ÚNICA excepción a la exclusión
+## del Banco como blanco de las armas: la munición normal jamás
+## pasa por aquí. Se queda con el mayor valor si ya estaba ciego.
+func apply_blind(seconds: float) -> void:
+	_blind_left = maxf(_blind_left, seconds)
+
+
+func is_blind() -> bool:
+	return _blind_left > 0.0
+
+
+## Segundos de ceguera restantes (para el feedback y las pruebas).
+func blind_time_left() -> float:
+	return _blind_left
+
+
 ## Aplica los modificadores calculados por el Threat Director.
 func apply_director_modifiers(m: Dictionary) -> void:
 	hearing_multiplier = float(m.get("hearing_mult", 1.0))
@@ -343,6 +369,10 @@ func player_lost() -> void:
 
 func _physics_process(delta: float) -> void:
 	_state_time += delta
+	# La ceguera (bala dorada) corre siempre, también mientras
+	# el Banco está aturdido o retenido: es un reloj del sentido,
+	# no del cuerpo.
+	_blind_left = maxf(_blind_left - delta, 0.0)
 	_guard_cooldown = maxf(_guard_cooldown - delta, 0.0)
 	_intercept_cooldown = maxf(_intercept_cooldown - delta, 0.0)
 	# Aturdido o rompiendo un rack: no se mueve, no percibe y
@@ -430,6 +460,12 @@ const SIGHT_DECAY := 0.03
 ## visión; ningún enemigo traza su propio rayo). Devuelve el
 ## Dictionary completo {visible, exposure, distance, ...}.
 func _sense_player() -> Dictionary:
+	# Ceguera (bala dorada, 2026-12-20): con la vista a cero el
+	# Banco no ve NADA — ni exposición parcial ni cuerpo entero —
+	# aunque el jugador esté enfrente. El oído no pasa por aquí:
+	# receive_sound/_hear siguen intactos durante la ceguera.
+	if _blind_left > 0.0:
+		return {"visible": false, "exposure": 0.0}
 	# Escondites (GDD §3G; corrección 2026-12-19): mientras el jugador
 	# está escondido, el Banco NO lo ve — en ningún escondite.
 	# Esconderse rompe la detección visual. Antes solo el armario
