@@ -202,6 +202,20 @@ var _departure_warned := false
 var _arsenal: ArsenalSystem = null
 var _peacemaker: Node = null
 
+## --- Disparos al mundo (decisión de Sr. Stone, 2026-12-20) ---
+## DECISION-DISPAROS-MUNDO-001: las cámaras y las cadenas son
+## blanco de la PEACEMAKER (FoundWeapon los resuelve por el
+## grupo «shootable_world») y LA BALA DORADA — hallazgo único
+## en la Tesorería — ciega al Banco 7 s si el disparo lo alcanza.
+## Los gabinetes de cadena se instancian desde ChainLock.LOCKS_001
+## y la bala desde GoldenBulletPickup.POSITION_001: los valores
+## viven en sus sistemas, aquí solo se colocan y se escuchan.
+var _golden_bullet: GoldenBulletPickup = null
+var _chain_locks: Array = []
+## Radio de recogida de la bala dorada: el de la casa (1,3 m,
+## el de las piezas de LA HALVIN-GUN) — recoger es deliberado.
+const GOLDEN_COLLECT_RANGE := 1.3
+
 ## --- Cinco computadoras: el sistema de descifrado y su panel ---
 ## El DecryptionSystem (valores en un solo lugar) registra las
 ## pistas del sistema HÍBRIDO a medida que cada terminal se
@@ -316,6 +330,22 @@ func _register_level_systems() -> void:
 	_halvin_pieces.setup(_player)
 	_halvin_pieces.piece_seen.connect(_on_halvin_piece_seen)
 	_halvin_pieces.piece_collected.connect(_on_halvin_piece_collected)
+	# Disparos al mundo (2026-12-20): LA BALA DORADA en su caja
+	# fuerte de la Tesorería y los dos gabinetes de cadena.
+	_golden_bullet = GoldenBulletPickup.new()
+	_golden_bullet.name = "GoldenBullet"
+	_golden_bullet.position = GoldenBulletPickup.POSITION_001
+	add_child(_golden_bullet)
+	for lock_data in ChainLock.LOCKS_001:
+		var lock := ChainLock.new()
+		lock.lock_id = String(lock_data["id"])
+		lock.shells_inside = int(lock_data["shells"])
+		lock.name = "ChainLock_" + lock.lock_id
+		lock.position = lock_data["center"]
+		lock.rotation.y = float(lock_data["facing"])
+		lock.broken.connect(_on_chain_broken)
+		add_child(lock)
+		_chain_locks.append(lock)
 
 
 func _tick_level_systems(delta: float) -> void:
@@ -327,6 +357,8 @@ func _tick_level_systems(delta: float) -> void:
 		_extraction.tick(delta)
 	if _halvin_pieces != null:
 		_halvin_pieces.tick(delta)
+	if _golden_bullet != null:
+		_golden_bullet.tick(delta, _player)
 	_tick_departure_confirmation()
 	if _active_duct != null:
 		# Gateando: el resto de sistemas del nivel espera — el
@@ -489,13 +521,65 @@ func _on_sensor_disabled(sensor: FloorSensor) -> void:
 ## [E], ya sin la pieza en medio). La concesión del componente
 ## la hace _on_halvin_piece_collected al escuchar la señal.
 func _try_level_interact_first() -> bool:
-	if _halvin_pieces == null or _player == null:
+	if _player == null:
 		return false
-	var piece_id := _halvin_pieces.nearest_collectable(
-		_player.global_position)
-	if piece_id == "":
+	if _halvin_pieces != null:
+		var piece_id := _halvin_pieces.nearest_collectable(
+			_player.global_position)
+		if piece_id != "":
+			return _halvin_pieces.collect(piece_id)
+	# LA BALA DORADA (2026-12-20): el otro hallazgo del bloque
+	# en este mismo gancho — llegar a la caja fuerte de la
+	# Tesorería y pulsar [E] la recoge, deliberadamente.
+	if _golden_bullet != null and not _golden_bullet.collected:
+		if _player.global_position.distance_to(
+				_golden_bullet.global_position) <= GOLDEN_COLLECT_RANGE:
+			return _collect_golden_bullet()
+	return false
+
+
+## La bala dorada se recoge: pasa al arsenal como munición
+## especial separada (no toca la recámara ni los cartuchos),
+## la telemetría lo anota y el mensaje enseña su uso una vez.
+func _collect_golden_bullet() -> bool:
+	if _golden_bullet == null or not _golden_bullet.collect():
 		return false
-	return _halvin_pieces.collect(piece_id)
+	if _arsenal != null:
+		_arsenal.grant_golden_bullet()
+	Telemetry.record("golden_bullet_collected", {"id": "bala_dorada"})
+	_emit_noise("pickup", _golden_bullet.global_position, 0.25)
+	_show_message("LA BALA DORADA: una sola. Cárgala desde la rueda del arsenal — si el disparo alcanza al Banco, lo ciega 7 s (no te ve; sí te oye).", 5.0)
+	return true
+
+
+## Una cadena se rompió de un disparo: el gabinete queda
+## abierto para siempre y su contenido entra en el flujo común
+## de recogida del nivel. La telemetría lo registra aquí; el
+## ruido ya lo hizo el propio disparo.
+func _on_chain_broken(lock: ChainLock) -> void:
+	Telemetry.record("chain_broken", {"id": lock.lock_id})
+	lock.reveal_content()
+	var content := lock.content_pickup()
+	if content != null and not _pickups.has(content):
+		_pickups.append(content)
+
+
+## Recogida propia del 001: los cartuchos de los gabinetes de
+## cadena (kind «shells») van a la RESERVA de la PEACEMAKER;
+## el resto de recogibles sigue el camino común de la base.
+func _collect_pickup(pickup: Node3D) -> void:
+	if String(pickup.get("item_kind")) == "shells":
+		if not pickup.collect():
+			return
+		_emit_noise("pickup", pickup.global_position, 0.25)
+		var amount := int(pickup.get("shells_amount"))
+		if _peacemaker != null and _peacemaker.has_method("add_reserve"):
+			_peacemaker.add_reserve(amount)
+		Telemetry.record("shells_collected", {"amount": amount})
+		_show_message("Cartuchos de PEACEMAKER: +%d de reserva." % amount, 3.0)
+		_update_objective()
+		return
+	super(pickup)
 
 
 ## La pieza entró en el registro como VISTA (distancia y línea
@@ -874,7 +958,9 @@ func _handle_level_input(event: InputEvent) -> void:
 ## nada más. El disparo hace su ruido extremo por el Sound
 ## Manager, se registra en el Director y en telemetría, e
 ## incapacita drones/secuaces — jamás al Banco Central
-## (FoundWeapon lo excluye por grupo).
+## (FoundWeapon lo excluye por grupo). Desde 2026-12-20 el
+## blanco válido incluye las cosas del mundo que responden a
+## una bala: las cámaras y las cadenas de los gabinetes.
 func _try_peacemaker_fire() -> void:
 	if _arsenal == null or not _arsenal.has_piece("peacemaker"):
 		return
@@ -885,6 +971,11 @@ func _try_peacemaker_fire() -> void:
 		return
 	if _peacemaker.is_reloading():
 		return
+	# Con LA BALA DORADA cargada manda su propio camino: la
+	# bala especial es la carga y no depende de la recámara.
+	if _arsenal.is_golden_loaded():
+		_try_golden_fire()
+		return
 	if int(_peacemaker.get("ammo_in_chamber")) <= 0:
 		if _peacemaker.start_reload():
 			_show_message("PEACEMAKER: recargando...", 2.0)
@@ -893,10 +984,58 @@ func _try_peacemaker_fire() -> void:
 		return
 	var target: Node3D = _peacemaker.fire()
 	if target == null:
-		_show_message("PEACEMAKER: ningún secuaz en rango (12 m).", 2.0)
+		_show_message("PEACEMAKER: ningún blanco en rango (12 m).", 2.0)
 		return
+	_register_shot_hit(target)
+
+
+## Disparo con LA BALA DORADA cargada (decisión 2026-12-20):
+## su blanco es EL BANCO — si está en rango (12 m), la bala se
+## gasta y lo ciega 7 s, SOLO la vista. Sin el Banco en rango,
+## la dorada vale como un disparo sobre el mundo (cámara,
+## cadena, secuaz) y también se gasta; sin ningún blanco válido
+## no se gasta, como el resto del sistema.
+func _try_golden_fire() -> void:
+	var range_m := 12.0
+	if _peacemaker.has_method("spec"):
+		range_m = float(_peacemaker.spec().get("range", 12.0))
+	if _bank != null and _bank.has_method("apply_blind"):
+		var d := _player.global_position.distance_to(
+			_bank.global_position)
+		if d <= range_m:
+			_arsenal.consume_golden_bullet()
+			_bank.apply_blind(ArsenalSystem.GOLDEN_BLIND_SECONDS)
+			Telemetry.record("golden_blind", {
+				"seconds": ArsenalSystem.GOLDEN_BLIND_SECONDS})
+			Telemetry.record("peacemaker_fire", {
+				"target": "Banco Central", "golden": true})
+			_emit_noise("peacemaker", _player.global_position, 1.0)
+			if _director and _director.has_method("register_weapon_use"):
+				_director.register_weapon_use("peacemaker")
+			_show_message("EL BANCO ESTÁ CIEGO: 7 s — no te ve; sí te oye. Muévete en silencio o corre.", 3.5)
+			return
+	var target: Node3D = _peacemaker.fire_special()
+	if target == null:
+		_show_message("BALA DORADA: ningún blanco en rango (12 m) — sigue cargada.", 2.0)
+		return
+	_arsenal.consume_golden_bullet()
+	_register_shot_hit(target)
+
+
+## Lo que todo disparo acertado deja registrado, sea con
+## munición normal o con la dorada: telemetría del disparo, el
+## ruido extremo que oye todo el bloque, el aprendizaje del
+## Director y el mensaje según lo alcanzado.
+func _register_shot_hit(target: Node3D) -> void:
 	Telemetry.record("peacemaker_fire", {"target": String(target.name)})
 	_emit_noise("peacemaker", _player.global_position, 1.0)
 	if _director and _director.has_method("register_weapon_use"):
 		_director.register_weapon_use("peacemaker")
-	_show_message("PEACEMAKER: %s incapacitado. TODO el bloque oyó ese disparo." % target.name, 3.5)
+	if target is ShellCamera:
+		Telemetry.record("camera_destroyed", {
+			"id": (target as ShellCamera).camera_id})
+		_show_message("PEACEMAKER: cámara destruida. TODO el bloque oyó ese disparo.", 3.5)
+	elif target is ChainLock:
+		_show_message("PEACEMAKER: cadena rota — el gabinete queda abierto. TODO el bloque oyó ese disparo.", 3.5)
+	else:
+		_show_message("PEACEMAKER: %s incapacitado. TODO el bloque oyó ese disparo." % target.name, 3.5)
