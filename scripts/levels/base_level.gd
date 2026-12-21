@@ -316,6 +316,13 @@ func _input(event: InputEvent) -> void:
 		return
 	if _finished:
 		return
+	# Salto de ventana en curso: el jugador está COMPROMETIDO
+	# (dictado de Sr. Stone 2026-12-20) — ningún gesto de juego
+	# (interactuar, EMP, Flipper, cargar el arma, disparar vía
+	# _handle_level_input, abrir la rueda) se atiende hasta que
+	# aterriza al otro lado.
+	if _player != null and bool(_player.get("is_vaulting")):
+		return
 	# Rueda del arsenal: soltar «inventory» con la rueda abierta
 	# confirma la pieza destacada; pulsarlo sin rueda la abre si
 	# el bloque tiene arsenal que mostrar.
@@ -525,13 +532,31 @@ func _try_interact() -> void:
 			_show_message("El otro lado de la ventana está bloqueado.", 2.5)
 			return
 		Telemetry.record("vault", {"id": String(win.get("window_id"))})
-		_player.global_position = target
+		# El cruce ya NO es un teletransporte (dictado de
+		# Sr. Stone 2026-12-20: «debe hacer el MOVIMIENTO como
+		# en Dead by Daylight»): el controlador conduce el
+		# cuerpo a través del vano con el salto animado, y el
+		# destino validado arriba es el que manda — si algo se
+		# cierra a mitad de salto, el salto se completa hasta
+		# ese punto. Sin begin_vault (jugador de prueba sin el
+		# método), el cruce clásico queda como reserva.
+		var tier := ""
+		if _player.has_method("begin_vault"):
+			tier = String(_player.begin_vault(target))
+			if tier == "":
+				return
+		else:
+			_player.global_position = target
 		if _director and _director.has_method("register_vault"):
 			_director.register_vault(String(win.get("window_id")))
 		_on_chase_route_used(String(win.get("window_id")))
 		if _player.has_method("spend_stamina"):
 			_player.spend_stamina(float(win.get("stamina_cost")))
-		_emit_noise("vault", win.global_position, 0.5)
+		# Ruido del salto (estudio DbD): el rápido y el medio
+		# avisan al Banco; el lento (llegando agachado) es
+		# silencioso.
+		if tier != "slow":
+			_emit_noise("vault", win.global_position, 0.5)
 		_show_message("Saltaste la ventana. El Banco Central tendrá que rodear.", 2.5)
 		return
 	# Esconderse tiene prioridad sobre nodos/puerta en su radio corto.

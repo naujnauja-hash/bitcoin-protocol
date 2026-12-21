@@ -720,6 +720,10 @@ func _tick_departure_confirmation() -> void:
 		return
 	if _extraction.departure_confirmed or _player == null:
 		return
+	# A mitad de un salto de ventana no se confirma nada: el
+	# jugador está comprometido hasta aterrizar.
+	if bool(_player.get("is_vaulting")):
+		return
 	if _player.global_position.distance_to(
 			ExtractionGate.DESIGN_POSITION) > 3.5:
 		return
