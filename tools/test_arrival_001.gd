@@ -9,7 +9,9 @@ extends Node
 ##      Bloque 001 (NEXT_SCENE = level_01, que existe);
 ##   2. el spawn del jugador es el inicio de la calle (0, 0.95, 64);
 ##   3. el punto de MISS BUNNY está en la entrada de todo, con su
-##      telón construido;
+##      telón construido, y su CUERPO en persona sobre el
+##      marcador (REGLA-BUNNY-ANTES-DEL-KILLER-2026-12-21: ella
+##      abre el juego ahí, antes de todo);
 ##   4. el portón trae su rótulo y sus verjas cerradas al inicio;
 ##   5. el Salón Redondo: el globo en el centro exacto y los SEIS
 ##      colosos del anillo mirando al globo;
@@ -118,6 +120,25 @@ func _ready() -> void:
 		"llegada: el punto de Miss Bunny está en la entrada de todo")
 	_assert.check(level.get_node_or_null("MissBunnyPost/TelonMissBunny") != null,
 		"llegada: el telón de su puesto está construido")
+	# Su cuerpo en el puesto: el mismo sistema de su recepción
+	# del 001 (MissBunny + su visual), sin locomoción.
+	var bunny_body := level.get_node_or_null("MissBunny") as MissBunny
+	_assert.check(bunny_body != null,
+		"llegada: Miss Bunny está EN PERSONA en la entrada de todo")
+	if bunny_body:
+		_assert.check(bunny_body.global_position.is_equal_approx(
+				Vector3(-8.5, 0.5, 57.6)),
+			"llegada: su cuerpo queda sobre su marcador MissBunnyEntrada")
+		var skel := bunny_body.find_child("Skeleton3D", true, false) as Skeleton3D
+		_assert.check(skel != null and skel.get_bone_count() == 53,
+			"llegada: su cuerpo trae el esqueleto base único (53 huesos)")
+		_assert.check(bunny_body.find_child("TelonIzquierdo", true, false) != null
+			and bunny_body.find_child("TelonDerecho", true, false) != null,
+			"llegada: trae su telón propio, como en la recepción del 001")
+		_assert.check(bunny_body.facing_dir().dot(Vector3(0, 0, 1)) > 0.9,
+			"llegada: su frente (la máscara) mira hacia la calle, al jugador que llega")
+		_assert.check(level.get_node_or_null("MissBunnyLine") != null,
+			"llegada: el rótulo de sus líneas está sobre su puesto")
 
 	# --- 4: el portón -------------------------------------------------
 	_assert.check(level.get_node_or_null("Porton/GateLeafL") != null

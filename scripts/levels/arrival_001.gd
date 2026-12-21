@@ -15,6 +15,15 @@ extends Node3D
 ## conexión final: al cruzar el umbral del vestíbulo, la partida
 ## pasa al Bloque 001 (LA BÓVEDA DE LOS DEUDORES), cuya Recepción
 ## (Zona H) es la antesala interior de esta misma puerta.
+##
+## Y coloca a MISS BUNNY en su puesto (REGLA-BUNNY-ANTES-DEL-
+## KILLER-2026-12-21): ella está en la entrada de todo y da la
+## bienvenida ANTES de entrar a donde está el killer — aquí abre
+## el juego en su marcador MissBunnyEntrada, con el mismo sistema
+## completo de su recepción del 001 (cuerpo, telón, guion y
+## ojo-vórtice), sin locomoción: presencia de umbral. El tramo no
+## tiene HUD, así que sus líneas se muestran en un rótulo sobre
+## su puesto (el tramo ya habla con rótulos Label3D).
 
 ## La conexión del tramo: la puerta norte del Salón Redondo.
 const NEXT_SCENE := "res://scenes/levels/level_01.tscn"
@@ -35,6 +44,10 @@ var _gate_r: Node3D
 var _door_l: Node3D
 var _door_r: Node3D
 var _globe: Node3D
+## Miss Bunny en su puesto de la entrada de todo (su marcador
+## manda) y el rótulo que muestra sus líneas en este tramo.
+var _miss_bunny: MissBunny = null
+var _bunny_label: Label3D = null
 
 ## Giro de cada verja sobre su poste al abrir (~100°, hacia dentro).
 const GATE_OPEN_ANGLE := 1.75
@@ -54,6 +67,56 @@ func _ready() -> void:
 		_on_door_body)
 	(get_node("PuertaBanco/AdvanceTrigger") as Area3D).body_entered.connect(
 		_on_advance_body)
+	_colocar_miss_bunny()
+
+
+## MISS BUNNY en la entrada de todo: se instancia sobre su
+## marcador MissBunnyEntrada (−8.5, 0.5, 57.6), construida por
+## el constructor del tramo junto a su plataforma, su dosel y su
+## telón TelonMissBunny. Ella mira hacia la calle de la que
+## llega el jugador (su frente local es +Z y el spawn está a +Z
+## de ella: sin rotación ya lo encara), igual que en su
+## recepción del 001 mira hacia el muelle.
+func _colocar_miss_bunny() -> void:
+	_miss_bunny = MissBunny.new()
+	_miss_bunny.name = "MissBunny"
+	var marker := get_node_or_null("MissBunnyPost/MissBunnyEntrada") as Node3D
+	if marker:
+		_miss_bunny.position = marker.global_position
+	_miss_bunny.line_spoken.connect(_on_bunny_line)
+	_miss_bunny.reception_completed.connect(_on_bunny_reception_completed)
+	add_child(_miss_bunny)
+	# El rótulo de sus líneas, sobre su puesto y de cara a la
+	# calle: sin HUD en el tramo, su bienvenida se lee aquí.
+	_bunny_label = Label3D.new()
+	_bunny_label.name = "MissBunnyLine"
+	_bunny_label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	_bunny_label.width = 700.0
+	_bunny_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_bunny_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_bunny_label.font_size = 64
+	_bunny_label.pixel_size = 0.006
+	_bunny_label.modulate = Color(1.0, 0.95, 0.9)
+	_bunny_label.outline_size = 12
+	_bunny_label.outline_modulate = Color(0.05, 0.02, 0.03)
+	_bunny_label.position = Vector3(-8.5, 3.35, 57.9)
+	add_child(_bunny_label)
+
+
+## Sus líneas van al rótulo de su puesto; los susurros — los
+## datos reales que deja caer — se tiñen de rosa pálido.
+func _on_bunny_line(text: String, whisper: bool) -> void:
+	if _bunny_label:
+		_bunny_label.text = text
+		_bunny_label.modulate = (Color(1.0, 0.82, 0.85) if whisper
+			else Color(1.0, 0.95, 0.9))
+
+
+## Cumplida la bienvenida, el rótulo se apaga: ella se queda en
+## su puesto, en la espera.
+func _on_bunny_reception_completed() -> void:
+	if _bunny_label:
+		_bunny_label.text = ""
 
 
 func _physics_process(delta: float) -> void:
