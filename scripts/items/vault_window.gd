@@ -8,13 +8,21 @@ extends Node3D
 ## controlador lo cruza con el SALTO ANIMADO (begin_vault:
 ## trayectoria continua a través del vano, como en Dead by
 ## Daylight — dictado de Sr. Stone 2026-12-20; nada de
-## desaparecer y aparecer al otro lado). El Banco Central NO
-## puede saltarla: su cuerpo choca con la barrera y debe rodear
-## por otro paso — esa es la ventaja del loop, y por eso
-## saltarla cuesta energía y hace ruido (§3F).
+## desaparecer y aparecer al otro lado).
 ##
-## La barrera es física para todos; el salto del jugador es un cruce
-## deliberado por interacción, no un agujero en la colisión.
+## El Banco Central TAMBIÉN la cruza (dictado de Sr. Stone
+## 2026-12-21; REGLAS-TRAVESIA-Y-AGACHARSE-2026-12-21 §1.3):
+## en persecución, si su objetivo está al otro lado y él está
+## junto a la ventana, ejecuta su propio vault por el vano a
+## 1,7 s (CentralBank._try_begin_window_vault), sin atacar
+## durante el cruce. Esto sustituye la regla anterior («el
+## Banco no puede saltarla: debe rodear»): la ventaja del loop
+## pasa a ser el TIEMPO (el jugador cruza en 0,5–1,5 s; el
+## killer, en 1,7 s) y el coste de resistencia del jugador.
+##
+## La barrera es física para todos; ambos cruces son
+## deliberados y conducidos por trayectoria, no agujeros en
+## la colisión.
 
 @export var window_id := ""
 ## Distancia al otro lado a la que aparece el jugador al saltar.

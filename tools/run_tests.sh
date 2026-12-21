@@ -1270,6 +1270,28 @@ else
 	printf "%-16s %10s %7s %7ss %s\n" "test_arrival_001" "$TA_PASSES" "0" "$((TA_END - TA_START))" "OK"
 fi
 rm -f "$TA_LOG"
+# Vault de ventana del KILLER (dictado de Sr. Stone
+# 2026-12-21): en persecución, el Banco cruza la ventana
+# por el vano a 1,7 s (constantes universales DbD), sin
+# atacar durante el cruce y con trayectoria continua —
+# REGLAS-TRAVESIA-Y-AGACHARSE-2026-12-21 §1.3.
+KV_LOG="$(mktemp)"
+KV_START=$(date +%s)
+timeout 180 "$GODOT" --headless --path . "res://tools/test_killer_vault.tscn" > "$KV_LOG" 2>&1
+KV_CODE=$?
+KV_END=$(date +%s)
+KV_PASSES=$(grep -c "^PASS " "$KV_LOG" || true)
+KV_FAILS=$(grep -c "^FAIL " "$KV_LOG" || true)
+KV_SCRIPTERR=$(grep -c "SCRIPT ERROR" "$KV_LOG" || true)
+if [ "$KV_CODE" -ne 0 ] || [ "$KV_FAILS" -ne 0 ] || [ "$KV_SCRIPTERR" -ne 0 ]; then
+	printf "%-16s %10s %7s %7ss %s\n" "test_killer_vault" "$((KV_PASSES + KV_FAILS))" "$KV_FAILS" "$((KV_END - KV_START))" "FALLA (exit=$KV_CODE fail=$KV_FAILS script_error=$KV_SCRIPTERR)"
+	cp "$KV_LOG" "/tmp/run_tests-killer-vault.log"
+	echo "  registro de la falla: /tmp/run_tests-killer-vault.log"
+	TOTAL_FAIL=1
+else
+	printf "%-16s %10s %7s %7ss %s\n" "test_killer_vault" "$KV_PASSES" "0" "$((KV_END - KV_START))" "OK"
+fi
+rm -f "$KV_LOG"
 if [ "$TOTAL_FAIL" -ne 0 ]; then
 	echo "SUITE: FALLO"
 	exit 1
