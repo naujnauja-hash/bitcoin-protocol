@@ -32,6 +32,19 @@ const GLB_PATH := "res://assets/animaciones/quaternius/AnimationLibrary_Godot_St
 ## pies plantados con tolerancia de −0,05 m.
 const SUELO_LOCAL := -0.9
 const COMPENSACION_PIES := 0.0
+## El .glb de Quaternius trae el frente anatómico del
+## maniquí hacia +Z (medido con la sonda de orientación:
+## puntera−pie = (0,0,+1) en reposo y durante Walk), pero
+## el nodo «Visual» orienta el modelo con el frente hacia
+## −Z — la convención del controlador (su −Z sigue a la
+## velocidad, dot = 1) y del maniquí de primitivas (la
+## mochila va a +Z). Sin compensar, el cuerpo corría de
+## espaldas a la dirección de viaje («moonwalk», playtest
+## v13 de Sr. Stone, 2026-12-20: dot(frente, velocidad)
+## medido = −0,9999). La instancia se gira 180° en ESTE
+## único lugar y el frente coincide con el viaje en todos
+## los estados; la prueba de locomoción lo verifica.
+const ROTACION_FRENTE_GLB := PI
 ## Sin compensación de agachado: medido con la suela real de
 ## la malla (vértices posados, tools/test_locomocion.gd), la
 ## Crouch_Idle de la librería mantiene la suela plantada
@@ -81,6 +94,7 @@ func _ready() -> void:
 		return
 	_cuerpo = packed.instantiate() as Node3D
 	_cuerpo.position.y = SUELO_LOCAL + COMPENSACION_PIES
+	_cuerpo.rotation.y = ROTACION_FRENTE_GLB
 	add_child(_cuerpo)
 	var anim_player := _cuerpo.find_child("AnimationPlayer", true, false) as AnimationPlayer
 	if anim_player == null:

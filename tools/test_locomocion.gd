@@ -35,6 +35,16 @@ extends Node
 ##      serie temporal del jugador real); es un artefacto de
 ##      la transición, no de la pose, y no es el hundimiento
 ##      permanente (−0,19/−0,37 m) del maniquí de primitivas.
+##
+##   4. ORIENTACIÓN DEL FRENTE (arreglo del playtest v13,
+##      2026-12-20): el .glb trae el frente del maniquí
+##      hacia +Z y el nodo «Visual» lo espera hacia −Z;
+##      sin la rotación de 180° del conductor el cuerpo
+##      corría de espaldas («moonwalk»: dot(frente,
+##      velocidad) medido = −0,9999). En Sprint, Walk y
+##      CrouchFwd el frente anatómico (puntera−pie de los
+##      huesos, en mundo) debe apuntar hacia donde viaja
+##      el jugador: dot > 0,7 (tras el arreglo: ≈ +0,99).
 
 const HUESOS_SUELA := ["DEF-foot.L", "DEF-foot.R", "DEF-toe.L", "DEF-toe.R"]
 const TOLERANCIA_HUNDIMIENTO := -0.05
@@ -129,6 +139,35 @@ func _velocidad_h() -> float:
 	return Vector2(v.x, v.z).length()
 
 
+## Frente anatómico del cuerpo en el mundo: la media de
+## (puntera − pie) de ambos lados, en horizontal. Las
+## punteras señalan el frente del modelo; si el cuerpo
+## corriera de espaldas («moonwalk»), este vector apuntaría
+## contra la velocidad.
+func _frente_cuerpo() -> Vector3:
+	var f := Vector3.ZERO
+	for lado in ["L", "R"]:
+		var pie_i := _skel.find_bone("DEF-foot." + lado)
+		var toe_i := _skel.find_bone("DEF-toe." + lado)
+		var pie: Vector3 = _skel.global_transform * _skel.get_bone_global_pose(pie_i).origin
+		var toe: Vector3 = _skel.global_transform * _skel.get_bone_global_pose(toe_i).origin
+		f += toe - pie
+	f.y = 0.0
+	return f.normalized()
+
+
+## Aserción de orientación en marcha: el frente del cuerpo
+## y la velocidad real deben apuntar al mismo lado.
+func _check_orientacion(contexto: String) -> void:
+	for i in 3:
+		await get_tree().process_frame
+	var vel := _player.velocity
+	vel.y = 0.0
+	var dot := _frente_cuerpo().dot(vel.normalized())
+	_assert.check(dot > 0.7,
+		"locomoción: %s, el frente del cuerpo apunta hacia donde viaja (dot %.3f)" % [contexto, dot])
+
+
 ## Espera a que el conductor llegue al estado pedido.
 func _esperar_estado(estado: String, max_frames: int) -> bool:
 	var frames := 0
@@ -199,6 +238,7 @@ func _ready() -> void:
 		"locomoción: corriendo, el fondo del ciclo no se hunde (fondo %.3f m)" % fondo_carrera)
 	_assert.check(fondo_carrera <= 0.25,
 		"locomoción: corriendo, algún pie toca el suelo en el ciclo (fondo %.3f m)" % fondo_carrera)
+	await _check_orientacion("corriendo (Sprint)")
 
 	# --- Correr herido: la salud manda → Jog -----------------
 	_player.set("health_state", 1) # HERIDO: correr = 3,6 m/s
@@ -218,6 +258,7 @@ func _ready() -> void:
 		frames += 1
 	_assert.check(await _esperar_estado("Walk", 60),
 		"locomoción: caminando (%.2f m/s) la máquina está en Walk" % _velocidad_h())
+	await _check_orientacion("caminando (Walk)")
 	Input.action_release("move_forward")
 	frames = 0
 	while _velocidad_h() > 0.15 and frames < 150:
@@ -252,6 +293,7 @@ func _ready() -> void:
 	var fondo_gateo := await _muestrear_fondo(72)
 	_assert.check(fondo_gateo >= TOLERANCIA_HUNDIMIENTO,
 		"locomoción: agachado en marcha, el fondo del ciclo no se hunde (fondo %.3f m)" % fondo_gateo)
+	await _check_orientacion("agachado en marcha (CrouchFwd)")
 	Input.action_release("move_forward")
 	Input.action_release("crouch")
 	await _step_frames(5)
