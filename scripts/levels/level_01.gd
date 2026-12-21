@@ -1067,6 +1067,19 @@ func _arsenal_snapshot() -> Array:
 	return _arsenal.wheel_snapshot(live)
 
 
+## La mano del Bloque 001 (decisión de Sr. Stone, 2026-12-21:
+## apuntar con L2 es de las pistolas): hay pistola en la mano
+## si la pieza seleccionada en la rueda es PEACEMAKER o GHOST
+## y se tiene. Con LA BALA DORADA cargada la seleccionada ya
+## es «peacemaker» (ArsenalSystem la carga en la pistola), así
+## que la dorada también se apunta con la misma mano.
+func _hand_is_pistol() -> bool:
+	if _arsenal == null:
+		return false
+	return _arsenal.selected in ["peacemaker", "ghost"] \
+		and _arsenal.has_piece(_arsenal.selected)
+
+
 ## Confirmación de la rueda: solo se puede seleccionar lo que se
 ## tiene (ArsenalSystem lo valida); avisar solo si cambia la pieza.
 func _on_wheel_piece_selected(piece: String) -> void:

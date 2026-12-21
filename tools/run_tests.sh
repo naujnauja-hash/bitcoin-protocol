@@ -1291,6 +1291,29 @@ else
 	printf "%-16s %10s %7s %7ss %s\n" "test_arrival_001" "$TA_PASSES" "0" "$((TA_END - TA_START))" "OK"
 fi
 rm -f "$TA_LOG"
+# Apuntar con las pistolas (decisión de Sr. Stone, 2026-12-21:
+# L2 apunta, R2 dispara): sin pistola en mano el gesto no hace
+# nada; con pistola, el estado de apuntar entra y sale, la
+# cámara se cierra sobre el hombro y vuelve, la velocidad
+# queda topada a caminar y la retícula del HUD se enciende y
+# se apaga.
+AIM_LOG="$(mktemp)"
+AIM_START=$(date +%s)
+timeout 120 "$GODOT" --headless --path . "res://tools/test_aim.tscn" > "$AIM_LOG" 2>&1
+AIM_CODE=$?
+AIM_END=$(date +%s)
+AIM_PASSES=$(grep -c "^PASS " "$AIM_LOG" || true)
+AIM_FAILS=$(grep -c "^FAIL " "$AIM_LOG" || true)
+AIM_SCRIPTERR=$(grep -c "SCRIPT ERROR" "$AIM_LOG" || true)
+if [ "$AIM_CODE" -ne 0 ] || [ "$AIM_FAILS" -ne 0 ] || [ "$AIM_SCRIPTERR" -ne 0 ]; then
+	printf "%-16s %10s %7s %7ss %s\n" "test_aim" "$((AIM_PASSES + AIM_FAILS))" "$AIM_FAILS" "$((AIM_END - AIM_START))" "FALLA (exit=$AIM_CODE fail=$AIM_FAILS script_error=$AIM_SCRIPTERR)"
+	cp "$AIM_LOG" "/tmp/run_tests-aim.log"
+	echo "  registro de la falla: /tmp/run_tests-aim.log"
+	TOTAL_FAIL=1
+else
+	printf "%-16s %10s %7s %7ss %s\n" "test_aim" "$AIM_PASSES" "0" "$((AIM_END - AIM_START))" "OK"
+fi
+rm -f "$AIM_LOG"
 if [ "$TOTAL_FAIL" -ne 0 ]; then
 	echo "SUITE: FALLO"
 	exit 1
