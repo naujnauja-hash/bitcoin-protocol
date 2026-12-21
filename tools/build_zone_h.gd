@@ -26,16 +26,18 @@ extends Node
 
 const OUT_PATH := "res://scenes/levels/zone_h_cyclops.tscn"
 
-var _mat_floor: StandardMaterial3D
-var _mat_concrete: StandardMaterial3D
-var _mat_pillar: StandardMaterial3D
+# Vestido de la Zona H (Etapa 5, entrada vestida 2026-12-20): los
+# materiales planos originales (roughness 0.85) se sustituyen por los
+# PBR procedurales de assets/materials/muelle/ (los de la calibración
+# aprobada), compartidos como recursos: un solo lugar para el acabado
+# de la zona. La geometría no cambia; solo el material de cada bloque.
+const MAT_SUELO := "res://assets/materials/muelle/mat_suelo_humedo.tres"
+const MAT_HORMIGON := "res://assets/materials/muelle/mat_hormigon_frio.tres"
+const MAT_CAJA := "res://assets/materials/muelle/mat_caja_industrial.tres"
 
-
-func _mat(color: Color) -> StandardMaterial3D:
-	var m := StandardMaterial3D.new()
-	m.albedo_color = color
-	m.roughness = 0.85
-	return m
+var _mat_floor: Material
+var _mat_concrete: Material
+var _mat_pillar: Material
 
 
 func _block(parent: Node3D, bname: String, bounds: AABB, mat: Material) -> void:
@@ -54,10 +56,9 @@ func _block(parent: Node3D, bname: String, bounds: AABB, mat: Material) -> void:
 
 
 func _ready() -> void:
-	# La misma paleta del constructor del núcleo (build_level.gd).
-	_mat_floor = _mat(Color(0.10, 0.10, 0.12))
-	_mat_concrete = _mat(Color(0.16, 0.16, 0.18))
-	_mat_pillar = _mat(Color(0.13, 0.13, 0.15))
+	_mat_floor = load(MAT_SUELO)
+	_mat_concrete = load(MAT_HORMIGON)
+	_mat_pillar = load(MAT_CAJA)
 
 	var root := Node3D.new()
 	root.name = "ZoneH"
