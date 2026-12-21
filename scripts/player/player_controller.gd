@@ -38,6 +38,15 @@ extends CharacterBody3D
 @onready var visual: Node3D = $Visual
 
 var is_crouching := false
+## Agacharse ALTERNADO (dictado de Sr. Stone, 2026-12-21;
+## REGLAS-TRAVESIA-Y-AGACHARSE-2026-12-21 §3): el botón de
+## agacharse ya no se mantiene — una pulsación agacha y el
+## jugador SE QUEDA agachado al soltar; otra pulsación lo
+## levanta. `_crouch_latched` es el estado alternado y
+## `is_crouching` lo refleja cada frame, así que todo lo que
+## lee el estado (velocidad, ruido, ocultación, conductos,
+## sensores, nivel del vault) funciona como siempre.
+var _crouch_latched := false
 var is_running := false
 ## Resistencia — Protocol Loop (GDD §3I, fase 2, anti-loop infinito):
 ## correr la consume; al llegar a 0 el jugador queda AGOTADO y no puede
@@ -397,7 +406,14 @@ func _physics_process(delta: float) -> void:
 		current_noise_level = 0.0
 		_update_camera(delta)
 		return
-	is_crouching = Input.is_action_pressed("crouch")
+	# Agacharse alternado (ver _crouch_latched): la pulsación
+	# cambia el estado; soltar no cambia nada. Esta línea solo
+	# corre en el flujo normal — durante el vault, escondido o
+	# en un conducto el input no se lee (compromiso de esos
+	# estados), y el alternado se aplica al recuperar el control.
+	if Input.is_action_just_pressed("crouch"):
+		_crouch_latched = not _crouch_latched
+	is_crouching = _crouch_latched
 	var input_dir := Input.get_vector(
 		"move_left", "move_right", "move_forward", "move_back"
 	)

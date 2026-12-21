@@ -43,6 +43,12 @@ extends Node
 ##      ya era el de «flipper» (△/Y), así que «emp» y
 ##      «flipper» quedan compartiendo △/Y — registrado en
 ##      MAPA-CONTROLES-PS5-XBOX.md, pendiente de decisión.
+##  10. el agacharse ALTERNADO (dictado de Sr. Stone,
+##      2026-12-21): Ctrl en teclado y ○/B (botón 1) en los
+##      mandos alimentan la misma acción «crouch», y el
+##      controlador la trata como alternar, no como mantener:
+##      pulsar agacha, soltar no levanta, pulsar otra vez
+##      levanta (REGLAS-TRAVESIA-Y-AGACHARSE-2026-12-21 §3).
 
 var _assert: TestAssert
 
@@ -145,4 +151,69 @@ func _ready() -> void:
 	_assert.check(triangle.is_action_pressed("emp"), "controles: botón 3 (△/Y) se reconoce como «emp» pulsada")
 	_assert.check(not square.is_action_pressed("emp"), "controles: botón 2 (□/X) ya NO se reconoce como «emp» (es solo de interactuar)")
 
+	# --- 10. Agacharse ALTERNADO (dictado de Sr. Stone, --------
+	# 2026-12-21): el botón de agacharse deja de ser «mantener»
+	# y pasa a alternar — una pulsación agacha y el jugador se
+	# queda agachado al soltar; la siguiente pulsación levanta.
+	# La tecla y el botón no cambian (Ctrl / ○/B, botón 1): lo
+	# que cambia es el gesto, y es el mismo en los tres esquemas
+	# porque los tres alimentan la única acción «crouch».
+	_assert.check(_has_keycode("crouch", KEY_CTRL), "controles: agacharse = Ctrl en teclado")
+	await _test_crouch_toggle()
+
 	_assert.finish()
+
+
+func _has_keycode(action: String, keycode: int) -> bool:
+	for ev in InputMap.action_get_events(action):
+		if ev is InputEventKey and (ev as InputEventKey).physical_keycode == keycode:
+			return true
+	return false
+
+
+## El alternado, contra el controlador real sobre un suelo:
+## pulsar → agachado; soltar → SIGUE agachado; pulsar otra
+## vez → levantado; soltar → sigue levantado.
+func _test_crouch_toggle() -> void:
+	var floor_body := StaticBody3D.new()
+	var floor_shape := CollisionShape3D.new()
+	var floor_box := BoxShape3D.new()
+	floor_box.size = Vector3(40.0, 1.0, 40.0)
+	floor_shape.shape = floor_box
+	floor_body.position = Vector3(0.0, -0.5, 0.0)
+	floor_body.add_child(floor_shape)
+	add_child(floor_body)
+	var player := (load("res://scenes/player/player.tscn")
+		as PackedScene).instantiate() as CharacterBody3D
+	player.position = Vector3(0.0, 1.2, 0.0)
+	add_child(player)
+	for i in 30:
+		await get_tree().physics_frame
+	_assert.check(player.is_on_floor(),
+		"alternado: el jugador se asienta en el suelo")
+	_assert.check(not bool(player.get("is_crouching")),
+		"alternado: nace de pie")
+	Input.action_press("crouch")
+	for i in 3:
+		await get_tree().physics_frame
+	_assert.check(bool(player.get("is_crouching")),
+		"alternado: una pulsación agacha")
+	Input.action_release("crouch")
+	for i in 5:
+		await get_tree().physics_frame
+	_assert.check(bool(player.get("is_crouching")),
+		"alternado: al soltar el botón, SE QUEDA agachado")
+	Input.action_press("crouch")
+	for i in 3:
+		await get_tree().physics_frame
+	_assert.check(not bool(player.get("is_crouching")),
+		"alternado: la segunda pulsación levanta")
+	Input.action_release("crouch")
+	for i in 5:
+		await get_tree().physics_frame
+	_assert.check(not bool(player.get("is_crouching")),
+		"alternado: levantado, se queda levantado")
+	player.queue_free()
+	floor_body.queue_free()
+	for i in 2:
+		await get_tree().physics_frame
