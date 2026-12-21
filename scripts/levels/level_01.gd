@@ -120,6 +120,18 @@ var _attached_bag: CoinBagTrap = null
 ## cicla y le pregunta si el jugador lleva la hoja al cortar.
 var _knife_system: TrapKnifeSystem = null
 
+## --- Paso 4 · LA APARICIÓN DE THE BANKER (OPCIÓN A) --------
+## La presentación guionizada de ≈42 s en la Zona J (OPCIÓN A
+## aprobada por Sr. Stone el 2026-12-20) vive en
+## BankerPresentation (guion, valores y reglas en un solo
+## lugar); este nivel solo la crea, le pasa el contexto (el
+## jugador, el bus de sonido, el rótulo de su puerta), le
+## avisa de los dos canales que no son suyos (un nodo tocado
+## la arma; una bolsa pisada es su variante (c)) y mueve su
+## ciclo en el tick de sistemas. Entidad escénica: no toca la
+## FSM del Banco ni el estado del bloque.
+var _banker_presentation: BankerPresentation = null
+
 ## --- Etapa 2 · la capa de vigilancia: sensores de suelo -------
 ## Las 5 zonas del diseño (§4.5) viven en FloorSensor (valores en
 ## un solo lugar); el nivel las coloca y mueve su ciclo: cruzar
@@ -358,6 +370,20 @@ func _register_level_systems() -> void:
 	add_child(_knife_system)
 	_knife_system.setup(_player)
 	_knife_system.watch_traps(_coin_bags)
+	# La aparición de THE BANKER (OPCIÓN A): su sistema crea
+	# la puerta articulada con su bloqueo, adopta el rótulo
+	# BITCOIN de la puerta y deja el cuerpo en su despacho.
+	# El detonante se arma con el primer nodo tocado: la señal
+	# hacking_started de cada terminal la alimenta.
+	_banker_presentation = BankerPresentation.new()
+	_banker_presentation.name = "BankerPresentation"
+	add_child(_banker_presentation)
+	_banker_presentation.setup(_player, _sound,
+		get_node_or_null("VaultDoorLabel"))
+	_banker_presentation.line_spoken.connect(_on_banker_line_spoken)
+	for n in get_tree().get_nodes_in_group("bitcoin_nodes"):
+		if n.has_signal("hacking_started"):
+			n.hacking_started.connect(_on_banker_node_touched)
 	# Etapa 4: las 5 piezas de LA HALVIN-GUN en sus escondites.
 	_halvin_pieces = HalvinPieces.new()
 	_halvin_pieces.name = "HalvinPieces"
@@ -422,6 +448,12 @@ func _tick_level_systems(delta: float) -> void:
 		_knife_system.tick(delta)
 	if _golden_bullet != null:
 		_golden_bullet.tick(delta, _player)
+	if _banker_presentation != null:
+		# La escena es del mundo: corre aunque el jugador esté
+		# en un conducto o cortando una bolsa — por eso va
+		# antes de los retornos tempranos del tick.
+		_banker_presentation.tick(delta,
+			Input.is_action_pressed("interact"), _attached_bag != null)
 	_tick_departure_confirmation()
 	if _active_duct != null:
 		# Gateando: el resto de sistemas del nivel espera — el
@@ -770,6 +802,19 @@ func _on_duct_completed(duct: DuctLink) -> void:
 	_show_message("Sales del conducto %s. Otra zona — y la boca registró el sitio de salida." % duct.link_id, 3.5)
 
 
+## Un terminal empezó a hackearse: es el «nodo tocado» que
+## arma el detonante de la aparición del Banquero.
+func _on_banker_node_touched(_node: Node) -> void:
+	if _banker_presentation != null:
+		_banker_presentation.notify_node_touched()
+
+
+## La frase de cobrador de la aparición (su anotación en la
+## cuenta) se lee en el canal de mensajes del nivel.
+func _on_banker_line_spoken(text: String) -> void:
+	_show_message("THE BANKER: «%s»" % text, 4.5)
+
+
 ## Cada terminal completado registra su pista en el sistema
 ## híbrido y refresca el inventario criptográfico del HUD. El
 ## mensaje de la base («fragmento del código») sale un instante
@@ -777,6 +822,10 @@ func _on_duct_completed(duct: DuctLink) -> void:
 ## lectura híbrida completa: qué clase de pista es, cómo se lee
 ## en el mundo y cómo queda guardada en el inventario.
 func _on_node_completed_level(node_id: String) -> void:
+	# Un nodo completado también es un nodo tocado: la
+	# aparición del Banquero queda armada (su detonante).
+	if _banker_presentation != null:
+		_banker_presentation.notify_node_touched()
 	if _decryption == null:
 		return
 	var clue := _decryption.complete_terminal(node_id)
@@ -939,6 +988,10 @@ func _on_rack_broken(rack: ChaseRack) -> void:
 
 func _on_coin_bag_triggered(_body: Node3D, trap: CoinBagTrap) -> void:
 	_attached_bag = trap
+	# Si la aparición del Banquero está en curso, la bolsa
+	# pisada es su canal declarado: la variante (c).
+	if _banker_presentation != null:
+		_banker_presentation.notify_bag_triggered(trap.global_position)
 	if _director != null and _sound != null \
 			and _director.has_method("register_zone_activity"):
 		_director.register_zone_activity(

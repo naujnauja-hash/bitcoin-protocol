@@ -5,8 +5,8 @@ extends Node
 ## §3.4/§3.5/§4.2/§4.3/§4.6/§4.8) está construido con Cyclops
 ## 1.0.2 y convertido a malla estándar. Esta prueba verifica,
 ## sobre el nivel 001 ya integrado:
-##   1. la zona llega como malla estándar: 31 MeshInstance3D +
-##      31 StaticBody3D y NINGÚN nodo Cyclops (29 en su sesión:
+##   1. la zona llega como malla estándar: 32 MeshInstance3D +
+##      32 StaticBody3D y NINGÚN nodo Cyclops (29 en su sesión:
 ##      el sello del paso J<->K se retiró en la sesión de la
 ##      Zona K; en la de la Zona L se retiró el sello J<->L y
 ##      se abrió la boca de conducto del cuarto técnico; +2 con
@@ -104,10 +104,10 @@ func _ready() -> void:
 	var zone_j: Node = level.get_node_or_null("ZoneJ")
 	_assert.check(zone_j != null, "zona J: el nivel instancia ZoneJ")
 	if zone_j:
-		_assert.check_eq(_count_class(zone_j, "MeshInstance3D"), 31,
-			"zona J: 31 MeshInstance3D estándar (el sello J<->K se retiró con la Zona K; con la Zona L se retiró el J<->L y se abrió la boca de conducto; +2 filas transversales del callejón, mínimos M6/M7)")
-		_assert.check_eq(_count_class(zone_j, "StaticBody3D"), 31,
-			"zona J: 31 StaticBody3D estándar")
+		_assert.check_eq(_count_class(zone_j, "MeshInstance3D"), 32,
+			"zona J: 32 MeshInstance3D estándar (el sello J<->K se retiró con la Zona K; con la Zona L se retiró el J<->L y se abrió la boca de conducto; +2 filas transversales del callejón, mínimos M6/M7; +1 neto: el muro sur del despacho se segmenta para el vano de la puerta de bóveda de su aparición y el panel macizo sale — la puerta articulada la pone BankerPresentation)")
+		_assert.check_eq(_count_class(zone_j, "StaticBody3D"), 32,
+			"zona J: 32 StaticBody3D estándar")
 		var cyclops_left := 0
 		for n in zone_j.find_children("*", "", true, false):
 			if n is CyclopsBlock:
@@ -194,9 +194,13 @@ func _ready() -> void:
 		"zona J: la puerta sellable F<->J es transitable de vuelta")
 
 	# --- 6: el despacho, SELLADO -----------------------------------------
+	# El vano de la puerta existe desde la aparición del
+	# Banquero, pero su bloqueo runtime (BankerPresentation)
+	# detiene al cuerpo en la misma cara de siempre: para el
+	# jugador el despacho sigue sellado.
 	var fin_panel := await _push(Vector3(0, 0.9, -40), Vector3(0, 0, -1), 150)
 	_assert.check(fin_panel.z >= -41.65 and fin_panel.z <= -41.35,
-		"zona J: el panel de la bóveda detiene al cuerpo en su cara (z=%.2f)" % fin_panel.z)
+		"zona J: la puerta de bóveda (su bloqueo) detiene al cuerpo en su cara (z=%.2f)" % fin_panel.z)
 	var fin_oficina_sur := await _push(Vector3(3, 0.9, -40), Vector3(0, 0, -1), 150)
 	_assert.check(fin_oficina_sur.z >= -41.85 and fin_oficina_sur.z <= -41.55,
 		"zona J: el muro sur del despacho detiene al cuerpo en su cara (z=%.2f)" % fin_oficina_sur.z)

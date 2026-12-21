@@ -1074,6 +1074,27 @@ else
 	printf "%-16s %10s %7s %7ss %s\n" "test_playtest_fixes" "$PF_PASSES" "0" "$((PF_END - PF_START))" "OK"
 fi
 rm -f "$PF_LOG"
+# La aparición de THE BANKER (Paso 4, OPCIÓN A): su cuerpo
+# sobre el esqueleto base instancia y anima, su puerta tiene
+# los dos estados, la presentación corre de principio a fin
+# sin combate y sin repetir, y la puerta se sella al cierre.
+BK_LOG="$(mktemp)"
+BK_START=$(date +%s)
+timeout 300 "$GODOT" --headless --path . "res://tools/test_banker_presentation.tscn" > "$BK_LOG" 2>&1
+BK_CODE=$?
+BK_END=$(date +%s)
+BK_PASSES=$(grep -c "^PASS " "$BK_LOG" || true)
+BK_FAILS=$(grep -c "^FAIL " "$BK_LOG" || true)
+BK_SCRIPTERR=$(grep -c "SCRIPT ERROR" "$BK_LOG" || true)
+if [ "$BK_CODE" -ne 0 ] || [ "$BK_FAILS" -ne 0 ] || [ "$BK_SCRIPTERR" -ne 0 ]; then
+	printf "%-16s %10s %7s %7ss %s\n" "test_banker_pres" "$((BK_PASSES + BK_FAILS))" "$BK_FAILS" "$((BK_END - BK_START))" "FALLA (exit=$BK_CODE fail=$BK_FAILS script_error=$BK_SCRIPTERR)"
+	cp "$BK_LOG" "/tmp/run_tests-banker.log"
+	echo "  registro de la falla: /tmp/run_tests-banker.log"
+	TOTAL_FAIL=1
+else
+	printf "%-16s %10s %7s %7ss %s\n" "test_banker_pres" "$BK_PASSES" "0" "$((BK_END - BK_START))" "OK"
+fi
+rm -f "$BK_LOG"
 # Locomoción Quaternius del jugador (Paso 4, paso 1 — conectar
 # la locomoción al jugador): el cuerpo animado responde al
 # estado real del controlador (Idle/Walk/Jog/Sprint/Crouch) y
