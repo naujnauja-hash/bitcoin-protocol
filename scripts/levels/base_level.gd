@@ -343,9 +343,16 @@ func _input(event: InputEvent) -> void:
 		_try_emp()
 	elif event.is_action_pressed("flipper"):
 		_try_flipper()
-	elif event.is_action_pressed("weapon_charge"):
+	# El eje de «weapon_charge» es también el de «weapon_aim»
+	# (L2/LT, decisión de Sr. Stone 2026-12-21): la REGLA DE LA
+	# MANO decide — con una pistola en la mano, L2 apunta y la
+	# carga de LA HALVIN-GUN no se atiende en ese gesto; con
+	# cualquier otra pieza en la mano, L2 carga como siempre.
+	elif event.is_action_pressed("weapon_charge") \
+			and not _hand_is_pistol():
 		_try_charge_start()
-	elif event.is_action_released("weapon_charge"):
+	elif event.is_action_released("weapon_charge") \
+			and not _hand_is_pistol():
 		_try_charge_release()
 	else:
 		_handle_level_input(event)
@@ -791,6 +798,13 @@ func _apply_director() -> void:
 
 func _physics_process(delta: float) -> void:
 	_tick_level_systems(delta)
+	# Apuntar con las pistolas (decisión 2026-12-21): la mano
+	# del bloque alimenta al controlador (aim_pistol_in_hand) y
+	# la retícula del HUD sigue el estado vivo de apuntar.
+	if _player:
+		_player.set("aim_pistol_in_hand", _hand_is_pistol())
+		if _hud:
+			_hud.set_aim_reticle(bool(_player.get("is_aiming")))
 	# Protocol Loop fase 3: detectar el fin de una persecución para
 	# poder registrar el escondite inmediato posterior (12 s).
 	if _bank:
@@ -1674,6 +1688,16 @@ func _arsenal_snapshot() -> Array:
 ## su sistema de arsenal. Vacío = sin efecto.
 func _on_wheel_piece_selected(_piece: String) -> void:
 	pass
+
+
+## ¿Lleva el jugador una PISTOLA en la mano ahora mismo?
+## (decisión de Sr. Stone, 2026-12-21: apuntar con L2 es de
+## las pistolas — PEACEMAKER/GHOST). Lo decide el sistema de
+## arsenal de cada bloque; por defecto, ninguna: en los bloques
+## sin ese sistema el gesto de L2 sigue siendo solo la carga
+## de LA HALVIN-GUN y apuntar no hace nada.
+func _hand_is_pistol() -> bool:
+	return false
 
 
 ## Efecto propio de un EMP recién activado en `pos`.

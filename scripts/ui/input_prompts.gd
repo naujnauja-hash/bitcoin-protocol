@@ -84,6 +84,16 @@ const _KEY_DISPLAY := {
 	"ESCAPE": "ESC",
 }
 
+## Nombres de los botones del ratón para la familia teclado:
+## una acción sin tecla pero con clic (p. ej. «weapon_aim»,
+## clic derecho, decisión de Sr. Stone 2026-12-21) se nombra
+## por su botón en vez de caer al nombre interno de la acción.
+const _MOUSE_DISPLAY := {
+	1: "Clic izquierdo",
+	2: "Clic derecho",
+	3: "Clic central",
+}
+
 ## Nombres de botón por familia (vocabulario de presentación;
 ## índices = JoyButton de Godot). Solo se nombran los botones
 ## que el mapa de controles usa; el resto cae a «Botón N».
@@ -169,6 +179,9 @@ static func note_event(event: InputEvent) -> void:
 
 ## Etiqueta de teclado de una acción: su tecla física según el
 ## InputMap («E», «R», «F»…; nombres largos en mayúsculas).
+## Sin tecla, cae al botón del ratón si la acción tiene uno
+## («weapon_aim» = clic derecho); sin ninguno de los dos, al
+## nombre interno de la acción, como hasta ahora.
 static func keyboard_label(action: String) -> String:
 	for ev in InputMap.action_get_events(action):
 		if ev is InputEventKey:
@@ -179,6 +192,11 @@ static func keyboard_label(action: String) -> String:
 			var shown := text.to_upper() if text.length() > 1 \
 				else text
 			return String(_KEY_DISPLAY.get(shown, shown))
+	for ev in InputMap.action_get_events(action):
+		if ev is InputEventMouseButton:
+			var idx := (ev as InputEventMouseButton).button_index
+			if _MOUSE_DISPLAY.has(idx):
+				return String(_MOUSE_DISPLAY[idx])
 	return action
 
 

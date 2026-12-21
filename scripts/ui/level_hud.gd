@@ -15,6 +15,7 @@ var _hack: Label
 var _message: Label
 var _big: Label
 var _proximity: Label
+var _aim_reticle: Label
 
 
 static func version_string() -> String:
@@ -40,6 +41,26 @@ func setup(hud: CanvasLayer) -> void:
 	_proximity.add_theme_color_override("font_color",
 		Color(0.85, 0.9, 1.0))
 	hud.add_child(_proximity)
+	# Retícula de puntería (decisión de Sr. Stone, 2026-12-21:
+	# apuntar con las pistolas enseña la mira): una cruz en el
+	# centro exacto de la pantalla, creada aquí por el mismo
+	# motivo que la de proximidad — no tocar las escenas ni la
+	# huella dorada. Solo se ve mientras el jugador apunta.
+	_aim_reticle = Label.new()
+	_aim_reticle.name = "AimReticleLabel"
+	_aim_reticle.text = "+"
+	_aim_reticle.set_anchors_preset(Control.PRESET_CENTER)
+	_aim_reticle.offset_left = -24.0
+	_aim_reticle.offset_top = -24.0
+	_aim_reticle.offset_right = 24.0
+	_aim_reticle.offset_bottom = 24.0
+	_aim_reticle.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_aim_reticle.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_aim_reticle.add_theme_font_size_override("font_size", 30)
+	_aim_reticle.add_theme_color_override("font_color",
+		Color(1.0, 1.0, 1.0, 0.9))
+	_aim_reticle.visible = false
+	hud.add_child(_aim_reticle)
 
 
 func set_objective(text: String) -> void:
@@ -75,6 +96,13 @@ func set_hack(text: String) -> void:
 func set_proximity(text: String) -> void:
 	if _proximity:
 		_proximity.text = text
+
+
+## Retícula de puntería: visible solo mientras el jugador
+## apunta con una pistola (decisión 2026-12-21).
+func set_aim_reticle(active: bool) -> void:
+	if _aim_reticle:
+		_aim_reticle.visible = active
 
 
 func show_big(text: String) -> void:
