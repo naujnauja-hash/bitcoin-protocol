@@ -14,6 +14,11 @@ extends RefCounted
 const MENU_SCENE := "res://scenes/main/main.tscn"
 const TRANSITION_SCENE := "res://scenes/main/transition.tscn"
 const SAVE_PATH := "user://bitcoin_protocol_campaign.json"
+## El tramo de llegada al Bloque 001 (calle → Miss Bunny →
+## portón → Salón Redondo → puerta del Banco): la APERTURA del
+## bloque, no un nivel — sin killer ni cuota (decisión de
+## Sr. Stone, 2026-12-20; su escena ya trae NEXT_SCENE al 001).
+const ARRIVAL_001_SCENE := "res://scenes/levels/arrival_001.tscn"
 
 ## Resultado del último escape registrado (de Campaign.complete_block).
 static var completed_block := 0
@@ -47,6 +52,17 @@ static func scene_for_block(n: int) -> String:
 	if info.is_empty():
 		return ""
 	return String(info.get("scene", ""))
+
+
+## Escena de ENTRADA a un bloque desde el menú: entrar al 001 es
+## cruzar su tramo de llegada (la apertura del bloque, que al
+## cruzar la puerta del Banco carga el propio 001); cualquier
+## otro bloque se entra directo a su escena, y un bloque sin
+## escena construida devuelve "" igual que scene_for_block.
+static func entry_scene_for_block(n: int) -> String:
+	if n == 1:
+		return ARRIVAL_001_SCENE
+	return scene_for_block(n)
 
 
 ## Carga el estado persistido de la campaña (sin guardado = partida
