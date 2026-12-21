@@ -103,6 +103,18 @@ func _ready() -> void:
 		"R2", "avisos: disparar en PlayStation = R2 (gatillo)")
 	_assert.check_eq(InputPrompts.label_for_action("weapon_fire", XB),
 		"RT", "avisos: disparar en Xbox = RT (gatillo)")
+	_assert.check_eq(InputPrompts.label_for_action("weapon_fire", KB),
+		"V", "avisos: disparar en teclado = V (sin cambio)")
+	# Apuntar (decisión de Sr. Stone, 2026-12-21): el mismo
+	# gatillo izquierdo que la carga, nombrado por familia; en
+	# teclado la acción no tiene tecla — su glifo es el botón
+	# del ratón (clic derecho), no el nombre interno.
+	_assert.check_eq(InputPrompts.label_for_action("weapon_aim", PS),
+		"L2", "avisos: apuntar en PlayStation = L2 (gatillo)")
+	_assert.check_eq(InputPrompts.label_for_action("weapon_aim", XB),
+		"LT", "avisos: apuntar en Xbox = LT (gatillo)")
+	_assert.check_eq(InputPrompts.label_for_action("weapon_aim", KB),
+		"Clic derecho", "avisos: apuntar en teclado = clic derecho (ratón)")
 	_assert.check_eq(InputPrompts.label_for_action("jump", PS),
 		"✕", "avisos: brincar en PlayStation = ✕ (botón 0)")
 	_assert.check_eq(InputPrompts.label_for_action("jump", XB),

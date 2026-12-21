@@ -443,6 +443,27 @@ else
 	printf "%-16s %10s %7s %7ss %s\n" "test_zone_b" "$ZB_PASSES" "0" "$((ZB_END - ZB_START))" "OK"
 fi
 rm -f "$ZB_LOG"
+# Vestido de la Zona C (Etapa 5 del Bloque 001): nodo de vestido
+# presente con su densidad, cero cuerpos físicos nuevos, placa del
+# taller, zona de sonido intacta y el pasillo caminable del salón a
+# la zona oscura, con el muro oeste deteniendo al cuerpo en su cara.
+ZC_LOG="$(mktemp)"
+ZC_START=$(date +%s)
+timeout 300 "$GODOT" --headless --path . "res://tools/test_zone_c.tscn" > "$ZC_LOG" 2>&1
+ZC_CODE=$?
+ZC_END=$(date +%s)
+ZC_PASSES=$(grep -c "^PASS " "$ZC_LOG" || true)
+ZC_FAILS=$(grep -c "^FAIL " "$ZC_LOG" || true)
+ZC_SCRIPTERR=$(grep -c "SCRIPT ERROR" "$ZC_LOG" || true)
+if [ "$ZC_CODE" -ne 0 ] || [ "$ZC_FAILS" -ne 0 ] || [ "$ZC_SCRIPTERR" -ne 0 ]; then
+	printf "%-16s %10s %7s %7ss %s\n" "test_zone_c" "$((ZC_PASSES + ZC_FAILS))" "$ZC_FAILS" "$((ZC_END - ZC_START))" "FALLA (exit=$ZC_CODE fail=$ZC_FAILS script_error=$ZC_SCRIPTERR)"
+	cp "$ZC_LOG" "/tmp/run_tests-zone_c.log"
+	echo "  registro de la falla: /tmp/run_tests-zone_c.log"
+	TOTAL_FAIL=1
+else
+	printf "%-16s %10s %7s %7ss %s\n" "test_zone_c" "$ZC_PASSES" "0" "$((ZC_END - ZC_START))" "OK"
+fi
+rm -f "$ZC_LOG"
 # Caminabilidad de la Zona I (Etapa 1 del Bloque 001): malla
 # estándar sin Cyclops, puertas H<->I, vano E<->I, cuarto de bombas,
 # muros que detienen en su cara y navmesh muelle->vaso.
@@ -1270,6 +1291,29 @@ else
 	printf "%-16s %10s %7s %7ss %s\n" "test_arrival_001" "$TA_PASSES" "0" "$((TA_END - TA_START))" "OK"
 fi
 rm -f "$TA_LOG"
+# Apuntar con las pistolas (decisión de Sr. Stone, 2026-12-21:
+# L2 apunta, R2 dispara): sin pistola en mano el gesto no hace
+# nada; con pistola, el estado de apuntar entra y sale, la
+# cámara se cierra sobre el hombro y vuelve, la velocidad
+# queda topada a caminar y la retícula del HUD se enciende y
+# se apaga.
+AIM_LOG="$(mktemp)"
+AIM_START=$(date +%s)
+timeout 120 "$GODOT" --headless --path . "res://tools/test_aim.tscn" > "$AIM_LOG" 2>&1
+AIM_CODE=$?
+AIM_END=$(date +%s)
+AIM_PASSES=$(grep -c "^PASS " "$AIM_LOG" || true)
+AIM_FAILS=$(grep -c "^FAIL " "$AIM_LOG" || true)
+AIM_SCRIPTERR=$(grep -c "SCRIPT ERROR" "$AIM_LOG" || true)
+if [ "$AIM_CODE" -ne 0 ] || [ "$AIM_FAILS" -ne 0 ] || [ "$AIM_SCRIPTERR" -ne 0 ]; then
+	printf "%-16s %10s %7s %7ss %s\n" "test_aim" "$((AIM_PASSES + AIM_FAILS))" "$AIM_FAILS" "$((AIM_END - AIM_START))" "FALLA (exit=$AIM_CODE fail=$AIM_FAILS script_error=$AIM_SCRIPTERR)"
+	cp "$AIM_LOG" "/tmp/run_tests-aim.log"
+	echo "  registro de la falla: /tmp/run_tests-aim.log"
+	TOTAL_FAIL=1
+else
+	printf "%-16s %10s %7s %7ss %s\n" "test_aim" "$AIM_PASSES" "0" "$((AIM_END - AIM_START))" "OK"
+fi
+rm -f "$AIM_LOG"
 if [ "$TOTAL_FAIL" -ne 0 ]; then
 	echo "SUITE: FALLO"
 	exit 1

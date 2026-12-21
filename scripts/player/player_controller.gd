@@ -31,6 +31,11 @@ extends CharacterBody3D
 @export var camera_distance := 3.4
 ## Al esconderse el brazo baja a esta distancia (0 = primera persona).
 @export var camera_hiding_distance := 0.0
+## Al apuntar con una pistola (decisión de Sr. Stone, 2026-12-21;
+## DECISION-APUNTAR-L2-DISPARAR-R2-2026-12-21.md) el brazo se
+## cierra sobre el hombro a esta distancia: más cerca que la
+## normal (3,4), sin llegar al cierre del escondite.
+@export var camera_aim_distance := 1.8
 
 @onready var rig: Node3D = $CameraRig
 @onready var spring: SpringArm3D = $CameraRig/SpringArm3D
@@ -76,6 +81,20 @@ var water_noise_bonus := 0.0
 ## vulnerable — se mueve a media velocidad y hace ruido de carga.
 ## Lo fija frankenstein.gd vía _sync_visual.
 var is_charging_weapon := false
+## Apuntar con las pistolas (decisión de Sr. Stone, 2026-12-21;
+## DECISION-APUNTAR-L2-DISPARAR-R2-2026-12-21.md): L2/LT o el
+## clic derecho MANTENIDOS apuntan SOLO si la mano lleva una
+## pistola (PEACEMAKER/GHOST) — la regla de la mano. El nivel
+## fija aim_pistol_in_hand según su sistema de arsenal (como
+## is_charging_weapon, el controlador no conoce el inventario);
+## is_aiming es el estado vivo que de ahí sale: cámara cerrada
+## sobre el hombro, velocidad topada a caminar y retícula en
+## pantalla (la enseña el HUD del nivel). Sin pistola en mano,
+## el gesto no hace nada. Apuntar NO es requisito para
+## disparar: el disparo de siempre funciona igual sin apuntar
+## (interpretación de trabajo registrada en la decisión).
+var aim_pistol_in_hand := false
+var is_aiming := false
 ## Bolsa de monedas de THE BANKER atada a la pierna (Etapa 2 del
 ## Bloque 001): velocidad −40 % y ruido continuo al moverse hasta
 ## cortarla con una hoja. Lo fija CoinBagTrap; el controlador solo
@@ -376,6 +395,13 @@ func _physics_process(delta: float) -> void:
 	# consume igual — no se guarda para después).
 	_hit_burst_left = maxf(_hit_burst_left - delta, 0.0)
 	_land_noise_left = maxf(_land_noise_left - delta, 0.0)
+	# Apuntar (decisión 2026-12-21): el estado se calcula aquí,
+	# antes de las salidas tempranas, para que esconderse, entrar
+	# en un conducto o saltar una ventana lo apaguen solos — en
+	# esos estados la mano no está en la pistola.
+	is_aiming = aim_pistol_in_hand \
+		and Input.is_action_pressed("weapon_aim") \
+		and not is_hiding and not in_duct and not is_vaulting
 	if is_vaulting:
 		# Saltando una ventana: el sistema conduce el cuerpo
 		# por la trayectoria; el input no se lee (compromiso
@@ -405,6 +431,10 @@ func _physics_process(delta: float) -> void:
 	_update_stamina(delta, moving)
 	is_running = Input.is_action_pressed("run") and not is_crouching \
 		and moving and not is_exhausted and stamina > 0.0
+	# Apuntando no se corre (decisión 2026-12-21): el paso es el
+	# de caminar, también para el ruido y la animación.
+	if is_aiming:
+		is_running = false
 
 	var speed := walk_speed
 	if is_running:
@@ -422,6 +452,10 @@ func _physics_process(delta: float) -> void:
 	speed *= health_speed_mult()
 	if _hit_burst_left > 0.0:
 		speed *= HIT_BURST_MULT
+	# Tope final del apuntar (decisión 2026-12-21): ni el impulso
+	# tras un golpe pasa de caminar mientras la pistola apunta.
+	if is_aiming:
+		speed = minf(speed, walk_speed)
 	# Movimiento relativo a la cámara (solo su yaw, sin inclinación).
 	var cam_basis := Basis(Vector3.UP, _yaw)
 	var direction := (cam_basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
@@ -463,7 +497,13 @@ func _update_camera(delta: float) -> void:
 	_rig_height = lerpf(_rig_height, target_height, 1.0 - exp(-8.0 * delta))
 	rig.position.y = _rig_height
 
-	var target_dist := camera_hiding_distance if is_hiding else camera_distance
+	# Distancia según estado: escondido manda (cierre total);
+	# apuntando, el brazo se cierra sobre el hombro.
+	var target_dist := camera_distance
+	if is_aiming:
+		target_dist = camera_aim_distance
+	if is_hiding:
+		target_dist = camera_hiding_distance
 	spring.spring_length = lerpf(spring.spring_length, target_dist,
 		1.0 - exp(-7.0 * delta))
 	var hit := spring.get_hit_length()
@@ -557,4 +597,7 @@ func get_current_speed() -> float:
 	base *= health_speed_mult()
 	if _hit_burst_left > 0.0:
 		base *= HIT_BURST_MULT
+	# El mismo tope del apuntar que aplica _physics_process.
+	if is_aiming:
+		base = minf(base, walk_speed)
 	return base
