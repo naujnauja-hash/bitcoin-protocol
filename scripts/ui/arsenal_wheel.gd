@@ -34,6 +34,7 @@ const PIECE_NAMES := {
 	"peacemaker": "PEACEMAKER",
 	"emp": "EMP",
 	"flipper": "FLIPPER",
+	"bala_dorada": "BALA DORADA",
 }
 const COLOR_OWNED := Color(0.85, 0.9, 1.0)
 const COLOR_LOCKED := Color(0.35, 0.38, 0.4)
@@ -46,6 +47,11 @@ var _snapshot: Array = []
 var _labels := {}
 var _center_label: Label = null
 var _hint_label: Label = null
+## Orden VIVO de los huecos: el del snapshot al abrir. Sin la
+## bala dorada son los cinco de siempre; con ella en el bolsillo
+## entra un sexto hueco (la rueda la muestra solo cuando se
+## tiene — decisión 2026-12-20).
+var _order: Array = []
 
 
 func _init() -> void:
@@ -79,29 +85,57 @@ func _ready() -> void:
 	_hint_label.position = Vector2(190, 226)
 	_hint_label.size = Vector2(180, 24)
 	ring.add_child(_hint_label)
-	for i in ArsenalSystem.WHEEL_ORDER.size():
-		var piece := String(ArsenalSystem.WHEEL_ORDER[i])
+	# Etiquetas para los cinco huecos fijos y para el hueco
+	# condicional de la bala dorada: su posición se calcula al
+	# abrir, según el orden vivo (cinco o seis sectores).
+	var all_pieces: Array = ArsenalSystem.WHEEL_ORDER.duplicate()
+	all_pieces.append(ArsenalSystem.GOLDEN_PIECE)
+	for piece in all_pieces:
 		var lab := Label.new()
 		lab.name = "Wheel_" + piece
 		lab.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		lab.add_theme_font_size_override("font_size", 17)
-		var ang := -PI / 2.0 + TAU * float(i) / float(ArsenalSystem.WHEEL_ORDER.size())
-		var pos := Vector2(280, 210) + Vector2(cos(ang), sin(ang)) * WHEEL_RADIUS
-		lab.position = pos - Vector2(110, 22)
 		lab.size = Vector2(220, 44)
+		lab.visible = false
 		ring.add_child(lab)
 		_labels[piece] = lab
+
+
+## Coloca las etiquetas según el orden vivo: tantos sectores
+## como piezas trae el snapshot, la primera arriba y el resto
+## en sentido horario. Las piezas fuera del snapshot se ocultan.
+func _layout_labels() -> void:
+	for piece in _labels.keys():
+		(_labels[piece] as Label).visible = false
+	for i in _order.size():
+		var piece := String(_order[i])
+		var lab := _labels.get(piece) as Label
+		if lab == null:
+			continue
+		var ang := -PI / 2.0 + TAU * float(i) / float(_order.size())
+		var pos := Vector2(280, 210) + Vector2(cos(ang), sin(ang)) * WHEEL_RADIUS
+		lab.position = pos - Vector2(110, 22)
+		lab.visible = true
 
 
 ## Abre la rueda con la foto del arsenal. La pieza destacada al
 ## abrir es la seleccionada del snapshot (o la primera propia).
 func open_wheel(snapshot: Array) -> void:
 	_snapshot = snapshot
+	_order = []
+	for entry in _snapshot:
+		_order.append(String(entry.get("piece", "")))
+	_layout_labels()
 	highlighted = ""
+	# Con la dorada cargada, DOS entradas salen seleccionadas (la
+	# pistola que la lleva y la propia bala): manda la bala, que
+	# es lo que hay en la mano — por eso se sigue recorriendo
+	# hasta ella en vez de parar en la primera.
 	for entry in _snapshot:
 		if bool(entry.get("selected", false)) and bool(entry.get("owned", false)):
 			highlighted = String(entry.get("piece", ""))
-			break
+			if highlighted == ArsenalSystem.GOLDEN_PIECE:
+				break
 	if highlighted == "":
 		for entry in _snapshot:
 			if bool(entry.get("owned", false)):
@@ -138,10 +172,12 @@ func close_wheel(confirm: bool) -> String:
 func highlight_from_vector(v: Vector2) -> String:
 	if v.length() < DEAD_ZONE:
 		return highlighted
+	if _order.is_empty():
+		return highlighted
 	var a := wrapf(atan2(v.y, v.x) + PI / 2.0, 0.0, TAU)
-	var sector := TAU / float(ArsenalSystem.WHEEL_ORDER.size())
-	var idx := int(floor((a + sector / 2.0) / sector)) % ArsenalSystem.WHEEL_ORDER.size()
-	highlighted = String(ArsenalSystem.WHEEL_ORDER[idx])
+	var sector := TAU / float(_order.size())
+	var idx := int(floor((a + sector / 2.0) / sector)) % _order.size()
+	highlighted = String(_order[idx])
 	_refresh()
 	return highlighted
 
