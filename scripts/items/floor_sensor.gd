@@ -29,6 +29,9 @@ extends Node3D
 
 ## Segundos agachado junto a la consola para desactivar (#29).
 const DISABLE_TIME := 4.0
+## Segundos que dura el parpadeo del golpe EMP en el piloto
+## (capa visible, DECISION-EMP-ANIMACION-RADIO-2026-12-21).
+const HIT_FLASH_TIME := 0.6
 ## Quietud que despierta a un sensor cercano (#26).
 const STILL_WAKE_TIME := 60.0
 ## Radio en el que la quietud prolongada despierta al sensor.
@@ -70,6 +73,8 @@ var still_time := 0.0
 var steps_registered := 0
 ## Segundos de apagado por EMP que quedan (0 = sensor activo).
 var emp_disabled_remaining := 0.0
+## Segundos de parpadeo del golpe EMP que quedan (0 = sin golpe).
+var emp_hit_flash_remaining := 0.0
 
 var _was_inside := false
 var _pilot_mat: StandardMaterial3D = null
@@ -154,13 +159,41 @@ func is_emp_disabled() -> bool:
 	return emp_disabled_remaining > 0.0
 
 
+## Reacción visible al golpe del EMP (gancho genérico de la
+## DECISION-EMP-ANIMACION-RADIO-2026-12-21: lo llama el
+## dispositivo EMP sobre cada blanco que desactiva; los drones
+## lo implementarán igual cuando entren en el tramo del
+## Watcher). El piloto parpadea con destellos rápidos durante
+## HIT_FLASH_TIME y después queda atenuado mientras dure el
+## apagado — el paso a desactivado se ve, no solo se sabe.
+## Las chispas en la posición las pone el propio EMP (genéricas
+## para todo blanco); esto es la reacción propia del sensor.
+func play_emp_hit_visual() -> void:
+	emp_hit_flash_remaining = HIT_FLASH_TIME
+
+
+## ¿Está el sensor mostrando el golpe del EMP ahora mismo?
+func is_showing_emp_hit() -> bool:
+	return emp_hit_flash_remaining > 0.0
+
+
 func _process(delta: float) -> void:
 	if emp_disabled_remaining > 0.0:
 		emp_disabled_remaining = maxf(
 			emp_disabled_remaining - delta, 0.0)
+	if emp_hit_flash_remaining > 0.0:
+		emp_hit_flash_remaining = maxf(
+			emp_hit_flash_remaining - delta, 0.0)
 	if _pilot_mat != null:
-		_pilot_mat.emission_energy_multiplier = \
-			0.15 if is_emp_disabled() else 1.5
+		if emp_hit_flash_remaining > 0.0:
+			# Parpadeo del golpe: destellos rápidos encendido/
+			# apagado mientras dura la reacción.
+			var phase := int(emp_hit_flash_remaining * 20.0) % 2
+			_pilot_mat.emission_energy_multiplier = \
+				2.6 if phase == 0 else 0.05
+		else:
+			_pilot_mat.emission_energy_multiplier = \
+				0.15 if is_emp_disabled() else 1.5
 
 
 ## Comprueba un cuerpo que cruza la zona. Dispara UNA vez por

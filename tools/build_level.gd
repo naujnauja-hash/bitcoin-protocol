@@ -830,6 +830,85 @@ func _dress_zone_b(level: Node3D) -> void:
 	_dust(root, Vector3(-19.5, 5.6, -22.5))
 
 
+func _dress_zone_c(level: Node3D) -> void:
+	# Vestido de la Zona C · WEST HALL (Etapa 5, estándar aprobado
+	# 2026-12-20): el pasillo oeste del taller y la zona oscura
+	# (x en [-28.5, -10.5], z en [-16.5, 16.5], muros de 12 m).
+	# TODO el vestido es VISUAL y va pegado a los muros o al techo:
+	# el pasillo es ruta de loop y de sigilo entre el salón y el
+	# anillo L; ni su geometría, ni sus colisiones ni su
+	# navegación cambian — ningún cuerpo nuevo.
+	var root := Node3D.new()
+	root.name = "ZoneCDressing"
+	level.add_child(root)
+	var hormigon: Material = load("res://assets/materials/muelle/mat_hormigon_frio.tres")
+	var acero: Material = load("res://assets/materials/muelle/mat_acero_oscuro.tres")
+	var dark := _mat(Color(0.05, 0.06, 0.07), Color(0, 0, 0), 0.0, 0.5)
+	var sign_panel := _mat(Color(0.05, 0.065, 0.08), Color(0.35, 0.48, 0.62), 0.5, 0.3)
+	var lamp_panel := _mat(Color(0.10, 0.11, 0.12), Color(0.8, 0.9, 1.0), 1.5)
+	var marking := _mat(Color(0.30, 0.32, 0.30))
+	var shaft_mat := StandardMaterial3D.new()
+	shaft_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	shaft_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	shaft_mat.albedo_color = Color(0.66, 0.80, 0.73, 0.045)
+	shaft_mat.depth_draw_mode = BaseMaterial3D.DEPTH_DRAW_DISABLED
+
+	# --- Techo: el pasillo deja de abrirse al vacío -------------------
+	_visual_box(root, Vector3(18.5, 0.4, 33.5), Vector3(-19.5, 12.2, 0), hormigon)
+	for bx in [-26.0, -19.5, -13.0]:
+		_visual_box(root, Vector3(0.8, 1.1, 32.5), Vector3(bx, 11.45, 0), acero)
+	for bz in [-12.0, 0.0, 12.0]:
+		_visual_box(root, Vector3(17.5, 1.1, 0.8), Vector3(-19.5, 11.45, bz), acero)
+	_visual_box(root, Vector3(3.2, 0.12, 1.1), Vector3(-19.5, 11.96, 0), lamp_panel)
+
+	# --- Servicios del muro oeste: la red que alimenta el taller ------
+	# Carreras contra la cara del muro (x = -28.0) con bajantes
+	# valvulados: es la red de servicio del pasillo y del taller.
+	_pipe(root, "z", Vector2(-27.82, 3.4), -16.0, 16.0, 0.13, acero)
+	_pipe(root, "z", Vector2(-27.88, 2.95), -16.0, 16.0, 0.09, acero)
+	for dz in [-12.0, 12.0]:
+		_pipe(root, "y", Vector2(-27.82, dz), 0.3, 3.4, 0.13, acero, false)
+		_elbow(root, 0.14, Vector3(-27.82, 3.4, dz), acero)
+		_valve(root, Vector3(-27.82, 1.4, dz), Vector3(1, 0, 0), acero)
+	# Carrera del muro sur (cara z = 16.0) con sus dos bajantes.
+	_pipe(root, "x", Vector2(3.1, 15.82), -28.0, -11.0, 0.13, acero)
+	for dx in [-27.0, -12.0]:
+		_pipe(root, "y", Vector2(dx, 15.82), 0.3, 3.1, 0.13, acero, false)
+		_elbow(root, 0.14, Vector3(dx, 3.1, 15.82), acero)
+		_valve(root, Vector3(dx, 1.4, 15.82), Vector3(0, 0, -1), acero)
+	# Conducto de ventilación sobre el muro oeste, con difusores.
+	_visual_box(root, Vector3(1.1, 0.8, 20.0), Vector3(-27.55, 10.35, 0), acero)
+	for dz2 in [-12.0, -4.0, 4.0, 12.0]:
+		_visual_box(root, Vector3(0.95, 0.55, 1.4), Vector3(-27.55, 9.75, dz2), acero)
+		_visual_cyl(root, 0.025, 1.3, Vector3(-27.55, 11.35, dz2), acero)
+
+	# --- El taller: bandeja de cables y placa de trabajo ---------------
+	# Bandeja sobre la estación del taller (muro oeste, z = -8) con
+	# sus cajas de conexión: la alimentación del banco de trabajo.
+	_visual_box(root, Vector3(0.55, 0.18, 7.5), Vector3(-27.7, 2.92, -8), acero)
+	for dz3 in [-11.0, -8.0, -5.0]:
+		_visual_box(root, Vector3(0.35, 0.4, 0.5), Vector3(-27.68, 2.68, dz3), dark)
+	# Placa de trabajo ante el taller: el suelo reforzado del banco.
+	var placa := _visual_box(root, Vector3(3.6, 0.012, 4.6), Vector3(-26.2, 0.012, -8), dark)
+	placa.name = "PlacaTallerC"
+
+	# --- Suelo: retícula de paneles y carriles del paso -----------------
+	for gz in [-12.0, -6.0, 6.0, 12.0]:
+		_visual_box(root, Vector3(17.0, 0.006, 0.06), Vector3(-19.5, 0.014, gz), marking)
+	for mx in [-27.8, -11.2]:
+		_visual_box(root, Vector3(0.14, 0.006, 32.0), Vector3(mx, 0.014, 0), marking)
+
+	# --- Señalética fría del Banco --------------------------------------
+	_sign(root, "WEST HALL · C", Vector3(-27.94, 3.9, -6), 90.0, Vector2(5.0, 0.9), 96, sign_panel)
+	_sign(root, "TALLER · MANTENIMIENTO", Vector3(-19.5, 3.1, 15.94), 180.0, Vector2(4.2, 0.85), 96, sign_panel)
+
+	# --- Atmósfera --------------------------------------------------------
+	_caged_lamp(root, Vector3(-24, 8.3, -8), 11.9, lamp_panel, acero)
+	_caged_lamp(root, Vector3(-15, 8.3, 8), 11.9, lamp_panel, acero)
+	_light_shaft(root, Vector3(-19.5, 5.8, 0), shaft_mat)
+	_dust(root, Vector3(-19.5, 5.6, 0))
+
+
 # --- Escena del jugador -------------------------------------------------------
 
 func _build_player() -> Node3D:
@@ -2056,6 +2135,13 @@ func _build_level() -> Node3D:
 	# ver _dress_zone_b). Solo visual, pegado a muros y techo: las
 	# rutas entre racks y la navegación de la sala no se tocan.
 	_dress_zone_b(level)
+
+	# Vestido completo de la Zona C (Etapa 5: techo, red de servicio
+	# del taller, conducto de ventilación, placa de trabajo,
+	# señalética y atmósfera — ver _dress_zone_c). Solo visual,
+	# pegado a muros y techo: las rutas de loop y la zona oscura
+	# del pasillo no se tocan.
+	_dress_zone_c(level)
 
 	# HUD (nombres fijos: los lee level_01.gd)
 	var canvas := CanvasLayer.new()
