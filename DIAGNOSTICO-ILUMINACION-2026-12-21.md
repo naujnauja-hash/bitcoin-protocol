@@ -108,12 +108,17 @@ el carácter del Banco; lo que faltaba era luz que devolver).
 
 | Encuadre | Luma antes | Luma después | % casi negro antes | % casi negro después |
 |---|---|---|---|---|
-| 01 · Zona H — recepción | 0,133 | **0,227** | 30,8 % | **1,0 %** |
-| 02 · Pasillo A | 0,094 | **0,160** | 38,8 % | 26,2 % |
-| 03 · Sala B — servidores | 0,085 | **0,169** | 39,9 % | **4,8 %** |
-| 04 · Sala central F/G | 0,057 | **0,135** | 54,4 % | **2,3 %** |
-| 05 · Archivo J | 0,070 | **0,151** | 19,4 % | **0,0 %** |
-| 06 · Tesorería K | 0,087 | **0,170** | 11,6 % | **2,3 %** |
+| 01 · Zona H — recepción | 0,133 | **0,224** | 30,8 % | **1,0 %** |
+| 02 · Pasillo A | 0,094 | **0,157** | 38,8 % | 26,3 % |
+| 03 · Sala B — servidores | 0,085 | **0,162** | 39,9 % | **4,8 %** |
+| 04 · Sala central F/G | 0,057 | **0,134** | 54,4 % | **2,3 %** |
+| 05 · Archivo J | 0,070 | **0,147** | 19,4 % | **0,0 %** |
+| 06 · Tesorería K | 0,087 | **0,167** | 11,6 % | **2,3 %** |
+
+(Medición final re-hecha sobre el árbol ya mergeado con la `main`
+del 2026-12-21 — Zona C vestida, EMP visible y apuntar L2/R2 —:
+los valores se sostienen; la escena mergeada conserva además el
+inventario completo de nodos de esa `main`, 1075.)
 
 La luminancia media sube entre ×1,7 y ×2,4 según la sala, y el
 negro casi puro prácticamente desaparece del nivel. Verificado
