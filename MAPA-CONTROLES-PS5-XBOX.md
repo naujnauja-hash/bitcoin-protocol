@@ -18,7 +18,8 @@ genérico). Tabla tal como quedó en `project.godot` y
 | EMP | F | △ | Y |
 | Flipper (dominar un dron) | R | △ | Y |
 | Cargar LA HALVIN-GUN (mantener; soltar = descargar) | Q (mantener) | L2 (mantener; soltar = descargar) | LT (mantener; soltar = descargar) |
-| Disparar arma convencional (GHOST / PEACEMAKER) | V | R2 | RT |
+| Apuntar con la pistola (mantener; solo con pistola en mano) | Clic derecho (mantener) | L2 (mantener) | LT (mantener) |
+| Disparar arma convencional (GHOST / PEACEMAKER) | V / clic izquierdo | R2 | RT |
 | Inventario / Rueda del arsenal (mantener; soltar confirma) | Tab | Panel táctil o L1 | View (⧉) o LB |
 | Pausa | Esc | Options | Menu (☰) |
 
@@ -69,6 +70,32 @@ compartida se mudó otra vez en vez de desaparecer. Ni el EMP
 ni el Flipper se movieron más allá de esta orden; si Sr. Stone
 quiere el Flipper en otro botón, es un cambio de un binding
 como este.
+
+## Apuntar con L2, disparar con R2 (decisión de Sr. Stone, 2026-12-21)
+
+Sr. Stone dictó: «Apuntar con las pistolas L2 y para disparar
+R2» (`DECISION-APUNTAR-L2-DISPARAR-R2-2026-12-21.md`). Entra
+la acción nueva **`weapon_aim`** (mantener): **L2** en
+PlayStation, **LT** en Xbox (eje 4) y **clic derecho** en
+teclado+ratón. Disparar ya era R2/RT y V; gana el **clic
+izquierdo** como alternativa, sin quitar nada.
+
+El eje 4 ya era el de **cargar LA HALVIN-GUN**
+(`weapon_charge`): los dos verbos lo comparten y **la regla
+de la mano decide** — con una pistola en la mano (PEACEMAKER
+o GHOST, según la rueda del arsenal) L2 **apunta**; con
+cualquier otra pieza, L2 **carga** la Halvin como siempre. Es
+el mismo patrón que EMP y Flipper compartiendo △/Y. Sin
+pistola en mano, apuntar no hace nada.
+
+Apuntando: la cámara se cierra sobre el hombro (brazo a
+1,8 m), el paso queda topado a caminar (2,6 m/s) y aparece la
+retícula de puntería. Disparar funciona apuntando o sin
+apuntar (interpretación de trabajo registrada en la
+decisión: apuntar mejora precisión y control, no es
+requisito). Lo verifican `tools/test_aim.gd`, el §10 de la
+prueba de paridad y las etiquetas de `weapon_aim` en
+`tools/test_input_prompts.gd` (L2 / LT / clic derecho).
 
 ## Paridad de la rueda del arsenal (Etapa 3 — cierre, 2026-12-20)
 
