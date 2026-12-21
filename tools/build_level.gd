@@ -750,6 +750,86 @@ func _dress_zone_a(level: Node3D) -> void:
 	_dust(root, Vector3(0, 5.6, 24.5))
 
 
+func _dress_zone_b(level: Node3D) -> void:
+	# Vestido de la Zona B · SERVER ROOM (Etapa 5, estándar aprobado
+	# 2026-12-20): la sala de servidores del NodeB (x en
+	# [-28.5, -10.5], z en [-28.5, -16.5], muros de 12 m).
+	# TODO el vestido es VISUAL y va pegado a los muros o al techo:
+	# la sala es zona de hackeo y de loop entre racks; ni su
+	# geometría, ni sus colisiones ni su navegación cambian —
+	# ningún cuerpo nuevo.
+	var root := Node3D.new()
+	root.name = "ZoneBDressing"
+	level.add_child(root)
+	var hormigon: Material = load("res://assets/materials/muelle/mat_hormigon_frio.tres")
+	var acero: Material = load("res://assets/materials/muelle/mat_acero_oscuro.tres")
+	var dark := _mat(Color(0.05, 0.06, 0.07), Color(0, 0, 0), 0.0, 0.5)
+	var sign_panel := _mat(Color(0.05, 0.065, 0.08), Color(0.35, 0.48, 0.62), 0.5, 0.3)
+	var lamp_panel := _mat(Color(0.10, 0.11, 0.12), Color(0.8, 0.9, 1.0), 1.5)
+	var marking := _mat(Color(0.30, 0.32, 0.30))
+	var shaft_mat := StandardMaterial3D.new()
+	shaft_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	shaft_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	shaft_mat.albedo_color = Color(0.66, 0.80, 0.73, 0.045)
+	shaft_mat.depth_draw_mode = BaseMaterial3D.DEPTH_DRAW_DISABLED
+
+	# --- Techo: la sala deja de abrirse al vacío ----------------------
+	_visual_box(root, Vector3(18.5, 0.4, 12.5), Vector3(-19.5, 12.2, -22.5), hormigon)
+	for bx in [-26.0, -19.5, -13.0]:
+		_visual_box(root, Vector3(0.8, 1.1, 11.5), Vector3(bx, 11.45, -22.5), acero)
+	for bz in [-26.0, -19.0]:
+		_visual_box(root, Vector3(17.5, 1.1, 0.8), Vector3(-19.5, 11.45, bz), acero)
+	_visual_box(root, Vector3(3.2, 0.12, 1.1), Vector3(-19.5, 11.96, -22.5), lamp_panel)
+
+	# --- Refrigeración: la infraestructura que mantiene viva la sala --
+	# Carreras contra el muro norte con bajantes valvulados y carrera
+	# del muro oeste: es la red de frío de los racks del NodeB.
+	_pipe(root, "x", Vector2(3.4, -28.32), -28.0, -11.0, 0.14, acero)
+	_pipe(root, "x", Vector2(2.95, -28.38), -28.0, -11.0, 0.09, acero)
+	_pipe(root, "z", Vector2(-28.32, 3.4), -28.0, -17.0, 0.13, acero)
+	for dx in [-27.5, -11.5]:
+		_pipe(root, "y", Vector2(dx, -28.32), 0.3, 3.4, 0.14, acero, false)
+		_elbow(root, 0.15, Vector3(dx, 3.4, -28.32), acero)
+		_valve(root, Vector3(dx, 1.4, -28.32), Vector3(0, 0, 1), acero)
+	_pipe(root, "y", Vector2(-28.32, -20.0), 0.3, 3.4, 0.13, acero, false)
+	_elbow(root, 0.14, Vector3(-28.32, 3.4, -20.0), acero)
+	_valve(root, Vector3(-28.32, 1.4, -20.0), Vector3(1, 0, 0), acero)
+	# Conducto de ventilación sobre el muro norte, con difusores.
+	_visual_box(root, Vector3(16.0, 0.8, 1.1), Vector3(-19.5, 10.35, -27.6), acero)
+	for dx2 in [-26.0, -21.0, -16.0, -12.0]:
+		_visual_box(root, Vector3(1.4, 0.55, 0.95), Vector3(dx2, 9.75, -27.6), acero)
+		_visual_cyl(root, 0.025, 1.3, Vector3(dx2, 11.35, -27.6), acero)
+	# Unidades de frío (CRAC) como paneles someros contra el muro
+	# oeste: marco y rejilla, sin volumen jugable nuevo.
+	for cz in [-20.5, -24.5]:
+		_visual_box(root, Vector3(0.3, 2.3, 1.9), Vector3(-28.28, 1.15, cz), dark)
+		for i in 5:
+			_visual_box(root, Vector3(0.06, 0.08, 1.6), Vector3(-28.1, 0.5 + i * 0.35, cz), acero)
+
+	# --- Los racks: bandeja de cables sobre la fila del NodeB ---------
+	_visual_box(root, Vector3(11.5, 0.18, 0.55), Vector3(-20, 2.92, -26.5), acero)
+	for dx3 in [-24.0, -20.0, -16.0]:
+		_visual_box(root, Vector3(0.35, 0.4, 0.5), Vector3(dx3, 2.68, -26.5), dark)
+
+	# --- Suelo técnico: pasillo frío y retícula de paneles -------------
+	var placa := _visual_box(root, Vector3(9.0, 0.012, 1.8), Vector3(-20, 0.012, -24.6), dark)
+	placa.name = "PlacaPasilloFrioB"
+	for gx in [-25.0, -21.5, -18.0, -14.5]:
+		_visual_box(root, Vector3(0.06, 0.006, 11.0), Vector3(gx, 0.014, -22.5), marking)
+	for mx in [-27.8, -11.2]:
+		_visual_box(root, Vector3(0.14, 0.006, 11.0), Vector3(mx, 0.014, -22.5), marking)
+
+	# --- Señalética fría del Banco --------------------------------------
+	_sign(root, "SERVER ROOM · B", Vector3(-19.5, 3.9, -28.38), 0.0, Vector2(5.0, 0.9), 96, sign_panel)
+	_sign(root, "REFRIGERACIÓN · NO OBSTRUIR", Vector3(-28.38, 3.1, -22.5), 90.0, Vector2(4.2, 0.85), 96, sign_panel)
+
+	# --- Atmósfera --------------------------------------------------------
+	_caged_lamp(root, Vector3(-24, 8.3, -21), 11.9, lamp_panel, acero)
+	_caged_lamp(root, Vector3(-15, 8.3, -24), 11.9, lamp_panel, acero)
+	_light_shaft(root, Vector3(-19.5, 5.8, -22.5), shaft_mat)
+	_dust(root, Vector3(-19.5, 5.6, -22.5))
+
+
 # --- Escena del jugador -------------------------------------------------------
 
 func _build_player() -> Node3D:
@@ -1970,6 +2050,12 @@ func _build_level() -> Node3D:
 	# señalética y atmósfera — ver _dress_zone_a). Solo visual, pegado
 	# a muros y techo: la ruta del corredor no se toca.
 	_dress_zone_a(level)
+
+	# Vestido completo de la Zona B (Etapa 5: techo, refrigeración,
+	# bandeja de los racks, suelo técnico, señalética y atmósfera —
+	# ver _dress_zone_b). Solo visual, pegado a muros y techo: las
+	# rutas entre racks y la navegación de la sala no se tocan.
+	_dress_zone_b(level)
 
 	# HUD (nombres fijos: los lee level_01.gd)
 	var canvas := CanvasLayer.new()
