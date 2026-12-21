@@ -86,7 +86,9 @@ de la mano decide** — con una pistola en la mano (PEACEMAKER
 o GHOST, según la rueda del arsenal) L2 **apunta**; con
 cualquier otra pieza, L2 **carga** la Halvin como siempre. Es
 el mismo patrón que EMP y Flipper compartiendo △/Y. Sin
-pistola en mano, apuntar no hace nada.
+pistola en mano, apuntar no hace nada. (En teclado no hay
+gesto compartido: Q sigue cargando y el clic derecho apunta,
+y ambos verbos conviven.)
 
 Apuntando: la cámara se cierra sobre el hombro (brazo a
 1,8 m), el paso queda topado a caminar (2,6 m/s) y aparece la

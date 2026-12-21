@@ -344,15 +344,18 @@ func _input(event: InputEvent) -> void:
 	elif event.is_action_pressed("flipper"):
 		_try_flipper()
 	# El eje de «weapon_charge» es también el de «weapon_aim»
-	# (L2/LT, decisión de Sr. Stone 2026-12-21): la REGLA DE LA
-	# MANO decide — con una pistola en la mano, L2 apunta y la
-	# carga de LA HALVIN-GUN no se atiende en ese gesto; con
-	# cualquier otra pieza en la mano, L2 carga como siempre.
+	# (L2/LT, decisión de Sr. Stone 2026-12-21): SOLO en el
+	# mando hay gesto compartido, y ahí la REGLA DE LA MANO
+	# decide — con una pistola en la mano, L2 apunta y la carga
+	# de LA HALVIN-GUN no se atiende en ese gesto; con cualquier
+	# otra pieza, L2 carga como siempre. En teclado no hay
+	# conflicto (Q carga y el clic derecho apunta: gestos
+	# distintos) y ambos verbos quedan vivos como hasta hoy.
 	elif event.is_action_pressed("weapon_charge") \
-			and not _hand_is_pistol():
+			and not _aim_shares_this_event(event):
 		_try_charge_start()
 	elif event.is_action_released("weapon_charge") \
-			and not _hand_is_pistol():
+			and not _aim_shares_this_event(event):
 		_try_charge_release()
 	else:
 		_handle_level_input(event)
@@ -1698,6 +1701,15 @@ func _on_wheel_piece_selected(_piece: String) -> void:
 ## de LA HALVIN-GUN y apuntar no hace nada.
 func _hand_is_pistol() -> bool:
 	return false
+
+
+## ¿Es este evento el gesto COMPARTIDO de L2/LT con una
+## pistola en la mano? Solo el gatillo del mando comparte
+## acción entre cargar y apuntar (ver la puerta en _input);
+## cualquier otro evento (la Q de teclado, p. ej.) no se
+## reparte y sigue su camino de siempre.
+func _aim_shares_this_event(event: InputEvent) -> bool:
+	return event is InputEventJoypadMotion and _hand_is_pistol()
 
 
 ## Efecto propio de un EMP recién activado en `pos`.

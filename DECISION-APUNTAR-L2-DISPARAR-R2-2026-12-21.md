@@ -54,6 +54,10 @@ la mano lleva**:
 - **LA HALVIN-GUN en mano** (o cualquier otra pieza) →
   L2/LT **carga** la Halvin, como hasta hoy.
 
+El reparto es solo del gesto del mando: en teclado no hay
+gesto compartido — **Q sigue cargando y el clic derecho
+apunta**, dos gestos distintos que conviven como siempre.
+
 **Sin pistola en mano, apuntar no hace nada**: ni cámara, ni
 velocidad, ni retícula.
 
