@@ -213,6 +213,17 @@ var _departure_warned := false
 var _arsenal: ArsenalSystem = null
 var _peacemaker: Node = null
 
+## --- Paso 4 · MISS BUNNY: la anfitriona del umbral ----------
+## Su recepción en la Zona H es parte de completar el bloque
+## (GDD §3L y su guion cerrado del 2026-12-19): está EN PERSONA
+## en el punto MissBunnyReception de la escena (0, +30,5), tras
+## su telón rojo, y su bienvenida se registra aquí al terminar.
+## Su presencia en la salida (la Esclusa de la Zona K) es el
+## siguiente paso declarado de su construcción — la directiva
+## de entrada y salida no cambia la lógica de extracción.
+var _miss_bunny: MissBunny = null
+var bunny_reception_done := false
+
 ## --- Cinco computadoras: el sistema de descifrado y su panel ---
 ## El DecryptionSystem (valores en un solo lugar) registra las
 ## pistas del sistema HÍBRIDO a medida que cada terminal se
@@ -327,6 +338,32 @@ func _register_level_systems() -> void:
 	_halvin_pieces.setup(_player)
 	_halvin_pieces.piece_seen.connect(_on_halvin_piece_seen)
 	_halvin_pieces.piece_collected.connect(_on_halvin_piece_collected)
+	# Paso 4: MISS BUNNY en su punto de recepción. El marcador
+	# de la escena fija su sitio y ella mira hacia el muelle
+	# del que llega el jugador (su frente local es +Z y el
+	# spawn está a +Z de ella: sin rotación ya lo encara).
+	_miss_bunny = MissBunny.new()
+	_miss_bunny.name = "MissBunny"
+	var bunny_marker := get_node_or_null("MissBunnyReception") as Node3D
+	if bunny_marker:
+		_miss_bunny.position = bunny_marker.position
+	_miss_bunny.line_spoken.connect(_on_bunny_line)
+	_miss_bunny.reception_completed.connect(_on_bunny_reception_completed)
+	add_child(_miss_bunny)
+
+
+## Las líneas de Miss Bunny van a la línea de mensajes del HUD
+## con su nombre; los susurros duran más en pantalla porque son
+## los datos del bloque (guion §10.4: la información se oye —
+## y se lee — con claridad total).
+func _on_bunny_line(text: String, whisper: bool) -> void:
+	_show_message("MISS BUNNY: " + text, 7.0 if whisper else 5.5)
+
+
+## La recepción cumplida queda registrada: sin ella el bloque
+## no se da por terminado (GDD §3L).
+func _on_bunny_reception_completed() -> void:
+	bunny_reception_done = true
 
 
 func _tick_level_systems(delta: float) -> void:
@@ -901,6 +938,21 @@ func _try_peacemaker_fire() -> void:
 			_show_message("PEACEMAKER: recargando...", 2.0)
 		else:
 			_show_message("PEACEMAKER sin munición: llevabas 2 cartuchos y no hay reserva en este bloque.", 2.5)
+		return
+	# MISS BUNNY (Paso 4): si el disparo va hacia ella, su ojo
+	# lo traga (MISS-BUNNY-OJO-VORTICE-2026-12-20): el cartucho
+	# se gasta y el disparo se oye en todo el bloque, pero ella
+	# no recibe daño — la bala deja de existir en el vórtice.
+	# Desde el segundo disparo, su línea llega por su señal.
+	if _miss_bunny != null and _miss_bunny.is_shot_at_by(_player):
+		_peacemaker.set("ammo_in_chamber", int(_peacemaker.get("ammo_in_chamber")) - 1)
+		Telemetry.record("peacemaker_fire", {"target": "MissBunny"})
+		_emit_noise("peacemaker", _player.global_position, 1.0)
+		if _director and _director.has_method("register_weapon_use"):
+			_director.register_weapon_use("peacemaker")
+		_miss_bunny.swallow_projectile(_player.global_position)
+		if _miss_bunny.shots_swallowed < 2:
+			_show_message("El disparo se pierde dentro del ojo de Miss Bunny.", 3.0)
 		return
 	var target: Node3D = _peacemaker.fire()
 	if target == null:
