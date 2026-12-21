@@ -142,7 +142,7 @@ func _run_block(block: int, group: String, control_id: String, _sys: String) -> 
 	var msg_node = level.get_node_or_null("HUD/MessageLabel")
 	if msg_node != null:
 		msg = String(msg_node.get("text"))
-	_assert.check(msg.begins_with("Faltan componentes para FRANKENSTEIN"),
+	_assert.check(msg.begins_with("Faltan componentes para LA HALVIN-GUN"),
 		tag + " prioridad: con estación y control en radio se usa la estación")
 	_assert.check_eq(_control_state(block, level), state0,
 		tag + " prioridad: el control propio NO se accionó con la estación en radio")
@@ -218,7 +218,7 @@ func _msg(level: Node) -> String:
 
 
 func _station_won(level: Node, tag: String, what: String) -> void:
-	_assert.check(_msg(level).begins_with("Faltan componentes para FRANKENSTEIN"),
+	_assert.check(_msg(level).begins_with("Faltan componentes para LA HALVIN-GUN"),
 		tag + " prioridad: con estación y " + what + " en radio se usa la estación")
 
 

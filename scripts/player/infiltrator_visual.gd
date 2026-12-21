@@ -70,6 +70,17 @@ func _process(delta: float) -> void:
 	# Piernas: ciclo de marcha + postura agachada (una adelante, otra atrás).
 	_leg_l.rotation.x = swing * 0.62 * _amp + 0.75 * c
 	_leg_r.rotation.x = swing_op * 0.62 * _amp - 0.45 * c
+	# Compensación del descenso (arreglo del playtest 2026-12-20):
+	# el cuerpo baja 0,33 m al agacharse, pero las piernas son
+	# cajas rígidas de una pieza que al plegarse apenas levantan
+	# el pie — medido sobre el jugador real, los pies quedaban
+	# 0,19–0,37 m BAJO el suelo. Acortar el alcance vertical de
+	# la pierna en la misma proporción que el descenso (escala Y
+	# 1 − 0,42·c) mantiene el pie plantado sobre el suelo en vez
+	# de hundido, sin tocar la silueta de pie (c = 0 → escala 1).
+	var leg_sy := 1.0 - 0.42 * c
+	_leg_l.scale.y = leg_sy
+	_leg_r.scale.y = leg_sy
 	# Brazos: balanceo contrario a la pierna; al cargar, ambos al frente.
 	_arm_l.rotation.x = lerpf(swing_op * 0.48 * _amp + 0.25 * c, 1.12, ch)
 	_arm_r.rotation.x = lerpf(swing * 0.48 * _amp + 0.25 * c, 1.12, ch)

@@ -507,7 +507,13 @@ func _try_interact() -> void:
 		return
 	var win := _nearest_vault_window()
 	if win != null:
-		var target: Vector3 = win.cross_position(_player.global_position)
+		var target: Vector3 = win.validated_cross_position(_player.global_position)
+		if target == Vector3.INF:
+			# El otro lado está ocupado por un sólido: cruzar
+			# materializaría al jugador dentro de la geometría.
+			# Se cancela con aviso, sin coste ni teletransporte.
+			_show_message("El otro lado de la ventana está bloqueado.", 2.5)
+			return
 		Telemetry.record("vault", {"id": String(win.get("window_id"))})
 		_player.global_position = target
 		if _director and _director.has_method("register_vault"):
@@ -586,7 +592,7 @@ func _collect_pickup(pickup: Node3D) -> void:
 		_show_message("Basura recogida: %d restos. Llévala al PROCESADOR (este) para hacer SCRAP FUEL." % int(_frank.get("scrap_carried")), 3.5)
 	else:
 		_frank.collect_component(String(pickup.get("item_id")))
-		_show_message("Componente: %s (%d/5). Ensambla FRANKENSTEIN en el TALLER (oeste)." % [
+		_show_message("Componente: %s (%d/5). Ensambla LA HALVIN-GUN en el TALLER (oeste)." % [
 			String(pickup.get("display_name")), _frank.components_collected()], 3.5)
 	_update_objective()
 
@@ -596,12 +602,12 @@ func _use_station(station: Node3D) -> void:
 		return
 	if String(station.get("station_kind")) == "workshop":
 		if bool(_frank.get("is_assembled")):
-			_show_message("FRANKENSTEIN ya está ensamblada. Mantén [Q] para cargarla (3 s) y suelta para la descarga en cadena.", 3.5)
+			_show_message("LA HALVIN-GUN ya está ensamblada. Mantén [Q] para cargarla (3 s) y suelta para la descarga en cadena.", 3.5)
 		elif _frank.assemble():
 			_emit_noise("craft", station.global_position, 0.45)
-			_show_message("FRANKENSTEIN ENSAMBLADA. Necesita SCRAP FUEL: procesa basura en el PROCESADOR (este).", 5.0)
+			_show_message("LA HALVIN-GUN ENSAMBLADA. Necesita SCRAP FUEL: procesa basura en el PROCESADOR (este).", 5.0)
 		else:
-			_show_message("Faltan componentes para FRANKENSTEIN: %d/5 recogidos." % _frank.components_collected(), 3.5)
+			_show_message("Faltan componentes para LA HALVIN-GUN: %d/5 recogidos." % _frank.components_collected(), 3.5)
 	else:
 		var made: int = _frank.process_scrap()
 		if made > 0:
@@ -616,10 +622,10 @@ func _try_charge_start() -> void:
 	if _frank == null or bool(_player.get("is_hiding")) or _active_node != null or _final_puzzle != null:
 		return
 	if not bool(_frank.get("is_assembled")):
-		_show_message("FRANKENSTEIN aún no existe: recoge sus 5 componentes y ensámblala en el TALLER (oeste).", 3.0)
+		_show_message("LA HALVIN-GUN aún no existe: recoge sus 5 componentes y ensámblala en el TALLER (oeste).", 3.0)
 		return
 	if not _frank.start_charge():
-		_show_message("FRANKENSTEIN sin SCRAP FUEL: procesa basura en el PROCESADOR (este).", 3.0)
+		_show_message("LA HALVIN-GUN sin SCRAP FUEL: procesa basura en el PROCESADOR (este).", 3.0)
 
 
 func _try_charge_release() -> void:
@@ -674,9 +680,14 @@ func _try_emp() -> void:
 			_emit_noise("emp", _player.global_position, 0.5)
 			if _director and _director.has_method("register_emp_use"):
 				_director.register_emp_use()
-			_show_message("EMP activado. Drones cercanos desactivados 12 s.", 3.0)
-		else:
+			_show_message("EMP activado. Electrónica cercana desactivada 12 s.", 3.0)
+		elif int(_emp.get("charges")) <= 0:
 			_show_message("Sin cargas EMP.", 2.0)
+		else:
+			# Hay cargas pero ningún blanco en rango: el
+			# dispositivo no gastó nada (su regla desde el
+			# playtest 2026-12-20) y el aviso lo dice.
+			_show_message("SIN BLANCOS EN RANGO", 2.0)
 		_update_objective()
 
 
@@ -1051,7 +1062,7 @@ func _update_objective() -> void:
 	var block_seg := ""
 	if _get_campaign_block() > 1:
 		block_seg = " - BLOQUE %03d" % _get_campaign_block()
-	_hud.set_objective("BITCOIN PROTOCOL %s%s - NODOS %d/%d - FRAGMENTOS%s - EMP: %d (F) - FLIPPER: %s - FRANKENSTEIN: %s%s%s%s%s" % [
+	_hud.set_objective("BITCOIN PROTOCOL %s%s - NODOS %d/%d - FRAGMENTOS%s - EMP: %d (F) - FLIPPER: %s - HALVIN-GUN: %s%s%s%s%s" % [
 		LevelHud.version_string(), block_seg, fragments_collected, _total_fragments(), frags, charges, flip, frank_txt, early_txt, suffix, adapt, extra_txt])
 
 
