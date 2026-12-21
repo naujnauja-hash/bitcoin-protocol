@@ -170,6 +170,15 @@ func _parte_nivel() -> void:
 		return
 	_assert.check(bunny.global_position.distance_to(Vector3(0, 0, 30.5)) < 0.15,
 		"bunny nivel: su punto es el de recepción fijado por el mapa (0, +30,5)")
+	# Orientación verificada (aviso del playtest v13: el cuerpo
+	# del jugador quedó al revés de su desplazamiento): ella es
+	# presencia de umbral sin locomoción ni rotación heredada —
+	# su frente, la máscara, mira hacia el muelle (+Z), al
+	# jugador que entra, y su paso de escena avanza en ese
+	# mismo sentido.
+	var hacia_muelle := (Vector3(0, bunny.global_position.y, 44.0) - bunny.global_position).normalized()
+	_assert.check(bunny.facing_dir().dot(hacia_muelle) > 0.9,
+		"bunny nivel: su frente (la máscara) mira hacia el muelle, al jugador que entra")
 	var player := get_tree().get_first_node_in_group("player") as Node3D
 	_assert.check(player != null, "bunny nivel: el jugador real está en el nivel")
 	if player == null:
