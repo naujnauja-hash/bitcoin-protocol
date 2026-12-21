@@ -353,6 +353,21 @@ func current_point_id() -> String:
 	return String(SPAWN_POINTS_001[_point_index]["id"])
 
 
+## La zona que el aviso al jugador debe nombrar: si el cuchillo
+## ya está en el mundo, la de su punto; si aún no ha aparecido,
+## la del punto donde aparecerá desde `from_pos` (la misma
+## elección determinista que hará el spawn un instante después,
+## con las mismas entradas). "" cuando no hay punto que anunciar
+## (el cuchillo está en una mano): el nivel cae a su aviso general.
+func announce_zone(from_pos: Vector3) -> String:
+	if _state == KnifeState.IN_WORLD and _point_index >= 0:
+		return String(SPAWN_POINTS_001[_point_index]["zone"])
+	if _state == KnifeState.ABSENT:
+		var choice := choose_farthest_point(from_pos)
+		return String(SPAWN_POINTS_001[int(choice["index"])]["zone"])
+	return ""
+
+
 ## La posición del cuchillo en el mundo (sobre su objeto), o
 ## el origen si no está fuera.
 func knife_position() -> Vector3:

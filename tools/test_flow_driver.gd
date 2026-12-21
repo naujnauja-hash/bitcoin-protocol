@@ -67,7 +67,7 @@ func _scene_path() -> String:
 
 func _delete_save() -> void:
 	if FileAccess.file_exists(GameFlow.SAVE_PATH):
-		DirAccess.remove_absolute(GameFlow.SAVE_PATH)
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(GameFlow.SAVE_PATH))
 
 
 func _press_pause() -> void:

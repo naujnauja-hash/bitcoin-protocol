@@ -819,7 +819,13 @@ func _on_coin_bag_triggered(_body: Node3D, trap: CoinBagTrap) -> void:
 			and _director.has_method("register_zone_activity"):
 		_director.register_zone_activity(
 			_sound.zone_at(trap.global_position))
-	_show_message("¡Bolsa de monedas atada a tu pierna! −40 % de velocidad y ruido al moverte. Quédate quieto y mantén [E] para cortarla (3,5 s).", 6.0)
+	var knife_zone := ""
+	if _knife_system != null:
+		knife_zone = _knife_system.announce_zone(_player.global_position)
+	if knife_zone != "":
+		_show_message("¡Bolsa de monedas atada a tu pierna! −40 % de velocidad y ruido al moverte. El cuchillo para cortarla apareció en el punto más lejano: %s." % knife_zone, 6.0)
+	else:
+		_show_message("¡Bolsa de monedas atada a tu pierna! −40 % de velocidad y ruido al moverte. El cuchillo para cortarla apareció en el punto más lejano del mapa.", 6.0)
 	_emit_noise("coin_bag", _player.global_position, 0.7)
 
 
