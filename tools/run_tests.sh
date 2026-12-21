@@ -984,6 +984,28 @@ else
 	printf "%-16s %10s %7s %7ss %s\n" "test_input_prompts" "$IP_PASSES" "0" "$((IP_END - IP_START))" "OK"
 fi
 rm -f "$IP_LOG"
+# Estados con imagen y sonido (Paso 2, punto 3 — la capa de
+# retroalimentación): la salud se lee en la viñeta fría que
+# respira/late y el estado del Banco en el marco cálido por
+# régimen, con señales sonoras solo en las transiciones; las
+# etiquetas del HUD quedan como apoyo (huella dorada intacta).
+SF_LOG="$(mktemp)"
+SF_START=$(date +%s)
+timeout 120 "$GODOT" --headless --path . "res://tools/test_state_feedback.tscn" > "$SF_LOG" 2>&1
+SF_CODE=$?
+SF_END=$(date +%s)
+SF_PASSES=$(grep -c "^PASS " "$SF_LOG" || true)
+SF_FAILS=$(grep -c "^FAIL " "$SF_LOG" || true)
+SF_SCRIPTERR=$(grep -c "SCRIPT ERROR" "$SF_LOG" || true)
+if [ "$SF_CODE" -ne 0 ] || [ "$SF_FAILS" -ne 0 ] || [ "$SF_SCRIPTERR" -ne 0 ]; then
+	printf "%-16s %10s %7s %7ss %s\n" "test_state_feedback" "$((SF_PASSES + SF_FAILS))" "$SF_FAILS" "$((SF_END - SF_START))" "FALLA (exit=$SF_CODE fail=$SF_FAILS script_error=$SF_SCRIPTERR)"
+	cp "$SF_LOG" "/tmp/run_tests-state-feedback.log"
+	echo "  registro de la falla: /tmp/run_tests-state-feedback.log"
+	TOTAL_FAIL=1
+else
+	printf "%-16s %10s %7s %7ss %s\n" "test_state_feedback" "$SF_PASSES" "0" "$((SF_END - SF_START))" "OK"
+fi
+rm -f "$SF_LOG"
 if [ "$TOTAL_FAIL" -ne 0 ]; then
 	echo "SUITE: FALLO"
 	exit 1
