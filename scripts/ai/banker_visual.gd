@@ -81,6 +81,19 @@ func _ready() -> void:
 		return
 	_cuerpo = packed.instantiate() as Node3D
 	add_child(_cuerpo)
+	# ORIENTACIÓN MEDIDA, NO SUPUESTA (sonda
+	# tools/probe_banker_facing.gd, 2026-12-20): el frente
+	# anatómico del maniquí Quaternius — la dirección de los
+	# dedos del pie sobre el esqueleto — apunta a +Z en su
+	# espacio local (punto con +Z = 0,9998), al contrario de
+	# la convención del proyecto (frente = −Z, la del
+	# controlador del jugador). Sin este giro, el cuerpo
+	# caminaría de espaldas («moonwalk», el defecto visto en
+	# el playtest de la v13). La instancia se gira π aquí, en
+	# un solo lugar, y TODO lo demás — la fórmula de rumbo de
+	# la presentación, la visión por −basis.z, el vestuario —
+	# trabaja ya en la convención del proyecto.
+	_cuerpo.rotation.y = PI
 	_skeleton = _cuerpo.find_child("Skeleton3D", true, false) as Skeleton3D
 	var anim_player := _cuerpo.find_child("AnimationPlayer", true, false) as AnimationPlayer
 	if _skeleton == null or anim_player == null:
@@ -205,7 +218,11 @@ func _vestir() -> void:
 	esfera.mesh = sm
 	esfera.material_override = mat_traje
 	esfera.scale = Vector3(1.30, 1.02, 1.05)
-	esfera.position = Vector3(0.0, 0.06, -0.10)
+	# OJO: los desplazamientos Z del vestuario van en el
+	# espacio local de cada hueso, cuyo frente anatómico es
+	# +Z (medido con la sonda); por eso las piezas delanteras
+	# llevan Z POSITIVO.
+	esfera.position = Vector3(0.0, 0.06, 0.10)
 	barriga.add_child(esfera)
 
 	# --- La cadena de oro frío cruzando la barriga.
@@ -218,8 +235,8 @@ func _vestir() -> void:
 	tm.ring_segments = 8
 	toro.mesh = tm
 	toro.material_override = mat_oro
-	toro.position = Vector3(0.0, -0.02, -0.235)
-	toro.rotation_degrees = Vector3(74.0, 0.0, 8.0)
+	toro.position = Vector3(0.0, -0.02, 0.235)
+	toro.rotation_degrees = Vector3(-74.0, 0.0, -8.0)
 	cadena.add_child(toro)
 
 	# --- Chaleco bordado y corbata (pecho).
@@ -229,15 +246,15 @@ func _vestir() -> void:
 	pb.size = Vector3(0.30, 0.34, 0.03)
 	panel.mesh = pb
 	panel.material_override = mat_chaleco
-	panel.position = Vector3(0.0, 0.03, -0.155)
+	panel.position = Vector3(0.0, 0.03, 0.155)
 	pecho.add_child(panel)
 	var corbata := MeshInstance3D.new()
 	var cb := BoxMesh.new()
 	cb.size = Vector3(0.055, 0.24, 0.014)
 	corbata.mesh = cb
 	corbata.material_override = mat_corbata
-	corbata.position = Vector3(0.0, 0.10, -0.175)
-	corbata.rotation_degrees = Vector3(-6.0, 0.0, 0.0)
+	corbata.position = Vector3(0.0, 0.10, 0.175)
+	corbata.rotation_degrees = Vector3(6.0, 0.0, 0.0)
 	pecho.add_child(corbata)
 
 	# --- Cabeza: esfera de piel, gafas y el puro con su brasa.
@@ -250,7 +267,7 @@ func _vestir() -> void:
 	bm.rings = 12
 	bola.mesh = bm
 	bola.material_override = mat_piel
-	bola.position = Vector3(0.0, 0.10, -0.005)
+	bola.position = Vector3(0.0, 0.10, 0.005)
 	bola.scale = Vector3(1.05, 1.12, 1.0)
 	cabeza.add_child(bola)
 	# Las gafas: dos cristales y el puente, ante los ojos.
@@ -260,14 +277,14 @@ func _vestir() -> void:
 		lb.size = Vector3(0.052, 0.040, 0.010)
 		lente.mesh = lb
 		lente.material_override = mat_cristal
-		lente.position = Vector3(0.048 * lado, 0.115, -0.108)
+		lente.position = Vector3(0.048 * lado, 0.115, 0.108)
 		cabeza.add_child(lente)
 	var puente := MeshInstance3D.new()
 	var pb2 := BoxMesh.new()
 	pb2.size = Vector3(0.036, 0.008, 0.010)
 	puente.mesh = pb2
 	puente.material_override = mat_cristal
-	puente.position = Vector3(0.0, 0.118, -0.108)
+	puente.position = Vector3(0.0, 0.118, 0.108)
 	cabeza.add_child(puente)
 	# El puro: cilindro corto a la comisura, con la brasa
 	# mínima en la punta (el punto del beat 1 del manifiesto).
@@ -281,8 +298,8 @@ func _vestir() -> void:
 	pm.height = 0.095
 	puro.mesh = pm
 	puro.material_override = mat_puro
-	puro.position = Vector3(0.045, 0.045, -0.125)
-	puro.rotation_degrees = Vector3(96.0, 0.0, -14.0)
+	puro.position = Vector3(0.045, 0.045, 0.125)
+	puro.rotation_degrees = Vector3(-96.0, 0.0, 14.0)
 	cabeza.add_child(puro)
 	var mat_brasa := StandardMaterial3D.new()
 	mat_brasa.albedo_color = Color(0.85, 0.22, 0.04)
@@ -295,15 +312,15 @@ func _vestir() -> void:
 	em.height = 0.021
 	brasa.mesh = em
 	brasa.material_override = mat_brasa
-	brasa.position = Vector3(0.056, 0.040, -0.168)
+	brasa.position = Vector3(0.056, 0.040, 0.168)
 	cabeza.add_child(brasa)
 
 	# --- Las tarjetas CBDC en la mano izquierda (pantalla).
 	var mano := _attach("DEF-hand.L")
 	_tarjetas = Node3D.new()
 	_tarjetas.name = "TarjetasCBDC"
-	_tarjetas.position = Vector3(0.0, 0.02, -0.075)
-	_tarjetas.rotation_degrees = Vector3(-18.0, 0.0, 10.0)
+	_tarjetas.position = Vector3(0.0, 0.02, 0.075)
+	_tarjetas.rotation_degrees = Vector3(18.0, 0.0, 10.0)
 	mano.add_child(_tarjetas)
 	_tarjetas_base_y = _tarjetas.position.y
 	var tarjeta := MeshInstance3D.new()
