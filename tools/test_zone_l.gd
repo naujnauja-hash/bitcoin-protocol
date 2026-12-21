@@ -298,6 +298,14 @@ func _ready() -> void:
 		"circuito: callejón del Archivo -> ante el arco D<->J")
 	_assert.check(await _drive_to(Vector3(22.5, 0, -24), 300),
 		"circuito: el cuerpo rodea el Nodo D por el este")
+	# Punto de paso al sur del pedestal de NodeD (DIAGNOSTICO-ZONE-L-MERGE-
+	# BANKER-2026-12-21): el tramo recto a (12,0,-20) rozaba la esquina
+	# suroeste del pedestal con margen ≈ 0 y move_and_slide se acuñaba o
+	# deslizaba según la composición del mundo físico. La aserción de
+	# llegada a la columnata no cambia; cambia el trazado, que ahora libra
+	# la esquina con margen real.
+	_assert.check(await _drive_to(Vector3(19, 0, -26), 300),
+		"circuito: rodeo del Nodo D -> al sur de su pedestal")
 	_assert.check(await _drive_to(Vector3(12, 0, -20), 400),
 		"circuito: cámara D -> ante la columnata este")
 	_assert.check(await _drive_to(Vector3(12, 0, -8), 300),
