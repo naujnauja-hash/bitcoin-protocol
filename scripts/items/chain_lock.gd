@@ -20,15 +20,18 @@ extends Node3D
 signal broken(lock: ChainLock)
 
 ## Los dos gabinetes encadenados del Bloque 001 (decisión
-## 2026-12-20): el de suministros del Taller (C), junto al banco
-## de trabajo, y el archivador de la sala del Ledger (J). Cada
+## 2026-12-20): el de suministros del Taller (C), pegado al
+## norte del banco de trabajo formando un solo bloque de
+## mueble con él — nunca en el corredor del arco C<->L, que es
+## ruta de paso verificada (test_zone_l) — y el archivador de
+## la sala del Ledger (J). Cada
 ## uno guarda 2 cartuchos de PEACEMAKER: entre los dos, los 4
 ## cartuchos extra que el diseño de la Etapa 4 prevé como
 ## máximo para el bloque (≤4). `facing` es la rotación Y del
 ## mueble: su frente (puerta y cadena) mira a la sala.
 const LOCKS_001: Array[Dictionary] = [
 	{"id": "gabinete_taller_c",
-		"center": Vector3(-24.8, 0, -5.4), "facing": PI / 2.0,
+		"center": Vector3(-24.8, 0, -7.0), "facing": PI / 2.0,
 		"shells": 2, "label": "el gabinete de suministros del Taller"},
 	{"id": "archivador_archivo_j",
 		"center": Vector3(-6, 0, -44.5), "facing": 0.0,
