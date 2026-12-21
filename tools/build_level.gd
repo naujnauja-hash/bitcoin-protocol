@@ -1177,6 +1177,150 @@ func _dress_zone_f(level: Node3D) -> void:
 	_dust(root, Vector3(0, 5.6, -22.5))
 
 
+func _dress_zone_g(level: Node3D) -> void:
+	# Vestido de la Zona G · CENTRAL HALL (Etapa 5, estándar aprobado
+	# 2026-12-20): el salón central monumental de la bóveda, entre la
+	# columnata (z = -16) y el muro sur (z = 16.5), con la maquinaria
+	# de loop, la mesa-escondite central y la cobertura sur ya
+	# construidas (x en [-10.5, 10.5], z en [-16.5, 16.5] según el
+	# rectángulo de sonido; el salón físico se abre a C y E sin muros
+	# en x = ±10.5, muros de 12 m).
+	# TODO el vestido es VISUAL y va pegado a los muros, a las
+	# columnas o al techo: el hall es la sala de LOOPING principal
+	# y su paso norte-sur (corredor de entrada en x = 0, vanos de la
+	# columnata en x = ±12, puertas de persecución en x = ±4 y
+	# ventanas en x = ±20, todo en z = -16) y este-oeste quedan
+	# libres; ni su geometría, ni sus colisiones ni su navegación
+	# cambian — ningún cuerpo nuevo.
+	var root := Node3D.new()
+	root.name = "ZoneGDressing"
+	level.add_child(root)
+	var hormigon: Material = load("res://assets/materials/muelle/mat_hormigon_frio.tres")
+	var acero: Material = load("res://assets/materials/muelle/mat_acero_oscuro.tres")
+	var dark := _mat(Color(0.05, 0.06, 0.07), Color(0, 0, 0), 0.0, 0.5)
+	var sign_panel := _mat(Color(0.05, 0.065, 0.08), Color(0.35, 0.48, 0.62), 0.5, 0.3)
+	var lamp_panel := _mat(Color(0.10, 0.11, 0.12), Color(0.8, 0.9, 1.0), 1.5)
+	var marking := _mat(Color(0.30, 0.32, 0.30))
+	var shaft_mat := StandardMaterial3D.new()
+	shaft_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	shaft_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	shaft_mat.albedo_color = Color(0.66, 0.80, 0.73, 0.045)
+	shaft_mat.depth_draw_mode = BaseMaterial3D.DEPTH_DRAW_DISABLED
+
+	# --- Techo: el salón deja de abrirse al vacío ----------------------
+	_visual_box(root, Vector3(21.5, 0.4, 33.5), Vector3(0, 12.2, 0), hormigon)
+	for bx in [-7.0, 0.0, 7.0]:
+		_visual_box(root, Vector3(0.8, 1.1, 32.5), Vector3(bx, 11.45, 0), acero)
+	for bz in [-11.0, 0.0, 11.0]:
+		_visual_box(root, Vector3(20.5, 1.1, 0.8), Vector3(0, 11.45, bz), acero)
+	_visual_box(root, Vector3(3.2, 0.12, 1.1), Vector3(0, 11.96, 0), lamp_panel)
+	# Difusores del techo en retícula (el centro lo ocupa el panel).
+	for dx in [-7.0, 0.0, 7.0]:
+		for dz in [-11.0, 0.0, 11.0]:
+			if dx == 0.0 and dz == 0.0:
+				continue
+			_visual_box(root, Vector3(1.2, 0.1, 1.2), Vector3(dx, 11.9, dz), acero)
+
+	# --- Columnas del salón revestidas (x = ±14, z = ±8) ----------------
+	# Revestimiento pegado al pilar ya construido (2.5 m): zócalo,
+	# capitel, dos cenefas, cantoneras y la tira de luz que mira al
+	# centro del hall. Solo visual: la colisión sigue siendo la del
+	# pilar original.
+	for cx in [-14.0, 14.0]:
+		for cz in [-8.0, 8.0]:
+			_visual_box(root, Vector3(3.0, 0.5, 3.0), Vector3(cx, 0.25, cz), dark)
+			_visual_box(root, Vector3(3.0, 0.6, 3.0), Vector3(cx, 11.2, cz), acero)
+			_visual_box(root, Vector3(2.7, 0.35, 2.7), Vector3(cx, 3.0, cz), acero)
+			_visual_box(root, Vector3(2.7, 0.35, 2.7), Vector3(cx, 6.5, cz), dark)
+			for ox in [-1.26, 1.26]:
+				for oz in [-1.26, 1.26]:
+					_visual_box(root, Vector3(0.18, 11.0, 0.18), Vector3(cx + ox, 5.5, cz + oz), acero)
+			_visual_box(root, Vector3(0.06, 3.0, 0.6), Vector3(cx - signf(cx) * 1.28, 4.5, cz), lamp_panel)
+
+	# --- Columnata norte revestida (z = -16) ----------------------------
+	# Solo los pilares (x = -24..24): los vanos entre ellos — los
+	# abiertos de x = ±12, las puertas de persecución de x = ±4 y
+	# las ventanas de x = ±20 — quedan intactos, sin una sola pieza
+	# del vestido cruzándolos.
+	for px in [-24.0, -16.0, -8.0, 0.0, 8.0, 16.0, 24.0]:
+		_visual_box(root, Vector3(2.4, 0.5, 2.4), Vector3(px, 0.25, -16), dark)
+		_visual_box(root, Vector3(2.4, 0.6, 2.4), Vector3(px, 11.2, -16), acero)
+		_visual_box(root, Vector3(2.2, 0.3, 2.2), Vector3(px, 3.0, -16), acero)
+
+	# --- Servicios del muro sur: la red que alimenta el hall ------------
+	# Carreras en DOS tramos contra la cara del muro (z = 16.0): el
+	# tramo central queda libre para la desembocadura del corredor
+	# de entrada (x en [-4, 4]). Bajantes valvulados en los extremos
+	# de cada tramo.
+	_pipe(root, "x", Vector2(3.4, 15.68), -18.0, -5.0, 0.14, acero)
+	_pipe(root, "x", Vector2(3.4, 15.68), 5.0, 18.0, 0.14, acero)
+	_pipe(root, "x", Vector2(2.95, 15.62), -18.0, -5.0, 0.09, acero)
+	_pipe(root, "x", Vector2(2.95, 15.62), 5.0, 18.0, 0.09, acero)
+	for dx in [-17.0, -6.0, 6.0, 17.0]:
+		_pipe(root, "y", Vector2(dx, 15.68), 0.3, 3.4, 0.14, acero, false)
+		_elbow(root, 0.15, Vector3(dx, 3.4, 15.68), acero)
+		_valve(root, Vector3(dx, 1.4, 15.68), Vector3(0, 0, -1), acero)
+	# Conducto de ventilación alto sobre el muro sur, con difusores:
+	# va a 10 m, muy por encima de los vanos y sus dinteles.
+	_visual_box(root, Vector3(16.0, 0.8, 1.1), Vector3(0, 10.35, 15.55), acero)
+	for dx2 in [-7.5, -2.5, 2.5, 7.5]:
+		_visual_box(root, Vector3(1.4, 0.55, 0.95), Vector3(dx2, 9.75, 15.55), acero)
+		_visual_cyl(root, 0.025, 1.3, Vector3(dx2, 11.35, 15.55), acero)
+
+	# --- Directorio del hall: paneles someros contra el muro sur --------
+	# Uno a cada lado del corredor de entrada: marco y rejilla, sin
+	# volumen nuevo. El del oeste es la placa clave de la zona.
+	for cx2 in [-11.0, 11.0]:
+		var panel_dir := _visual_box(root, Vector3(3.4, 2.3, 0.3), Vector3(cx2, 1.15, 15.82), dark)
+		if cx2 < 0.0:
+			panel_dir.name = "PlacaDirectorioG"
+		for i in 5:
+			_visual_box(root, Vector3(2.9, 0.08, 0.06), Vector3(cx2, 0.5 + i * 0.35, 15.65), acero)
+
+	# --- Suelo: retícula de paneles, guías de paso y medallón -----------
+	for gx in [-7.0, -3.5, 3.5, 7.0]:
+		_visual_box(root, Vector3(0.06, 0.006, 32.0), Vector3(gx, 0.014, 0), marking)
+	for gz in [-12.0, -6.0, 6.0, 12.0]:
+		_visual_box(root, Vector3(20.0, 0.006, 0.14), Vector3(0, 0.014, gz), marking)
+	# Guías del eje norte-sur hacia el corredor y del eje este-oeste.
+	for mx in [-1.8, 1.8]:
+		_visual_box(root, Vector3(0.14, 0.006, 9.0), Vector3(mx, 0.014, 11.0), marking)
+	for mx2 in [-12.0, 12.0]:
+		_visual_box(root, Vector3(14.0, 0.006, 0.14), Vector3(mx2, 0.014, 1.8), marking)
+	# Medallón central del hall, al sur de la maquinaria de loop y
+	# al norte de la mesa-escondite: lámina plana, no frena a nadie.
+	var medallon := _visual_cyl(root, 2.2, 0.012, Vector3(0, 0.012, 5.5), dark)
+	medallon.name = "MedallonCentralG"
+	_visual_torus(root, 1.9, 2.2, Vector3(0, 0.02, 5.5), marking, Vector3(90, 0, 0))
+
+	# --- Cenefas: la franja institucional del hall ------------------------
+	for cx3 in [-11.0, 11.0]:
+		_visual_box(root, Vector3(13.6, 0.45, 0.1), Vector3(cx3, 6.0, 15.94), acero)
+		_visual_box(root, Vector3(13.6, 0.45, 0.1), Vector3(cx3, 9.0, 15.94), dark)
+	_visual_box(root, Vector3(20.0, 0.45, 0.1), Vector3(0, 10.15, -14.94), acero)
+	_visual_box(root, Vector3(20.0, 0.3, 0.1), Vector3(0, 11.8, -14.94), dark)
+
+	# --- Señalética fría del Banco ----------------------------------------
+	# «CENTRAL BANK» preside el hall desde la viga de la columnata;
+	# el Bitcoin NO aparece aquí: su único acento sigue siendo el
+	# panel ₿ de la cámara norte, al fondo. En el muro sur, el
+	# nombre del hall y el directorio CBDC, a ambos lados del
+	# corredor de entrada.
+	_sign(root, "CENTRAL BANK", Vector3(0, 11.0, -14.9), 0.0, Vector2(6.5, 0.95), 96, sign_panel)
+	_sign(root, "CENTRAL HALL · G", Vector3(-11.0, 4.8, 15.9), 180.0, Vector2(5.2, 0.9), 96, sign_panel)
+	_sign(root, "CBDC · DIRECTORIO", Vector3(11.0, 4.8, 15.9), 180.0, Vector2(5.2, 0.9), 96, sign_panel)
+
+	# --- Atmósfera --------------------------------------------------------
+	_caged_lamp(root, Vector3(-7, 8.3, -8), 11.9, lamp_panel, acero)
+	_caged_lamp(root, Vector3(7, 8.3, -8), 11.9, lamp_panel, acero)
+	_caged_lamp(root, Vector3(-7, 8.3, 8), 11.9, lamp_panel, acero)
+	_caged_lamp(root, Vector3(7, 8.3, 8), 11.9, lamp_panel, acero)
+	_light_shaft(root, Vector3(0, 5.8, -8), shaft_mat)
+	_light_shaft(root, Vector3(0, 5.8, 8), shaft_mat)
+	_dust(root, Vector3(0, 5.6, -8))
+	_dust(root, Vector3(0, 5.6, 8))
+
+
 # --- Escena del jugador -------------------------------------------------------
 
 func _build_player() -> Node3D:
@@ -2438,6 +2582,15 @@ func _build_level() -> Node3D:
 	# señalética y atmósfera — ver _dress_zone_f). Solo visual,
 	# pegado a muros y techo: la cámara norte y su loop no se tocan.
 	_dress_zone_f(level)
+
+	# Vestido completo de la Zona G (Etapa 5: techo, columnas y
+	# columnata revestidas, red de servicio y directorio del muro
+	# sur, suelo con retícula y medallón, cenefas, señalética y
+	# atmósfera — ver _dress_zone_g). Solo visual, pegado a muros,
+	# columnas y techo: el paso norte-sur y este-oeste del hall,
+	# los vanos de la columnata, las puertas y las ventanas no
+	# se tocan.
+	_dress_zone_g(level)
 
 	# HUD (nombres fijos: los lee level_01.gd)
 	var canvas := CanvasLayer.new()
