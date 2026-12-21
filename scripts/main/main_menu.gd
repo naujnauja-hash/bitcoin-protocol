@@ -1,15 +1,24 @@
 extends Control
 ## Menú principal — rediseño del 2026-12-20 sobre la imagen
-## oficial de Sr. Stone (assets/concepto-final/
-## menu-principal-oficial-2026-12-20.jpg, la versión de las
-## banderas CBDC: la institución se anuncia CBDC y el Bitcoin
-## es la resistencia, como manda su directiva de señalética).
+## oficial de Sr. Stone (la versión de las banderas CBDC: la
+## institución se anuncia CBDC y el Bitcoin es la
+## resistencia, como manda su directiva de señalética).
 ##
-## La imagen ES el fondo (logo, la fachada del BANCO CENTRAL
-## y el protagonista ya vienen en el arte) y los cinco botones
-## DIBUJADOS en ella quedan cubiertos por botones REALES en
-## sus mismos huecos — CAMPAÑA · ONLINE · WALLET · SETTINGS ·
-## QUIT. El aspecto de los botones reales reproduce el de los
+## El fondo es el arte oficial LIMPIO (assets/concepto-final/
+## menu-fondo-limpio-2026-12-20.webp): la misma imagen con
+## los cinco botones dibujados ELIMINADOS y la atmósfera
+## reconstruida — logo, la fachada del BANCO CENTRAL y el
+## protagonista vienen en el arte; botones no trae ninguno.
+## El arte CON los botones dibujados (menu-principal-
+## oficial-2026-12-20.jpg) queda como referencia de
+## concepto: de él se MIDIERON los cinco paneles (BTN_RECTS)
+## y sobre el fondo limpio viven solo los botones REALES —
+## CAMPAÑA · ONLINE · WALLET · SETTINGS · QUIT — en esos
+## mismos huecos medidos, ni más anchos ni más altos. Así
+## ningún botón dibujado asoma bajo el real (veredicto de
+## Sr. Stone del 2026-12-20: «No se ve igual», con el
+## fantasma de los paneles pintados transparentándose).
+## El aspecto de los botones reales reproduce el de los
 ## dibujados (corrección de Sr. Stone del 2026-12-20: «No se
 ## ven como su UI»): paneles PARALELOGRAMO inclinados de
 ## cristal oscuro con degradado, un icono por botón a la
@@ -70,14 +79,26 @@ const ICON_QUIT := preload("res://assets/ui/menu/icon_quit.png")
 const TEX_MARGIN_X := 64.0
 const TEX_MARGIN_Y := 18.0
 
-# Huecos de los botones dibujados en la imagen oficial
-# (medidos sobre el arte; el botón real cubre el dibujo).
+# Huecos de los cinco paneles dibujados en el arte oficial
+# CON botones (menu-principal-oficial-2026-12-20.jpg,
+# 1179×664), medidos panel a panel sobre el arte el
+# 2026-12-20 (bordes por píxel + rejilla sobre la columna):
+# cada rectángulo es la CAJA del paralelogramo dibujado —
+# esquina inferior izquierda a esquina superior derecha —
+# ni un píxel más ancho ni más alto que el panel del arte.
+# Esquinas medidas (px, sup-izq → inf-der): CAMPAÑA
+# (102,248)→(322,304) · ONLINE (115,316)→(317,368) ·
+# WALLET (123,378)→(310,429) · SETTINGS (128,439)→(303,490)
+# · QUIT (132,500)→(296,551). La columna se estrecha hacia
+# abajo (perspectiva del arte) y el borde superior va
+# desplazado ≈13 px a la derecha del inferior: esa
+# inclinación vive en las texturas (SLANT del generador).
 const BTN_RECTS := {
-	"campana": Rect2(0.026, 0.314, 0.330, 0.132),
-	"online": Rect2(0.028, 0.441, 0.316, 0.121),
-	"wallet": Rect2(0.026, 0.546, 0.310, 0.124),
-	"settings": Rect2(0.024, 0.654, 0.307, 0.120),
-	"quit": Rect2(0.016, 0.759, 0.310, 0.125),
+	"campana": Rect2(0.0746, 0.3735, 0.2120, 0.0843),
+	"online": Rect2(0.0865, 0.4759, 0.1934, 0.0783),
+	"wallet": Rect2(0.0933, 0.5693, 0.1807, 0.0768),
+	"settings": Rect2(0.0975, 0.6611, 0.1705, 0.0768),
+	"quit": Rect2(0.1009, 0.7530, 0.1612, 0.0768),
 }
 
 var _campaign: Campaign
@@ -129,7 +150,7 @@ func _panel_style() -> StyleBoxFlat:
 ## draw_center=false la textura es el overlay de foco: solo
 ## el borde naranja y su resplandor, sobre el estado base.
 func _tex_style(tex: Texture2D, draw_center: bool,
-		margin_left: float) -> StyleBoxTexture:
+		margin_left: float, margin_right := 22.0) -> StyleBoxTexture:
 	var s := StyleBoxTexture.new()
 	s.texture = tex
 	s.draw_center = draw_center
@@ -138,7 +159,7 @@ func _tex_style(tex: Texture2D, draw_center: bool,
 	s.texture_margin_top = TEX_MARGIN_Y
 	s.texture_margin_bottom = TEX_MARGIN_Y
 	s.content_margin_left = margin_left
-	s.content_margin_right = 22
+	s.content_margin_right = margin_right
 	s.content_margin_top = 6
 	s.content_margin_bottom = 6
 	return s
@@ -147,10 +168,14 @@ func _tex_style(tex: Texture2D, draw_center: bool,
 ## Los cinco estados de un botón con el lenguaje del arte:
 ## panel base, panel hover, y con el foco el resplandor
 ## naranja dibujado encima por el propio Button.
-func _apply_panel_styles(b: Button, margin_left: float) -> void:
-	var normal := _tex_style(TEX_PANEL, true, margin_left)
-	var hover := _tex_style(TEX_PANEL_HOVER, true, margin_left)
-	var foco := _tex_style(TEX_PANEL_FOCO, false, margin_left)
+func _apply_panel_styles(b: Button, margin_left: float,
+		margin_right := 22.0) -> void:
+	var normal := _tex_style(TEX_PANEL, true, margin_left,
+		margin_right)
+	var hover := _tex_style(TEX_PANEL_HOVER, true, margin_left,
+		margin_right)
+	var foco := _tex_style(TEX_PANEL_FOCO, false, margin_left,
+		margin_right)
 	b.add_theme_stylebox_override("normal", normal)
 	b.add_theme_stylebox_override("hover", hover)
 	b.add_theme_stylebox_override("focus", foco)
@@ -175,7 +200,12 @@ func _main_button(text: String, rect: Rect2,
 	b.icon = icon
 	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	b.add_theme_font_size_override("font_size", 34)
+	# 38: la etiqueta del arte ocupa ≈45 % de la altura del
+	# panel (24 px de glifo en paneles de ≈52 px); con los
+	# huecos ya medidos, 34 quedaba pequeña dentro del panel
+	# y 44 desbordaba «SETTINGS» — el panel más estrecho con
+	# la etiqueta más larga — por el borde inclinado derecho.
+	b.add_theme_font_size_override("font_size", 38)
 	b.add_theme_color_override("font_color", INK)
 	b.add_theme_color_override("font_hover_color", Color.WHITE)
 	b.add_theme_color_override("font_focus_color", Color.WHITE)
@@ -188,8 +218,11 @@ func _main_button(text: String, rect: Rect2,
 	b.add_theme_color_override("icon_focus_color", ORANGE)
 	b.add_theme_color_override("icon_pressed_color", ORANGE)
 	b.add_theme_color_override("icon_disabled_color", FAINT)
-	b.add_theme_constant_override("h_separation", 22)
-	_apply_panel_styles(b, 34)
+	b.add_theme_constant_override("h_separation", 12)
+	# Márgenes de contenido ceñidos (24/12): con los huecos
+	# medidos del arte, el conjunto icono + «SETTINGS» solo
+	# cabe sin tocar el borde inclinado con este aire.
+	_apply_panel_styles(b, 24, 12)
 	b.set_anchors_preset(Control.PRESET_TOP_LEFT)
 	b.anchor_left = rect.position.x
 	b.anchor_top = rect.position.y
@@ -225,7 +258,7 @@ func _build_ui() -> void:
 	var bg := TextureRect.new()
 	bg.name = "FondoOficial"
 	bg.texture = load(
-		"res://assets/concepto-final/menu-principal-oficial-2026-12-20.jpg")
+		"res://assets/concepto-final/menu-fondo-limpio-2026-12-20.webp")
 	bg.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	bg.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -263,10 +296,10 @@ func _build_ui() -> void:
 			"En el navegador, cierra la pestaña para salir.",
 			16, FAINT)
 		caption.set_anchors_preset(Control.PRESET_TOP_LEFT)
-		caption.anchor_left = 0.024
-		caption.anchor_top = 0.890
-		caption.anchor_right = 0.36
-		caption.anchor_bottom = 0.920
+		caption.anchor_left = 0.105
+		caption.anchor_top = 0.838
+		caption.anchor_right = 0.34
+		caption.anchor_bottom = 0.870
 		caption.offset_left = 0
 		caption.offset_top = 0
 		caption.offset_right = 0
@@ -282,18 +315,10 @@ func _build_ui() -> void:
 		if i < chain.size() - 1:
 			b.focus_neighbor_bottom = (chain[i + 1] as Button).get_path()
 
-	var version := _label(LevelHud.version_string(), 15, FAINT,
-		HORIZONTAL_ALIGNMENT_RIGHT)
-	version.set_anchors_preset(Control.PRESET_TOP_LEFT)
-	version.anchor_left = 0.78
-	version.anchor_top = 0.958
-	version.anchor_right = 0.988
-	version.anchor_bottom = 0.992
-	version.offset_left = 0
-	version.offset_top = 0
-	version.offset_right = 0
-	version.offset_bottom = 0
-	add_child(version)
+	# Sin etiqueta de versión en la esquina: era residuo de
+	# depuración visible en el menú («v0.32»). La versión se
+	# queda donde pertenece — el HUD de nivel y la consola de
+	# arranque —; aquí no se pinta.
 
 	_build_panel()
 
