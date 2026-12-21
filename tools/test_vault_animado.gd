@@ -15,8 +15,9 @@ extends Node
 ##      POR el vano (muestras entre origen y destino, arco por
 ##      encima de la barrera), ningún frame salta el cuerpo, la
 ##      duración medida cae en el rango y el aterrizaje es el
-##      destino exacto; el cuerpo visible entra en su estado
-##      de salto («Vault»).
+##      destino exacto; el cuerpo visible reparte el gesto en
+##      sus tres fases hacia DbD (apoyo → paso → salida;
+##      dictado 2026-12-21, REGLAS-TRAVESIA-Y-AGACHARSE §2).
 ##   2. CONTROLADOR, compromiso: con input contrario pulsado a
 ##      mitad de salto (atrás, correr, agacharse, brincar), la
 ##      trayectoria no se altera y no hay agachado a mitad.
@@ -90,20 +91,32 @@ func _test_medium_vault() -> void:
 	_assert.check(is_equal_approx(
 		float(player.get("vault_duration")), 0.9),
 		"salto animado: el medio dura 0,9 s (estudio DbD)")
-	# El cuerpo visible entra en su estado de salto.
+	# El cuerpo visible reparte el gesto en sus tres fases
+	# (dictado 2026-12-21, hacia el vault de Dead by
+	# Daylight): apoyo (VaultStart) → paso por el vano
+	# (Vault) → salida (VaultLand), en ese orden. Se muestrea
+	# la fase en cada frame del cruce, junto a la posición.
 	var visual := player.get_node_or_null(
 		"Visual/CuerpoQuaternius")
-	var saw_vault_state := false
-	for i in 6:
-		await get_tree().process_frame
-		if visual and String(visual.call("current_state")) == "Vault":
-			saw_vault_state = true
-			break
-	_assert.check(saw_vault_state,
-		"salto animado: el cuerpo visible hace su pose de salto (Vault)")
-	var run := await _sample_vault(player)
-	var samples: Array = run["samples"]
-	var frames := int(run["frames"])
+	var samples: Array = []
+	var phases: Array = []
+	var frames := 0
+	while bool(player.get("is_vaulting")) and frames < 240:
+		await get_tree().physics_frame
+		samples.append(player.global_position)
+		frames += 1
+		if visual:
+			var st := String(visual.call("current_state"))
+			if phases.is_empty() \
+					or phases[phases.size() - 1] != st:
+				phases.append(st)
+	_assert.check(phases.has("VaultStart")
+		and phases.has("Vault") and phases.has("VaultLand"),
+		"salto animado: el cuerpo visible hace el gesto en tres fases (apoyo → paso → salida): %s"
+		% [phases])
+	_assert.check(phases.find("VaultStart") < phases.find("Vault")
+		and phases.find("Vault") < phases.find("VaultLand"),
+		"salto animado: las fases van en orden, sin saltarse ninguna")
 	_assert.check(samples.size() >= 30,
 		"salto animado: el cruce NO es instantáneo (%d muestras, no 1)"
 		% samples.size())

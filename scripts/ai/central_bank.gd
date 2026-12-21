@@ -114,6 +114,117 @@ var _intercept_cooldown := 0.0
 var _stun_left := 0.0
 var _hold_left := 0.0
 
+## --- Vault de ventana del killer (dictado de Sr. Stone,
+## 2026-12-21; REGLAS-TRAVESIA-Y-AGACHARSE-2026-12-21 §1.3) ----
+## El killer TAMBIÉN cruza las ventanas de vault, como en Dead
+## by Daylight, pero a SU tiempo: 1,7 s (constantes universales
+## DbD: «Saltar una ventana (el killer): 1.7 s»). Esto SUSTITUYE
+## la regla anterior de la VaultWindow («el Banco no puede
+## saltarla: debe rodear»): la ventaja del loop pasa a ser el
+## TIEMPO — el jugador cruza en 0,5–1,5 s y el killer en 1,7 s —
+## más el coste de resistencia del jugador como freno anti-loop.
+## Durante el vault el killer está comprometido con el cruce:
+## no ataca, no percibe y no navega; una vez empezado, el vault
+## se completa aunque el estado cambie a mitad. El killer NO
+## brinca (§1.4 del documento de reglas, interpretación de
+## trabajo): su travesía es caminar, rodear o este vault.
+const KILLER_VAULT_DURATION := 1.7
+## Altura del arco: la misma del vault del jugador; con el
+## origen del Banco a 1,15 m (su cápsula mide 2,3 m), la base
+## libra la barrera de 1,05 m al pasar por el plano del vano.
+const KILLER_VAULT_ARC_HEIGHT := 1.1
+## Distancia máxima a la ventana para iniciar el vault, y
+## margen de alineación con el vano a lo largo del muro.
+const KILLER_VAULT_TRIGGER_DISTANCE := 3.0
+const KILLER_VAULT_ALIGN_MARGIN := 0.6
+var is_vaulting := false
+## Duración del vault del killer (la lee la prueba del vault).
+var vault_duration := KILLER_VAULT_DURATION
+var _vault_from := Vector3.ZERO
+var _vault_to := Vector3.ZERO
+var _vault_elapsed := 0.0
+
+
+## Progreso del vault del killer (0..1; 0 si no hay vault).
+func vault_progress() -> float:
+	if not is_vaulting:
+		return 0.0
+	return clampf(_vault_elapsed / KILLER_VAULT_DURATION, 0.0, 1.0)
+
+
+## ¿Toca cruzar una ventana? Solo en persecución: el objetivo
+## de la caza (la última posición conocida o su intercepción —
+## nunca conocimiento mágico) está al otro lado de una ventana
+## de vault y el Banco está junto a ella y alineado con su
+## vano. Si alguna ventana cumple, inicia el vault hacia su
+## aterrizaje validado y devuelve true.
+func _try_begin_window_vault() -> bool:
+	if current_state != State.CHASE:
+		return false
+	var target := get_chase_target()
+	for w in get_tree().get_nodes_in_group("vault_windows"):
+		var win := w as VaultWindow
+		if win == null:
+			continue
+		if global_position.distance_to(win.global_position) \
+				> KILLER_VAULT_TRIGGER_DISTANCE:
+			continue
+		var bank_side := 0.0
+		var target_side := 0.0
+		if win.cross_axis == "x":
+			if absf(global_position.z - win.global_position.z) \
+					> win.half_width + KILLER_VAULT_ALIGN_MARGIN:
+				continue
+			bank_side = signf(global_position.x
+				- win.global_position.x)
+			target_side = signf(target.x - win.global_position.x)
+		else:
+			if absf(global_position.x - win.global_position.x) \
+					> win.half_width + KILLER_VAULT_ALIGN_MARGIN:
+				continue
+			bank_side = signf(global_position.z
+				- win.global_position.z)
+			target_side = signf(target.z - win.global_position.z)
+		if bank_side == 0.0 or target_side == 0.0 \
+				or bank_side == target_side:
+			continue
+		var dest := win.validated_cross_position(global_position)
+		if dest == Vector3.INF:
+			continue
+		_vault_from = global_position
+		_vault_to = dest
+		_vault_elapsed = 0.0
+		is_vaulting = true
+		velocity = Vector3.ZERO
+		Telemetry.record("bank_window_vault", {})
+		return true
+	return false
+
+
+## Avance del vault del killer: trayectoria continua por el
+## vano con el arco que libra la barrera, a 1,7 s — el cuerpo
+## se conduce por frame, como el vault del jugador, sin
+## teletransporte y sin ataque posible durante el cruce.
+func _advance_window_vault(delta: float) -> void:
+	_vault_elapsed += delta
+	var t := clampf(_vault_elapsed / KILLER_VAULT_DURATION, 0.0, 1.0)
+	var pos := _vault_from.lerp(_vault_to, t)
+	pos.y = lerpf(_vault_from.y, _vault_to.y, t) \
+		+ sin(PI * t) * KILLER_VAULT_ARC_HEIGHT
+	global_position = pos
+	velocity = Vector3.ZERO
+	# El cuerpo mira hacia donde cruza.
+	var flat := Vector2(_vault_to.x - _vault_from.x,
+		_vault_to.z - _vault_from.z)
+	if flat.length() > 0.01:
+		var dir := Vector3(flat.x, 0.0, flat.y).normalized()
+		var target_basis := Basis.looking_at(dir, Vector3.UP)
+		global_transform.basis = global_transform.basis.slerp(
+			target_basis, 0.2)
+	if t >= 1.0:
+		is_vaulting = false
+		global_position = _vault_to
+
 ## --- Ataque (PAQUETE DE ESCAPE 2026-12-20; constantes
 ## universales DbD de CONSTANTES-UNIVERSALES-KILLER-DBD-2026-12-20
 ## y estudio §7 filas 7-8 y 11-12) --------------------------------
@@ -383,6 +494,13 @@ func _physics_process(delta: float) -> void:
 		velocity = Vector3.ZERO
 		move_and_slide()
 		return
+	# Vault de ventana en curso (dictado 2026-12-21): el
+	# sistema conduce el cuerpo por el vano; el Banco no
+	# percibe, no navega y no ataca hasta aterrizar —
+	# compromiso total, como el vault del jugador.
+	if is_vaulting:
+		_advance_window_vault(delta)
+		return
 	_perception_tick(delta)
 
 	match current_state:
@@ -607,6 +725,12 @@ func _chase(delta: float) -> void:
 		if dist <= LUNGE_RANGE and _time_since_seen <= LUNGE_SIGHT_FRESH:
 			_start_attack(true)
 			return
+	# ¿Hay una ventana entre el Banco y su objetivo? Si la
+	# última posición conocida está al otro lado y el Banco
+	# está junto a la ventana, la cruza con su vault de 1,7 s
+	# en vez de rodear (dictado 2026-12-21, §1.3).
+	if _try_begin_window_vault():
+		return
 	# Persigue hacia la ÚLTIMA posición conocida/ vista, no hacia una
 	# posición mágica: si pierde el rastro, _perception_tick lo pasa a SEARCH.
 	# Con intercepción aprendida (fase 3), el objetivo puede ser la
