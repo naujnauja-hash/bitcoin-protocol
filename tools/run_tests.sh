@@ -1142,6 +1142,27 @@ else
 	printf "%-16s %10s %7s %7ss %s\n" "test_vault_animado" "$VA_PASSES" "0" "$((VA_END - VA_START))" "OK"
 fi
 rm -f "$VA_LOG"
+# Puertas de armario animadas (dictado 2026-12-20): los
+# escondites con puertas del Bloque 001 abren y cierran sus
+# hojas al entrar y al salir, con el estado del jugador
+# aplicado en el mismo frame de siempre.
+LD_LOG="$(mktemp)"
+LD_START=$(date +%s)
+timeout 120 "$GODOT" --headless --path . "res://tools/test_locker_doors.tscn" > "$LD_LOG" 2>&1
+LD_CODE=$?
+LD_END=$(date +%s)
+LD_PASSES=$(grep -c "^PASS " "$LD_LOG" || true)
+LD_FAILS=$(grep -c "^FAIL " "$LD_LOG" || true)
+LD_SCRIPTERR=$(grep -c "SCRIPT ERROR" "$LD_LOG" || true)
+if [ "$LD_CODE" -ne 0 ] || [ "$LD_FAILS" -ne 0 ] || [ "$LD_SCRIPTERR" -ne 0 ]; then
+	printf "%-16s %10s %7s %7ss %s\n" "test_locker_doors" "$((LD_PASSES + LD_FAILS))" "$LD_FAILS" "$((LD_END - LD_START))" "FALLA (exit=$LD_CODE fail=$LD_FAILS script_error=$LD_SCRIPTERR)"
+	cp "$LD_LOG" "/tmp/run_tests-locker-doors.log"
+	echo "  registro de la falla: /tmp/run_tests-locker-doors.log"
+	TOTAL_FAIL=1
+else
+	printf "%-16s %10s %7s %7ss %s\n" "test_locker_doors" "$LD_PASSES" "0" "$((LD_END - LD_START))" "OK"
+fi
+rm -f "$LD_LOG"
 if [ "$TOTAL_FAIL" -ne 0 ]; then
 	echo "SUITE: FALLO"
 	exit 1

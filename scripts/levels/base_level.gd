@@ -422,7 +422,28 @@ func _enter_hiding(spot: Node3D) -> void:
 	var p: Vector3 = spot.hide_position()
 	_player.global_position = Vector3(p.x, _player.global_position.y, p.z)
 	_player.enter_hiding(spot, float(spot.concealment()))
+	_play_spot_doors(spot, "enter")
 	_show_message("Escondido: %s. Pulsa [E] para salir." % spot.display_name(), 3.0)
+
+
+## Puertas de armario (dictado de Sr. Stone, 2026-12-20): los
+## escondites con puertas — la propiedad `has_doors` del propio
+## escondite; en el Bloque 001 son los armarios y taquillas —
+## abren y cierran sus hojas al entrar y al salir, como en Dead
+## by Daylight. El estado del jugador NO espera a la animación:
+## posición y ocultación se aplican en el mismo frame de
+## siempre y ningún tiempo aprobado cambia; las hojas son la
+## ceremonia alrededor. El ruido es el de puerta del modelo
+## vigente: mismo tipo («door») y misma intensidad base (0.4)
+## que las puertas de persecución, un evento por entrada y uno
+## por salida.
+func _play_spot_doors(spot: Node3D, phase: String) -> void:
+	if not bool(spot.get("has_doors")):
+		return
+	if spot.has_method("play_door_cycle"):
+		spot.play_door_cycle()
+	Telemetry.record("locker_doors", {"id": String(spot.get("spot_id")), "phase": phase})
+	_emit_noise("door", spot.global_position, 0.4)
 
 
 func _exit_hiding() -> void:
@@ -432,6 +453,7 @@ func _exit_hiding() -> void:
 	var p: Vector3 = spot.exit_position()
 	_player.global_position = Vector3(p.x, _player.global_position.y, p.z)
 	_player.exit_hiding()
+	_play_spot_doors(spot, "exit")
 	_current_spot = null
 	if _director and _director.has_method("register_hiding"):
 		_director.register_hiding(String(spot.get("spot_id")), _hide_duration)

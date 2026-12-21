@@ -309,6 +309,9 @@ func _build_hiding_spot(spot_name: String, spot_id: String, spot_type: String, p
 	root.position = pos
 	if spot_type == "locker":
 		root.set("exit_offset", Vector3(0, 0, 1.8))
+		# Armario con puertas: el escondite anima sus hojas al
+		# entrar y al salir (dictado 2026-12-20, ver hiding_spot).
+		root.set("has_doors", true)
 		var metal := _mat(Color(0.09, 0.1, 0.12), Color(0, 0, 0), 0.0, 0.6)
 		_visual_box(root, Vector3(1.3, 2.5, 0.9), Vector3(0, 1.25, 0), metal)
 		# Rendija de ventilación tenue: marca visual del armario.
