@@ -64,6 +64,20 @@ const VELOCIDAD_QUIETO := 0.15
 
 ## Estado de la máquina → animación base de la librería (el
 ## sufijo «_Loop» se resuelve como en test_quaternius).
+## El vault va en TRES FASES (dictado de Sr. Stone 2026-12-21:
+## «copia la animación de Dead by Daylight cuando te metes por
+## una ventana»): DbD vende el gesto como apoyo de manos en el
+## marco → paso del cuerpo y las piernas por el vano → salida
+## que absorbe la caída. La librería Standard NO trae un clip
+## de vault/climb/step-over (catálogo de 46 clips verificado),
+## así que el gesto se compone con sus tres clips de salto —
+## Jump_Start (anticipación/apoyo) → Jump (el paso) →
+## Jump_Land (la absorción) — repartidos por el progreso real
+## del vault. LÍMITE HONESTO: la composición reproduce el
+## ritmo del gesto, no el contacto exacto de las manos con el
+## marco; el gesto literal espera un clip externo de vault
+## (ruta Mixamo de Paso 4). Ver REGLAS-TRAVESIA-Y-
+## AGACHARSE-2026-12-21 §2.
 const ESTADO_ANIM := {
 	"Idle": "Idle",
 	"Walk": "Walk",
@@ -71,8 +85,16 @@ const ESTADO_ANIM := {
 	"Sprint": "Sprint",
 	"CrouchIdle": "Crouch_Idle",
 	"CrouchFwd": "Crouch_Fwd",
+	"VaultStart": "Jump_Start",
 	"Vault": "Jump",
+	"VaultLand": "Jump_Land",
 }
+
+## Cortes de fase del vault sobre su progreso (0..1): apoyo
+## hasta el 35 %, paso por el vano hasta el 80 %, salida en
+## el último 20 %.
+const VAULT_FASE_APOYO := 0.35
+const VAULT_FASE_PASO := 0.8
 
 var _playback: AnimationNodeStateMachinePlayback
 var _estado := ""
@@ -179,7 +201,16 @@ func _estado_objetivo(p: Node) -> String:
 	var vel: Vector3 = p.get("velocity")
 	var h := Vector2(vel.x, vel.z).length()
 	if bool(p.get("is_vaulting")):
-		return "Vault"
+		# El gesto del vault, por fases según su progreso
+		# real (ver ESTADO_ANIM): apoyo → paso → salida.
+		var progreso := 0.0
+		if p.has_method("vault_progress"):
+			progreso = float(p.call("vault_progress"))
+		if progreso < VAULT_FASE_APOYO:
+			return "VaultStart"
+		if progreso < VAULT_FASE_PASO:
+			return "Vault"
+		return "VaultLand"
 	if bool(p.get("in_duct")):
 		return "CrouchFwd"
 	if bool(p.get("is_hiding")):

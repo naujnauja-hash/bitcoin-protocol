@@ -262,6 +262,17 @@ func begin_vault(target: Vector3) -> String:
 	return _vault_tier
 
 
+## Progreso del salto en curso (0..1; 0 si no hay salto):
+## lo lee el cuerpo visible para repartir el gesto en sus
+## tres fases (apoyo → paso por el vano → salida), como el
+## vault de Dead by Daylight (dictado 2026-12-21;
+## REGLAS-TRAVESIA-Y-AGACHARSE-2026-12-21 §2).
+func vault_progress() -> float:
+	if not is_vaulting or vault_duration <= 0.0:
+		return 0.0
+	return clampf(_vault_elapsed / vault_duration, 0.0, 1.0)
+
+
 ## Avance del salto: trayectoria continua desde el origen al
 ## destino validado, con el arco que libra la barrera. El
 ## movimiento lo conduce el sistema, no el input; la posición
