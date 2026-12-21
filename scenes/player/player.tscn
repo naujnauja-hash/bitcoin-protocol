@@ -1,7 +1,8 @@
-[gd_scene load_steps=21 format=3]
+[gd_scene load_steps=22 format=3]
 
 [ext_resource type="Script" path="res://scripts/player/player_controller.gd" id="1_upjch"]
 [ext_resource type="Script" path="res://scripts/player/infiltrator_visual.gd" id="2_8e4og"]
+[ext_resource type="Script" path="res://scripts/player/quaternius_visual.gd" id="6_qvis"]
 [ext_resource type="Script" path="res://scripts/items/emp_device.gd" id="3_ijw3d"]
 [ext_resource type="Script" path="res://scripts/items/flipper_device.gd" id="4_lwv3k"]
 [ext_resource type="Script" path="res://scripts/items/frankenstein.gd" id="5_riv2x"]
@@ -165,6 +166,9 @@ mesh = SubResource("BoxMesh_41hvx")
 [node name="@MeshInstance3D@15" type="MeshInstance3D" parent="Visual/Body/LegR"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.86, -0.04)
 mesh = SubResource("BoxMesh_gb4ei")
+
+[node name="CuerpoQuaternius" type="Node3D" parent="Visual"]
+script = ExtResource("6_qvis")
 
 [node name="EMPDevice" type="Node3D" parent="."]
 script = ExtResource("3_ijw3d")
