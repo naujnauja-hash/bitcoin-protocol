@@ -107,6 +107,14 @@ const CAMERAS_001: Array[Dictionary] = [
 ## son inertes: nunca ve, nunca acumula, nunca alerta y el
 ## EMP no tiene nada que apagar en un objeto de utilería.
 var functional := true
+## Destruida por un disparo (decisión de Sr. Stone, 2026-12-20,
+## DECISION-DISPAROS-MUNDO-001): estado PERMANENTE en la partida.
+## Una cámara destruida no ve, no acumula, no alerta y no se la
+## puede apagar con EMP (ya no hay nada que apagar) — en los
+## tramos donde las cámaras detectan (Watcher/Technocrat) es
+## una baja real del sistema de vigilancia; en el 001, donde son
+## visuales, es el estado del mundo: lo roto, roto queda.
+var destroyed := false
 ## Identificador de la cámara (lo asigna el nivel).
 var camera_id := ""
 ## Punto vigilado: el eje central del barrido.
@@ -129,6 +137,9 @@ var _eye: MeshInstance3D = null
 
 func _ready() -> void:
 	add_to_group("shell_cameras")
+	# Blanco válido del disparo (FoundWeapon): el grupo de cosas
+	# del mundo que responden a una bala — cámaras y cadenas.
+	add_to_group("shootable_world")
 	# Marcador funcional mínimo (el aspecto final es la Etapa
 	# 5): caja de montaje en alto y un ojo cuyo color dice el
 	# estado — verde fósforo en vivo, rojo cuando la exposición
@@ -174,15 +185,35 @@ func current_forward() -> Vector2:
 	return base_forward().rotated(sweep_offset())
 
 
-## ¿Está la cámara viva? (no apagada por EMP).
+## ¿Está la cámara viva? (no apagada por EMP ni destruida).
 func is_active() -> bool:
-	return disabled_left <= 0.0
+	return disabled_left <= 0.0 and not destroyed
+
+
+## Un disparo de la PEACEMAKER la alcanza (FoundWeapon llama a
+## apply_shot en los blancos del mundo): la cámara queda
+## destruida de forma permanente — ojo apagado, carcasa caída —
+## y su exposición se pierde. Devuelve si este disparo la mató
+## (false si ya estaba destruida: no hay nada más que romper).
+func apply_shot() -> bool:
+	if destroyed:
+		return false
+	destroyed = true
+	exposure = 0.0
+	disabled_left = 0.0
+	# La carcasa cae: el cuerpo entero se inclina y el ojo
+	# queda muerto (sin emisión) en _update_eye.
+	rotation.x = 0.55
+	_update_eye()
+	return true
 
 
 ## ¿Puede ver a `body_pos` AHORA? Cono actual + alcance +
 ## sin ocultación total. La ocultación parcial no ciega:
 ## alarga la exposición (ver observe).
 func can_see(body_pos: Vector3, concealment: float) -> bool:
+	if destroyed:
+		return false
 	if not functional:
 		return false
 	if not is_active():
@@ -212,6 +243,9 @@ func tick(delta: float) -> void:
 ## y la exposición se reinicia. Devuelve si alertó ahora.
 func observe(delta: float, body_pos: Vector3,
 		concealment: float) -> bool:
+	if destroyed:
+		exposure = 0.0
+		return false
 	if not functional:
 		exposure = 0.0
 		return false
@@ -233,6 +267,8 @@ func observe(delta: float, body_pos: Vector3,
 ## radio de 8 m, queda apagada 12 s y pierde la exposición.
 ## Devuelve si este pulso la apagó.
 func apply_emp(emp_pos: Vector3) -> bool:
+	if destroyed:
+		return false
 	if not functional:
 		return false
 	var flat := Vector2(emp_pos.x - global_position.x,
@@ -247,6 +283,15 @@ func apply_emp(emp_pos: Vector3) -> bool:
 
 func _update_eye() -> void:
 	if _eye == null:
+		return
+	if destroyed:
+		# Ojo muerto: negro y sin emisión — se lee roto a simple
+		# vista, en cualquier tramo y con cualquier killer.
+		var dead := StandardMaterial3D.new()
+		dead.albedo_color = Color(0.02, 0.02, 0.02)
+		dead.metallic = 0.3
+		dead.roughness = 0.9
+		_eye.material_override = dead
 		return
 	var col := Color(0.2, 1.0, 0.4)
 	if not functional:
