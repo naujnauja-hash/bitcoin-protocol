@@ -147,6 +147,13 @@ var _proximity: ProximitySignal = null
 var _proximity_ring := 0
 var _proximity_pulse: ProximityPulse = null
 
+## Retroalimentación de estados (Paso 2, punto 3 del plan de
+## cierre de brechas): StateFeedback convierte la salud del
+## jugador y el estado del Banco en imagen (viñeta fría que
+## respira/late; marco cálido por régimen) y en sonido de
+## transición; las etiquetas del HUD quedan como apoyo.
+var _state_feedback: StateFeedback = null
+
 var _hiding_spots: Array = []
 var _chase_doors: Array = []
 var _vault_windows: Array = []
@@ -231,6 +238,9 @@ func _ready() -> void:
 	_proximity_pulse = ProximityPulse.new()
 	_proximity_pulse.name = "ProximityPulse"
 	add_child(_proximity_pulse)
+	_state_feedback = StateFeedback.new()
+	_state_feedback.name = "StateFeedback"
+	add_child(_state_feedback)
 	if _bank:
 		Telemetry.attach_bank(_bank)
 	var exit_zone := get_node_or_null("ExitPortal/ExitZone") as Area3D
@@ -1141,6 +1151,10 @@ func _update_status() -> void:
 	if extra_status != "":
 		extra_status = "  -  " + extra_status
 	_hud.set_status("BANCO CENTRAL: %s%s%s%s%s" % [names[clampi(idx, 0, 4)], zone_txt, stam_txt, charge_txt, extra_status], idx >= 3)
+	if _state_feedback:
+		_state_feedback.set_threat(idx)
+		if _player:
+			_state_feedback.set_health(int(_player.get("health_state")))
 	_update_proximity()
 
 
