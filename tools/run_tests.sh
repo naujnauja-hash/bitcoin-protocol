@@ -403,6 +403,26 @@ else
 	printf "%-16s %10s %7s %7ss %s\n" "test_zone_h" "$ZH_PASSES" "0" "$((ZH_END - ZH_START))" "OK"
 fi
 rm -f "$ZH_LOG"
+# Vestido de la Zona A (Etapa 5 del Bloque 001): nodo de vestido
+# presente con su densidad, cero cuerpos físicos nuevos, lámina de
+# agua, zona de sonido intacta y el corredor caminable de boca a salón.
+ZA_LOG="$(mktemp)"
+ZA_START=$(date +%s)
+timeout 300 "$GODOT" --headless --path . "res://tools/test_zone_a.tscn" > "$ZA_LOG" 2>&1
+ZA_CODE=$?
+ZA_END=$(date +%s)
+ZA_PASSES=$(grep -c "^PASS " "$ZA_LOG" || true)
+ZA_FAILS=$(grep -c "^FAIL " "$ZA_LOG" || true)
+ZA_SCRIPTERR=$(grep -c "SCRIPT ERROR" "$ZA_LOG" || true)
+if [ "$ZA_CODE" -ne 0 ] || [ "$ZA_FAILS" -ne 0 ] || [ "$ZA_SCRIPTERR" -ne 0 ]; then
+	printf "%-16s %10s %7s %7ss %s\n" "test_zone_a" "$((ZA_PASSES + ZA_FAILS))" "$ZA_FAILS" "$((ZA_END - ZA_START))" "FALLA (exit=$ZA_CODE fail=$ZA_FAILS script_error=$ZA_SCRIPTERR)"
+	cp "$ZA_LOG" "/tmp/run_tests-zone_a.log"
+	echo "  registro de la falla: /tmp/run_tests-zone_a.log"
+	TOTAL_FAIL=1
+else
+	printf "%-16s %10s %7s %7ss %s\n" "test_zone_a" "$ZA_PASSES" "0" "$((ZA_END - ZA_START))" "OK"
+fi
+rm -f "$ZA_LOG"
 # Caminabilidad de la Zona I (Etapa 1 del Bloque 001): malla
 # estándar sin Cyclops, puertas H<->I, vano E<->I, cuarto de bombas,
 # muros que detienen en su cara y navmesh muelle->vaso.
