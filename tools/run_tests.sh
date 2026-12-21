@@ -984,6 +984,28 @@ else
 	printf "%-16s %10s %7s %7ss %s\n" "test_input_prompts" "$IP_PASSES" "0" "$((IP_END - IP_START))" "OK"
 fi
 rm -f "$IP_LOG"
+# Menú principal nuevo (2026-12-20): los cinco botones reales
+# sobre la imagen oficial de las banderas CBDC, CAMPAÑA con
+# sus dos opciones (solitario / cooperativo en desarrollo),
+# los paneles honestos de ONLINE y WALLET, y SETTINGS con
+# ajustes aplicados de verdad (volumen, sensibilidad, calidad).
+MN_LOG="$(mktemp)"
+MN_START=$(date +%s)
+timeout 300 "$GODOT" --headless --path . "res://tools/test_menu.tscn" > "$MN_LOG" 2>&1
+MN_CODE=$?
+MN_END=$(date +%s)
+MN_PASSES=$(grep -c "^PASS " "$MN_LOG" || true)
+MN_FAILS=$(grep -c "^FAIL " "$MN_LOG" || true)
+MN_SCRIPTERR=$(grep -c "SCRIPT ERROR" "$MN_LOG" || true)
+if [ "$MN_CODE" -ne 0 ] || [ "$MN_FAILS" -ne 0 ] || [ "$MN_SCRIPTERR" -ne 0 ]; then
+	printf "%-16s %10s %7s %7ss %s\n" "test_menu" "$((MN_PASSES + MN_FAILS))" "$MN_FAILS" "$((MN_END - MN_START))" "FALLA (exit=$MN_CODE fail=$MN_FAILS script_error=$MN_SCRIPTERR)"
+	cp "$MN_LOG" "/tmp/run_tests-menu.log"
+	echo "  registro de la falla: /tmp/run_tests-menu.log"
+	TOTAL_FAIL=1
+else
+	printf "%-16s %10s %7s %7ss %s\n" "test_menu" "$MN_PASSES" "0" "$((MN_END - MN_START))" "OK"
+fi
+rm -f "$MN_LOG"
 if [ "$TOTAL_FAIL" -ne 0 ]; then
 	echo "SUITE: FALLO"
 	exit 1
