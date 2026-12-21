@@ -1,0 +1,16 @@
+[gd_resource type="StandardMaterial3D" load_steps=5 format=3]
+
+[ext_resource type="Texture2D" uid="uid://dqp2f47cplhfu" path="res://assets/kit-aaa/materiales/marble012/Marble012_2K-JPG_Color.jpg" id="Texture2D_marble012_albedo"]
+[ext_resource type="Texture2D" uid="uid://601rlq3hc0cw" path="res://assets/kit-aaa/materiales/marble012/Marble012_2K-JPG_NormalGL.jpg" id="Texture2D_marble012_normal"]
+[ext_resource type="Texture2D" uid="uid://kb62ytxec7h7" path="res://assets/kit-aaa/materiales/marble012/Marble012_2K-JPG_Roughness.jpg" id="Texture2D_marble012_rough"]
+[ext_resource type="Texture2D" uid="uid://w6x16pp6ubsf" path="res://assets/kit-aaa/materiales/marble012/Marble012_2K-JPG_Displacement.jpg" id="Texture2D_marble012_height"]
+
+[resource]
+resource_name = "kit_aaa_marble012"
+albedo_texture = ExtResource("Texture2D_marble012_albedo")
+roughness_texture = ExtResource("Texture2D_marble012_rough")
+normal_enabled = true
+normal_texture = ExtResource("Texture2D_marble012_normal")
+heightmap_enabled = true
+heightmap_texture = ExtResource("Texture2D_marble012_height")
+heightmap_scale = 0.5

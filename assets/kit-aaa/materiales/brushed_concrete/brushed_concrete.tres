@@ -1,0 +1,24 @@
+[gd_resource type="StandardMaterial3D" load_steps=7 format=3]
+
+[ext_resource type="Texture2D" uid="uid://c1eurtkromeh4" path="res://assets/kit-aaa/materiales/brushed_concrete/brushed_concrete_diff_2k.jpg" id="Texture2D_brushed_concrete_albedo"]
+[ext_resource type="Texture2D" uid="uid://b215ja0f55l1q" path="res://assets/kit-aaa/materiales/brushed_concrete/brushed_concrete_nor_gl_2k.jpg" id="Texture2D_brushed_concrete_normal"]
+[ext_resource type="Texture2D" uid="uid://bayaj0y1r8n3r" path="res://assets/kit-aaa/materiales/brushed_concrete/brushed_concrete_rough_2k.jpg" id="Texture2D_brushed_concrete_rough"]
+[ext_resource type="Texture2D" uid="uid://b1abnhcif16ws" path="res://assets/kit-aaa/materiales/brushed_concrete/brushed_concrete_ao_2k.jpg" id="Texture2D_brushed_concrete_ao"]
+[ext_resource type="Texture2D" uid="uid://bxxy314n2co5b" path="res://assets/kit-aaa/materiales/brushed_concrete/brushed_concrete_arm_2k.jpg" id="Texture2D_brushed_concrete_arm"]
+[ext_resource type="Texture2D" uid="uid://cxc2lrywyphua" path="res://assets/kit-aaa/materiales/brushed_concrete/brushed_concrete_disp_2k.png" id="Texture2D_brushed_concrete_height"]
+
+[resource]
+resource_name = "kit_aaa_brushed_concrete"
+albedo_texture = ExtResource("Texture2D_brushed_concrete_albedo")
+metallic = 1.0
+metallic_texture = ExtResource("Texture2D_brushed_concrete_arm")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("Texture2D_brushed_concrete_rough")
+normal_enabled = true
+normal_texture = ExtResource("Texture2D_brushed_concrete_normal")
+ao_enabled = true
+ao_texture = ExtResource("Texture2D_brushed_concrete_ao")
+ao_light_affect = 0.3
+heightmap_enabled = true
+heightmap_texture = ExtResource("Texture2D_brushed_concrete_height")
+heightmap_scale = 2.0

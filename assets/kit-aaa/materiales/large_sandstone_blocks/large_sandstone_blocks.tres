@@ -1,0 +1,24 @@
+[gd_resource type="StandardMaterial3D" load_steps=7 format=3]
+
+[ext_resource type="Texture2D" uid="uid://g732acgyeri7" path="res://assets/kit-aaa/materiales/large_sandstone_blocks/large_sandstone_blocks_diff_2k.jpg" id="Texture2D_large_sandstone_blocks_albedo"]
+[ext_resource type="Texture2D" uid="uid://blb6pelfo82k6" path="res://assets/kit-aaa/materiales/large_sandstone_blocks/large_sandstone_blocks_nor_gl_2k.jpg" id="Texture2D_large_sandstone_blocks_normal"]
+[ext_resource type="Texture2D" uid="uid://cixjp8pmlg8pb" path="res://assets/kit-aaa/materiales/large_sandstone_blocks/large_sandstone_blocks_rough_2k.jpg" id="Texture2D_large_sandstone_blocks_rough"]
+[ext_resource type="Texture2D" uid="uid://rptefjn7ccfv" path="res://assets/kit-aaa/materiales/large_sandstone_blocks/large_sandstone_blocks_ao_2k.jpg" id="Texture2D_large_sandstone_blocks_ao"]
+[ext_resource type="Texture2D" uid="uid://ewlq5huc34ey" path="res://assets/kit-aaa/materiales/large_sandstone_blocks/large_sandstone_blocks_arm_2k.jpg" id="Texture2D_large_sandstone_blocks_arm"]
+[ext_resource type="Texture2D" uid="uid://cbwgy5tn3bh5u" path="res://assets/kit-aaa/materiales/large_sandstone_blocks/large_sandstone_blocks_disp_2k.png" id="Texture2D_large_sandstone_blocks_height"]
+
+[resource]
+resource_name = "kit_aaa_large_sandstone_blocks"
+albedo_texture = ExtResource("Texture2D_large_sandstone_blocks_albedo")
+metallic = 1.0
+metallic_texture = ExtResource("Texture2D_large_sandstone_blocks_arm")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("Texture2D_large_sandstone_blocks_rough")
+normal_enabled = true
+normal_texture = ExtResource("Texture2D_large_sandstone_blocks_normal")
+ao_enabled = true
+ao_texture = ExtResource("Texture2D_large_sandstone_blocks_ao")
+ao_light_affect = 0.3
+heightmap_enabled = true
+heightmap_texture = ExtResource("Texture2D_large_sandstone_blocks_height")
+heightmap_scale = 2.0
