@@ -7,6 +7,29 @@ const MAT_CONCRETE := Color(0.16, 0.16, 0.18)
 const MAT_FLOOR := Color(0.10, 0.10, 0.12)
 const MAT_PILLAR := Color(0.13, 0.13, 0.15)
 
+# --- Iluminación del Bloque 001 ------------------------------------
+# Corrección de legibilidad 2026-12-21 (Sr. Stone, jugando la v14:
+# «aún sigue muy obscura la iluminación»). TODOS los valores que
+# gobiernan la luz del nivel viven aquí, en un solo lugar: si hay
+# que reajustar, se toca una línea. El registro NO cambia — Banco
+# Central tenebroso y lujoso, nunca de día ni plano —: sube la
+# legibilidad (relleno, exposición y prácticos), no la receta de
+# color. Diagnóstico y medición antes/después:
+# DIAGNOSTICO-ILUMINACION-2026-12-21.md.
+const ILUM_FONDO := Color(0.012, 0.018, 0.016)        # fondo (era 0.006, 0.010, 0.009)
+const ILUM_AMBIENTE_COLOR := Color(0.50, 0.60, 0.56)  # relleno (era 0.44, 0.54, 0.50)
+const ILUM_AMBIENTE_ENERGIA := 3.4                    # relleno (era 2,6)
+const ILUM_BRILLO := 1.16                             # ajuste (era 1,08)
+const ILUM_CONTRASTE := 1.03                          # ajuste (era 1,08: hundía las sombras)
+const ILUM_SATURACION := 0.95                         # ajuste (era 0,92)
+const ILUM_NIEBLA_COLOR := Color(0.10, 0.135, 0.12)   # niebla (era 0.045, 0.075, 0.065)
+const ILUM_NIEBLA_DENSIDAD := 0.005                   # niebla (era 0,008)
+const ILUM_SPOT_NUCLEO := 2.7                         # cenitales del salón (era 2,2)
+const ILUM_SPOT_NUCLEO_N := 2.2                       # cenital norte (era 1,8)
+const ILUM_SPOT_ZONA := 2.45                          # focos I, J, K (era 2,0)
+const ILUM_SPOT_ZONA_L := 1.5                         # foco L, tenue por diseño (era 1,2)
+const ILUM_LAMPARA_OMNI := 1.25                       # lámparas enjauladas (era 0,85)
+
 
 func _mat(color: Color, emission := Color(0, 0, 0), energy := 0.0, metallic := 0.0) -> StandardMaterial3D:
 	var m := StandardMaterial3D.new()
@@ -356,7 +379,7 @@ func _caged_lamp(parent: Node3D, pos: Vector3, rod_top_y: float, lamp_mat: Mater
 			_visual_box(parent, Vector3(0.03, 0.34, 0.03), pos + Vector3(sx, -0.1, sz), steel)
 	var omni := OmniLight3D.new()
 	omni.light_color = Color(0.66, 0.80, 0.73)
-	omni.light_energy = 0.85
+	omni.light_energy = ILUM_LAMPARA_OMNI
 	omni.omni_range = 13.0
 	omni.omni_attenuation = 1.1
 	omni.position = pos + Vector3(0, -0.35, 0)
@@ -1270,23 +1293,30 @@ func _build_level() -> Node3D:
 	# en Compatibility la oclusión la ponen los mapas AO horneados de
 	# los materiales. La legibilidad la cargan los prácticos
 	# dirigidos, no el ambiente.
+	# CORRECCIÓN 2026-12-21: jugando la v14, Sr. Stone dictaminó que
+	# aun así «sigue muy obscura la iluminación» — medido sobre
+	# capturas, la sala central tenía el 54 % del encuadre en negro
+	# casi puro. Los valores suben a las constantes ILUM_* (inicio
+	# del archivo): mismo frío verdoso y mismo registro tenebroso,
+	# con el relleno, la exposición y la niebla recalibrados para
+	# que el nivel se LEA. Ver DIAGNOSTICO-ILUMINACION-2026-12-21.md.
 	var we := WorldEnvironment.new()
 	var env := Environment.new()
 	env.background_mode = Environment.BG_COLOR
-	env.background_color = Color(0.006, 0.010, 0.009)
+	env.background_color = ILUM_FONDO
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	env.ambient_light_color = Color(0.44, 0.54, 0.50)
-	env.ambient_light_energy = 2.6
+	env.ambient_light_color = ILUM_AMBIENTE_COLOR
+	env.ambient_light_energy = ILUM_AMBIENTE_ENERGIA
 	env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
 	env.adjustment_enabled = true
-	env.adjustment_brightness = 1.08
-	env.adjustment_contrast = 1.08
-	env.adjustment_saturation = 0.92
+	env.adjustment_brightness = ILUM_BRILLO
+	env.adjustment_contrast = ILUM_CONTRASTE
+	env.adjustment_saturation = ILUM_SATURACION
 	env.fog_enabled = true
-	env.fog_light_color = Color(0.045, 0.075, 0.065)
+	env.fog_light_color = ILUM_NIEBLA_COLOR
 	env.fog_light_energy = 1.0
 	env.fog_sky_affect = 0.0
-	env.fog_density = 0.008
+	env.fog_density = ILUM_NIEBLA_DENSIDAD
 	env.ssao_enabled = true
 	env.ssao_radius = 1.2
 	env.ssao_intensity = 1.6
@@ -1405,7 +1435,7 @@ func _build_level() -> Node3D:
 		for lz in [-8.0, 8.0]:
 			var spot := SpotLight3D.new()
 			spot.light_color = Color(0.75, 0.85, 1.0)
-			spot.light_energy = 2.2
+			spot.light_energy = ILUM_SPOT_NUCLEO
 			spot.spot_range = 26.0
 			spot.spot_angle = 52.0
 			spot.position = Vector3(lx, 11, lz)
@@ -1414,7 +1444,7 @@ func _build_level() -> Node3D:
 			_visual_box(level, Vector3(4, 0.2, 4), Vector3(lx, 11.8, lz), panel_mat)
 	var spot_n := SpotLight3D.new()
 	spot_n.light_color = Color(0.75, 0.85, 1.0)
-	spot_n.light_energy = 1.8
+	spot_n.light_energy = ILUM_SPOT_NUCLEO_N
 	spot_n.spot_range = 26.0
 	spot_n.spot_angle = 55.0
 	spot_n.position = Vector3(0, 11, -22)
@@ -1806,7 +1836,7 @@ func _build_level() -> Node3D:
 	for lp in [Vector3(28, 11, 31.5), Vector3(42, 11, 42)]:
 		var ispot := SpotLight3D.new()
 		ispot.light_color = Color(0.75, 0.85, 1.0)
-		ispot.light_energy = 2.0
+		ispot.light_energy = ILUM_SPOT_ZONA
 		ispot.spot_range = 26.0
 		ispot.spot_angle = 55.0
 		ispot.position = lp
@@ -1880,7 +1910,7 @@ func _build_level() -> Node3D:
 	for lp in [Vector3(-24, 11, -36.5), Vector3(24, 11, -36.5), Vector3(0, 11, -41.5)]:
 		var jspot := SpotLight3D.new()
 		jspot.light_color = Color(0.75, 0.85, 1.0)
-		jspot.light_energy = 2.0
+		jspot.light_energy = ILUM_SPOT_ZONA
 		jspot.spot_range = 26.0
 		jspot.spot_angle = 55.0
 		jspot.position = lp
@@ -2032,7 +2062,7 @@ func _build_level() -> Node3D:
 	for lp in [Vector3(40.5, 11, -20), Vector3(40.5, 11, 0), Vector3(40.5, 11, 12)]:
 		var kspot := SpotLight3D.new()
 		kspot.light_color = Color(0.75, 0.85, 1.0)
-		kspot.light_energy = 2.0
+		kspot.light_energy = ILUM_SPOT_ZONA
 		kspot.spot_range = 26.0
 		kspot.spot_angle = 55.0
 		kspot.position = lp
@@ -2104,13 +2134,13 @@ func _build_level() -> Node3D:
 	level.add_child(_build_hiding_spot("HideDarkSpine", "zona_oscura_espina_l", "dark_zone", Vector3(-40, 0, -5)))
 
 	# Luces de L (DISENO §4.10): penumbra de servicio — luces
-	# tenues (energía 1,2 frente al 2,0 de las zonas hermanas) y
+	# tenues (ILUM_SPOT_ZONA_L, por debajo de las zonas hermanas) y
 	# parpadeantes en la espina; el parpadeo es Etapa 5. Un
 	# práctico por pieza, colgando de la viga de la banda.
 	for lp in [Vector3(-40.5, 11, -20), Vector3(-40.5, 11, 0), Vector3(-40.5, 11, 12)]:
 		var lspot := SpotLight3D.new()
 		lspot.light_color = Color(0.75, 0.85, 1.0)
-		lspot.light_energy = 1.2
+		lspot.light_energy = ILUM_SPOT_ZONA_L
 		lspot.spot_range = 26.0
 		lspot.spot_angle = 55.0
 		lspot.position = lp
