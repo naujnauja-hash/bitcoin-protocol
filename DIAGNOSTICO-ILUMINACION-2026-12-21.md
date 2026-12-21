@@ -104,5 +104,35 @@ cálida de recepción, el acento ₿, las omnis de puerta/Esclusa y de
 computadora, la luz de alarma y los materiales (el albedo oscuro es
 el carácter del Banco; lo que faltaba era luz que devolver).
 
-## Medición DESPUÉS
-(Se rellena tras la corrección, con los mismos encuadres.)
+## Medición DESPUÉS (mismos encuadres, misma herramienta)
+
+| Encuadre | Luma antes | Luma después | % casi negro antes | % casi negro después |
+|---|---|---|---|---|
+| 01 · Zona H — recepción | 0,133 | **0,227** | 30,8 % | **1,0 %** |
+| 02 · Pasillo A | 0,094 | **0,160** | 38,8 % | 26,2 % |
+| 03 · Sala B — servidores | 0,085 | **0,169** | 39,9 % | **4,8 %** |
+| 04 · Sala central F/G | 0,057 | **0,135** | 54,4 % | **2,3 %** |
+| 05 · Archivo J | 0,070 | **0,151** | 19,4 % | **0,0 %** |
+| 06 · Tesorería K | 0,087 | **0,170** | 11,6 % | **2,3 %** |
+
+La luminancia media sube entre ×1,7 y ×2,4 según la sala, y el
+negro casi puro prácticamente desaparece del nivel. Verificado
+visualmente encuadre a encuadre: el nivel se lee — suelos,
+columnas, consolas, señalética y rutas — y el registro se mantiene:
+frío verdoso, sombras profundas en los bordes, el ₿ como único
+acento cálido. No es un nivel «de día»: es la misma bóveda, con luz
+suficiente para jugarla.
+
+**El resto honesto del encuadre 02:** el 26,2 % de «casi negro» que
+queda en el pasillo A es casi todo la lámina de agua del corredor
+inundado: su material es casi un espejo (`roughness 0.07`,
+`metallic 0.1` en `_dress_zone_a`) y refleja el hueco oscuro del
+techo, así que se ve negra aunque el corredor ya se lee entero —
+muros, tuberías, marcas del suelo y el salón al fondo. Es el
+carácter del material, no falta de luz; si Sr. Stone quiere el agua
+menos negra, el ajuste es de ese material, no de la iluminación.
+
+**Reajuste futuro:** si Sr. Stone pide más o menos luz, se toca UNA
+línea de las constantes `ILUM_*` de `tools/build_level.gd`, se
+reconstruye (constructor → `bake_navmeshes --levels=1`) y se
+repite esta medición.
