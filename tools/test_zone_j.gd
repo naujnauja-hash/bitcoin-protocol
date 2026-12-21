@@ -5,11 +5,12 @@ extends Node
 ## §3.4/§3.5/§4.2/§4.3/§4.6/§4.8) está construido con Cyclops
 ## 1.0.2 y convertido a malla estándar. Esta prueba verifica,
 ## sobre el nivel 001 ya integrado:
-##   1. la zona llega como malla estándar: 29 MeshInstance3D +
-##      29 StaticBody3D y NINGÚN nodo Cyclops (29 en su sesión:
+##   1. la zona llega como malla estándar: 31 MeshInstance3D +
+##      31 StaticBody3D y NINGÚN nodo Cyclops (29 en su sesión:
 ##      el sello del paso J<->K se retiró en la sesión de la
 ##      Zona K; en la de la Zona L se retiró el sello J<->L y
-##      se abrió la boca de conducto del cuarto técnico);
+##      se abrió la boca de conducto del cuarto técnico; +2 con
+##      las filas transversales del callejón, mínimos M6/M7);
 ##   2. el Sound Manager reconoce la zona J sin tocar el núcleo
 ##      ni las zonas H/I;
 ##   3. los escondites del nivel son 16 (los 3 nuevos de J, los
@@ -103,10 +104,10 @@ func _ready() -> void:
 	var zone_j: Node = level.get_node_or_null("ZoneJ")
 	_assert.check(zone_j != null, "zona J: el nivel instancia ZoneJ")
 	if zone_j:
-		_assert.check_eq(_count_class(zone_j, "MeshInstance3D"), 29,
-			"zona J: 29 MeshInstance3D estándar (el sello J<->K se retiró con la Zona K; con la Zona L se retiró el J<->L y se abrió la boca de conducto)")
-		_assert.check_eq(_count_class(zone_j, "StaticBody3D"), 29,
-			"zona J: 29 StaticBody3D estándar")
+		_assert.check_eq(_count_class(zone_j, "MeshInstance3D"), 31,
+			"zona J: 31 MeshInstance3D estándar (el sello J<->K se retiró con la Zona K; con la Zona L se retiró el J<->L y se abrió la boca de conducto; +2 filas transversales del callejón, mínimos M6/M7)")
+		_assert.check_eq(_count_class(zone_j, "StaticBody3D"), 31,
+			"zona J: 31 StaticBody3D estándar")
 		var cyclops_left := 0
 		for n in zone_j.find_children("*", "", true, false):
 			if n is CyclopsBlock:
@@ -125,10 +126,10 @@ func _ready() -> void:
 		"zona J: el muelle sigue siendo la zona H")
 
 	# --- 3 y 4: piezas registradas -------------------------------------
-	_assert.check_eq(get_tree().get_nodes_in_group("hiding_spots").size(), 16,
-		"zona J: 16 escondites en el 001 (9 previos + 3 de J + 2 de K + 2 de L)")
-	_assert.check_eq(get_tree().get_nodes_in_group("chase_doors").size(), 7,
-		"zona J: 7 puertas de corredera en el 001 (2 núcleo + muelle + sellable F<->J + sellable E<->K + sellable C<->L + compuerta)")
+	_assert.check_eq(get_tree().get_nodes_in_group("hiding_spots").size(), 22,
+		"zona J: 22 escondites en el 001 (14 previos + 4 de J + 2 de K + 2 de L — mínimos M1/M2 del estudio de cobertura)")
+	_assert.check_eq(get_tree().get_nodes_in_group("chase_doors").size(), 8,
+		"zona J: 8 puertas de corredera en el 001 (2 núcleo + muelle + sellable F<->J + sellable E<->K + sellable C<->L + compuerta de L + compuerta del canal de I, mínimo M5)")
 	var sealable: Node = level.get_node_or_null("SealableDoorFJ")
 	_assert.check(sealable != null
 		and is_equal_approx(float(sealable.get("bank_force_delay")), 4.0),
@@ -152,13 +153,21 @@ func _ready() -> void:
 	await get_tree().physics_frame
 	_assert.check(await _drive_to(Vector3(-20, 0, -31), 300),
 		"zona J: el cuerpo cruza el arco B<->J (x=-20)")
-	_assert.check(await _drive_to(Vector3(-14, 0, -36.5), 400),
-		"zona J: el cuerpo baja al callejón central por el hueco de la fila 1")
+	# Desde el paquete de mínimos (M6/M7, 2026-12-20) el hueco
+	# oeste de las filas lo parte la fila TRANSVERSAL: el cruce
+	# baja por el paso ancho que deja (x=-12, 4,4 m), no por el
+	# centro del hueco (x=-14), que es donde la fila se planta.
+	_assert.check(await _drive_to(Vector3(-12, 0, -36.5), 400),
+		"zona J: el cuerpo baja al callejón central por el hueco de la fila 1 y el paso de la transversal")
+	_assert.check(await _drive_to(Vector3(-12, 0, -41), 400),
+		"zona J: el cuerpo baja al callejón sur por el hueco de la fila 2")
 	_assert.check(await _drive_to(Vector3(-14, 0, -41), 400),
 		"zona J: el cuerpo llega a la zona oscura del Archivo")
 	_assert.check(_body.global_position.y > 0.75 and _body.global_position.y < 1.05,
 		"zona J: el cuerpo camina SOBRE el suelo del Archivo (y=%.2f)" % _body.global_position.y)
-	_assert.check(await _drive_to(Vector3(-14, 0, -31), 500),
+	_assert.check(await _drive_to(Vector3(-12, 0, -41), 300),
+		"zona J: el cuerpo se coloca en el paso de la transversal para volver")
+	_assert.check(await _drive_to(Vector3(-12, 0, -31), 500),
 		"zona J: el cuerpo vuelve al callejón sur por los huecos de las filas")
 	_assert.check(await _drive_to(Vector3(-20, 0, -24), 400),
 		"zona J: el arco B<->J es transitable de vuelta a la cámara norte")

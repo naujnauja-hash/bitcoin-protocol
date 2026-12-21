@@ -45,6 +45,7 @@ var highlighted := ""
 var _snapshot: Array = []
 var _labels := {}
 var _center_label: Label = null
+var _hint_label: Label = null
 
 
 func _init() -> void:
@@ -71,6 +72,13 @@ func _ready() -> void:
 	_center_label.position = Vector2(190, 190)
 	_center_label.size = Vector2(180, 30)
 	ring.add_child(_center_label)
+	_hint_label = Label.new()
+	_hint_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_hint_label.add_theme_font_size_override("font_size", 14)
+	_hint_label.add_theme_color_override("font_color", COLOR_OWNED)
+	_hint_label.position = Vector2(190, 226)
+	_hint_label.size = Vector2(180, 24)
+	ring.add_child(_hint_label)
 	for i in ArsenalSystem.WHEEL_ORDER.size():
 		var piece := String(ArsenalSystem.WHEEL_ORDER[i])
 		var lab := Label.new()
@@ -204,3 +212,14 @@ func _refresh() -> void:
 			lab.add_theme_color_override("font_color", COLOR_LOCKED)
 	if _center_label:
 		_center_label.text = "ARSENAL · %s" % String(PIECE_NAMES.get(highlighted, "—"))
+	if _hint_label:
+		# Aviso de disparo (Paso 2, cierre de la capa de
+		# avisos): si la pieza destacada es un arma de fuego
+		# que se tiene, la rueda enseña el gesto de disparar
+		# con el glifo del dispositivo en uso — hasta hoy
+		# nada nombraba esa tecla/gatillo.
+		var hint := ""
+		if (highlighted == "peacemaker" or highlighted == "ghost") \
+				and _entry_owned(highlighted):
+			hint = InputPrompts.rewrite_prompt("[V] Disparar")
+		_hint_label.text = hint

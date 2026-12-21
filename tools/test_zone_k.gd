@@ -132,10 +132,10 @@ func _ready() -> void:
 		"zona K: el Archivo sigue siendo la zona J")
 
 	# --- 3: piezas registradas -----------------------------------------
-	_assert.check_eq(get_tree().get_nodes_in_group("hiding_spots").size(), 16,
-		"zona K: 16 escondites en el 001 (12 previos + 2 de K + 2 de L)")
-	_assert.check_eq(get_tree().get_nodes_in_group("chase_doors").size(), 7,
-		"zona K: 7 puertas de corredera en el 001 (la sellable E<->K, la sellable C<->L y la compuerta incluidas)")
+	_assert.check_eq(get_tree().get_nodes_in_group("hiding_spots").size(), 22,
+		"zona K: 22 escondites en el 001 (18 previos + 2 de K + 2 de L — mínimos M1/M2 del estudio de cobertura)")
+	_assert.check_eq(get_tree().get_nodes_in_group("chase_doors").size(), 8,
+		"zona K: 8 puertas de corredera en el 001 (la sellable E<->K, la sellable C<->L y las dos compuertas incluidas)")
 	var sealable: Node = level.get_node_or_null("SealableDoorEK")
 	_assert.check(sealable != null
 		and is_equal_approx(float(sealable.get("bank_force_delay")), 4.0),

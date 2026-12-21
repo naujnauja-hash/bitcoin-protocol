@@ -35,13 +35,33 @@ const NOISE_INTENSITY := 0.8
 ## Tamaño de la barrera que el rack caído cruza en el paso (m).
 const BARRIER_SIZE := Vector3(3.0, 1.1, 0.5)
 
-## Los 4 racks del Bloque 001 (§4.3): id y posición de diseño.
-## R2/R3/R4 ya tienen prop en la escena (zona J/K/H); R1 va en G.
+## Los racks del Bloque 001: id y posición. R1–R4 son los del
+## diseño (§4.3) — R2/R3/R4 ya tienen prop en la escena (zonas
+## J/K/H) y R1 va en G con el visual propio del sistema.
+## R5 y R6 llegan con el mínimo M4 del estudio de cobertura
+## (ESTUDIO-COBERTURA-ESCONDITES-COD-DBD-2026-12-20.md): la
+## Cisterna no tenía NINGÚN cortador de persecución y el anillo
+## quedaba corto de consumibles. Sin prop de escena (como R1):
+## el sistema crea su cuerpo mínimo.
+## - R5 (I): en el canal entre la pasarela y la isla de bombas
+##   este; al caer, el Banco rodea por el norte de la pasarela o
+##   el sur de la isla (~15–20 m) o paga la rotura. A 8,2 m de
+##   la zona oscura de la pasarela (regla: ningún rack a menos
+##   de 8 m de un escondite) y a 50 m del rack más cercano.
+## - R6 (L): junto al paso J<->L, en el cuarto técnico; al caer
+##   corta la entrada al anillo desde el Archivo y el rodeo del
+##   Banco es el anillo entero. El estudio ofrecía «L o G sur»:
+##   en G sur ningún emplazamiento cumple a la vez las tres
+##   reglas (paso real, >20 m entre racks, >= 8 m de escondites),
+##   así que va la opción de L, que las cumple todas (41,8 m al
+##   rack más cercano; 8,2 m al armario del cuarto técnico).
 const RACKS_001: Array[Dictionary] = [
 	{"id": "R1", "center": Vector3(-4, 0, -13)},
 	{"id": "R2", "center": Vector3(0, 0, -38)},
 	{"id": "R3", "center": Vector3(40, 0, -12)},
 	{"id": "R4", "center": Vector3(-14, 0, 30)},
+	{"id": "R5", "center": Vector3(38, 0, 38)},
+	{"id": "R6", "center": Vector3(-40, 0, -26)},
 ]
 
 enum RackState { STANDING, FALLEN, BROKEN }

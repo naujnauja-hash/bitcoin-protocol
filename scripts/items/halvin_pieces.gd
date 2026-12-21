@@ -236,9 +236,11 @@ func nearest_collectable(player_pos: Vector3) -> String:
 	return best
 
 
-## Recoger una pieza: el cuerpo desaparece (recogida
-## definitiva) y el registro la marca RECOGIDA. La concesión
-## del componente la hace el nivel al escuchar la señal.
+## Recoger una pieza: desaparece solo la pieza (el mueble del
+## escondite y su colisión permanecen en el mundo — arreglo
+## del playtest 2026-12-20) y el registro la marca RECOGIDA.
+## La concesión del componente la hace el nivel al escuchar
+## la señal.
 func collect(piece_id: String) -> bool:
 	var body := _bodies.get(piece_id) as HalvinPiece
 	if body == null or _states.get(piece_id, PieceState.COLLECTED) \

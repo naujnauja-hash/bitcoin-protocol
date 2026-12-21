@@ -1006,6 +1006,50 @@ else
 	printf "%-16s %10s %7s %7ss %s\n" "test_state_feedback" "$SF_PASSES" "0" "$((SF_END - SF_START))" "OK"
 fi
 rm -f "$SF_LOG"
+# Menú principal nuevo (2026-12-20): los cinco botones reales
+# sobre la imagen oficial de las banderas CBDC, CAMPAÑA con
+# sus dos opciones (solitario / cooperativo en desarrollo),
+# los paneles honestos de ONLINE y WALLET, y SETTINGS con
+# ajustes aplicados de verdad (volumen, sensibilidad, calidad).
+MN_LOG="$(mktemp)"
+MN_START=$(date +%s)
+timeout 300 "$GODOT" --headless --path . "res://tools/test_menu.tscn" > "$MN_LOG" 2>&1
+MN_CODE=$?
+MN_END=$(date +%s)
+MN_PASSES=$(grep -c "^PASS " "$MN_LOG" || true)
+MN_FAILS=$(grep -c "^FAIL " "$MN_LOG" || true)
+MN_SCRIPTERR=$(grep -c "SCRIPT ERROR" "$MN_LOG" || true)
+if [ "$MN_CODE" -ne 0 ] || [ "$MN_FAILS" -ne 0 ] || [ "$MN_SCRIPTERR" -ne 0 ]; then
+	printf "%-16s %10s %7s %7ss %s\n" "test_menu" "$((MN_PASSES + MN_FAILS))" "$MN_FAILS" "$((MN_END - MN_START))" "FALLA (exit=$MN_CODE fail=$MN_FAILS script_error=$MN_SCRIPTERR)"
+	cp "$MN_LOG" "/tmp/run_tests-menu.log"
+	echo "  registro de la falla: /tmp/run_tests-menu.log"
+	TOTAL_FAIL=1
+else
+	printf "%-16s %10s %7s %7ss %s\n" "test_menu" "$MN_PASSES" "0" "$((MN_END - MN_START))" "OK"
+fi
+rm -f "$MN_LOG"
+# Arreglos del playtest 2026-12-20 (Paquete 1): la pose visual
+# agachada contra el suelo, la salida rotada de los escondites,
+# el cierre diferido de las puertas de persecución, el cruce
+# validado de las ventanas y el EMP contra sensores de suelo
+# (con su regla de no gastar la carga sin blancos).
+PF_LOG="$(mktemp)"
+PF_START=$(date +%s)
+timeout 300 "$GODOT" --headless --path . "res://tools/test_playtest_fixes.tscn" > "$PF_LOG" 2>&1
+PF_CODE=$?
+PF_END=$(date +%s)
+PF_PASSES=$(grep -c "^PASS " "$PF_LOG" || true)
+PF_FAILS=$(grep -c "^FAIL " "$PF_LOG" || true)
+PF_SCRIPTERR=$(grep -c "SCRIPT ERROR" "$PF_LOG" || true)
+if [ "$PF_CODE" -ne 0 ] || [ "$PF_FAILS" -ne 0 ] || [ "$PF_SCRIPTERR" -ne 0 ]; then
+	printf "%-16s %10s %7s %7ss %s\n" "test_playtest_fixes" "$((PF_PASSES + PF_FAILS))" "$PF_FAILS" "$((PF_END - PF_START))" "FALLA (exit=$PF_CODE fail=$PF_FAILS script_error=$PF_SCRIPTERR)"
+	cp "$PF_LOG" "/tmp/run_tests-playtest-fixes.log"
+	echo "  registro de la falla: /tmp/run_tests-playtest-fixes.log"
+	TOTAL_FAIL=1
+else
+	printf "%-16s %10s %7s %7ss %s\n" "test_playtest_fixes" "$PF_PASSES" "0" "$((PF_END - PF_START))" "OK"
+fi
+rm -f "$PF_LOG"
 if [ "$TOTAL_FAIL" -ne 0 ]; then
 	echo "SUITE: FALLO"
 	exit 1

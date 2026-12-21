@@ -8,15 +8,17 @@ extends Node
 ##      19 StaticBody3D y NINGÚN nodo Cyclops (20 en su sesión:
 ##      la compuerta K<->I se retiró en la sesión de la Zona K);
 ##   2. el Sound Manager reconoce la zona I sin tocar H ni el núcleo;
-##   3. los escondites del nivel son 9 (los 2 nuevos de I incluidos);
+##   3. los escondites del nivel son 22 (los 3 de I incluidos);
 ##   4. un cuerpo de prueba ENTRA desde el muelle de H por la puerta
 ##      del muelle (z~42) y llega al centro del vaso;
-##   5. el mismo cuerpo cruza el vano E<->I (x=+20) en los dos
-##      sentidos y entra al cuarto de bombas por su puerta;
+##   5. el vano E<->I (x=+20) es hoy la VENTANA del frente sur
+##      (mínimo M5): su barrera detiene al cuerpo que camina y su
+##      cross_position aterriza en el vaso; el mismo cuerpo entra
+##      al cuarto de bombas por su puerta;
 ##   6. el cuerpo NO atraviesa el muro sur, el muro este ni el
-##      tramo sólido del muro norte; el paso K<->I quedó ABIERTO
-##      en la sesión de la Zona K (compuerta retirada) y se cruza
-##      en los dos sentidos;
+##      tramo sólido del muro norte; el paso K<->I lleva de nuevo
+##      la COMPUERTA del diseño (mínimo M5), que nace abierta y
+##      se cruza en los dos sentidos;
 ##   7. la navmesh horneada conecta el muelle con el vaso y el salón
 ##      este (E) con la zona oscura bajo la pasarela.
 
@@ -112,8 +114,8 @@ func _ready() -> void:
 		"zona I: el salón este sigue siendo la zona E")
 
 	# --- 3: escondites --------------------------------------------------
-	_assert.check_eq(get_tree().get_nodes_in_group("hiding_spots").size(), 16,
-		"zona I: 16 escondites en el 001 (7 previos + 2 de I + 3 de J + 2 de K + 2 de L)")
+	_assert.check_eq(get_tree().get_nodes_in_group("hiding_spots").size(), 22,
+		"zona I: 22 escondites en el 001 (11 previos + 3 de I + 4 de J + 2 de K + 2 de L — mínimos M1/M2 del estudio de cobertura)")
 
 	# --- 4 a 6: caminatas con cuerpo de prueba --------------------------
 	_body = _make_body()
@@ -134,12 +136,23 @@ func _ready() -> void:
 	# la esquina de la isla de bombas 1 (su AABB arranca en x=20) —
 	# error de autoría de la primera versión de esta prueba, no del
 	# nivel; el vano queda verificado en los dos sentidos igual.
-	_body.global_position = Vector3(20, 0.9, 24)
-	await get_tree().physics_frame
-	_assert.check(await _drive_to(Vector3(20, 0, 10), 400),
-		"zona I: el vano E<->I (x=+20) es transitable hacia el salón")
-	_assert.check(await _drive_to(Vector3(20, 0, 24), 400),
-		"zona I: el vano E<->I es transitable de vuelta al vaso")
+	# DESDE EL PAQUETE DE MÍNIMOS (M5, 2026-12-20): el vano E<->I
+	# ya no es un arco libre — lleva la VENTANA del frente sur. El
+	# cruce sigue existiendo, pero es un salto, no una caminata:
+	# la barrera detiene al cuerpo que camina (como las ventanas
+	# C<->L y E<->K de sus pruebas) y el cross_position aterriza
+	# al otro lado en los dos sentidos.
+	var win_i: Node = level.get_node_or_null("VaultWindowSouthI")
+	_assert.check(win_i != null and String(win_i.get("cross_axis")) == "z",
+		"zona I: la ventana E<->I cruza en Z (muro sur)")
+	if win_i:
+		var landing_i: Vector3 = win_i.call("cross_position", Vector3(20, 0, 10))
+		_assert.check(landing_i.z > 19.0 and landing_i.z < 21.0
+			and landing_i.x > 19.0 and landing_i.x < 21.0,
+			"zona I: saltar la ventana desde E aterriza en el vaso (%.1f, %.1f)" % [landing_i.x, landing_i.z])
+	var fin_ventana_i := await _push(Vector3(20, 0.9, 24), Vector3(0, 0, -1), 150)
+	_assert.check(fin_ventana_i.z >= 16.85 and fin_ventana_i.z <= 17.15,
+		"zona I: la barrera de la ventana detiene al cuerpo en su cara (z=%.2f)" % fin_ventana_i.z)
 	_body.global_position = Vector3(14, 0.9, 30)
 	await get_tree().physics_frame
 	_assert.check(await _drive_to(Vector3(14, 0, 20), 400),

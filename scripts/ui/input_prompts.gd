@@ -25,13 +25,20 @@ extends RefCounted
 ## - El cambio en caliente nunca cambia la acción, solo su
 ##   glifo; nunca se mezclan familias en un mismo aviso.
 ##
-## Alcance de este paso: el prompt contextual del HUD de nivel
-## (LevelHud.set_prompt es el único embudo: todos los textos
-## «[E] …» / «[R] …» de BaseLevel y de los _extra_prompts de
-## cada bloque pasan por ahí). Con la familia en teclado el
-## texto sale BYTE A BYTE idéntico al histórico, así que la
-## huella dorada no se mueve. Los menús (principal y pausa)
-## conservan sus textos fijos por ahora: quedan anotados.
+## Alcance (cierre de la capa de avisos, Paso 2): TODOS los
+## avisos en pantalla pasan por aquí — el prompt contextual
+## del HUD de nivel (LevelHud.set_prompt es el embudo de
+## los «[E] …» / «[R] …» de BaseLevel y de los
+## _extra_prompts de cada bloque), los mensajes de
+## ayuda/contexto (LevelHud.show_message) y la pista del
+## menú de pausa («[ESC] REANUDAR»); el menú principal
+## nuevo es interfaz de botones sin textos de teclas y
+## solo alimenta la misma memoria de dispositivo. El
+## token «[ENTER]» queda como vocabulario de menús
+## (aceptar = ui_accept) aunque hoy ningún texto lo use.
+## Con la familia en teclado el texto sale BYTE A BYTE
+## idéntico al histórico, así que la huella dorada no se
+## mueve por esta vía.
 
 ## Familias de dispositivo.
 const KIND_KEYBOARD := "keyboard"
@@ -52,6 +59,29 @@ const _TOKEN_ACTIONS := {
 	"[F]": "emp",
 	"[V]": "weapon_fire",
 	"[Q]": "weapon_charge",
+	"[ESC]": "pause",
+}
+
+## Tokens con glifo FIJO por familia: no nombran una acción
+## del InputMap del proyecto, así que su glifo es vocabulario
+## de presentación (como los nombres de botón de abajo).
+## «[ENTER]» es el gesto de aceptar de los menús: en Godot es
+## ui_accept, cuyo botón de mando es el 0 (✕ en PlayStation,
+## A en Xbox) y cuya tecla es Enter; se nombra aquí una sola
+## vez para que el pie del menú principal salga por familia.
+const _FIXED_TOKENS := {
+	"[ENTER]": {
+		KIND_KEYBOARD: "ENTER",
+		KIND_PLAYSTATION: "✕",
+		KIND_XBOX: "A",
+	},
+}
+
+## Nombres de tecla largos que en pantalla se leen cortos
+## (la tabla de glifos del diseño §3.3 nombra «Esc», no
+## «ESCAPE»). Presentación pura: no cambia ningún binding.
+const _KEY_DISPLAY := {
+	"ESCAPE": "ESC",
 }
 
 ## Nombres de botón por familia (vocabulario de presentación;
@@ -146,7 +176,9 @@ static func keyboard_label(action: String) -> String:
 			if key == 0:
 				key = (ev as InputEventKey).keycode
 			var text := OS.get_keycode_string(key)
-			return text.to_upper() if text.length() > 1 else text
+			var shown := text.to_upper() if text.length() > 1 \
+				else text
+			return String(_KEY_DISPLAY.get(shown, shown))
 	return action
 
 
@@ -178,6 +210,11 @@ static func rewrite_prompt(text: String, kind: String = "") -> String:
 	if k == KIND_KEYBOARD or text == "":
 		return text
 	var out := text
+	for token in _FIXED_TOKENS:
+		if out.contains(token):
+			var per_kind: Dictionary = _FIXED_TOKENS[token]
+			out = out.replace(token, "[%s]" % String(
+				per_kind.get(k, per_kind[KIND_KEYBOARD])))
 	for token in _TOKEN_ACTIONS:
 		if out.contains(token):
 			var label := label_for_action(

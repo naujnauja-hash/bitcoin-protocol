@@ -73,6 +73,16 @@ func _get_node_titles() -> Dictionary:
 	return NODE_TITLES
 
 
+## Bienvenida propia del 001 (arreglo de textos del playtest
+## 2026-12-20): el mensaje genérico de la base ordena evitar
+## «al Banco Central y a los drones», pero en este bloque NO
+## hay drones — son del Watcher (tramo 004–006, decisión de
+## Sr. Stone). El objetivo del 001 no los nombra.
+func _show_welcome() -> bool:
+	_show_message("Infiltra los %d nodos. Evita al Banco Central." % _total_fragments(), 6.0)
+	return true
+
+
 ## El orden del código final del 001 es el orden canónico de la
 ## cadena que entrega la pista de orden (NodeJ): B → D → F → J → I.
 ## La base recorre su lista histórica de claves (B/D/F/H/K), que no
@@ -112,7 +122,8 @@ var _attached_bag: CoinBagTrap = null
 var _floor_sensors: Array[FloorSensor] = []
 
 ## --- Etapa 2 · T3: los racks derribables -----------------------
-## Los 4 racks del diseño (§4.3) viven en ChaseRack (valores en
+## Los racks (4 del diseño §4.3 + R5/R6 del mínimo M4 del
+## estudio de cobertura) viven en ChaseRack (valores en
 ## un solo lugar); el nivel los coloca, les enlaza su prop de
 ## escena cuando existe (RackR2/R3/R4, de las zonas J/K/H) y
 ## mueve su ciclo: [E] derriba → ruido real → el Banco pierde

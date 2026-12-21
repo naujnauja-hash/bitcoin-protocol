@@ -174,6 +174,21 @@ func _ready() -> void:
 		"piezas: lo recogido no se recoge dos veces")
 	_assert.check_eq(_collected_events, ["copper_coil"],
 		"piezas: la señal de recogida sale al recoger")
+	# La conducta correcta al recoger (arreglo del playtest
+	# 2026-12-20): desaparece SOLO la pieza — el mueble del
+	# escondite y su colisión permanecen en el mundo. Antes el
+	# cuerpo entero se ocultaba y se llevaba el mueble consigo
+	# (el jugador recogía un objeto y desaparecía media sala).
+	_assert.check(bool(coil_body.get("visible")),
+		"piezas: al recoger, el mueble del escondite sigue visible")
+	_assert.check(not bool(coil_body.call("piece_visible")),
+		"piezas: al recoger, la pieza misma sí desaparece")
+	var solids := 0
+	for child in coil_body.get_children():
+		if child is StaticBody3D:
+			solids += 1
+	_assert.check(solids >= 1,
+		"piezas: al recoger, la colisión del mueble permanece")
 	# El informe de lo que falta: lo visto con zona; lo no visto,
 	# solo contado — su nombre y su zona NO se filtran al aviso.
 	var rep: Dictionary = pieces.call("missing_report")

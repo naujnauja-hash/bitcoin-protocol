@@ -16,6 +16,7 @@ const INK := Color(0.74, 0.79, 0.75)
 const PANEL_BG := Color(0.004, 0.022, 0.015, 0.94)
 
 var _resume_button: Button
+var _hint: Label
 
 
 func _init() -> void:
@@ -61,12 +62,32 @@ func _ready() -> void:
 	var menu_button := _make_button("VOLVER AL MENÚ")
 	menu_button.pressed.connect(_back_to_menu)
 	v.add_child(menu_button)
-	var hint := Label.new()
-	hint.text = "[ESC] REANUDAR"
-	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	hint.add_theme_font_size_override("font_size", 13)
-	hint.add_theme_color_override("font_color", INK)
-	v.add_child(hint)
+	_hint = Label.new()
+	_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_hint.add_theme_font_size_override("font_size", 13)
+	_hint.add_theme_color_override("font_color", INK)
+	v.add_child(_hint)
+	_refresh_hint()
+
+
+## La pista de reanudar nombra la tecla/botón de pausa del
+## dispositivo en uso (InputPrompts): «[ESC]» en teclado,
+## «[Options]»/«[Menu]» en mando. Se redibuja al abrir el
+## menú y al cambiar de dispositivo con el menú abierto.
+func _refresh_hint() -> void:
+	if _hint:
+		_hint.text = InputPrompts.rewrite_prompt(
+			"[ESC] REANUDAR")
+
+
+func _input(event: InputEvent) -> void:
+	# Cierre de la capa de avisos (Paso 2): el menú alimenta
+	# la misma memoria de dispositivo que el nivel (es
+	# idempotente con el registro de BaseLevel) y redibuja
+	# su pista si está abierto.
+	InputPrompts.note_event(event)
+	if visible:
+		_refresh_hint()
 
 
 func _make_button(text: String) -> Button:
@@ -92,6 +113,7 @@ func _make_button(text: String) -> Button:
 func open_pause() -> void:
 	if visible:
 		return
+	_refresh_hint()
 	visible = true
 	get_tree().paused = true
 	_resume_button.grab_focus()
