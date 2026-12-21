@@ -72,6 +72,608 @@ func _visual_box(parent: Node3D, size: Vector3, pos: Vector3, mat: Material) -> 
 	return mi
 
 
+## Muestra de aspecto: viste un prop ya construido cambiando SOLO el
+## material de sus mallas (material_override por instancia; la
+## geometría, la colisión y la navegación no se tocan). Respeta las
+## mallas cuyo material ya es emisivo (rendijas de taquilla, tiras de
+## rack, pantallas): son detalles de luz existentes, no superficie.
+func _dress_prop(root: Node, mat: Material) -> void:
+	for n in root.find_children("*", "MeshInstance3D", true, false):
+		var mi := n as MeshInstance3D
+		var cur: Material = null
+		if mi.mesh:
+			cur = mi.mesh.surface_get_material(0)
+		if cur is StandardMaterial3D and (cur as StandardMaterial3D).emission_enabled:
+			continue
+		mi.material_override = mat
+
+
+# --- Vestido de zonas: utilidades (Etapa 5, zona de calibración H) -----------
+# Piezas VISUALES (sin colisión) salvo donde se construye un cuerpo
+# explícito: la navmesh se hornea SOLO desde colisionadores (máscara
+# 1), así que una malla visual nunca mueve una ruta; un cuerpo nuevo
+# sí, y por eso cada prop de suelo con cuerpo va pegado a un muro y
+# la suite + el rehorneado lo verifican.
+
+func _visual_cyl(parent: Node3D, r: float, h: float, pos: Vector3, mat: Material, rot := Vector3.ZERO, r_top := -1.0) -> MeshInstance3D:
+	var mi := MeshInstance3D.new()
+	var cm := CylinderMesh.new()
+	cm.top_radius = r if r_top < 0.0 else r_top
+	cm.bottom_radius = r
+	cm.height = h
+	cm.radial_segments = 20
+	cm.material = mat
+	mi.mesh = cm
+	mi.position = pos
+	mi.rotation_degrees = rot
+	parent.add_child(mi)
+	return mi
+
+
+func _visual_torus(parent: Node3D, r_in: float, r_out: float, pos: Vector3, mat: Material, rot := Vector3.ZERO) -> MeshInstance3D:
+	var mi := MeshInstance3D.new()
+	var tm := TorusMesh.new()
+	tm.inner_radius = r_in
+	tm.outer_radius = r_out
+	tm.rings = 20
+	tm.ring_segments = 10
+	tm.material = mat
+	mi.mesh = tm
+	mi.position = pos
+	mi.rotation_degrees = rot
+	parent.add_child(mi)
+	return mi
+
+
+func _elbow(parent: Node3D, r: float, pos: Vector3, mat: Material) -> void:
+	var mi := MeshInstance3D.new()
+	var sm := SphereMesh.new()
+	sm.radius = r
+	sm.height = r * 2.0
+	sm.radial_segments = 16
+	sm.rings = 8
+	sm.material = mat
+	mi.mesh = sm
+	mi.position = pos
+	parent.add_child(mi)
+
+
+## Tubería recta de eje alineado entre dos extremos, con bridas
+## periódicas. `fixed` son las dos coordenadas constantes según el
+## eje: "x" -> (y, z); "y" -> (x, z); "z" -> (x, y).
+func _pipe(parent: Node3D, axis: String, fixed: Vector2, from: float, to: float, r: float, mat: Material, flanges := true) -> void:
+	var len := absf(to - from)
+	var mid := (from + to) * 0.5
+	var rot := Vector3.ZERO
+	var pos := Vector3.ZERO
+	match axis:
+		"x":
+			pos = Vector3(mid, fixed.x, fixed.y)
+			rot = Vector3(0, 0, 90)
+		"z":
+			pos = Vector3(fixed.x, fixed.y, mid)
+			rot = Vector3(90, 0, 0)
+		"y":
+			pos = Vector3(fixed.x, mid, fixed.y)
+	if len > 0.01:
+		_visual_cyl(parent, r, len, pos, mat, rot)
+	if flanges:
+		var n := int(len / 4.5)
+		for i in range(1, n + 1):
+			var t := from + (to - from) * float(i) / float(n + 1)
+			var fp := pos
+			match axis:
+				"x": fp.x = t
+				"z": fp.z = t
+				"y": fp.y = t
+			_visual_cyl(parent, r * 1.45, 0.09, fp, mat, rot)
+
+
+## Válvula: vástago + volante (toro y dos radios) que sale de `base`
+## en la dirección de eje `dir` (unitaria y alineada a un eje).
+func _valve(parent: Node3D, base: Vector3, dir: Vector3, mat: Material) -> void:
+	var rot := Vector3.ZERO
+	if absf(dir.x) > 0.5:
+		rot = Vector3(0, 0, 90)
+	elif absf(dir.z) > 0.5:
+		rot = Vector3(90, 0, 0)
+	_visual_cyl(parent, 0.05, 0.26, base + dir * 0.13, mat, rot)
+	var c := base + dir * 0.30
+	_visual_torus(parent, 0.13, 0.20, c, mat, rot)
+	var along_a := Vector3(0.36, 0.035, 0.035)  # radio en X
+	var along_b := Vector3(0.035, 0.36, 0.035)  # radio en Y
+	if absf(dir.x) > 0.5:
+		along_a = Vector3(0.035, 0.035, 0.36)  # el plano del volante es YZ: radios Y y Z
+	elif absf(dir.y) > 0.5:
+		along_b = Vector3(0.035, 0.035, 0.36)  # el plano del volante es XZ: radios X y Z
+	# dir en Z: el plano del volante es XY y valen los radios por defecto
+	_visual_box(parent, along_a, c, mat)
+	_visual_box(parent, along_b, c, mat)
+
+
+## Señalética fría del Banco: panel oscuro apenas emisivo + Label3D.
+## El texto mira hacia el +z local del soporte; `rot_y` orienta el
+## conjunto. Sin nombre «ONE» (decisión abierta de Sr. Stone).
+func _sign(parent: Node3D, text: String, pos: Vector3, rot_y: float, panel_size: Vector2, font_px: int, panel_mat: Material) -> void:
+	var holder := Node3D.new()
+	holder.position = pos
+	holder.rotation_degrees = Vector3(0, rot_y, 0)
+	parent.add_child(holder)
+	_visual_box(holder, Vector3(panel_size.x, panel_size.y, 0.08), Vector3.ZERO, panel_mat)
+	var tag := Label3D.new()
+	tag.text = text
+	tag.font_size = font_px
+	tag.pixel_size = 0.0032
+	tag.modulate = Color(0.85, 0.90, 0.96)
+	tag.outline_size = 8
+	tag.outline_modulate = Color(0.02, 0.03, 0.04)
+	tag.position = Vector3(0, 0, 0.06)
+	holder.add_child(tag)
+
+
+## Barril industrial con cuerpo: visual de cilindro + colisión de
+## cilindro (la pieza se apoya contra un muro; verificado por suite).
+func _barrel(parent: Node3D, pos: Vector3, mat: Material, ring_mat: Material) -> void:
+	var body := StaticBody3D.new()
+	body.collision_layer = 1  # mundo_estatico
+	body.collision_mask = 0
+	body.position = pos
+	parent.add_child(body)
+	var mi := MeshInstance3D.new()
+	var cm := CylinderMesh.new()
+	cm.top_radius = 0.29
+	cm.bottom_radius = 0.29
+	cm.height = 0.92
+	cm.radial_segments = 18
+	cm.material = mat
+	mi.mesh = cm
+	mi.position = Vector3(0, 0.46, 0)
+	body.add_child(mi)
+	for ry in [0.25, 0.67]:
+		var ring := MeshInstance3D.new()
+		var rm := CylinderMesh.new()
+		rm.top_radius = 0.305
+		rm.bottom_radius = 0.305
+		rm.height = 0.045
+		rm.radial_segments = 18
+		rm.material = ring_mat
+		ring.mesh = rm
+		ring.position = Vector3(0, ry, 0)
+		body.add_child(ring)
+	var cs := CollisionShape3D.new()
+	var cyl := CylinderShape3D.new()
+	cyl.radius = 0.31
+	cyl.height = 0.92
+	cs.shape = cyl
+	cs.position = Vector3(0, 0.46, 0)
+	body.add_child(cs)
+
+
+## Bolardo con cuerpo (protección de la puerta del muelle).
+func _bollard(parent: Node3D, pos: Vector3, mat: Material) -> void:
+	var body := StaticBody3D.new()
+	body.collision_layer = 1  # mundo_estatico
+	body.collision_mask = 0
+	body.position = pos
+	parent.add_child(body)
+	var mi := MeshInstance3D.new()
+	var cm := CylinderMesh.new()
+	cm.top_radius = 0.10
+	cm.bottom_radius = 0.10
+	cm.height = 0.95
+	cm.radial_segments = 14
+	cm.material = mat
+	mi.mesh = cm
+	mi.position = Vector3(0, 0.475, 0)
+	body.add_child(mi)
+	var cs := CollisionShape3D.new()
+	var cyl := CylinderShape3D.new()
+	cyl.radius = 0.11
+	cyl.height = 0.95
+	cs.shape = cyl
+	cs.position = Vector3(0, 0.475, 0)
+	body.add_child(cs)
+
+
+## Pila de palés (con carga opcional de cajas) y UNA colisión de caja
+## para todo el conjunto.
+func _pallet_stack(parent: Node3D, pos: Vector3, rot_y: float, n: int, mat: Material, cargo: Array) -> void:
+	var holder := Node3D.new()
+	holder.position = pos
+	holder.rotation_degrees = Vector3(0, rot_y, 0)
+	parent.add_child(holder)
+	for i in n:
+		var y0 := i * 0.145
+		_visual_box(holder, Vector3(1.15, 0.025, 1.15), Vector3(0, y0 + 0.012, 0), mat)
+		for sz in [-0.45, 0.0, 0.45]:
+			_visual_box(holder, Vector3(1.15, 0.09, 0.12), Vector3(0, y0 + 0.07, sz), mat)
+		_visual_box(holder, Vector3(1.15, 0.03, 1.15), Vector3(0, y0 + 0.13, 0), mat)
+	var cy := n * 0.145
+	for c in cargo:
+		var s: Vector3 = c
+		_visual_box(holder, s, Vector3(0, cy + s.y * 0.5, 0), mat)
+		cy += s.y
+	var body := StaticBody3D.new()
+	body.collision_layer = 1  # mundo_estatico
+	body.collision_mask = 0
+	holder.add_child(body)
+	var cs := CollisionShape3D.new()
+	var bs := BoxShape3D.new()
+	bs.size = Vector3(1.2, cy, 1.2)
+	cs.shape = bs
+	cs.position = Vector3(0, cy * 0.5, 0)
+	body.add_child(cs)
+
+
+## Cono de luz falso (la tubería Compatibility no tiene niebla
+## volumétrica): cilindro abierto de alfa muy baja bajo cada foco.
+func _light_shaft(parent: Node3D, pos: Vector3, mat: Material) -> void:
+	var mi := _visual_cyl(parent, 3.0, 10.4, pos, mat, Vector3.ZERO, 0.55)
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+
+
+## Polvo en suspensión dentro del haz: puntos diminutos que caen
+## despacio; preprocesado para que el volumen nazca ya poblado.
+func _dust(parent: Node3D, pos: Vector3) -> void:
+	var p := GPUParticles3D.new()
+	p.amount = 42
+	p.lifetime = 7.0
+	p.preprocess = 7.0
+	p.position = pos
+	p.visibility_aabb = AABB(Vector3(-4, -5.5, -4), Vector3(8, 11, 8))
+	var pm := ParticleProcessMaterial.new()
+	pm.direction = Vector3(0, -1, 0)
+	pm.spread = 25.0
+	pm.initial_velocity_min = 0.02
+	pm.initial_velocity_max = 0.07
+	pm.gravity = Vector3(0, -0.015, 0)
+	pm.emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_BOX
+	pm.emission_box_extents = Vector3(2.6, 5.0, 2.6)
+	p.process_material = pm
+	var dm := SphereMesh.new()
+	dm.radius = 0.014
+	dm.height = 0.028
+	dm.radial_segments = 6
+	dm.rings = 3
+	var dmat := StandardMaterial3D.new()
+	dmat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	dmat.albedo_color = Color(0.75, 0.82, 0.78, 0.55)
+	dmat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	dm.material = dmat
+	p.draw_pass_1 = dm
+	parent.add_child(p)
+
+
+## Lámpara industrial enjaulada colgante + su omni fría localizada.
+## `pos` es la caja de la lámpara; la varilla sube hasta `rod_top_y`.
+func _caged_lamp(parent: Node3D, pos: Vector3, rod_top_y: float, lamp_mat: Material, steel: Material) -> void:
+	var rod_len := rod_top_y - (pos.y + 0.15)
+	_visual_cyl(parent, 0.03, rod_len, Vector3(pos.x, pos.y + 0.15 + rod_len * 0.5, pos.z), steel)
+	_visual_box(parent, Vector3(0.55, 0.16, 0.55), pos, steel)
+	_visual_box(parent, Vector3(0.44, 0.10, 0.44), pos + Vector3(0, -0.12, 0), lamp_mat)
+	for sx in [-0.26, 0.26]:
+		for sz in [-0.26, 0.26]:
+			_visual_box(parent, Vector3(0.03, 0.34, 0.03), pos + Vector3(sx, -0.1, sz), steel)
+	var omni := OmniLight3D.new()
+	omni.light_color = Color(0.66, 0.80, 0.73)
+	omni.light_energy = 0.85
+	omni.omni_range = 13.0
+	omni.omni_attenuation = 1.1
+	omni.position = pos + Vector3(0, -0.35, 0)
+	parent.add_child(omni)
+
+
+## Estantería de archivo de la galería: armazón de acero de tres
+## baldas con cajas, y su cuerpo estático propio (una sola caja que
+## envuelve la pieza). Se construye con el largo sobre el eje Z;
+## rot_y_deg la gira para pegarla a un muro norte o sur.
+func _archive_shelf(parent: Node3D, pos: Vector3, rot_y_deg: float,
+		steel: Material, crate: Material) -> void:
+	var shelf := Node3D.new()
+	shelf.position = pos
+	shelf.rotation_degrees = Vector3(0, rot_y_deg, 0)
+	parent.add_child(shelf)
+	for px in [-0.32, 0.32]:
+		for pz in [-1.24, 1.24]:
+			_visual_box(shelf, Vector3(0.06, 2.4, 0.06), Vector3(px, 1.2, pz), steel)
+	for by in [0.35, 1.15, 1.95]:
+		_visual_box(shelf, Vector3(0.7, 0.05, 2.6), Vector3(0, by, 0), steel)
+	_visual_box(shelf, Vector3(0.55, 0.5, 0.7), Vector3(0, 0.63, -0.7), crate)
+	_visual_box(shelf, Vector3(0.55, 0.5, 0.7), Vector3(0, 0.63, 0.45), crate)
+	_visual_box(shelf, Vector3(0.55, 0.5, 0.7), Vector3(0, 1.43, 0.1), crate)
+	_visual_box(shelf, Vector3(0.55, 0.42, 0.6), Vector3(0, 2.19, -0.5), crate)
+	var body := StaticBody3D.new()
+	body.collision_layer = 1  # mundo_estatico
+	body.collision_mask = 0
+	shelf.add_child(body)
+	var cs := CollisionShape3D.new()
+	var bs := BoxShape3D.new()
+	bs.size = Vector3(0.75, 2.4, 2.65)
+	cs.shape = bs
+	cs.position = Vector3(0, 1.2, 0)
+	body.add_child(cs)
+
+
+## VESTIDO COMPLETO DE LA ZONA H — Etapa 5, ZONA DE CALIBRACIÓN
+## VISUAL (decisión «resultado primero», orden de Sr. Stone
+## 2026-12-19 23:25 AST: «Haz lo correcto para la perfección»).
+##
+## El diagnóstico acordado: la imagen objetivo de Sr. Stone tiene
+## MUNDO CONSTRUIDO y la muestra eran paredes con materiales. Esta
+## función viste la zona ENTERA sobre la variante oscura y sucia:
+## techo con su estructura, tuberías y conductos, utilería con
+## función (regla de escala de MEZCLA-TONAL: nada de relleno sin
+## función) y atmósfera. Todo cuelga de un nodo ZoneHDressing FUERA
+## del nodo ZoneH (test_zone_h cuenta sus 16+16 piezas exactas).
+##
+## Disciplina de juego (innegociable): la geometría jugable no se
+## toca. Las piezas son visuales (la navmesh se hornea solo desde
+## colisionadores) y viven contra los muros o por encima de la
+## cabeza; los pocos props de suelo con cuerpo (barriles, palés,
+## bolardos, banco, baranda, montante, estanterías, banco de trabajo,
+## transvolqueta) llevan su colisión correcta y van pegados a un
+## muro o en una esquina, verificados por el rehorneado y la suite.
+## El espacio de MISS BUNNY (~6 x 6 m en torno a (0, 30,5), mapa
+## §4.7) queda libre: su única escenografía es el telón a su espalda.
+func _dress_zone_h(level: Node3D) -> void:
+	var root := Node3D.new()
+	root.name = "ZoneHDressing"
+	level.add_child(root)
+	var hormigon: Material = load("res://assets/materials/muelle/mat_hormigon_frio.tres")
+	var acero: Material = load("res://assets/materials/muelle/mat_acero_oscuro.tres")
+	var caja: Material = load("res://assets/materials/muelle/mat_caja_industrial.tres")
+	var dark := _mat(Color(0.05, 0.06, 0.07), Color(0, 0, 0), 0.0, 0.5)
+	var curtain := _mat(Color(0.30, 0.045, 0.06))
+	var sign_panel := _mat(Color(0.05, 0.065, 0.08), Color(0.35, 0.48, 0.62), 0.5, 0.3)
+	var lamp_panel := _mat(Color(0.10, 0.11, 0.12), Color(0.8, 0.9, 1.0), 1.5)
+	var marking := _mat(Color(0.30, 0.32, 0.30))
+	var wet := StandardMaterial3D.new()
+	wet.albedo_color = Color(0.035, 0.055, 0.05)
+	wet.roughness = 0.07
+	wet.metallic = 0.1
+	var shaft_mat := StandardMaterial3D.new()
+	shaft_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	shaft_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	shaft_mat.albedo_color = Color(0.66, 0.80, 0.73, 0.045)
+	shaft_mat.depth_draw_mode = BaseMaterial3D.DEPTH_DRAW_DISABLED
+
+	# --- Techo: la zona deja de abrirse al vacío --------------------
+	# Losa a la altura de los muros (12 m) y vigas de acero por
+	# debajo, en retícula; los huecos de luz fría motivan los
+	# prácticos. Los vanos de los focos existentes quedan libres:
+	# las vigas se trazaron fuera de sus paneles de 4x4.
+	_visual_box(root, Vector3(59, 0.4, 32.5), Vector3(-23.25, 12.2, 32.25), hormigon)
+	for bx in [-44.0, -36.0, -20.0, -6.0, 3.0]:
+		_visual_box(root, Vector3(0.8, 1.1, 31.5), Vector3(bx, 11.45, 32.25), acero)
+	for bz in [21.0, 25.5, 34.0, 40.0, 46.5]:
+		_visual_box(root, Vector3(58, 1.1, 0.8), Vector3(-23.25, 11.45, bz), acero)
+	_visual_box(root, Vector3(3.6, 0.12, 1.2), Vector3(-34, 11.96, 23), lamp_panel)
+	_visual_box(root, Vector3(3.6, 0.12, 1.2), Vector3(-2, 11.96, 20.5), lamp_panel)
+
+	# --- Tuberías y conductos: la infraestructura de la bóveda ------
+	# Carrera principal del muelle contra el muro sur, con dos
+	# bajantes valvulados (puerta del muelle y extremo este).
+	_pipe(root, "x", Vector2(3.3, 47.68), -51.8, 3.0, 0.16, acero)
+	_pipe(root, "x", Vector2(2.82, 47.70), -51.8, 3.0, 0.11, acero)
+	_pipe(root, "y", Vector2(-14.0, 47.68), 0.35, 3.3, 0.16, acero, false)
+	_elbow(root, 0.17, Vector3(-14, 3.3, 47.68), acero)
+	_valve(root, Vector3(-14, 1.45, 47.68), Vector3(0, 0, -1), acero)
+	_pipe(root, "y", Vector2(2.6, 47.68), 0.4, 3.3, 0.16, acero, false)
+	_elbow(root, 0.17, Vector3(2.6, 3.3, 47.68), acero)
+	# Carrera del muro oeste de la galería y su montante valvulado.
+	_pipe(root, "z", Vector2(-51.68, 3.6), 18.0, 35.0, 0.14, acero)
+	_pipe(root, "y", Vector2(-51.68, 20.0), 0.3, 3.6, 0.14, acero, false)
+	_elbow(root, 0.15, Vector3(-51.68, 3.6, 20.0), acero)
+	_valve(root, Vector3(-51.68, 1.5, 20.0), Vector3(1, 0, 0), acero)
+	# Montante de la recepción (esquina este): del suelo al techo,
+	# con cuerpo fino propio y su válvula a media altura.
+	var riser_body := StaticBody3D.new()
+	riser_body.collision_layer = 1  # mundo_estatico
+	riser_body.collision_mask = 0
+	riser_body.position = Vector3(5.08, 0, 24)
+	root.add_child(riser_body)
+	var rmi := MeshInstance3D.new()
+	var rcm := CylinderMesh.new()
+	rcm.top_radius = 0.12
+	rcm.bottom_radius = 0.12
+	rcm.height = 11.6
+	rcm.radial_segments = 16
+	rcm.material = acero
+	rmi.mesh = rcm
+	rmi.position = Vector3(0, 5.9, 0)
+	riser_body.add_child(rmi)
+	var rcs := CollisionShape3D.new()
+	var rcyl := CylinderShape3D.new()
+	rcyl.radius = 0.15
+	rcyl.height = 11.6
+	rcs.shape = rcyl
+	rcs.position = Vector3(0, 5.9, 0)
+	riser_body.add_child(rcs)
+	_elbow(root, 0.13, Vector3(5.08, 0.25, 24), acero)
+	_valve(root, Vector3(5.08, 1.5, 24), Vector3(-1, 0, 0), acero)
+	# Conductos de ventilación: sobre el muelle y sobre la recepción,
+	# con sus difusores y varillas al techo.
+	_visual_box(root, Vector3(48, 0.8, 1.1), Vector3(-24, 10.35, 39.8), acero)
+	for dx in [-44.0, -32.0, -20.0, -8.0]:
+		_visual_box(root, Vector3(1.4, 0.55, 0.95), Vector3(dx, 9.75, 39.8), acero)
+		_visual_cyl(root, 0.025, 1.3, Vector3(dx, 11.35, 39.8), acero)
+	_visual_box(root, Vector3(1.1, 0.8, 17), Vector3(-13.5, 10.35, 26.5), acero)
+	for dz in [21.0, 30.0]:
+		_visual_box(root, Vector3(0.95, 0.55, 1.4), Vector3(-13.5, 9.75, dz), acero)
+
+	# --- El muelle de carga ------------------------------------------
+	# Puerta seccional sobre el muro sur (por ella entra la carga de
+	# la bóveda): jambas, dintel y cinco hojas de acero acanalado.
+	for sx in [-17.3, -10.7]:
+		_visual_box(root, Vector3(0.35, 4.9, 0.3), Vector3(sx, 2.45, 47.8), dark)
+	_visual_box(root, Vector3(7.0, 0.45, 0.3), Vector3(-14, 4.95, 47.8), dark)
+	for i in 5:
+		_visual_box(root, Vector3(6.3, 0.86, 0.14), Vector3(-14, 0.48 + i * 0.92, 47.86), acero)
+	# Placa niveladora ante la puerta y sus bolardos de protección.
+	_visual_box(root, Vector3(3.2, 0.05, 2.2), Vector3(-14, 0.025, 46.55), dark)
+	_bollard(root, Vector3(-17.7, 0, 46.8), acero)
+	_bollard(root, Vector3(-10.3, 0, 46.8), acero)
+	# Báscula industrial de suelo con su poste de lectura.
+	_visual_box(root, Vector3(2.0, 0.05, 2.0), Vector3(-24, 0.025, 45.3), dark)
+	_visual_cyl(root, 0.05, 1.3, Vector3(-25.2, 0.65, 46.2), acero)
+	_visual_box(root, Vector3(0.42, 0.32, 0.08), Vector3(-25.2, 1.48, 46.2), sign_panel)
+	# Transvolqueta aparcada contra el tabique, horquillas al sur.
+	var jack := Node3D.new()
+	jack.position = Vector3(-8.5, 0, 38.6)
+	root.add_child(jack)
+	for fx in [-0.26, 0.26]:
+		_visual_box(jack, Vector3(0.14, 0.05, 1.15), Vector3(fx, 0.07, 0.45), acero)
+	_visual_box(jack, Vector3(0.52, 0.55, 0.35), Vector3(0, 0.32, -0.25), dark)
+	var handle := _visual_cyl(jack, 0.025, 1.1, Vector3(0, 0.85, -0.55), acero)
+	handle.rotation_degrees = Vector3(-35, 0, 0)
+	var jack_body := StaticBody3D.new()
+	jack_body.collision_layer = 1  # mundo_estatico
+	jack_body.collision_mask = 0
+	jack.add_child(jack_body)
+	var jcs := CollisionShape3D.new()
+	var jbs := BoxShape3D.new()
+	jbs.size = Vector3(0.7, 0.65, 1.6)
+	jcs.shape = jbs
+	jcs.position = Vector3(0, 0.32, 0.3)
+	jack_body.add_child(jcs)
+	# Polipasto de la VigaMuelle con una caja suspendida a media izada:
+	# la carga de la bóveda, congelada a mitad de su gesto.
+	_visual_cyl(root, 0.028, 4.3, Vector3(-20, 9.35, 42.5), dark)
+	_visual_box(root, Vector3(0.28, 0.42, 0.18), Vector3(-20, 7.0, 42.5), dark)
+	for a in [-0.304, 0.304]:
+		for b in [-0.304, 0.304]:
+			_visual_cyl(root, 0.016, 1.15, Vector3(-20 + a, 6.35, 42.5 + b), dark)
+	_visual_box(root, Vector3(0.95, 0.95, 0.95), Vector3(-20, 5.3, 42.5), caja)
+	# Palés y barriles: la mercancía en espera, contra los muros.
+	_pallet_stack(root, Vector3(-47.6, 0, 39.6), 0.0, 4, caja, [])
+	_pallet_stack(root, Vector3(3.7, 0, 46.6), 12.0, 2, caja,
+		[Vector3(0.95, 0.95, 0.95), Vector3(0.7, 0.7, 0.7)])
+	for bp in [Vector3(-51.45, 0, 38.6), Vector3(-51.45, 0, 39.55),
+			Vector3(-50.55, 0, 39.05), Vector3(-51.45, 0, 40.5)]:
+		_barrel(root, bp, acero, dark)
+	for bp in [Vector3(4.95, 0, 40.6), Vector3(4.95, 0, 41.55),
+			Vector3(4.05, 0, 41.05)]:
+		_barrel(root, bp, acero, dark)
+	# Marcas de suelo desgastadas: el carril del spawn a la boca y la
+	# barra de parada ante ella; el charco grande ante la puerta.
+	_visual_box(root, Vector3(0.14, 0.006, 9.0), Vector3(-2.4, 0.012, 42.6), marking)
+	_visual_box(root, Vector3(0.14, 0.006, 9.0), Vector3(2.4, 0.012, 42.6), marking)
+	_visual_box(root, Vector3(4.2, 0.006, 0.4), Vector3(0, 0.012, 38.3), marking)
+	_visual_box(root, Vector3(4.6, 0.012, 3.0), Vector3(-13.5, 0.008, 44.6), wet)
+
+	# --- La recepción -------------------------------------------------
+	# EL TELÓN ROJO de MISS BUNNY (guion §3.2): tras ella, a un paso
+	# de su punto (0, 30,5), cruzando el corredor con su abertura
+	# central — el jugador lo atraviesa por el centro tras la escena.
+	# Es tela, no luz: el único rojo escénico del bloque. Sin
+	# colisión: la ruta del corredor pasa por su abertura.
+	_visual_cyl(root, 0.045, 8.0, Vector3(0, 5.35, 29.3), acero, Vector3(0, 0, 90))
+	_visual_box(root, Vector3(7.9, 1.0, 0.16), Vector3(0, 4.8, 29.3), curtain)
+	_visual_box(root, Vector3(7.9, 0.09, 0.2), Vector3(0, 4.28, 29.3), dark)
+	for side in [-1.0, 1.0]:
+		for i in 5:
+			var cx: float = side * (1.12 + i * 0.63)
+			var strip := _visual_box(root, Vector3(0.60, 4.3, 0.10),
+				Vector3(cx, 2.15, 29.3 + (0.055 if i % 2 == 0 else -0.055)), curtain)
+			strip.rotation_degrees = Vector3(0, side * (2.0 if i % 2 == 0 else -2.0), 0)
+	# Baranda de turnos al oeste del mostrador: ordena la espera sin
+	# tocar la ruta (la boca A<->H queda al este de la baranda).
+	var rail_body := StaticBody3D.new()
+	rail_body.collision_layer = 1  # mundo_estatico
+	rail_body.collision_mask = 0
+	rail_body.position = Vector3(-5.6, 0, 34.75)
+	root.add_child(rail_body)
+	for pz in [-1.55, 1.55]:
+		_visual_cyl(rail_body, 0.05, 0.95, Vector3(0, 0.475, pz), acero)
+	_visual_cyl(rail_body, 0.035, 3.1, Vector3(0, 0.88, 0), acero, Vector3(90, 0, 0))
+	_visual_cyl(rail_body, 0.035, 3.1, Vector3(0, 0.52, 0), acero, Vector3(90, 0, 0))
+	var rcs2 := CollisionShape3D.new()
+	var rbs := BoxShape3D.new()
+	rbs.size = Vector3(0.18, 1.0, 3.3)
+	rcs2.shape = rbs
+	rcs2.position = Vector3(0, 0.5, 0)
+	rail_body.add_child(rcs2)
+	# Banco de espera contra el muro del fondo, al este de la boca.
+	var bench := Node3D.new()
+	bench.position = Vector3(3.9, 0, 33.7)
+	root.add_child(bench)
+	_visual_box(bench, Vector3(2.3, 0.07, 0.55), Vector3(0, 0.46, 0), acero)
+	_visual_box(bench, Vector3(2.3, 0.55, 0.07), Vector3(0, 0.85, -0.28), acero)
+	for lx in [-1.0, 1.0]:
+		_visual_box(bench, Vector3(0.06, 0.44, 0.45), Vector3(lx, 0.22, 0), dark)
+	var bbody := StaticBody3D.new()
+	bbody.collision_layer = 1  # mundo_estatico
+	bbody.collision_mask = 0
+	bench.add_child(bbody)
+	var bcs := CollisionShape3D.new()
+	var bbs := BoxShape3D.new()
+	bbs.size = Vector3(2.35, 0.95, 0.62)
+	bcs.shape = bbs
+	bcs.position = Vector3(0, 0.47, 0)
+	bbody.add_child(bcs)
+	# Tablero de turnos sobre la cara este del tabique de la galería.
+	var board := Node3D.new()
+	board.position = Vector3(-15.42, 2.3, 21.5)
+	board.rotation_degrees = Vector3(0, 90, 0)
+	root.add_child(board)
+	_visual_box(board, Vector3(2.6, 1.5, 0.08), Vector3.ZERO, sign_panel)
+	for ry in [-0.4, 0.0, 0.4]:
+		_visual_box(board, Vector3(2.2, 0.07, 0.03), Vector3(0, ry, 0.06),
+			_mat(Color(0.02, 0.05, 0.08), Color(0.3, 0.6, 0.9), 1.0))
+
+	# --- La galería suroeste ------------------------------------------
+	# Estanterías de archivo con sus cajas: una contra el muro oeste
+	# y otra contra el muro norte, formando la esquina de archivo.
+	# (La segunda NO va al muro oeste a z=30: esa es la línea del
+	# empuje oeste de test_zone_h, que debe llegar a la cara del
+	# muro — la pieza se mueve, nunca la ruta.)
+	_archive_shelf(root, Vector3(-51.55, 0, 22), 0.0, acero, caja)
+	_archive_shelf(root, Vector3(-44, 0, 17.45), 90.0, acero, caja)
+	# Banco de trabajo de mantenimiento contra el muro norte.
+	var wb := Node3D.new()
+	wb.position = Vector3(-34, 0, 17.75)
+	root.add_child(wb)
+	_visual_box(wb, Vector3(2.6, 0.09, 0.8), Vector3(0, 0.92, 0), acero)
+	for lx in [-1.2, 1.2]:
+		_visual_box(wb, Vector3(0.08, 0.9, 0.7), Vector3(lx, 0.45, 0), dark)
+	_visual_box(wb, Vector3(0.7, 0.35, 0.5), Vector3(-0.7, 1.14, 0), dark)
+	_visual_box(wb, Vector3(0.3, 0.22, 0.3), Vector3(0.6, 1.08, 0.1), caja)
+	var wbody := StaticBody3D.new()
+	wbody.collision_layer = 1  # mundo_estatico
+	wbody.collision_mask = 0
+	wb.add_child(wbody)
+	var wcs := CollisionShape3D.new()
+	var wbs := BoxShape3D.new()
+	wbs.size = Vector3(2.7, 1.0, 0.9)
+	wcs.shape = wbs
+	wcs.position = Vector3(0, 0.5, 0)
+	wbody.add_child(wcs)
+	# Rejilla de drenaje del suelo de la galería.
+	_visual_box(root, Vector3(1.3, 0.015, 1.3), Vector3(-30, 0.008, 28), dark)
+	for i in 4:
+		_visual_box(root, Vector3(1.2, 0.008, 0.07), Vector3(-30, 0.016, 27.6 + i * 0.27), acero)
+
+	# --- Señalética fría del Banco -------------------------------------
+	_sign(root, "MUELLE 01 · CARGA", Vector3(-14, 5.9, 47.9), 180.0, Vector2(7.4, 1.1), 128, sign_panel)
+	_sign(root, "RECEPCIÓN", Vector3(0, 4.3, 33.10), 0.0, Vector2(5.4, 1.0), 128, sign_panel)
+	_sign(root, "ACCESO RESTRINGIDO", Vector3(-10, 3.6, 37.58), 0.0, Vector2(4.6, 0.8), 96, sign_panel)
+	_sign(root, "DEPÓSITOS · VENTANILLA", Vector3(5.44, 2.7, 34.9), -90.0, Vector2(3.6, 0.8), 96, sign_panel)
+	_sign(root, "MANTENIMIENTO", Vector3(-34, 3.1, 17.08), 0.0, Vector2(3.8, 0.8), 96, sign_panel)
+
+	# --- Atmósfera ------------------------------------------------------
+	# Lámparas enjauladas: la de la galería cuelga de la losa; la del
+	# muelle oeste, de la VigaMuelle. Cada una trae su omni fría.
+	_caged_lamp(root, Vector3(-30, 8.3, 27), 11.9, lamp_panel, acero)
+	_caged_lamp(root, Vector3(-38, 6.9, 42.5), 11.5, lamp_panel, acero)
+	# Haces falsos bajo los tres focos de la zona y polvo en los dos
+	# del muelle (la Compatibility no tiene niebla volumétrica).
+	_light_shaft(root, Vector3(-30, 5.8, 43), shaft_mat)
+	_light_shaft(root, Vector3(0, 5.8, 43), shaft_mat)
+	_light_shaft(root, Vector3(-10.5, 5.8, 28), shaft_mat)
+	_dust(root, Vector3(0, 5.6, 43))
+	_dust(root, Vector3(-30, 5.6, 43))
+
+
 # --- Escena del jugador -------------------------------------------------------
 
 func _build_player() -> Node3D:
@@ -420,19 +1022,40 @@ func _build_level() -> Node3D:
 	level.name = "Level01"
 	level.set_script(load("res://scripts/levels/level_01.gd"))
 
-	# Ambiente oscuro
+	# Ambiente oscuro — VARIANTE OSCURA Y SUCIA de la muestra de
+	# aspecto (2026-12-19, orden de Sr. Stone; traída a main con el
+	# vestido de la entrada, 2026-12-20): la receta anterior (ambiente
+	# azul ×3,2, brillo 1,15) leía clara y azul; la variante baja el
+	# ambiente a ×2,6 y lo lleva al frío verdoso de la bóveda, con
+	# menos brillo y saturación, niebla ligera para profundidad y
+	# SSAO/glow que solo actúan en Forward+ (el hardware objetivo);
+	# en Compatibility la oclusión la ponen los mapas AO horneados de
+	# los materiales. La legibilidad la cargan los prácticos
+	# dirigidos, no el ambiente.
 	var we := WorldEnvironment.new()
 	var env := Environment.new()
 	env.background_mode = Environment.BG_COLOR
-	env.background_color = Color(0.015, 0.015, 0.025)
+	env.background_color = Color(0.006, 0.010, 0.009)
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	env.ambient_light_color = Color(0.55, 0.62, 0.78)
-	env.ambient_light_energy = 3.2
+	env.ambient_light_color = Color(0.44, 0.54, 0.50)
+	env.ambient_light_energy = 2.6
 	env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
 	env.adjustment_enabled = true
-	env.adjustment_brightness = 1.15
-	env.adjustment_contrast = 1.05
-	env.adjustment_saturation = 1.05
+	env.adjustment_brightness = 1.08
+	env.adjustment_contrast = 1.08
+	env.adjustment_saturation = 0.92
+	env.fog_enabled = true
+	env.fog_light_color = Color(0.045, 0.075, 0.065)
+	env.fog_light_energy = 1.0
+	env.fog_sky_affect = 0.0
+	env.fog_density = 0.008
+	env.ssao_enabled = true
+	env.ssao_radius = 1.2
+	env.ssao_intensity = 1.6
+	env.glow_enabled = true
+	env.glow_intensity = 0.35
+	env.glow_strength = 0.9
+	env.glow_bloom = 0.06
 	we.environment = env
 	level.add_child(we)
 
@@ -829,12 +1452,16 @@ func _build_level() -> Node3D:
 	# entra con el sistema de racks (reescritura T3 de la guía); por
 	# ahora es el mueble del archivo ocupando su paso, con el mismo
 	# lenguaje visual que los racks de los nodos.
+	# Vestido de la entrada (Etapa 5): material PBR compartido para
+	# los props de H, el de la calibración aprobada.
+	var mat_acero_h: Material = load(
+		"res://assets/materials/muelle/mat_acero_oscuro.tres")
 	var rack_r4 := StaticBody3D.new()
 	rack_r4.collision_layer = 1  # mundo_estatico
 	rack_r4.collision_mask = 0
 	rack_r4.name = "RackR4"
 	level.add_child(rack_r4)
-	_box(rack_r4, Vector3(1.2, 2.6, 3.1), Vector3(-16, 1.3, 28.5), rack_mat)
+	_box(rack_r4, Vector3(1.2, 2.6, 3.1), Vector3(-16, 1.3, 28.5), mat_acero_h)
 	_visual_box(level, Vector3(0.05, 0.08, 0.9), Vector3(-15.35, 2.0, 28.5), strip_mat)
 	_visual_box(level, Vector3(0.05, 0.08, 0.9), Vector3(-15.35, 1.4, 28.5), strip_mat)
 
@@ -843,22 +1470,54 @@ func _build_level() -> Node3D:
 	# en (-2, 24), que cae DENTRO del corredor A (núcleo validado,
 	# intocable); se coloca en (-2, 35), en la sala de recepción
 	# junto a la desembocadura, que es su sitio en el flujo.
-	level.add_child(_build_hiding_spot("HideLockerDock", "taquillas_muelle_h", "locker", Vector3(-30, 0, 44)))
-	level.add_child(_build_hiding_spot("HideDeskReception", "mostrador_recepcion_h", "desk", Vector3(-2, 0, 35)))
+	var locker_h := _build_hiding_spot("HideLockerDock", "taquillas_muelle_h", "locker", Vector3(-30, 0, 44))
+	level.add_child(locker_h)
+	_dress_prop(locker_h, mat_acero_h)
+	var desk_h := _build_hiding_spot("HideDeskReception", "mostrador_recepcion_h", "desk", Vector3(-2, 0, 35))
+	level.add_child(desk_h)
+	_dress_prop(desk_h, mat_acero_h)
+	# Acento cálido de la recepción (calibración aprobada): el
+	# ÚNICO cálido de la zona (Art Bible §3) — una barra de luz
+	# naranja Bitcoin sobre el mostrador y su omni localizada, que
+	# baña el mostrador y el punto de recepción sin tocar el resto
+	# del muelle, que sigue frío. Sin colisión ni papel en el juego.
+	_visual_box(level, Vector3(0.7, 0.05, 0.10), Vector3(-2, 0.90, 34.55),
+		load("res://assets/materials/muelle/mat_lampara_recepcion.tres"))
+	var warm := OmniLight3D.new()
+	warm.name = "LuzCalidaRecepcion"
+	warm.light_color = Color(1.0, 0.60, 0.16)
+	warm.light_energy = 1.35
+	warm.omni_range = 7.0
+	warm.omni_attenuation = 1.2
+	warm.position = Vector3(-1.0, 2.6, 33.0)
+	level.add_child(warm)
+
 	# Mínimo M2 del estudio de cobertura (2026-12-20): H era la
 	# zona con menos refugios del mapa (1 cada 914 m2). La
 	# galería gana las taquillas del personal junto al paso
 	# L<->H: 1 refugio más sin tocar el muelle ni la recepción.
-	level.add_child(_build_hiding_spot("HideLockerGallery", "taquillas_galeria_h", "locker", Vector3(-45, 0, 19)))
+	# Vestido de la entrada: recibe el mismo acero que las demás
+	# taquillas de la zona (la calibración es anterior a este
+	# escondite; se le extiende el acabado, sin moverlo).
+	var locker_g := _build_hiding_spot("HideLockerGallery", "taquillas_galeria_h", "locker", Vector3(-45, 0, 19))
+	level.add_child(locker_g)
+	_dress_prop(locker_g, mat_acero_h)
 
 	# Luces del muelle y de la recepción (DISENO §4.10): prácticos
 	# fríos como los del salón, colgando de las vigas de la zona.
+	# Vestido de la entrada (calibración aprobada): los dos focos
+	# del muelle suben a 3,1 (haces definidos sobre el suelo
+	# húmedo) y el de la recepción queda a 2,0 — es el contraluz
+	# frío contra el que se recorta MISS BUNNY (DISENO §4.10.2).
+	# Color más verdoso (frío de bóveda, no azul de oficina) y
+	# conos más cerrados (47°: luz escasa y dirigida, charcos de
+	# luz sobre el suelo mojado).
 	for lp in [Vector3(-30, 11, 43), Vector3(0, 11, 43), Vector3(-10.5, 11, 28)]:
 		var hspot := SpotLight3D.new()
-		hspot.light_color = Color(0.75, 0.85, 1.0)
-		hspot.light_energy = 2.0
+		hspot.light_color = Color(0.66, 0.80, 0.73)
+		hspot.light_energy = 3.1 if lp.z > 40.0 else 2.0
 		hspot.spot_range = 26.0
-		hspot.spot_angle = 55.0
+		hspot.spot_angle = 47.0
 		hspot.position = lp
 		hspot.rotation_degrees = Vector3(-90, 0, 0)
 		level.add_child(hspot)
@@ -1220,6 +1879,13 @@ func _build_level() -> Node3D:
 		lspot.rotation_degrees = Vector3(-90, 0, 0)
 		level.add_child(lspot)
 		_visual_box(level, Vector3(4, 0.2, 4), Vector3(lp.x, 11.8, lp.z), panel_mat)
+
+	# Vestido completo de la Zona H (Etapa 5, la entrada: techo,
+	# tuberías, utilería con función, el telón de MISS BUNNY y
+	# atmósfera — ver _dress_zone_h). Se aplica con el nivel entero
+	# ya construido, como en la calibración aprobada; la geometría
+	# jugable de la zona no se toca.
+	_dress_zone_h(level)
 
 	# HUD (nombres fijos: los lee level_01.gd)
 	var canvas := CanvasLayer.new()
