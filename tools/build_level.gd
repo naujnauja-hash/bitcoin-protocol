@@ -1091,6 +1091,92 @@ func _dress_zone_e(level: Node3D) -> void:
 	_dust(root, Vector3(19.5, 5.6, 0))
 
 
+func _dress_zone_f(level: Node3D) -> void:
+	# Vestido de la Zona F · CORE TERMINAL (Etapa 5, estándar aprobado
+	# 2026-12-20): la cámara norte del NodeF, entre la columnata
+	# (z = -16) y el muro norte (z = -28.5), con el panel ₿ al fondo
+	# (x en [-10.5, 10.5], z en [-28.5, -16.5], muros de 12 m).
+	# TODO el vestido es VISUAL y va pegado a los muros o al techo:
+	# la cámara es el corazón del loop norte y la puerta F<->J
+	# (x = 0, en el muro norte) queda libre; ni su geometría, ni
+	# sus colisiones ni su navegación cambian — ningún cuerpo nuevo.
+	var root := Node3D.new()
+	root.name = "ZoneFDressing"
+	level.add_child(root)
+	var hormigon: Material = load("res://assets/materials/muelle/mat_hormigon_frio.tres")
+	var acero: Material = load("res://assets/materials/muelle/mat_acero_oscuro.tres")
+	var dark := _mat(Color(0.05, 0.06, 0.07), Color(0, 0, 0), 0.0, 0.5)
+	var sign_panel := _mat(Color(0.05, 0.065, 0.08), Color(0.35, 0.48, 0.62), 0.5, 0.3)
+	var lamp_panel := _mat(Color(0.10, 0.11, 0.12), Color(0.8, 0.9, 1.0), 1.5)
+	var marking := _mat(Color(0.30, 0.32, 0.30))
+	var shaft_mat := StandardMaterial3D.new()
+	shaft_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	shaft_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	shaft_mat.albedo_color = Color(0.66, 0.80, 0.73, 0.045)
+	shaft_mat.depth_draw_mode = BaseMaterial3D.DEPTH_DRAW_DISABLED
+
+	# --- Techo: la cámara deja de abrirse al vacío --------------------
+	_visual_box(root, Vector3(21.5, 0.4, 12.5), Vector3(0, 12.2, -22.5), hormigon)
+	for bx in [-7.0, 0.0, 7.0]:
+		_visual_box(root, Vector3(0.8, 1.1, 11.5), Vector3(bx, 11.45, -22.5), acero)
+	for bz in [-26.0, -19.0]:
+		_visual_box(root, Vector3(20.5, 1.1, 0.8), Vector3(0, 11.45, bz), acero)
+	_visual_box(root, Vector3(3.2, 0.12, 1.1), Vector3(0, 11.96, -22.5), lamp_panel)
+
+	# --- Servicios del muro norte: la red que alimenta el núcleo ------
+	# Carreras en DOS tramos contra la cara del muro (z = -28.0):
+	# el tramo central queda libre para la puerta F<->J (x = 0) y
+	# el panel ₿ que ya preside la cámara. Bajantes valvulados en
+	# los extremos de cada tramo.
+	_pipe(root, "x", Vector2(3.4, -28.32), -10.0, -2.5, 0.14, acero)
+	_pipe(root, "x", Vector2(3.4, -28.32), 2.5, 10.0, 0.14, acero)
+	_pipe(root, "x", Vector2(2.95, -28.38), -10.0, -2.5, 0.09, acero)
+	_pipe(root, "x", Vector2(2.95, -28.38), 2.5, 10.0, 0.09, acero)
+	for dx in [-9.5, -3.0, 3.0, 9.5]:
+		_pipe(root, "y", Vector2(dx, -28.32), 0.3, 3.4, 0.14, acero, false)
+		_elbow(root, 0.15, Vector3(dx, 3.4, -28.32), acero)
+		_valve(root, Vector3(dx, 1.4, -28.32), Vector3(0, 0, 1), acero)
+	# Conducto de ventilación sobre el muro norte, con difusores.
+	_visual_box(root, Vector3(16.0, 0.8, 1.1), Vector3(0, 10.35, -27.6), acero)
+	for dx2 in [-7.5, -2.5, 2.5, 7.5]:
+		_visual_box(root, Vector3(1.4, 0.55, 0.95), Vector3(dx2, 9.75, -27.6), acero)
+		_visual_cyl(root, 0.025, 1.3, Vector3(dx2, 11.35, -27.6), acero)
+	# Consolas del núcleo como paneles someros contra el muro norte,
+	# una a cada lado del panel ₿: marco y rejilla, sin volumen nuevo.
+	for cx in [-6.5, 6.5]:
+		_visual_box(root, Vector3(1.9, 2.3, 0.3), Vector3(cx, 1.15, -28.28), dark)
+		for i in 5:
+			_visual_box(root, Vector3(1.6, 0.08, 0.06), Vector3(cx, 0.5 + i * 0.35, -28.1), acero)
+
+	# --- El NodeF: bandeja de cables y placa de la terminal ------------
+	# Bandeja sobre la estación del NodeF (muro norte, x = 0) con sus
+	# cajas de conexión: la alimentación de la terminal central.
+	_visual_box(root, Vector3(7.5, 0.18, 0.55), Vector3(0, 2.92, -26.5), acero)
+	for dx3 in [-2.5, 0.0, 2.5]:
+		_visual_box(root, Vector3(0.5, 0.4, 0.35), Vector3(dx3, 2.68, -26.5), dark)
+	# Placa de trabajo ante el NodeF: el suelo reforzado de la estación.
+	var placa := _visual_box(root, Vector3(4.6, 0.012, 3.6), Vector3(0, 0.012, -23.2), dark)
+	placa.name = "PlacaTerminalF"
+
+	# --- Suelo: retícula de paneles y carriles del paso -----------------
+	for gx in [-7.0, -3.5, 3.5, 7.0]:
+		_visual_box(root, Vector3(0.06, 0.006, 11.0), Vector3(gx, 0.014, -22.5), marking)
+	for mz in [-27.8, -17.2]:
+		_visual_box(root, Vector3(20.0, 0.006, 0.14), Vector3(0, 0.014, mz), marking)
+
+	# --- Señalética fría del Banco --------------------------------------
+	# A los lados del panel ₿, sin taparlo: el acento cálido sigue
+	# siendo el único protagonista del fondo.
+	_sign(root, "CORE TERMINAL · F", Vector3(6.5, 3.9, -28.38), 0.0, Vector2(5.0, 0.9), 96, sign_panel)
+	_sign(root, "TERMINAL CENTRAL", Vector3(-6.5, 3.9, -28.38), 0.0, Vector2(4.2, 0.85), 96, sign_panel)
+
+	# --- Atmósfera --------------------------------------------------------
+	_caged_lamp(root, Vector3(-7, 8.3, -24), 11.9, lamp_panel, acero)
+	_caged_lamp(root, Vector3(7, 8.3, -21), 11.9, lamp_panel, acero)
+	_light_shaft(root, Vector3(0, 5.8, -22.5), shaft_mat)
+	_dust(root, Vector3(0, 5.6, -22.5))
+
+
 # --- Escena del jugador -------------------------------------------------------
 
 func _build_player() -> Node3D:
@@ -2345,6 +2431,13 @@ func _build_level() -> Node3D:
 	# pegado a muros y techo: las rutas de loop y la zona oscura
 	# del pasillo no se tocan.
 	_dress_zone_e(level)
+
+	# Vestido completo de la Zona F (Etapa 5: techo, red de servicio
+	# del núcleo en dos tramos que dejan libre la puerta F<->J,
+	# consolas del núcleo, bandeja del NodeF, placa de la terminal,
+	# señalética y atmósfera — ver _dress_zone_f). Solo visual,
+	# pegado a muros y techo: la cámara norte y su loop no se tocan.
+	_dress_zone_f(level)
 
 	# HUD (nombres fijos: los lee level_01.gd)
 	var canvas := CanvasLayer.new()
