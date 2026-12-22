@@ -598,6 +598,32 @@ else
 	printf "%-16s %10s %7s %7ss %s\n" "test_collision_audit" "$CA_PASSES" "0" "$((CA_END - CA_START))" "OK"
 fi
 rm -f "$CA_LOG"
+# Vestido de la Zona J (Etapa 5 del Bloque 001): nodo de vestido
+# presente con su densidad, cuerpos exactos en las piezas que
+# sobresalen (regla «nada traspasa nada»), materiales
+# del kit AAA de verdad, placa del Ledger, marco de la puerta de
+# bóveda y señalética EL ARCHIVO DE LA DEUDA, zona de sonido intacta
+# y el Archivo caminable de punta a punta (callejón sur -> filas ->
+# sala del Ledger), con el muro norte y la fila 1 deteniendo al
+# cuerpo en su cara. La prueba de caminabilidad de la Etapa 1
+# (test_zone_j) sigue vigente aparte.
+ZJD_LOG="$(mktemp)"
+ZJD_START=$(date +%s)
+timeout 300 "$GODOT" --headless --path . "res://tools/test_zone_j_dressing.tscn" > "$ZJD_LOG" 2>&1
+ZJD_CODE=$?
+ZJD_END=$(date +%s)
+ZJD_PASSES=$(grep -c "^PASS " "$ZJD_LOG" || true)
+ZJD_FAILS=$(grep -c "^FAIL " "$ZJD_LOG" || true)
+ZJD_SCRIPTERR=$(grep -c "SCRIPT ERROR" "$ZJD_LOG" || true)
+if [ "$ZJD_CODE" -ne 0 ] || [ "$ZJD_FAILS" -ne 0 ] || [ "$ZJD_SCRIPTERR" -ne 0 ]; then
+	printf "%-16s %10s %7s %7ss %s\n" "test_zone_j_dress" "$((ZJD_PASSES + ZJD_FAILS))" "$ZJD_FAILS" "$((ZJD_END - ZJD_START))" "FALLA (exit=$ZJD_CODE fail=$ZJD_FAILS script_error=$ZJD_SCRIPTERR)"
+	cp "$ZJD_LOG" "/tmp/run_tests-zone_j_dressing.log"
+	echo "  registro de la falla: /tmp/run_tests-zone_j_dressing.log"
+	TOTAL_FAIL=1
+else
+	printf "%-16s %10s %7s %7ss %s\n" "test_zone_j_dress" "$ZJD_PASSES" "0" "$((ZJD_END - ZJD_START))" "OK"
+fi
+rm -f "$ZJD_LOG"
 # Caminabilidad de la Zona I (Etapa 1 del Bloque 001): malla
 # estándar sin Cyclops, puertas H<->I, vano E<->I, cuarto de bombas,
 # muros que detienen en su cara y navmesh muelle->vaso.
