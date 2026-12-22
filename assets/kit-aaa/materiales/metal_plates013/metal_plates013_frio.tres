@@ -1,0 +1,24 @@
+[gd_resource type="StandardMaterial3D" load_steps=7 format=3]
+
+[ext_resource type="Texture2D" uid="uid://digsn5d7hh51o" path="res://assets/kit-aaa/materiales/metal_plates013/MetalPlates013_2K-JPG_Color.jpg" id="Texture2D_metal_plates013_albedo"]
+[ext_resource type="Texture2D" uid="uid://dyh65e2i1hbq0" path="res://assets/kit-aaa/materiales/metal_plates013/MetalPlates013_2K-JPG_NormalGL.jpg" id="Texture2D_metal_plates013_normal"]
+[ext_resource type="Texture2D" uid="uid://bjpppl5cxivi6" path="res://assets/kit-aaa/materiales/metal_plates013/MetalPlates013_2K-JPG_Roughness.jpg" id="Texture2D_metal_plates013_rough"]
+[ext_resource type="Texture2D" uid="uid://dfx7510w357bj" path="res://assets/kit-aaa/materiales/metal_plates013/MetalPlates013_2K-JPG_AmbientOcclusion.jpg" id="Texture2D_metal_plates013_ao"]
+[ext_resource type="Texture2D" uid="uid://dv0lm3m74dh71" path="res://assets/kit-aaa/materiales/metal_plates013/MetalPlates013_2K-JPG_Metalness.jpg" id="Texture2D_metal_plates013_metal"]
+[ext_resource type="Texture2D" uid="uid://e0kowk5aasqd" path="res://assets/kit-aaa/materiales/metal_plates013/MetalPlates013_2K-JPG_Displacement.jpg" id="Texture2D_metal_plates013_height"]
+
+[resource]
+resource_name = "kit_aaa_metal_plates013_frio"
+albedo_color = Color(0.5, 0.56, 0.63, 1)
+albedo_texture = ExtResource("Texture2D_metal_plates013_albedo")
+metallic = 1.0
+metallic_texture = ExtResource("Texture2D_metal_plates013_metal")
+roughness_texture = ExtResource("Texture2D_metal_plates013_rough")
+normal_enabled = true
+normal_texture = ExtResource("Texture2D_metal_plates013_normal")
+ao_enabled = true
+ao_texture = ExtResource("Texture2D_metal_plates013_ao")
+ao_light_affect = 0.3
+heightmap_enabled = true
+heightmap_texture = ExtResource("Texture2D_metal_plates013_height")
+heightmap_scale = 1.0

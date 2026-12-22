@@ -550,6 +550,30 @@ else
 	printf "%-16s %10s %7s %7ss %s\n" "test_zone_g" "$ZG_PASSES" "0" "$((ZG_END - ZG_START))" "OK"
 fi
 rm -f "$ZG_LOG"
+# Vestido de la Zona I (Etapa 5 del Bloque 001): nodo de vestido
+# presente con su densidad, cero cuerpos físicos nuevos, materiales
+# del kit AAA de verdad, placa del cuarto de bombas, cubierta de la
+# pasarela y señalética LA CISTERNA, zona de sonido intacta y el
+# vaso caminable (muelle->centro, perímetro sur, bajo la pasarela),
+# con el muro sur deteniendo al cuerpo en su cara. La prueba de
+# caminabilidad de la Etapa 1 (test_zone_i) sigue vigente aparte.
+ZID_LOG="$(mktemp)"
+ZID_START=$(date +%s)
+timeout 300 "$GODOT" --headless --path . "res://tools/test_zone_i_dressing.tscn" > "$ZID_LOG" 2>&1
+ZID_CODE=$?
+ZID_END=$(date +%s)
+ZID_PASSES=$(grep -c "^PASS " "$ZID_LOG" || true)
+ZID_FAILS=$(grep -c "^FAIL " "$ZID_LOG" || true)
+ZID_SCRIPTERR=$(grep -c "SCRIPT ERROR" "$ZID_LOG" || true)
+if [ "$ZID_CODE" -ne 0 ] || [ "$ZID_FAILS" -ne 0 ] || [ "$ZID_SCRIPTERR" -ne 0 ]; then
+	printf "%-16s %10s %7s %7ss %s\n" "test_zone_i_dress" "$((ZID_PASSES + ZID_FAILS))" "$ZID_FAILS" "$((ZID_END - ZID_START))" "FALLA (exit=$ZID_CODE fail=$ZID_FAILS script_error=$ZID_SCRIPTERR)"
+	cp "$ZID_LOG" "/tmp/run_tests-zone_i_dressing.log"
+	echo "  registro de la falla: /tmp/run_tests-zone_i_dressing.log"
+	TOTAL_FAIL=1
+else
+	printf "%-16s %10s %7s %7ss %s\n" "test_zone_i_dress" "$ZID_PASSES" "0" "$((ZID_END - ZID_START))" "OK"
+fi
+rm -f "$ZID_LOG"
 # Caminabilidad de la Zona I (Etapa 1 del Bloque 001): malla
 # estándar sin Cyclops, puertas H<->I, vano E<->I, cuarto de bombas,
 # muros que detienen en su cara y navmesh muelle->vaso.

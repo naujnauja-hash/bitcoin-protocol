@@ -1321,6 +1321,227 @@ func _dress_zone_g(level: Node3D) -> void:
 	_dust(root, Vector3(0, 5.6, 8))
 
 
+func _dress_zone_i(level: Node3D) -> void:
+	# Vestido de la Zona I · LA CISTERNA (Etapa 5, estándar aprobado
+	# 2026-12-20, el de las Zonas H, A, B, C, D, E, F y G): el vaso
+	# inundado de la banda sureste (x en [6, 52], z en [16.5, 48],
+	# 46 x 31,5 m, muros de 12 m), con su cuarto de bombas al
+	# noroeste, la pasarela elevada (losa en y en [2.7, 3.0], x en
+	# [24, 36], z en [32, 40]) y las dos islas de bombas ya
+	# construidas. Materiales PBR reales: el acero del muelle y,
+	# por primera vez en el vestido de una zona, dos materiales
+	# del kit AAA (concrete034 en el techo y el
+	# revestimiento, metal_plates013 en la cubierta de la pasarela
+	# y las placas de paso del vaso).
+	# TODO el vestido es VISUAL y va pegado a los muros, a la
+	# pasarela, a las islas o al techo: las puertas H<->I del muro
+	# oeste (z ~ 20 y z ~ 42), la ventana E<->I (x = 20, muro
+	# norte), la compuerta K<->I (x en [38, 42], muro norte), la
+	# puerta del cuarto de bombas (x en [13, 15], z = 23.5) y la
+	# zona oscura bajo la pasarela quedan libres; ni la geometría,
+	# ni las colisiones ni la navegación cambian — ningún cuerpo
+	# nuevo.
+	var root := Node3D.new()
+	root.name = "ZoneIDressing"
+	level.add_child(root)
+	var acero: Material = load("res://assets/materials/muelle/mat_acero_oscuro.tres")
+	# Variantes FRÍAS del kit: las mismas texturas PBR con el tinte
+	# rebajado al registro del juego — el concrete034 y el
+	# metal_plates013 tal cual salen del kit se leían casi blancos
+	# y anaranjados bajo los valores ILUM_* vigentes (verificado en
+	# las capturas de esta sesión).
+	var kit_hormigon: Material = load("res://assets/kit-aaa/materiales/concrete034/concrete034_frio.tres")
+	var kit_metal: Material = load("res://assets/kit-aaa/materiales/metal_plates013/metal_plates013_frio.tres")
+	var dark := _mat(Color(0.05, 0.06, 0.07), Color(0, 0, 0), 0.0, 0.5)
+	var sign_panel := _mat(Color(0.05, 0.065, 0.08), Color(0.35, 0.48, 0.62), 0.5, 0.3)
+	var lamp_panel := _mat(Color(0.10, 0.11, 0.12), Color(0.8, 0.9, 1.0), 1.5)
+	var marking := _mat(Color(0.30, 0.32, 0.30))
+	var wet := StandardMaterial3D.new()
+	wet.albedo_color = Color(0.035, 0.055, 0.05)
+	wet.roughness = 0.07
+	wet.metallic = 0.1
+	var shaft_mat := StandardMaterial3D.new()
+	shaft_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	shaft_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	shaft_mat.albedo_color = Color(0.66, 0.80, 0.73, 0.045)
+	shaft_mat.depth_draw_mode = BaseMaterial3D.DEPTH_DRAW_DISABLED
+
+	# --- Techo: el vaso deja de abrirse al vacío -----------------------
+	# Dos losas de hormigón del kit AAA a la altura de los muros; la
+	# franja central (z en [30, 33]) la cierra la viga ya construida
+	# de la cisterna, que sobresale sobre ambas. Vigas de acero en
+	# retícula por debajo y difusores fríos fuera de los paneles de
+	# los dos focos existentes ((28, 31.5) y (42, 42)).
+	_visual_box(root, Vector3(46.5, 0.4, 13.5), Vector3(29, 12.2, 23.25), kit_hormigon)
+	_visual_box(root, Vector3(46.5, 0.4, 15.0), Vector3(29, 12.2, 40.5), kit_hormigon)
+	for bx in [12.0, 20.0, 28.0, 36.0, 44.0]:
+		_visual_box(root, Vector3(0.8, 1.1, 30.5), Vector3(bx, 11.45, 32.25), acero)
+	for bz in [21.0, 26.0, 37.0, 43.0]:
+		_visual_box(root, Vector3(45.5, 1.1, 0.8), Vector3(29, 11.45, bz), acero)
+	_visual_box(root, Vector3(3.2, 0.12, 1.1), Vector3(16, 11.96, 24), lamp_panel)
+	_visual_box(root, Vector3(3.2, 0.12, 1.1), Vector3(44, 11.96, 20), lamp_panel)
+	for dx in [12.0, 20.0, 28.0, 36.0, 44.0]:
+		for dz in [20.0, 26.0, 38.0, 44.0]:
+			if (dx == 28.0 and dz == 20.0) or (dx == 44.0 and dz == 44.0):
+				continue  # los huecos de los paneles de foco y de luz
+			_visual_box(root, Vector3(1.2, 0.1, 1.2), Vector3(dx, 11.9, dz), acero)
+	# Carreras de tubería a ambos lados de la viga, con sus bridas.
+	_pipe(root, "x", Vector2(10.8, 28.6), 8.0, 50.0, 0.11, acero)
+	_pipe(root, "x", Vector2(10.8, 34.4), 8.0, 50.0, 0.11, acero)
+
+	# --- Pasarela revestida ---------------------------------------------
+	# Cubierta de placas metálicas del kit AAA sobre la losa, cantos
+	# de acero, barandilla en los dos bordes largos (la pasarela se
+	# mira desde el vaso y desde su zona oscura) y pilares revestidos
+	# con zócalo y cenefa. La tira de luz bajo la losa alumbra la
+	# zona oscura sin tocar su condición de escondite.
+	var cubierta := _visual_box(root, Vector3(12.4, 0.08, 8.4), Vector3(30, 3.05, 36), kit_metal)
+	cubierta.name = "CubiertaPasarelaI"
+	for ez in [31.9, 40.1]:
+		_visual_box(root, Vector3(12.4, 0.22, 0.12), Vector3(30, 2.95, ez), acero)
+	for ex in [23.9, 36.1]:
+		_visual_box(root, Vector3(0.12, 0.22, 8.4), Vector3(ex, 2.95, 36), acero)
+	for rz in [32.15, 39.85]:
+		for rx in [24.6, 27.0, 29.4, 31.8, 34.2, 35.6]:
+			_visual_box(root, Vector3(0.07, 0.95, 0.07), Vector3(rx, 3.55, rz), acero)
+		_visual_box(root, Vector3(11.6, 0.07, 0.07), Vector3(30, 4.05, rz), acero)
+		_visual_box(root, Vector3(11.6, 0.05, 0.05), Vector3(30, 3.6, rz), acero)
+	for px in [24.8, 35.2]:
+		for pz in [32.8, 39.2]:
+			_visual_box(root, Vector3(1.05, 0.4, 1.05), Vector3(px, 0.2, pz), dark)
+			_visual_box(root, Vector3(1.05, 0.3, 1.05), Vector3(px, 1.5, pz), acero)
+			_visual_box(root, Vector3(1.05, 0.3, 1.05), Vector3(px, 2.45, pz), dark)
+	_visual_box(root, Vector3(3.2, 0.1, 1.0), Vector3(30, 2.62, 36), lamp_panel)
+
+	# --- Islas de bombas vestidas ----------------------------------------
+	# Placa de trabajo, carcasa de acero sobre el cuerpo de bomba,
+	# montante que sube a la retícula del techo y válvula en la cara
+	# sur. Todo pegado a la isla ya construida: su colisión no cambia.
+	for isla in [Vector3(15.5, 0, 35.5), Vector3(41.5, 0, 41.5)]:
+		var placa := _visual_box(root, Vector3(3.7, 0.05, 3.7), Vector3(isla.x, 0.03, isla.z), dark)
+		if isla.x < 20.0:
+			placa.name = "PlacaBombaI"
+		_visual_box(root, Vector3(2.2, 0.35, 2.2), Vector3(isla.x, 1.62, isla.z), acero)
+		_visual_box(root, Vector3(3.15, 0.18, 3.15), Vector3(isla.x, 1.32, isla.z), acero)
+		_pipe(root, "y", Vector2(isla.x, isla.z), 1.9, 10.8, 0.09, acero, false)
+		_elbow(root, 0.11, Vector3(isla.x, 10.8, isla.z), acero)
+		_valve(root, Vector3(isla.x, 1.05, isla.z - 1.62), Vector3(0, 0, -1), acero)
+
+	# --- Red de servicio del muro sur ------------------------------------
+	# Dos carreras contra la cara del muro (z = 47.68) con bajantes
+	# valvulados y el conducto de ventilación alto con difusores.
+	_pipe(root, "x", Vector2(3.4, 47.68), 8.0, 50.0, 0.14, acero)
+	_pipe(root, "x", Vector2(2.95, 47.7), 8.0, 50.0, 0.09, acero)
+	for dx2 in [10.0, 22.0, 34.0, 46.0]:
+		_pipe(root, "y", Vector2(dx2, 47.68), 0.3, 3.4, 0.14, acero, false)
+		_elbow(root, 0.15, Vector3(dx2, 3.4, 47.68), acero)
+		_valve(root, Vector3(dx2, 1.4, 47.68), Vector3(0, 0, -1), acero)
+	_visual_box(root, Vector3(36.0, 0.8, 1.1), Vector3(29, 10.35, 47.45), acero)
+	for dx3 in [14.0, 24.0, 34.0, 44.0]:
+		_visual_box(root, Vector3(1.4, 0.55, 0.95), Vector3(dx3, 9.75, 47.45), acero)
+		_visual_cyl(root, 0.025, 1.3, Vector3(dx3, 11.35, 47.45), acero)
+	# Revestimiento bajo del muro sur: paneles de hormigón del kit
+	# con su cenefa de acero, entre bajante y bajante.
+	for px2 in [13.0, 19.5, 26.0, 32.5, 39.0, 45.5]:
+		_visual_box(root, Vector3(5.6, 3.1, 0.14), Vector3(px2, 1.55, 47.9), kit_hormigon)
+		_visual_box(root, Vector3(5.6, 0.22, 0.1), Vector3(px2, 3.2, 47.9), acero)
+
+	# --- Red de servicio del muro este -----------------------------------
+	# Carreras en z contra la cara del muro (x = 51.68), bajantes
+	# valvulados y revestimiento bajo con cenefa. El armario de
+	# mantenimiento del vaso este (50, 24) queda libre: la carrera
+	# pasa a 3,4 m, por encima de su altura.
+	_pipe(root, "z", Vector2(51.68, 3.4), 20.0, 44.0, 0.14, acero)
+	_pipe(root, "z", Vector2(51.7, 2.95), 20.0, 44.0, 0.09, acero)
+	for dz2 in [24.0, 36.0]:
+		_pipe(root, "y", Vector2(51.68, dz2), 0.3, 3.4, 0.14, acero, false)
+		_elbow(root, 0.15, Vector3(51.68, 3.4, dz2), acero)
+		_valve(root, Vector3(51.68, 1.4, dz2), Vector3(-1, 0, 0), acero)
+	for pz2 in [27.0, 33.0, 39.0, 45.0]:
+		_visual_box(root, Vector3(0.14, 3.1, 5.4), Vector3(51.9, 1.55, pz2), kit_hormigon)
+		_visual_box(root, Vector3(0.1, 0.22, 5.4), Vector3(51.9, 3.2, pz2), acero)
+
+	# --- Cuarto de bombas: panel de control y su montante -----------------
+	# El panel preside la pared norte del cuarto (cara en z = 17):
+	# marco oscuro con rejilla, contra la pared y sin volumen nuevo.
+	# Es la placa clave de la zona.
+	var panel_bombas := _visual_box(root, Vector3(3.4, 2.3, 0.3), Vector3(11, 1.15, 17.18), dark)
+	panel_bombas.name = "PlacaBombasI"
+	for i in 5:
+		_visual_box(root, Vector3(2.9, 0.08, 0.06), Vector3(11, 0.5 + i * 0.35, 17.36), acero)
+	_pipe(root, "z", Vector2(6.35, 2.8), 18.0, 23.0, 0.11, acero)
+	_valve(root, Vector3(6.35, 1.5, 20.0), Vector3(1, 0, 0), acero)
+
+	# --- Suelo: retícula, placas de paso y lámina húmeda -------------------
+	for gx in [10.0, 14.0, 18.0, 22.0, 26.0, 30.0, 34.0, 38.0, 42.0, 46.0, 50.0]:
+		_visual_box(root, Vector3(0.06, 0.006, 30.0), Vector3(gx, 0.014, 32.5), marking)
+	for gz in [20.0, 24.0, 28.0, 34.0, 38.0, 42.0, 46.0]:
+		_visual_box(root, Vector3(44.0, 0.006, 0.14), Vector3(29, 0.014, gz), marking)
+	# Placas de paso de metal del kit AAA: la ruta perimetral sur y
+	# este del vaso, láminas planas que no frenan a nadie.
+	for px3 in [9.5, 13.9, 18.3, 22.7, 27.1, 31.5, 35.9, 40.3, 44.7, 49.1]:
+		_visual_box(root, Vector3(4.0, 0.012, 2.2), Vector3(px3, 0.012, 46.2), kit_metal)
+	for pz3 in [21.0, 25.4, 29.8, 34.2, 38.6, 43.0]:
+		_visual_box(root, Vector3(2.2, 0.012, 4.0), Vector3(50.4, 0.012, pz3), kit_metal)
+	# Lámina húmeda del vaso: el brillo bajo de la cisterna inundada.
+	_visual_box(root, Vector3(12.0, 0.004, 9.0), Vector3(22, 0.008, 27.5), wet)
+	_visual_box(root, Vector3(10.0, 0.004, 7.0), Vector3(43, 0.008, 27.0), wet)
+
+	# --- Cenefas: la franja institucional de la cisterna -------------------
+	_visual_box(root, Vector3(40.0, 0.45, 0.1), Vector3(29, 6.0, 47.94), acero)
+	_visual_box(root, Vector3(40.0, 0.3, 0.1), Vector3(29, 9.0, 47.94), dark)
+	_visual_box(root, Vector3(0.1, 0.45, 28.0), Vector3(51.94, 6.0, 32.0), acero)
+	_visual_box(root, Vector3(0.1, 0.3, 28.0), Vector3(51.94, 9.0, 32.0), dark)
+	for nx in [33.25, 47.0]:
+		_visual_box(root, Vector3(9.0, 0.45, 0.1), Vector3(nx, 6.0, 17.06), acero)
+
+	# --- Segunda pasada de densidad (estándar de la Zona G) ---------------
+	# Difusores secundarios del techo, bandejas de cables colgantes,
+	# zócalos del revestimiento bajo, arriostres de la pasarela, la
+	# carrera del tramo norte K y la salida de servicio del cuarto
+	# de bombas por su tabique este.
+	for dx4 in [10.0, 16.0, 22.0, 28.0, 34.0, 40.0, 46.0]:
+		for dz4 in [22.0, 36.0, 42.0]:
+			_visual_box(root, Vector3(1.2, 0.1, 1.2), Vector3(dx4, 11.9, dz4), acero)
+	for tx in [20.0, 38.0]:
+		var tz := 24.0 if tx < 30.0 else 42.0
+		_visual_box(root, Vector3(8.0, 0.15, 0.6), Vector3(tx, 11.2, tz), acero)
+		for rx2 in [-3.4, 3.4]:
+			_visual_cyl(root, 0.025, 0.75, Vector3(tx + rx2, 11.65, tz), acero)
+			_visual_cyl(root, 0.025, 0.75, Vector3(tx + rx2, 11.65, tz + 0.2), acero)
+	for px4 in [13.0, 19.5, 26.0, 32.5, 39.0, 45.5]:
+		_visual_box(root, Vector3(5.6, 0.18, 0.1), Vector3(px4, 0.25, 47.9), acero)
+	for pz4 in [27.0, 33.0, 39.0, 45.0]:
+		_visual_box(root, Vector3(0.1, 0.18, 5.4), Vector3(51.9, 0.25, pz4), acero)
+	for bx2 in [24.8, 35.2]:
+		_visual_cyl(root, 0.05, 6.2, Vector3(bx2, 1.35, 36), acero, Vector3(90, 0, 0))
+		_visual_box(root, Vector3(0.3, 0.18, 7.6), Vector3(bx2, 2.55, 36), acero)
+	_pipe(root, "x", Vector2(3.4, 17.32), 44.0, 51.0, 0.11, acero)
+	_pipe(root, "y", Vector2(47.0, 17.32), 0.3, 3.4, 0.11, acero, false)
+	_elbow(root, 0.13, Vector3(47, 3.4, 17.32), acero)
+	_valve(root, Vector3(47, 1.4, 17.32), Vector3(0, 0, 1), acero)
+	_pipe(root, "z", Vector2(18.68, 2.8), 18.0, 23.0, 0.11, acero)
+	_valve(root, Vector3(18.68, 1.5, 20.5), Vector3(1, 0, 0), acero)
+	# Placas de paso de la ruta oeste-este del vaso, a la altura de
+	# la galería H<->I: láminas planas del kit, como las perimetrales.
+	for px5 in [9.5, 13.9, 18.3, 22.7, 27.1, 31.5, 35.9, 40.3, 44.7, 49.1]:
+		_visual_box(root, Vector3(4.0, 0.012, 2.2), Vector3(px5, 0.012, 20.5), kit_metal)
+
+	# --- Señalética fría del Banco -----------------------------------------
+	_sign(root, "LA CISTERNA · I", Vector3(29, 4.8, 47.9), 180.0, Vector2(5.6, 0.95), 96, sign_panel)
+	_sign(root, "CBDC · CISTERNA", Vector3(51.9, 4.8, 32), -90.0, Vector2(5.2, 0.9), 96, sign_panel)
+	_sign(root, "CUARTO DE BOMBAS", Vector3(14, 3.6, 24.58), 0.0, Vector2(4.4, 0.85), 96, sign_panel)
+
+	# --- Atmósfera -----------------------------------------------------------
+	_caged_lamp(root, Vector3(16, 8.3, 40), 11.9, lamp_panel, acero)
+	_caged_lamp(root, Vector3(44, 8.3, 24), 11.9, lamp_panel, acero)
+	_caged_lamp(root, Vector3(11, 5.2, 20), 11.9, lamp_panel, acero)
+	_light_shaft(root, Vector3(28, 5.8, 31.5), shaft_mat)
+	_light_shaft(root, Vector3(42, 5.8, 42), shaft_mat)
+	_dust(root, Vector3(28, 5.6, 31.5))
+	_dust(root, Vector3(42, 5.6, 42))
+
+
 # --- Escena del jugador -------------------------------------------------------
 
 func _build_player() -> Node3D:
@@ -2582,6 +2803,18 @@ func _build_level() -> Node3D:
 	# los vanos de la columnata, las puertas y las ventanas no
 	# se tocan.
 	_dress_zone_g(level)
+
+	# Vestido completo de la Zona I (Etapa 5: techo de hormigón
+	# del kit AAA en dos losas, pasarela revestida con cubierta
+	# de metal del kit, islas de bombas vestidas, redes de
+	# servicio de los muros sur y este, panel del cuarto de
+	# bombas, suelo con retícula, placas de paso y lámina húmeda,
+	# cenefas, señalética y atmósfera — ver _dress_zone_i). Solo
+	# visual, pegado a muros, pasarela, islas y techo: las puertas
+	# H<->I, la ventana E<->I, la compuerta K<->I, la puerta del
+	# cuarto de bombas y la zona oscura bajo la pasarela no se
+	# tocan.
+	_dress_zone_i(level)
 
 	# HUD (nombres fijos: los lee level_01.gd)
 	var canvas := CanvasLayer.new()

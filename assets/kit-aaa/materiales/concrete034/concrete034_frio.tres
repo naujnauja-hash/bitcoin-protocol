@@ -1,0 +1,17 @@
+[gd_resource type="StandardMaterial3D" load_steps=5 format=3]
+
+[ext_resource type="Texture2D" uid="uid://c41i0ve7gvahb" path="res://assets/kit-aaa/materiales/concrete034/Concrete034_2K-JPG_Color.jpg" id="Texture2D_concrete034_albedo"]
+[ext_resource type="Texture2D" uid="uid://bi6ysv58amoeo" path="res://assets/kit-aaa/materiales/concrete034/Concrete034_2K-JPG_NormalGL.jpg" id="Texture2D_concrete034_normal"]
+[ext_resource type="Texture2D" uid="uid://b1hkirdk6dxes" path="res://assets/kit-aaa/materiales/concrete034/Concrete034_2K-JPG_Roughness.jpg" id="Texture2D_concrete034_rough"]
+[ext_resource type="Texture2D" uid="uid://b36ntna2t8rgq" path="res://assets/kit-aaa/materiales/concrete034/Concrete034_2K-JPG_Displacement.jpg" id="Texture2D_concrete034_height"]
+
+[resource]
+resource_name = "kit_aaa_concrete034_frio"
+albedo_color = Color(0.42, 0.47, 0.45, 1)
+albedo_texture = ExtResource("Texture2D_concrete034_albedo")
+roughness_texture = ExtResource("Texture2D_concrete034_rough")
+normal_enabled = true
+normal_texture = ExtResource("Texture2D_concrete034_normal")
+heightmap_enabled = true
+heightmap_texture = ExtResource("Texture2D_concrete034_height")
+heightmap_scale = 2.0
