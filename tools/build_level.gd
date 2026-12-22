@@ -1522,22 +1522,13 @@ func _build_bank() -> Node3D:
 	cs.shape = cap
 	cs.position = Vector3(0, 1.15, 0)  # origen del cuerpo a ras de suelo (nav)
 	root.add_child(cs)
-	var mi := MeshInstance3D.new()
-	var cm := CapsuleMesh.new()
-	cm.radius = 0.4
-	cm.height = 2.3
-	cm.material = _mat(Color(0.03, 0.03, 0.045), Color(0, 0, 0), 0.0, 0.6)
-	mi.mesh = cm
-	mi.position = Vector3(0, 1.15, 0)
-	root.add_child(mi)
-	var eye := MeshInstance3D.new()
-	var sm := SphereMesh.new()
-	sm.radius = 0.09
-	sm.height = 0.18
-	sm.material = _mat(Color(0.2, 0.0, 0.0), Color(1.0, 0.08, 0.08), 4.0)
-	eye.mesh = sm
-	eye.position = Vector3(0, 1.85, -0.37)
-	root.add_child(eye)
+	# FOCO ESTÉTICO 100 % (2026-12-21): la cápsula negra con
+	# el ojo rojo desaparece — la entidad que persigue se ve
+	# como THE BANKER. Su cuerpo BankerVisual se construye
+	# en tiempo de ejecución desde central_bank.gd (el mismo
+	# patrón que la presentación de la Zona J), así que aquí
+	# no se guarda ninguna malla: solo la colisión y la
+	# navegación, que no cambian.
 	var nav := NavigationAgent3D.new()
 	nav.name = "NavigationAgent3D"
 	nav.path_desired_distance = 0.6
