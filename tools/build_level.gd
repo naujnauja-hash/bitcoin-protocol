@@ -357,8 +357,13 @@ func _pallet_stack(parent: Node3D, pos: Vector3, rot_y: float, n: int, mat: Mate
 ## Cono de luz falso (la tubería Compatibility no tiene niebla
 ## volumétrica): cilindro abierto de alfa muy baja bajo cada foco.
 func _light_shaft(parent: Node3D, pos: Vector3, mat: Material) -> void:
-	var mi := _visual_cyl(parent, 3.0, 10.4, pos, mat, Vector3.ZERO, 0.55)
-	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	# No se dibuja un cono falso. En la captura real de la cámara del
+	# jugador, el cilindro translúcido anterior ocupaba casi todo el
+	# encuadre y se leía como una estructura verde, no como luz.
+	# Conservamos el polvo suspendido (_dust) y dejamos que las luces
+	# prácticas + el Environment den profundidad. Un haz volumétrico
+	# real se incorporará solo con Forward+ y presupuesto medido.
+	return
 
 
 ## Polvo en suspensión dentro del haz: puntos diminutos que caen
@@ -1325,9 +1330,9 @@ func _dress_zone_g(level: Node3D) -> void:
 		_visual_box(root, Vector3(14.0, 0.006, 0.14), Vector3(mx2, 0.014, 1.8), marking)
 	# Medallón central del hall, al sur de la maquinaria de loop y
 	# al norte de la mesa-escondite: lámina plana, no frena a nadie.
-	var medallon := _visual_cyl(root, 2.2, 0.012, Vector3(0, 0.012, 5.5), dark)
+	var medallon := _visual_cyl(root, 0.9, 0.012, Vector3(0, 0.012, 5.5), dark)
 	medallon.name = "MedallonCentralG"
-	_visual_torus(root, 1.9, 2.2, Vector3(0, 0.02, 5.5), marking, Vector3(90, 0, 0))
+	_visual_torus(root, 0.80, 0.90, Vector3(0, 0.025, 5.5), marking, Vector3.ZERO)
 
 	# --- Cenefas: la franja institucional del hall ------------------------
 	for cx3 in [-11.0, 11.0]:
@@ -2398,9 +2403,19 @@ func _build_level() -> Node3D:
 	world.collision_mask = 0
 	world.name = "World"
 	level.add_child(world)
-	var concrete := _mat(MAT_CONCRETE)
-	var floorm := _mat(MAT_FLOOR)
-	var pillar := _mat(MAT_PILLAR)
+	# Materiales base PBR para la arquitectura estructural del núcleo.
+	# Se usan texturas ya incluidas en el proyecto (sin compras ni
+	# dependencias externas) y proyección triplanar mundial para evitar
+	# estirar UVs en las cajas grandes del blockout original.
+	var concrete: Material = load("res://assets/materials/production/mat_concrete_institutional.tres")
+	var floorm: Material = load("res://assets/materials/production/mat_floor_marble_dark.tres")
+	var pillar: Material = load("res://assets/materials/production/mat_pillar_concrete.tres")
+	if concrete == null:
+		concrete = _mat(MAT_CONCRETE)
+	if floorm == null:
+		floorm = _mat(MAT_FLOOR)
+	if pillar == null:
+		pillar = _mat(MAT_PILLAR)
 	# Suelos
 	_box(world, Vector3(56, 1, 44), Vector3(0, -0.5, -6), floorm)
 	_box(world, Vector3(8, 1, 16), Vector3(0, -0.5, 24), floorm)
