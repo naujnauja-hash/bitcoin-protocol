@@ -95,6 +95,32 @@ func _visual_box(parent: Node3D, size: Vector3, pos: Vector3, mat: Material) -> 
 	return mi
 
 
+## Caja de vestido CON cuerpo (regla «nada traspasa nada» de
+## Sr. Stone, 2026-12-21 22:58 AST): la misma caja visual que
+## _visual_box pero dentro de un StaticBody3D capa 1 con su
+## CollisionShape3D de caja exacta. Para piezas de vestido que
+## sobresalen al espacio jugable (paneles contra muro, unidades
+## de frío, revestimientos): lo que se ve, se choca.
+func _solid_visual_box(parent: Node3D, size: Vector3, pos: Vector3, mat: Material) -> MeshInstance3D:
+	var body := StaticBody3D.new()
+	body.collision_layer = 1  # mundo_estatico
+	body.collision_mask = 0
+	body.position = pos
+	parent.add_child(body)
+	var mi := MeshInstance3D.new()
+	var bm := BoxMesh.new()
+	bm.size = size
+	bm.material = mat
+	mi.mesh = bm
+	body.add_child(mi)
+	var cs := CollisionShape3D.new()
+	var bs := BoxShape3D.new()
+	bs.size = size
+	cs.shape = bs
+	body.add_child(cs)
+	return mi
+
+
 ## Muestra de aspecto: viste un prop ya construido cambiando SOLO el
 ## material de sus mallas (material_override por instancia; la
 ## geometría, la colisión y la navegación no se tocan). Respeta las
@@ -824,10 +850,15 @@ func _dress_zone_b(level: Node3D) -> void:
 		_visual_cyl(root, 0.025, 1.3, Vector3(dx2, 11.35, -27.6), acero)
 	# Unidades de frío (CRAC) como paneles someros contra el muro
 	# oeste: marco y rejilla, sin volumen jugable nuevo.
-	for cz in [-20.5, -24.5]:
-		_visual_box(root, Vector3(0.3, 2.3, 1.9), Vector3(-28.28, 1.15, cz), dark)
+	# Auditoría de colisiones (2026-12-21): las unidades iban en
+	# x=-28.28, dentro del vano del arco B<->L (z=-20.5) — sin
+	# cuerpo se atravesaban y con cuerpo tapaban el paso. Van
+	# contra los tramos de muro oeste (z=-26 y z=-18), dentro de
+	# la sala, visibles y CON cuerpo (_solid_visual_box).
+	for cz in [-26.0, -18.0]:
+		_solid_visual_box(root, Vector3(0.3, 2.3, 1.9), Vector3(-27.8, 1.15, cz), dark)
 		for i in 5:
-			_visual_box(root, Vector3(0.06, 0.08, 1.6), Vector3(-28.1, 0.5 + i * 0.35, cz), acero)
+			_visual_box(root, Vector3(0.06, 0.08, 1.6), Vector3(-27.62, 0.5 + i * 0.35, cz), acero)
 
 	# --- Los racks: bandeja de cables sobre la fila del NodeB ---------
 	_visual_box(root, Vector3(11.5, 0.18, 0.55), Vector3(-20, 2.92, -26.5), acero)
@@ -983,10 +1014,15 @@ func _dress_zone_d(level: Node3D) -> void:
 		_visual_cyl(root, 0.025, 1.3, Vector3(dx2, 11.35, -27.6), acero)
 	# Paneles de parcheo (patch panels) como paneles someros contra
 	# el muro este: marco y rejilla, sin volumen jugable nuevo.
-	for cz in [-20.5, -24.5]:
-		_visual_box(root, Vector3(0.3, 2.3, 1.9), Vector3(28.28, 1.15, cz), dark)
+	# Auditoría de colisiones (2026-12-21): los paneles iban en
+	# x=28.28, dentro del vano del arco D<->K (z=-20.5) — sin
+	# cuerpo se atravesaban y con cuerpo tapaban el paso. Van
+	# contra los tramos de muro este (z=-25 y z=-14), dentro de
+	# la sala, visibles y CON cuerpo (_solid_visual_box).
+	for cz in [-25.0, -14.0]:
+		_solid_visual_box(root, Vector3(0.3, 2.3, 1.9), Vector3(27.8, 1.15, cz), dark)
 		for i in 5:
-			_visual_box(root, Vector3(0.06, 0.08, 1.6), Vector3(28.1, 0.5 + i * 0.35, cz), acero)
+			_visual_box(root, Vector3(0.06, 0.08, 1.6), Vector3(27.62, 0.5 + i * 0.35, cz), acero)
 
 	# --- Los racks: bandeja de cables sobre la fila del NodeD ---------
 	_visual_box(root, Vector3(11.5, 0.18, 0.55), Vector3(20, 2.92, -26.5), acero)
@@ -1443,7 +1479,7 @@ func _dress_zone_i(level: Node3D) -> void:
 	# Revestimiento bajo del muro sur: paneles de hormigón del kit
 	# con su cenefa de acero, entre bajante y bajante.
 	for px2 in [13.0, 19.5, 26.0, 32.5, 39.0, 45.5]:
-		_visual_box(root, Vector3(5.6, 3.1, 0.14), Vector3(px2, 1.55, 47.9), kit_hormigon)
+		_solid_visual_box(root, Vector3(5.6, 3.1, 0.14), Vector3(px2, 1.55, 47.9), kit_hormigon)
 		_visual_box(root, Vector3(5.6, 0.22, 0.1), Vector3(px2, 3.2, 47.9), acero)
 
 	# --- Red de servicio del muro este -----------------------------------
@@ -1458,14 +1494,14 @@ func _dress_zone_i(level: Node3D) -> void:
 		_elbow(root, 0.15, Vector3(51.68, 3.4, dz2), acero)
 		_valve(root, Vector3(51.68, 1.4, dz2), Vector3(-1, 0, 0), acero)
 	for pz2 in [27.0, 33.0, 39.0, 45.0]:
-		_visual_box(root, Vector3(0.14, 3.1, 5.4), Vector3(51.9, 1.55, pz2), kit_hormigon)
+		_solid_visual_box(root, Vector3(0.14, 3.1, 5.4), Vector3(51.9, 1.55, pz2), kit_hormigon)
 		_visual_box(root, Vector3(0.1, 0.22, 5.4), Vector3(51.9, 3.2, pz2), acero)
 
 	# --- Cuarto de bombas: panel de control y su montante -----------------
 	# El panel preside la pared norte del cuarto (cara en z = 17):
 	# marco oscuro con rejilla, contra la pared y sin volumen nuevo.
 	# Es la placa clave de la zona.
-	var panel_bombas := _visual_box(root, Vector3(3.4, 2.3, 0.3), Vector3(11, 1.15, 17.18), dark)
+	var panel_bombas := _solid_visual_box(root, Vector3(3.4, 2.3, 0.3), Vector3(11, 1.15, 17.18), dark)
 	panel_bombas.name = "PlacaBombasI"
 	for i in 5:
 		_visual_box(root, Vector3(2.9, 0.08, 0.06), Vector3(11, 0.5 + i * 0.35, 17.36), acero)

@@ -15,8 +15,8 @@ extends Node
 ##      superficie: la prueba de G exigía >= 165 MeshInstance3D
 ##      para 693 m² (0,238/m²); el vaso son 46 x 31,5 = 1.449 m²,
 ##      así que la escala proporcional es ~345 y se exigen >= 340;
-##   3. NINGÚN cuerpo físico nuevo: el vestido es solo visual, la
-##      disciplina de rutas del estándar §1.4;
+##   3. El revestimiento y el panel de bombas llevan cuerpo —
+##      regla «nada traspasa nada» de Sr. Stone (2026-12-21 22:58);
 ##   4. al menos 30 piezas usan materiales del kit AAA
 ##      (res://assets/kit-aaa/...): el consumo del kit es real;
 ##   5. la placa del cuarto de bombas PlacaBombasI está contra la
@@ -122,13 +122,18 @@ func _ready() -> void:
 	if dressing:
 		_assert.check(_count_class(dressing, "MeshInstance3D") >= 340,
 			"zona I vestido: densidad >= 340 piezas visuales (escala de G: 165 para 693 m², el vaso son 1.449 m²)")
-		_assert.check_eq(_count_class(dressing, "StaticBody3D"), 0,
-			"zona I vestido: el vestido no añade cuerpos físicos (solo visual)")
+		# Regla «nada traspasa nada» (Sr. Stone, 2026-12-21 22:58):
+		# sustituye la antigua «cero cuerpos» — el revestimiento
+		# de los muros sur/este y el panel de bombas SÍ llevan cuerpo.
+		_assert.check(_count_class(dressing, "StaticBody3D") >= 11,
+			"zona I vestido: el revestimiento y el panel de bombas llevan cuerpo (nada traspasa nada)")
 		_assert.check_eq(_count_class(dressing, "CharacterBody3D"), 0,
 			"zona I vestido: ningún cuerpo de personaje en el vestido")
 		_assert.check(_count_kit_meshes(dressing) >= 30,
 			"zona I vestido: al menos 30 piezas con materiales del kit AAA")
-		var placa: Node3D = dressing.get_node_or_null("PlacaBombasI")
+		# La placa cuelga de su StaticBody3D desde la auditoría
+		# de colisiones (2026-12-21): se busca en profundidad.
+		var placa: Node3D = dressing.find_child("PlacaBombasI", true, false) as Node3D
 		_assert.check(placa != null and placa.global_position.z < 18.0,
 			"zona I vestido: la placa del cuarto de bombas está contra su pared norte")
 		var cubierta: Node3D = dressing.get_node_or_null("CubiertaPasarelaI")

@@ -186,10 +186,17 @@ func _ready() -> void:
 		"zona L: el cuerpo entra al cuarto técnico por la puerta del tabique norte")
 	_assert.check(_body.global_position.y > 0.75 and _body.global_position.y < 1.05,
 		"zona L: el cuerpo camina SOBRE el suelo del cuarto técnico (y=%.2f)" % _body.global_position.y)
-	_assert.check(await _drive_to(Vector3(-40, 0, -31), 300),
-		"zona L: el paso J<->L es transitable hacia el Archivo (sello retirado)")
-	_assert.check(await _drive_to(Vector3(-40, 0, -24), 300),
-		"zona L: el paso J<->L es transitable de vuelta al cuarto técnico")
+	# El paso J<->L se cruza RODEANDO el rack R6 (decisión de
+	# Sr. Stone, 2026-12-22 00:45 AST; ver la nota en test_zone_j):
+	# R6 es sólido en (-40, -26) y el rodeo va por su lado este.
+	var paso_r6_l1 := await _drive_to(Vector3(-37.8, 0, -26), 300)
+	var paso_r6_l2 := await _drive_to(Vector3(-40, 0, -31), 300)
+	_assert.check(paso_r6_l1 and paso_r6_l2,
+		"zona L: el paso J<->L es transitable hacia el Archivo rodeando el rack R6 (sello retirado)")
+	var paso_r6_l3 := await _drive_to(Vector3(-37.8, 0, -26), 300)
+	var paso_r6_l4 := await _drive_to(Vector3(-40, 0, -24), 300)
+	_assert.check(paso_r6_l3 and paso_r6_l4,
+		"zona L: el paso J<->L es transitable de vuelta al cuarto técnico rodeando el rack R6")
 	_assert.check(await _drive_to(Vector3(-40, 0, 0), 500),
 		"zona L: el cuerpo baja por la espina (puerta del tabique norte, de vuelta)")
 	_assert.check(await _drive_to(Vector3(-40, 0, 12), 400),
@@ -248,8 +255,14 @@ func _ready() -> void:
 		"circuito: salón central -> salón oeste (C)")
 	_assert.check(await _drive_to(Vector3(-4, 0, -4), 500),
 		"circuito: C -> ante la puerta de la columnata (por el norte de la columna)")
-	_assert.check(await _drive_to(Vector3(-4, 0, -20), 400),
-		"circuito: puerta de la columnata -> cámara del Nodo B")
+	# El eje x=-4 lo corta el rack R1 (-4, -13), sólido desde la
+	# auditoría de colisiones (antes el cuerpo lo atravesaba):
+	# el circuito lo rodea por su lado este (x=-1,6) y entra a la
+	# cámara por el vano de la puerta, como hace un jugador.
+	var circuito_r1_1 := await _drive_to(Vector3(-1.6, 0, -13), 400)
+	var circuito_r1_2 := await _drive_to(Vector3(-4, 0, -20), 400)
+	_assert.check(circuito_r1_1 and circuito_r1_2,
+		"circuito: puerta de la columnata -> cámara del Nodo B (rodeando el rack R1)")
 	_assert.check(await _drive_to(Vector3(-20, 0, -21), 400),
 		"circuito: cámara B -> ante el Nodo B")
 	_assert.check(await _drive_to(Vector3(-22.5, 0, -24), 300),
@@ -258,8 +271,10 @@ func _ready() -> void:
 		"circuito: arco B<->J -> callejón sur del Archivo")
 	_assert.check(await _drive_to(Vector3(-40, 0, -31), 500),
 		"circuito: callejón del Archivo -> ante el paso J<->L")
-	_assert.check(await _drive_to(Vector3(-40, 0, -20), 300),
-		"circuito: paso J<->L -> cuarto técnico del anillo")
+	var circuito_r6_1 := await _drive_to(Vector3(-37.8, 0, -26), 300)
+	var circuito_r6_2 := await _drive_to(Vector3(-40, 0, -20), 300)
+	_assert.check(circuito_r6_1 and circuito_r6_2,
+		"circuito: paso J<->L -> cuarto técnico del anillo (rodeando el rack R6)")
 	_assert.check(await _drive_to(Vector3(-40, 0, 0), 500),
 		"circuito: cuarto técnico -> la espina de conductos")
 	_assert.check(await _drive_to(Vector3(-40, 0, 12), 400),
