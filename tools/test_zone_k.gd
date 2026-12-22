@@ -210,7 +210,7 @@ func _ready() -> void:
 	_assert.check(fin_extraccion.x >= 50.85 and fin_extraccion.x <= 51.15,
 		"zona K: la puerta de extracción detiene al cuerpo en su cara (x=%.2f)" % fin_extraccion.x)
 	var fin_este := await _push(Vector3(48, 0.9, -20), Vector3(1, 0, 0), 150)
-	_assert.check(fin_este.x >= 51.55 and fin_este.x <= 51.85,
+	_assert.check(fin_este.x >= 51.4 and fin_este.x <= 51.65,  # la cara que detiene es la del revestimiento sólido este de K (vestido 2026-12-22, auditoría «nada traspasa nada»), no la del muro de detrás
 		"zona K: el muro este detiene al cuerpo en su cara (x=%.2f)" % fin_este.x)
 	var fin_norte := await _push(Vector3(33, 0.9, -24), Vector3(0, 0, -1), 150)
 	_assert.check(fin_norte.z >= -27.65 and fin_norte.z <= -27.35,  # la cara que detiene es la del revestimiento sólido sur de J (auditoría «nada traspasa nada», 2026-12-22), tras cruzar el paso J<->K

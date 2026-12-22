@@ -624,6 +624,32 @@ else
 	printf "%-16s %10s %7s %7ss %s\n" "test_zone_j_dress" "$ZJD_PASSES" "0" "$((ZJD_END - ZJD_START))" "OK"
 fi
 rm -f "$ZJD_LOG"
+# Vestido de la Zona K (Etapa 5 del Bloque 001): nodo de vestido
+# presente con su densidad, cuerpos exactos en las piezas que
+# sobresalen (regla «nada traspasa nada»), materiales
+# del kit AAA de verdad, placa de la tesorería y señalética
+# LA TESORERÍA, zona de sonido intacta y la banda caminable de
+# punta a punta (arco D<->K -> tesorería -> esclusa -> antesala
+# -> paso K<->I), con el revestimiento este y el tabique norte
+# deteniendo al cuerpo en su cara. La prueba de caminabilidad
+# de la Etapa 1 (test_zone_k) sigue vigente aparte.
+ZKD_LOG="$(mktemp)"
+ZKD_START=$(date +%s)
+timeout 300 "$GODOT" --headless --path . "res://tools/test_zone_k_dressing.tscn" > "$ZKD_LOG" 2>&1
+ZKD_CODE=$?
+ZKD_END=$(date +%s)
+ZKD_PASSES=$(grep -c "^PASS " "$ZKD_LOG" || true)
+ZKD_FAILS=$(grep -c "^FAIL " "$ZKD_LOG" || true)
+ZKD_SCRIPTERR=$(grep -c "SCRIPT ERROR" "$ZKD_LOG" || true)
+if [ "$ZKD_CODE" -ne 0 ] || [ "$ZKD_FAILS" -ne 0 ] || [ "$ZKD_SCRIPTERR" -ne 0 ]; then
+	printf "%-16s %10s %7s %7ss %s\n" "test_zone_k_dress" "$((ZKD_PASSES + ZKD_FAILS))" "$ZKD_FAILS" "$((ZKD_END - ZKD_START))" "FALLA (exit=$ZKD_CODE fail=$ZKD_FAILS script_error=$ZKD_SCRIPTERR)"
+	cp "$ZKD_LOG" "/tmp/run_tests-zone_k_dressing.log"
+	echo "  registro de la falla: /tmp/run_tests-zone_k_dressing.log"
+	TOTAL_FAIL=1
+else
+	printf "%-16s %10s %7s %7ss %s\n" "test_zone_k_dress" "$ZKD_PASSES" "0" "$((ZKD_END - ZKD_START))" "OK"
+fi
+rm -f "$ZKD_LOG"
 # Caminabilidad de la Zona I (Etapa 1 del Bloque 001): malla
 # estándar sin Cyclops, puertas H<->I, vano E<->I, cuarto de bombas,
 # muros que detienen en su cara y navmesh muelle->vaso.
