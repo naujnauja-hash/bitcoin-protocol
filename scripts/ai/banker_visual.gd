@@ -45,6 +45,23 @@ extends Node3D
 ## Evidencia: tools/capture_banker_face (frente, tres
 ## cuartos y cuerpo entero) + capture_banker_chase en escena.
 ##
+## PASE DE CORPULENCIA (2026-12-22 12:24 AST, dictado
+## directo de Sr. Stone: «Tiene que ser mucho más gordo»):
+## el retrato oficial es un hombre MUY corpulento de conjunto
+## — barriga prominente, torso ancho, cara llena y papada —
+## y la silueta anterior fallaba por lo contrario: una esfera
+## de barriga sobre un maniquí fino, con brazos y piernas de
+## fábrica. Este pase ENGORDA el cuerpo entero con volúmenes
+## de traje sobre el mismo esqueleto: cadera ancha, barriga
+## mayor e integrada, torso bajo y pecho anchos, hombros,
+## brazos, antebrazos, muslos y pantorrillas gruesos, cuello
+## grueso y cráneo/mejillas más llenos; chaleco, camisa,
+## corbata y cadena se reubican sobre el nuevo volumen para
+## que nada quede enterrado ni traspase. La malla TripoSR
+## local (prueba-aaa-banquero/banquero-triposr.glb) salió
+## demasiado fina y queda solo como referencia de lo que NO
+## debe ser la silueta.
+##
 ## La máquina de estados se construye en código con el patrón
 ## probado del cuerpo del jugador (quaternius_visual.gd) y la
 ## conduce LA PRESENTACIÓN (banker_presentation.gd): este nodo
@@ -201,6 +218,45 @@ func cara_piezas() -> int:
 
 var _conteo_piezas := {}
 
+var _piezas_cuerpo := 0
+var _conteo_cuerpo := {}
+
+
+## Piezas de volumen de la corpulencia (lo usa la prueba
+## del pase de corpulencia 2026-12-22).
+func cuerpo_piezas() -> int:
+	return _piezas_cuerpo
+
+
+## Conteo por tipo de pieza de cuerpo («CuerpoMuslo»…).
+func cuerpo_piezas_por(tipo: String) -> int:
+	return int(_conteo_cuerpo.get(tipo, 0))
+
+
+## Pieza esférica de volumen corporal sobre un hueso; se
+## registra aparte de la cara. Devuelve null si el hueso no
+## existe en el esqueleto base (nunca rompe el cuerpo).
+func _pieza_cuerpo_esfera(bone: String, nombre: String, pos: Vector3,
+		radio: float, escala: Vector3, mat: Material) -> MeshInstance3D:
+	if _skeleton.find_bone(bone) == -1:
+		return null
+	var att := _attach(bone)
+	var mi := MeshInstance3D.new()
+	var sm3 := SphereMesh.new()
+	sm3.radius = radio
+	sm3.height = radio * 2.0
+	sm3.radial_segments = 18
+	sm3.rings = 12
+	mi.mesh = sm3
+	mi.material_override = mat
+	mi.position = pos
+	mi.scale = escala
+	mi.name = nombre
+	att.add_child(mi)
+	_piezas_cuerpo += 1
+	_conteo_cuerpo[nombre] = int(_conteo_cuerpo.get(nombre, 0)) + 1
+	return mi
+
 
 ## Conteo por tipo de pieza («PeloMechon», «CaraOjo»…).
 ## Hace falta porque Godot renumera a nombres internos
@@ -291,7 +347,45 @@ func _vestir() -> void:
 	mat_cristal.albedo_color = Color(0.02, 0.02, 0.03)
 	mat_cristal.roughness = 0.25
 
-	# --- La barriga: su masa de dueño (cadera/columna baja).
+	# --- CORPULENCIA INTEGRADA (dictado 2026-12-22 12:24
+	# AST: «mucho más gordo»): el volumen va en TODO el
+	# cuerpo, como en el retrato oficial, no solo en la
+	# barriga. OJO: los desplazamientos Z del vestuario van
+	# en el espacio local de cada hueso, cuyo frente
+	# anatómico es +Z (medido con la sonda); por eso las
+	# piezas delanteras llevan Z POSITIVO.
+	# Cadera ancha: la base del traje deja de ser la del
+	# maniquí fino.
+	_pieza_cuerpo_esfera("DEF-hips", "CuerpoCadera",
+		Vector3(0.0, 0.02, 0.01), 0.26, Vector3(1.38, 0.88, 1.06), mat_traje)
+	# Torso bajo ancho (sobre la barriga, integra su masa).
+	_pieza_cuerpo_esfera("DEF-spine.002", "CuerpoTorso",
+		Vector3(0.0, 0.01, 0.03), 0.265, Vector3(1.42, 0.95, 1.04), mat_traje)
+	# Pecho ancho de dueño: hombros y caja anchos.
+	_pieza_cuerpo_esfera("DEF-spine.003", "CuerpoTorso",
+		Vector3(0.0, -0.01, 0.02), 0.255, Vector3(1.46, 0.98, 1.00), mat_traje)
+	# Hombros, brazos, antebrazos, muslos y pantorrillas
+	# gruesos: fuera las extremidades finas de fábrica.
+	for lado_x in ["L", "R"]:
+		_pieza_cuerpo_esfera("DEF-upper_arm." + lado_x, "CuerpoHombro",
+			Vector3(0.0, 0.03, 0.0), 0.115, Vector3(1.05, 1.30, 1.05), mat_traje)
+		_pieza_cuerpo_esfera("DEF-upper_arm." + lado_x, "CuerpoBrazo",
+			Vector3(0.0, -0.13, 0.0), 0.106, Vector3(1.0, 1.55, 1.0), mat_traje)
+		_pieza_cuerpo_esfera("DEF-forearm." + lado_x, "CuerpoAntebrazo",
+			Vector3(0.0, -0.11, 0.0), 0.082, Vector3(0.95, 1.50, 0.95), mat_traje)
+		_pieza_cuerpo_esfera("DEF-thigh." + lado_x, "CuerpoMuslo",
+			Vector3(0.0, -0.10, 0.0), 0.128, Vector3(1.05, 1.45, 1.05), mat_traje)
+		_pieza_cuerpo_esfera("DEF-thigh." + lado_x, "CuerpoMuslo",
+			Vector3(0.0, -0.27, 0.0), 0.112, Vector3(1.0, 1.35, 1.0), mat_traje)
+		_pieza_cuerpo_esfera("DEF-shin." + lado_x, "CuerpoPantorrilla",
+			Vector3(0.0, -0.10, 0.0), 0.096, Vector3(0.98, 1.45, 0.98), mat_traje)
+		_pieza_cuerpo_esfera("DEF-shin." + lado_x, "CuerpoPantorrilla",
+			Vector3(0.0, -0.26, 0.0), 0.080, Vector3(0.92, 1.35, 0.92), mat_traje)
+
+	# --- La barriga: su masa de dueño (cadera/columna baja),
+	# mayor e integrada con la cadera y el torso de arriba
+	# (primera pieza del aditamento: la prueba de marcha la
+	# usa como frente del cuerpo).
 	var barriga := _attach("DEF-spine.001")
 	var esfera := MeshInstance3D.new()
 	var sm := SphereMesh.new()
@@ -301,13 +395,12 @@ func _vestir() -> void:
 	sm.rings = 12
 	esfera.mesh = sm
 	esfera.material_override = mat_traje
-	esfera.scale = Vector3(1.30, 1.02, 1.05)
-	# OJO: los desplazamientos Z del vestuario van en el
-	# espacio local de cada hueso, cuyo frente anatómico es
-	# +Z (medido con la sonda); por eso las piezas delanteras
-	# llevan Z POSITIVO.
-	esfera.position = Vector3(0.0, 0.06, 0.10)
+	esfera.scale = Vector3(1.42, 0.96, 1.06)
+	esfera.position = Vector3(0.0, 0.06, 0.11)
+	esfera.name = "CuerpoBarriga"
 	barriga.add_child(esfera)
+	_piezas_cuerpo += 1
+	_conteo_cuerpo["CuerpoBarriga"] = 1
 
 	# --- La cadena de oro frío cruzando la barriga.
 	var cadena := _attach("DEF-spine.002")
@@ -319,7 +412,7 @@ func _vestir() -> void:
 	tm.ring_segments = 8
 	toro.mesh = tm
 	toro.material_override = mat_oro
-	toro.position = Vector3(0.0, -0.02, 0.235)
+	toro.position = Vector3(0.0, -0.02, 0.315)
 	toro.rotation_degrees = Vector3(-74.0, 0.0, -8.0)
 	cadena.add_child(toro)
 
@@ -329,10 +422,10 @@ func _vestir() -> void:
 	mat_camisa.albedo_color = Color(0.88, 0.87, 0.84)
 	mat_camisa.roughness = 0.6
 	var pecho0 := _attach("DEF-spine.003")
-	_pieza_caja(pecho0, "CamisaPanel", Vector3(0.0, 0.155, 0.148),
+	_pieza_caja(pecho0, "CamisaPanel", Vector3(0.0, 0.155, 0.262),
 		Vector3(0.13, 0.10, 0.02), mat_camisa)
 	for lado_c in [-1.0, 1.0]:
-		_pieza_caja(pecho0, "CamisaCuello", Vector3(0.042 * lado_c, 0.19, 0.118),
+		_pieza_caja(pecho0, "CamisaCuello", Vector3(0.042 * lado_c, 0.19, 0.225),
 			Vector3(0.072, 0.028, 0.014), mat_camisa,
 			Vector3(-14.0, 0.0, -22.0 * lado_c))
 
@@ -343,14 +436,14 @@ func _vestir() -> void:
 	pb.size = Vector3(0.30, 0.34, 0.03)
 	panel.mesh = pb
 	panel.material_override = mat_chaleco
-	panel.position = Vector3(0.0, 0.03, 0.155)
+	panel.position = Vector3(0.0, 0.03, 0.262)
 	pecho.add_child(panel)
 	var corbata := MeshInstance3D.new()
 	var cb := BoxMesh.new()
 	cb.size = Vector3(0.055, 0.24, 0.014)
 	corbata.mesh = cb
 	corbata.material_override = mat_corbata
-	corbata.position = Vector3(0.0, 0.10, 0.175)
+	corbata.position = Vector3(0.0, 0.10, 0.288)
 	corbata.rotation_degrees = Vector3(6.0, 0.0, 0.0)
 	pecho.add_child(corbata)
 
@@ -372,7 +465,7 @@ func _vestir() -> void:
 	bola.mesh = bm
 	bola.material_override = mat_piel
 	bola.position = Vector3(0.0, 0.10, 0.005)
-	bola.scale = Vector3(1.05, 1.12, 1.0)
+	bola.scale = Vector3(1.20, 1.12, 1.02)
 	bola.name = "CaraCraneo"
 	cabeza.add_child(bola)
 	_piezas_cara += 1
@@ -380,7 +473,11 @@ func _vestir() -> void:
 	# contenida para NO tragarse la boca (primera captura del
 	# pase: la papada cubría la sonrisa entera).
 	_pieza_esfera(cabeza, "CaraPapada", Vector3(0.0, -0.012, 0.020),
-		0.088, Vector3(1.15, 0.62, 0.85), mat_piel)
+		0.092, Vector3(1.32, 0.66, 0.90), mat_piel)
+	# Cuello grueso del retrato: la cabeza asienta sobre
+	# masa, no sobre el cuello fino del maniquí.
+	_pieza_esfera(cabeza, "CaraCuello", Vector3(0.0, -0.060, 0.005),
+		0.070, Vector3(1.35, 0.70, 1.25), mat_piel)
 	# Mentón de piel: cubre la mandíbula del maniquí base, que
 	# asomaba oscura (teñida de traje) bajo la esfera de piel
 	# en las capturas del pase.
@@ -388,8 +485,8 @@ func _vestir() -> void:
 		0.075, Vector3(1.05, 0.75, 0.95), mat_piel)
 	# Mejillas llenas.
 	for lado_m in [-1.0, 1.0]:
-		_pieza_esfera(cabeza, "CaraMejilla", Vector3(0.068 * lado_m, 0.062, 0.055),
-			0.042, Vector3(1.0, 0.92, 0.70), mat_piel)
+		_pieza_esfera(cabeza, "CaraMejilla", Vector3(0.076 * lado_m, 0.060, 0.055),
+			0.052, Vector3(1.05, 0.95, 0.72), mat_piel)
 		# Orejas.
 		_pieza_esfera(cabeza, "CaraOreja", Vector3(0.118 * lado_m, 0.098, 0.0),
 			0.032, Vector3(0.35, 1.0, 0.72), mat_piel)
