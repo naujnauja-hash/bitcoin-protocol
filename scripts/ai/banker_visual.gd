@@ -29,6 +29,22 @@ extends Node3D
 ##   holográfica (capa mediática/de pantalla de la Biblia,
 ##   no metal físico) con su rótulo.
 ##
+## PASE DE CARA FINAL (2026-12-22, orden directa de Sr.
+## Stone: «Enfócate en los cuerpos finos… la cara vacía es
+## el defecto»): la cabeza ya no es una esfera de piel en
+## blanco. Sobre el mismo esqueleto se modelan 70+ piezas
+## nombradas según el retrato oficial: papada y mentón,
+## mejillas, nariz, orejas, ojos con iris y párpados tras
+## cristales transparentes con montura gruesa completa,
+## cejas, sonrisa de suficiencia con dientes, lunares, el
+## pelo ondulado en mechones de dos tonos (castaño grisáceo
+## y cana) con casquete, sienes y nuca, piel con dispersión
+## subsuperficial, camisa blanca con cuello y la tela del
+## traje con raya diplomática procedural. El mismo cuerpo
+## sirve a la presentación y a la persecución (central_bank).
+## Evidencia: tools/capture_banker_face (frente, tres
+## cuartos y cuerpo entero) + capture_banker_chase en escena.
+##
 ## La máquina de estados se construye en código con el patrón
 ## probado del cuerpo del jugador (quaternius_visual.gd) y la
 ## conduce LA PRESENTACIÓN (banker_presentation.gd): este nodo
@@ -173,6 +189,63 @@ func body_built() -> bool:
 
 
 var _tarjetas_base_y := 0.0
+var _piezas_cara := 0
+
+
+## Piezas modeladas de la cara y el pelo (lo usa la prueba
+## del pase de cara final: ninguna cara en blanco pasa con
+## menos de 40 piezas nombradas).
+func cara_piezas() -> int:
+	return _piezas_cara
+
+
+var _conteo_piezas := {}
+
+
+## Conteo por tipo de pieza («PeloMechon», «CaraOjo»…).
+## Hace falta porque Godot renumera a nombres internos
+## (@MeshInstance3D@N) los nodos repetidos bajo el mismo
+## padre: el nombre no sirve para contar, el registro sí.
+func cara_piezas_por(tipo: String) -> int:
+	return int(_conteo_piezas.get(tipo, 0))
+
+
+## Pieza esférica nombrada sobre un aditamento óseo; cuenta
+## para el detalle de la cara cuando cuelga de la cabeza.
+func _pieza_esfera(padre: Node3D, nombre: String, pos: Vector3,
+		radio: float, escala: Vector3, mat: Material) -> MeshInstance3D:
+	var mi := MeshInstance3D.new()
+	var sm2 := SphereMesh.new()
+	sm2.radius = radio
+	sm2.height = radio * 2.0
+	sm2.radial_segments = 16
+	sm2.rings = 10
+	mi.mesh = sm2
+	mi.material_override = mat
+	mi.position = pos
+	mi.scale = escala
+	mi.name = nombre
+	padre.add_child(mi)
+	_piezas_cara += 1
+	_conteo_piezas[nombre] = int(_conteo_piezas.get(nombre, 0)) + 1
+	return mi
+
+
+## Pieza en caja nombrada, con rotación opcional en grados.
+func _pieza_caja(padre: Node3D, nombre: String, pos: Vector3,
+		tam: Vector3, mat: Material, rot_deg := Vector3.ZERO) -> MeshInstance3D:
+	var mi := MeshInstance3D.new()
+	var bx := BoxMesh.new()
+	bx.size = tam
+	mi.mesh = bx
+	mi.material_override = mat
+	mi.position = pos
+	mi.rotation_degrees = rot_deg
+	mi.name = nombre
+	padre.add_child(mi)
+	_piezas_cara += 1
+	_conteo_piezas[nombre] = int(_conteo_piezas.get(nombre, 0)) + 1
+	return mi
 
 
 ## El vestuario: piezas simples sujetas a los huesos con
@@ -181,13 +254,24 @@ func _vestir() -> void:
 	var mat_traje := StandardMaterial3D.new()
 	mat_traje.albedo_color = Color(0.075, 0.07, 0.095)
 	mat_traje.roughness = 0.82
+	# Tela real, no color plano: raya diplomática fina y
+	# grano de tejido generados en código (recurso gratis,
+	# sin activos externos) como textura del traje a rayas
+	# del retrato oficial.
+	mat_traje.albedo_texture = _textura_traje()
+	mat_traje.uv1_scale = Vector3(3.0, 2.0, 1.0)
 	# El maniquí entero se tiñe de traje oscuro.
 	for m in _cuerpo.find_children("*", "MeshInstance3D", true, false):
 		(m as MeshInstance3D).material_override = mat_traje
 
 	var mat_piel := StandardMaterial3D.new()
 	mat_piel.albedo_color = Color(0.82, 0.60, 0.46)
-	mat_piel.roughness = 0.65
+	mat_piel.roughness = 0.55
+	# Piel con dispersión subsuperficial leve (Forward+): la
+	# cara deja de leer como plástico mate y coge la luz como
+	# carne — pase de cara final 2026-12-22.
+	mat_piel.subsurf_scatter_enabled = true
+	mat_piel.subsurf_scatter_strength = 0.35
 	var mat_chaleco := StandardMaterial3D.new()
 	mat_chaleco.albedo_color = Color(0.13, 0.075, 0.085)
 	mat_chaleco.roughness = 0.7
@@ -239,6 +323,19 @@ func _vestir() -> void:
 	toro.rotation_degrees = Vector3(-74.0, 0.0, -8.0)
 	cadena.add_child(toro)
 
+	# --- Camisa blanca bajo el chaleco (retrato oficial: la
+	# camisa y su cuello enmarcan la corbata).
+	var mat_camisa := StandardMaterial3D.new()
+	mat_camisa.albedo_color = Color(0.88, 0.87, 0.84)
+	mat_camisa.roughness = 0.6
+	var pecho0 := _attach("DEF-spine.003")
+	_pieza_caja(pecho0, "CamisaPanel", Vector3(0.0, 0.155, 0.148),
+		Vector3(0.13, 0.10, 0.02), mat_camisa)
+	for lado_c in [-1.0, 1.0]:
+		_pieza_caja(pecho0, "CamisaCuello", Vector3(0.042 * lado_c, 0.19, 0.118),
+			Vector3(0.072, 0.028, 0.014), mat_camisa,
+			Vector3(-14.0, 0.0, -22.0 * lado_c))
+
 	# --- Chaleco bordado y corbata (pecho).
 	var pecho := _attach("DEF-spine.003")
 	var panel := MeshInstance3D.new()
@@ -257,35 +354,166 @@ func _vestir() -> void:
 	corbata.rotation_degrees = Vector3(6.0, 0.0, 0.0)
 	pecho.add_child(corbata)
 
-	# --- Cabeza: esfera de piel, gafas y el puro con su brasa.
+	# --- Cabeza y CARA FINAL (orden directa 2026-12-22: la
+	# cara vacía era el defecto señalado). Sobre la esfera
+	# base se modela el rostro del retrato oficial con
+	# geometría real pieza a pieza: papada, mejillas, nariz,
+	# orejas, ojos con iris tras cristales transparentes,
+	# cejas, sonrisa de suficiencia con dientes, lunares de
+	# la mejilla y el pelo ondulado grisáceo en mechones —
+	# nunca una cara en blanco ni un bloque plástico.
 	var cabeza := _attach("DEF-head")
 	var bola := MeshInstance3D.new()
 	var bm := SphereMesh.new()
 	bm.radius = 0.118
 	bm.height = 0.236
-	bm.radial_segments = 20
-	bm.rings = 12
+	bm.radial_segments = 24
+	bm.rings = 14
 	bola.mesh = bm
 	bola.material_override = mat_piel
 	bola.position = Vector3(0.0, 0.10, 0.005)
 	bola.scale = Vector3(1.05, 1.12, 1.0)
+	bola.name = "CaraCraneo"
 	cabeza.add_child(bola)
-	# Las gafas: dos cristales y el puente, ante los ojos.
+	_piezas_cara += 1
+	# Papada: la masa bajo la mandíbula del retrato, baja y
+	# contenida para NO tragarse la boca (primera captura del
+	# pase: la papada cubría la sonrisa entera).
+	_pieza_esfera(cabeza, "CaraPapada", Vector3(0.0, -0.012, 0.020),
+		0.088, Vector3(1.15, 0.62, 0.85), mat_piel)
+	# Mentón de piel: cubre la mandíbula del maniquí base, que
+	# asomaba oscura (teñida de traje) bajo la esfera de piel
+	# en las capturas del pase.
+	_pieza_esfera(cabeza, "CaraMenton", Vector3(0.0, 0.002, 0.045),
+		0.075, Vector3(1.05, 0.75, 0.95), mat_piel)
+	# Mejillas llenas.
+	for lado_m in [-1.0, 1.0]:
+		_pieza_esfera(cabeza, "CaraMejilla", Vector3(0.068 * lado_m, 0.062, 0.055),
+			0.042, Vector3(1.0, 0.92, 0.70), mat_piel)
+		# Orejas.
+		_pieza_esfera(cabeza, "CaraOreja", Vector3(0.118 * lado_m, 0.098, 0.0),
+			0.032, Vector3(0.35, 1.0, 0.72), mat_piel)
+	# Nariz: puente y bola.
+	_pieza_caja(cabeza, "CaraNarizPuente", Vector3(0.0, 0.098, 0.118),
+		Vector3(0.020, 0.045, 0.018), mat_piel, Vector3(-12.0, 0.0, 0.0))
+	_pieza_esfera(cabeza, "CaraNariz", Vector3(0.0, 0.072, 0.128),
+		0.027, Vector3(1.05, 0.85, 0.9), mat_piel)
+	# Ojos: blanco e iris, visibles tras el cristal.
+	var mat_ojo := StandardMaterial3D.new()
+	mat_ojo.albedo_color = Color(0.93, 0.91, 0.87)
+	mat_ojo.roughness = 0.32
+	var mat_iris := StandardMaterial3D.new()
+	mat_iris.albedo_color = Color(0.09, 0.06, 0.04)
+	mat_iris.roughness = 0.22
+	for lado_o in [-1.0, 1.0]:
+		_pieza_esfera(cabeza, "CaraOjo", Vector3(0.048 * lado_o, 0.118, 0.108),
+			0.0165, Vector3(1.0, 0.82, 0.55), mat_ojo)
+		_pieza_esfera(cabeza, "CaraIris", Vector3(0.048 * lado_o, 0.120, 0.121),
+			0.0078, Vector3(1.0, 1.0, 0.5), mat_iris)
+		# Párpado superior caído: la mirada de quien no se
+		# levanta por nadie.
+		_pieza_esfera(cabeza, "CaraParpado", Vector3(0.048 * lado_o, 0.125, 0.107),
+			0.0175, Vector3(1.05, 0.48, 0.6), mat_piel)
+	# Cejas pobladas, grisáceas, arqueadas con suficiencia.
+	var mat_ceja := StandardMaterial3D.new()
+	mat_ceja.albedo_color = Color(0.30, 0.27, 0.24)
+	mat_ceja.roughness = 0.6
+	for lado_cj in [-1.0, 1.0]:
+		_pieza_caja(cabeza, "CaraCeja", Vector3(0.050 * lado_cj, 0.150, 0.110),
+			Vector3(0.058, 0.012, 0.013), mat_ceja,
+			Vector3(-10.0, 0.0, -9.0 * lado_cj))
+	# Sonrisa de suficiencia: arco de esferas solapadas que
+	# dibujan la comisura subida, con la hilera de dientes.
+	var mat_boca := StandardMaterial3D.new()
+	mat_boca.albedo_color = Color(0.26, 0.10, 0.09)
+	mat_boca.roughness = 0.6
+	var mat_diente := StandardMaterial3D.new()
+	mat_diente.albedo_color = Color(0.94, 0.92, 0.86)
+	mat_diente.roughness = 0.38
+	_pieza_caja(cabeza, "CaraDientes", Vector3(-0.004, 0.037, 0.109),
+		Vector3(0.042, 0.009, 0.006), mat_diente, Vector3(4.0, 0.0, 3.0))
+	for i in 13:
+		var t := -1.0 + 2.0 * float(i) / 12.0
+		var sx := t * 0.046
+		var sy := 0.032 + absf(t) * 0.012
+		var sz := 0.112 - t * t * 0.014
+		_pieza_esfera(cabeza, "CaraSonrisa", Vector3(sx, sy, sz),
+			0.0062, Vector3(1.5, 0.5, 0.45), mat_boca)
+	# Lunares de la mejilla izquierda (rasgo del retrato).
+	var mat_lunar := StandardMaterial3D.new()
+	mat_lunar.albedo_color = Color(0.16, 0.09, 0.06)
+	mat_lunar.roughness = 0.7
+	_pieza_esfera(cabeza, "CaraLunar", Vector3(-0.082, 0.082, 0.088),
+		0.0042, Vector3(1.0, 1.0, 0.5), mat_lunar)
+	_pieza_esfera(cabeza, "CaraLunar", Vector3(-0.070, 0.048, 0.104),
+		0.0034, Vector3(1.0, 1.0, 0.5), mat_lunar)
+	# --- El pelo: casquete trasero + mechones ondulados en
+	# dos tonos (castaño grisáceo y cana), colocados mechón a
+	# mechón sobre la línea del pelo, las sienes y la nuca.
+	var mat_pelo := StandardMaterial3D.new()
+	mat_pelo.albedo_color = Color(0.145, 0.115, 0.09)
+	mat_pelo.roughness = 0.46
+	mat_pelo.metallic = 0.08
+	var mat_cana := StandardMaterial3D.new()
+	mat_cana.albedo_color = Color(0.44, 0.42, 0.39)
+	mat_cana.roughness = 0.5
+	mat_cana.metallic = 0.08
+	_pieza_esfera(cabeza, "PeloCasquete", Vector3(0.0, 0.146, -0.030),
+		0.120, Vector3(1.07, 1.06, 1.04), mat_pelo)
+	# Línea frontal ondulada: mechones alternos en arco.
+	for i in 11:
+		var t2 := -1.0 + 2.0 * float(i) / 10.0
+		var ang := t2 * 1.15
+		var hx := sin(ang) * 0.108
+		var hz := cos(ang) * 0.104 + 0.006
+		var hy := 0.202 - absf(t2) * 0.028 + (0.006 if i % 2 == 0 else -0.004)
+		var mat_m := mat_cana if i % 3 == 0 else mat_pelo
+		_pieza_esfera(cabeza, "PeloMechon", Vector3(hx, hy, hz),
+			0.034, Vector3(1.25, 0.72, 1.0), mat_m)
+	# Sienes y laterales hasta las orejas, y nuca.
+	for lado_p in [-1.0, 1.0]:
+		for j in 3:
+			_pieza_esfera(cabeza, "PeloLateral",
+				Vector3(0.112 * lado_p, 0.168 - 0.030 * float(j), -0.018 - 0.026 * float(j)),
+				0.028, Vector3(0.72, 1.05, 1.0),
+				mat_cana if j == 2 else mat_pelo)
+		for j in 2:
+			_pieza_esfera(cabeza, "PeloNuca",
+				Vector3(0.055 * lado_p, 0.150 - 0.034 * float(j), -0.104),
+				0.030, Vector3(1.1, 0.9, 0.8), mat_pelo)
+	# Las gafas de montura gruesa: aro completo por ojo,
+	# puente y patillas hasta las orejas; el cristal ahora
+	# es transparente y deja ver los ojos.
+	var mat_montura := StandardMaterial3D.new()
+	mat_montura.albedo_color = Color(0.015, 0.015, 0.018)
+	mat_montura.roughness = 0.28
+	mat_montura.metallic = 0.15
+	mat_cristal.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	mat_cristal.albedo_color = Color(0.55, 0.65, 0.75, 0.16)
+	mat_cristal.roughness = 0.08
 	for lado in [-1.0, 1.0]:
+		var cx: float = 0.048 * float(lado)
+		_pieza_caja(cabeza, "GafasAro", Vector3(cx, 0.141, 0.116),
+			Vector3(0.064, 0.007, 0.009), mat_montura)
+		_pieza_caja(cabeza, "GafasAro", Vector3(cx, 0.095, 0.116),
+			Vector3(0.064, 0.007, 0.009), mat_montura)
+		_pieza_caja(cabeza, "GafasAro", Vector3(cx - 0.030 * lado, 0.118, 0.116),
+			Vector3(0.007, 0.052, 0.009), mat_montura)
+		_pieza_caja(cabeza, "GafasAro", Vector3(cx + 0.030 * lado, 0.118, 0.116),
+			Vector3(0.007, 0.052, 0.009), mat_montura)
+		_pieza_caja(cabeza, "GafasPatilla", Vector3(0.086 * lado, 0.126, 0.055),
+			Vector3(0.007, 0.007, 0.115), mat_montura)
 		var lente := MeshInstance3D.new()
 		var lb := BoxMesh.new()
-		lb.size = Vector3(0.052, 0.040, 0.010)
+		lb.size = Vector3(0.054, 0.042, 0.004)
 		lente.mesh = lb
 		lente.material_override = mat_cristal
-		lente.position = Vector3(0.048 * lado, 0.115, 0.108)
+		lente.position = Vector3(cx, 0.118, 0.114)
+		lente.name = "GafasCristal"
 		cabeza.add_child(lente)
-	var puente := MeshInstance3D.new()
-	var pb2 := BoxMesh.new()
-	pb2.size = Vector3(0.036, 0.008, 0.010)
-	puente.mesh = pb2
-	puente.material_override = mat_cristal
-	puente.position = Vector3(0.0, 0.118, 0.108)
-	cabeza.add_child(puente)
+		_piezas_cara += 1
+	_pieza_caja(cabeza, "GafasPuente", Vector3(0.0, 0.124, 0.116),
+		Vector3(0.034, 0.008, 0.009), mat_montura)
 	# El puro: cilindro corto a la comisura, con la brasa
 	# mínima en la punta (el punto del beat 1 del manifiesto).
 	var mat_puro := StandardMaterial3D.new()
@@ -347,6 +575,25 @@ func _vestir() -> void:
 	reloj.material_override = mat_oro
 	reloj.position = Vector3(0.0, 0.015, 0.0)
 	muneca.add_child(reloj)
+
+
+## Textura procedural del traje: fondo oscuro azulado con
+## raya diplomática rojiza fina cada 32 px y grano de tela
+## determinista (semilla fija: la misma tela en cada run).
+func _textura_traje() -> ImageTexture:
+	var img := Image.create(256, 256, false, Image.FORMAT_RGB8)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 20261222
+	for y in 256:
+		for x in 256:
+			var grano := rng.randf_range(-0.012, 0.012)
+			var c := Color(0.075 + grano, 0.070 + grano, 0.095 + grano)
+			if x % 32 == 0:
+				c = Color(0.30, 0.10, 0.12)
+			elif x % 32 == 1:
+				c = Color(0.16, 0.08, 0.10)
+			img.set_pixel(x, y, c)
+	return ImageTexture.create_from_image(img)
 
 
 ## Crea un BoneAttachment3D sobre el esqueleto base.
