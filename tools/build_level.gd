@@ -1345,8 +1345,13 @@ func _dress_zone_i(level: Node3D) -> void:
 	root.name = "ZoneIDressing"
 	level.add_child(root)
 	var acero: Material = load("res://assets/materials/muelle/mat_acero_oscuro.tres")
-	var kit_hormigon: Material = load("res://assets/kit-aaa/materiales/concrete034/concrete034.tres")
-	var kit_metal: Material = load("res://assets/kit-aaa/materiales/metal_plates013/metal_plates013.tres")
+	# Variantes FRÍAS del kit: las mismas texturas PBR con el tinte
+	# rebajado al registro del juego — el concrete034 y el
+	# metal_plates013 tal cual salen del kit se leían casi blancos
+	# y anaranjados bajo los valores ILUM_* vigentes (verificado en
+	# las capturas de esta sesión).
+	var kit_hormigon: Material = load("res://assets/kit-aaa/materiales/concrete034/concrete034_frio.tres")
+	var kit_metal: Material = load("res://assets/kit-aaa/materiales/metal_plates013/metal_plates013_frio.tres")
 	var dark := _mat(Color(0.05, 0.06, 0.07), Color(0, 0, 0), 0.0, 0.5)
 	var sign_panel := _mat(Color(0.05, 0.065, 0.08), Color(0.35, 0.48, 0.62), 0.5, 0.3)
 	var lamp_panel := _mat(Color(0.10, 0.11, 0.12), Color(0.8, 0.9, 1.0), 1.5)
