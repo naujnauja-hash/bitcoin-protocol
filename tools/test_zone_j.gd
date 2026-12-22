@@ -213,13 +213,13 @@ func _ready() -> void:
 
 	# --- 7: perímetro y pasos --------------------------------------------
 	var fin_norte := await _push(Vector3(30, 0.9, -44), Vector3(0, 0, -1), 150)
-	_assert.check(fin_norte.z >= -47.85 and fin_norte.z <= -47.55,
+	_assert.check(fin_norte.z >= -47.65 and fin_norte.z <= -47.35,  # la cara que detiene es la del revestimiento sólido del vestido (auditoría «nada traspasa nada», 2026-12-22), no la del muro de detrás
 		"zona J: el muro norte detiene al cuerpo en su cara (z=%.2f)" % fin_norte.z)
 	var fin_oeste := await _push(Vector3(-48, 0.9, -31), Vector3(-1, 0, 0), 150)
-	_assert.check(fin_oeste.x >= -51.85 and fin_oeste.x <= -51.55,
+	_assert.check(fin_oeste.x >= -51.65 and fin_oeste.x <= -51.35,  # ídem: cara del revestimiento sólido (x=±51,83)
 		"zona J: el muro oeste detiene al cuerpo en su cara (x=%.2f)" % fin_oeste.x)
 	var fin_este := await _push(Vector3(48, 0.9, -31), Vector3(1, 0, 0), 150)
-	_assert.check(fin_este.x >= 51.55 and fin_este.x <= 51.85,
+	_assert.check(fin_este.x >= 51.35 and fin_este.x <= 51.65,  # ídem: cara del revestimiento sólido (x=±51,83)
 		"zona J: el muro este detiene al cuerpo en su cara (x=%.2f)" % fin_este.x)
 	# Los empujes hacia el sur salen de DENTRO de J: la cara que
 	# detiene al cuerpo es la norte del muro (z=-29), no la sur.

@@ -231,7 +231,7 @@ func _ready() -> void:
 	_assert.check(fin_nucleo.x >= -27.85 and fin_nucleo.x <= -27.55,
 		"zona L: el muro oeste del núcleo detiene al cuerpo fuera de los vanos (x=%.2f)" % fin_nucleo.x)
 	var fin_norte := await _push(Vector3(-33, 0.9, -24), Vector3(0, 0, -1), 150)
-	_assert.check(fin_norte.z >= -27.85 and fin_norte.z <= -27.55,
+	_assert.check(fin_norte.z >= -27.65 and fin_norte.z <= -27.35,  # la cara que detiene es la del revestimiento sólido sur de J (auditoría «nada traspasa nada», 2026-12-22), tras cruzar el paso J<->L
 		"zona L: la frontera con J detiene al cuerpo en su cara (z=%.2f)" % fin_norte.z)
 	var fin_sur := await _push(Vector3(-33, 0.9, 12), Vector3(0, 0, 1), 150)
 	_assert.check(fin_sur.z >= 15.55 and fin_sur.z <= 15.85,

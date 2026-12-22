@@ -1592,14 +1592,18 @@ func _dress_zone_j(level: Node3D) -> void:
 	# juego (concrete034_frio en el techo y el revestimiento,
 	# metal_plates013_frio en las tapas de estantería y las placas
 	# de paso).
-	# TODO el vestido es VISUAL y va pegado a los muros, a las
-	# estanterías, al despacho o al techo: los arcos B<->J y
-	# D<->J, la puerta sellable F<->J, los pasos J<->L y J<->K, la
-	# boca de conducto del cuarto técnico, los huecos entre filas,
-	# los armarios del archivo, las zonas oscuras, el Nodo J y la
-	# puerta de bóveda del despacho quedan libres; ni la
-	# geometría, ni las colisiones ni la navegación cambian —
-	# ningún cuerpo nuevo.
+	# El vestido va pegado a los muros, a las estanterías, al
+	# despacho o al techo: los arcos B<->J y D<->J, la puerta
+	# sellable F<->J, los pasos J<->L y J<->K, la boca de conducto
+	# del cuarto técnico, los huecos entre filas, los armarios del
+	# archivo, las zonas oscuras, el Nodo J y la puerta de bóveda
+	# del despacho quedan libres. Regla «nada traspasa nada»
+	# (Sr. Stone, 2026-12-21 22:58): las piezas que sobresalen al
+	# espacio jugable (revestimientos de los cuatro muros, placas
+	# del Ledger y jambas de la bóveda) van CON cuerpo exacto
+	# (_solid_visual_box), como mandó la auditoría de colisiones
+	# para la Zona I; el resto, pegado a geometría ya sólida o
+	# fuera del alcance del cuerpo, sigue visual.
 	var root := Node3D.new()
 	root.name = "ZoneJDressing"
 	level.add_child(root)
@@ -1672,7 +1676,7 @@ func _dress_zone_j(level: Node3D) -> void:
 				_visual_box(root, Vector3(largo, 0.14, 0.07), Vector3(midx, 0.12, zc + cara), dark)
 			var ux := x0 + 0.35
 			while ux < x1 - 0.2:
-				_visual_box(root, Vector3(0.14, 3.0, 1.3), Vector3(ux, 1.5, zc), acero)
+				_solid_visual_box(root, Vector3(0.14, 3.0, 1.3), Vector3(ux, 1.5, zc), acero)
 				ux += 5.5
 			var fx := x0 + 0.85
 			while fx < x1 - 0.45:
@@ -1699,15 +1703,15 @@ func _dress_zone_j(level: Node3D) -> void:
 	# tramos macizos (los pasos J<->L y J<->K y la boca de
 	# conducto quedan libres); este y oeste, entre fila y fila.
 	for px in [-48.0, -42.0, -30.0, -24.0, -18.0, -12.0, 12.0, 18.0, 24.0, 30.0, 42.0, 48.0]:
-		_visual_box(root, Vector3(5.6, 3.1, 0.14), Vector3(px, 1.55, -47.9), kit_hormigon)
+		_solid_visual_box(root, Vector3(5.6, 3.1, 0.14), Vector3(px, 1.55, -47.9), kit_hormigon)
 		_visual_box(root, Vector3(5.6, 0.22, 0.1), Vector3(px, 3.2, -47.9), acero)
 	for par in [[-49.0, 4.6], [-44.6, 4.4], [-30.8, 4.4], [33.0, 5.6], [44.5, 4.6], [49.0, 4.6]]:
-		_visual_box(root, Vector3(par[1], 3.1, 0.14), Vector3(par[0], 1.55, -27.9), kit_hormigon)
+		_solid_visual_box(root, Vector3(par[1], 3.1, 0.14), Vector3(par[0], 1.55, -27.9), kit_hormigon)
 		_visual_box(root, Vector3(par[1], 0.22, 0.1), Vector3(par[0], 3.2, -27.9), acero)
 	for pz in [-45.0, -38.5, -32.0]:
-		_visual_box(root, Vector3(0.14, 3.1, 5.4), Vector3(51.9, 1.55, pz), kit_hormigon)
+		_solid_visual_box(root, Vector3(0.14, 3.1, 5.4), Vector3(51.9, 1.55, pz), kit_hormigon)
 		_visual_box(root, Vector3(0.1, 0.22, 5.4), Vector3(51.9, 3.2, pz), acero)
-		_visual_box(root, Vector3(0.14, 3.1, 5.4), Vector3(-51.9, 1.55, pz), kit_hormigon)
+		_solid_visual_box(root, Vector3(0.14, 3.1, 5.4), Vector3(-51.9, 1.55, pz), kit_hormigon)
 		_visual_box(root, Vector3(0.1, 0.22, 5.4), Vector3(-51.9, 3.2, pz), acero)
 
 	# --- Redes de servicio ------------------------------------------------
@@ -1731,9 +1735,9 @@ func _dress_zone_j(level: Node3D) -> void:
 	# Dos paneles del Ledger contra el muro norte, a ambos lados
 	# del despacho: marco oscuro con rejilla de acero. El de
 	# poniente es la placa clave de la zona.
-	var placa := _visual_box(root, Vector3(3.4, 2.3, 0.3), Vector3(-8, 1.15, -47.8), dark)
+	var placa := _solid_visual_box(root, Vector3(3.4, 2.3, 0.3), Vector3(-8, 1.15, -47.8), dark)
 	placa.name = "PlacaLedgerJ"
-	_visual_box(root, Vector3(3.4, 2.3, 0.3), Vector3(8, 1.15, -47.8), dark)
+	_solid_visual_box(root, Vector3(3.4, 2.3, 0.3), Vector3(8, 1.15, -47.8), dark)
 	for i in 5:
 		_visual_box(root, Vector3(2.9, 0.08, 0.06), Vector3(-8, 0.5 + i * 0.35, -47.62), acero)
 		_visual_box(root, Vector3(2.9, 0.08, 0.06), Vector3(8, 0.5 + i * 0.35, -47.62), acero)
@@ -1742,9 +1746,9 @@ func _dress_zone_j(level: Node3D) -> void:
 	# Marco de acero de la puerta de bóveda, sobre la cara sur del
 	# despacho (z = -42): jambas y dintel fuera del vano, y la
 	# placa-umbral del kit en su base.
-	var marco := _visual_box(root, Vector3(0.3, 3.6, 0.24), Vector3(-1.68, 1.8, -41.88), acero)
+	var marco := _solid_visual_box(root, Vector3(0.3, 3.6, 0.24), Vector3(-1.68, 1.8, -41.88), acero)
 	marco.name = "MarcoBovedaJ"
-	_visual_box(root, Vector3(0.3, 3.6, 0.24), Vector3(1.68, 1.8, -41.88), acero)
+	_solid_visual_box(root, Vector3(0.3, 3.6, 0.24), Vector3(1.68, 1.8, -41.88), acero)
 	_visual_box(root, Vector3(3.66, 0.3, 0.24), Vector3(0, 3.62, -41.88), acero)
 	_visual_box(root, Vector3(3.4, 0.012, 1.6), Vector3(0, 0.012, -41.2), kit_metal)
 

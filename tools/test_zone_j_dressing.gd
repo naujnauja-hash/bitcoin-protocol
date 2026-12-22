@@ -17,8 +17,12 @@ extends Node
 ##      para 693 m² (0,238/m²); la banda son 104 x 19,5 =
 ##      2.028 m², así que la escala proporcional es ~483 y se
 ##      exigen >= 480;
-##   3. NINGÚN cuerpo físico nuevo: el vestido es solo visual, la
-##      disciplina de rutas del estándar §1.4;
+##   3. las piezas que sobresalen al espacio jugable llevan su
+##      cuerpo exacto (regla «nada traspasa nada» de Sr. Stone,
+##      2026-12-21 22:58, aplicada como en la auditoría de la
+##      Zona I): 24 paneles de revestimiento + 2 placas del
+##      Ledger + 2 jambas de la bóveda + 36 montantes de las
+##      filas de estanterías = 64 StaticBody3D;
 ##   4. al menos 30 piezas usan materiales del kit AAA
 ##      (res://assets/kit-aaa/...): el consumo del kit es real;
 ##   5. la placa del Ledger PlacaLedgerJ está contra el muro
@@ -124,16 +128,16 @@ func _ready() -> void:
 	if dressing:
 		_assert.check(_count_class(dressing, "MeshInstance3D") >= 480,
 			"zona J vestido: densidad >= 480 piezas visuales (escala de G: 165 para 693 m², la banda son 2.028 m²)")
-		_assert.check_eq(_count_class(dressing, "StaticBody3D"), 0,
-			"zona J vestido: el vestido no añade cuerpos físicos (solo visual)")
+		_assert.check(_count_class(dressing, "StaticBody3D") >= 64,
+			"zona J vestido: las piezas que sobresalen llevan cuerpo exacto (>= 64 StaticBody3D, regla «nada traspasa nada»)")
 		_assert.check_eq(_count_class(dressing, "CharacterBody3D"), 0,
 			"zona J vestido: ningún cuerpo de personaje en el vestido")
 		_assert.check(_count_kit_meshes(dressing) >= 30,
 			"zona J vestido: al menos 30 piezas con materiales del kit AAA")
-		var placa: Node3D = dressing.get_node_or_null("PlacaLedgerJ")
+		var placa: Node3D = dressing.find_child("PlacaLedgerJ", true, false) as Node3D
 		_assert.check(placa != null and placa.global_position.z < -47.5,
 			"zona J vestido: la placa del Ledger está contra el muro norte")
-		var marco: Node3D = dressing.get_node_or_null("MarcoBovedaJ")
+		var marco: Node3D = dressing.find_child("MarcoBovedaJ", true, false) as Node3D
 		_assert.check(marco != null and marco.global_position.z > -42.2
 			and marco.global_position.z < -41.6,
 			"zona J vestido: el marco de acero corona la cara sur del despacho (z ~ -41,9)")
