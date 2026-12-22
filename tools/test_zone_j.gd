@@ -226,10 +226,19 @@ func _ready() -> void:
 	var fin_sur := await _push(Vector3(-33, 0.9, -31), Vector3(0, 0, 1), 150)
 	_assert.check(fin_sur.z >= -29.45 and fin_sur.z <= -29.15,
 		"zona J: el tramo sólido del muro sur detiene al cuerpo en su cara (z=%.2f)" % fin_sur.z)
+	# El paso J<->L se cruza RODEANDO el rack R6: por decisión de
+	# Sr. Stone (2026-12-22 00:45 AST, ver AUDITORIA-COLISIONES-001)
+	# R6 se queda en (-40, -26), sobre el eje del paso, como
+	# obstáculo sólido de persecución — el empuje recto por x=-40
+	# era el que lo atravesaba cuando el rack no tenía cuerpo
+	# (regla «nada traspasa nada»). El rodeo va por su lado este
+	# (x=-37,8), el mismo que toma la navmesh rehorneada.
 	_body.global_position = Vector3(-40, 0.9, -31)
 	await get_tree().physics_frame
-	_assert.check(await _drive_to(Vector3(-40, 0, -24), 300),
-		"zona J: el paso J<->L es transitable hacia el cuarto técnico (abierto con la Zona L)")
+	var paso_r6_j1 := await _drive_to(Vector3(-37.8, 0, -26), 300)
+	var paso_r6_j2 := await _drive_to(Vector3(-40, 0, -24), 300)
+	_assert.check(paso_r6_j1 and paso_r6_j2,
+		"zona J: el paso J<->L es transitable hacia el cuarto técnico rodeando el rack R6 (abierto con la Zona L)")
 	_body.global_position = Vector3(40, 0.9, -31)
 	await get_tree().physics_frame
 	_assert.check(await _drive_to(Vector3(40, 0, -24), 300),
