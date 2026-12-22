@@ -1242,6 +1242,27 @@ else
 	printf "%-16s %10s %7s %7ss %s\n" "test_banker_pres" "$BK_PASSES" "0" "$((BK_END - BK_START))" "OK"
 fi
 rm -f "$BK_LOG"
+# El Banker sobre la entidad que persigue (FOCO ESTÉTICO
+# 100 %, partida 1 de la cola, 2026-12-21): la entidad de
+# persecución se ve como The Banker, la cápsula negra
+# desapareció, y el cuerpo anda liderando con el frente.
+BC_LOG="$(mktemp)"
+BC_START=$(date +%s)
+timeout 300 "$GODOT" --headless --path . "res://tools/test_banker_chase_visual.tscn" > "$BC_LOG" 2>&1
+BC_CODE=$?
+BC_END=$(date +%s)
+BC_PASSES=$(grep -c "^PASS " "$BC_LOG" || true)
+BC_FAILS=$(grep -c "^FAIL " "$BC_LOG" || true)
+BC_SCRIPTERR=$(grep -c "SCRIPT ERROR" "$BC_LOG" || true)
+if [ "$BC_CODE" -ne 0 ] || [ "$BC_FAILS" -ne 0 ] || [ "$BC_SCRIPTERR" -ne 0 ]; then
+	printf "%-16s %10s %7s %7ss %s\n" "test_banker_chase" "$((BC_PASSES + BC_FAILS))" "$BC_FAILS" "$((BC_END - BC_START))" "FALLA (exit=$BC_CODE fail=$BC_FAILS script_error=$BC_SCRIPTERR)"
+	cp "$BC_LOG" "/tmp/run_tests-banker-chase.log"
+	echo "  registro de la falla: /tmp/run_tests-banker-chase.log"
+	TOTAL_FAIL=1
+else
+	printf "%-16s %10s %7s %7ss %s\n" "test_banker_chase" "$BC_PASSES" "0" "$((BC_END - BC_START))" "OK"
+fi
+rm -f "$BC_LOG"
 # Locomoción Quaternius del jugador (Paso 4, paso 1 — conectar
 # la locomoción al jugador): el cuerpo animado responde al
 # estado real del controlador (Idle/Walk/Jog/Sprint/Crouch) y

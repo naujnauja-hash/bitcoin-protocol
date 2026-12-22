@@ -404,7 +404,59 @@ var _push_target := Vector3.ZERO
 var _nav_synced := false
 
 
+## --- Cuerpo visible: THE BANKER (FOCO ESTÉTICO 100 %,
+## 2026-12-21 19:09 AST; corrección de Sr. Stone de las
+## 18:19 AST: «el killer del Bloque 1 ES el Banker») --------
+## La entidad que persigue en el tramo 001–003 SE VE como
+## The Banker: su cuerpo BankerVisual (el mismo de la
+## presentación de la Zona J, con sus materiales finos) va
+## montado sobre este cuerpo físico. La cápsula negra con el
+## ojo rojo — el marcador de prototipo — desaparece del
+## juego: se retira aquí, en el único lugar donde nace la
+## entidad, para que ninguna escena guardada la resucite.
+var _visual: BankerVisual
+
+
+## El cuerpo del Banker que lleva la persecución (la prueba
+## y las capturas lo leen por aquí).
+func chase_visual() -> BankerVisual:
+	return _visual
+
+
+## ¿Queda alguna malla directa de la vieja cápsula negra?
+## (Solo cuentan las MeshInstance3D HIJAS DIRECTAS: las del
+## cuerpo del Banker viven dentro de su propio subárbol.)
+func has_legacy_capsule() -> bool:
+	for child in get_children():
+		if child is MeshInstance3D:
+			return true
+	return false
+
+
+func _build_chase_visual() -> void:
+	for child in get_children():
+		if child is MeshInstance3D:
+			remove_child(child)
+			child.queue_free()
+	_visual = BankerVisual.new()
+	_visual.name = "BankerBody"
+	add_child(_visual)
+
+
+## Conduce la animación del cuerpo desde el movimiento real:
+## en marcha (patrulla, investigación, búsqueda, persecución
+## o vault) anda como dueño; quieto (reposo, aturdido,
+## retenido o en recuperación plantado) vuelve a Idle.
+func _drive_visual() -> void:
+	if _visual == null:
+		return
+	var flat_speed := Vector2(velocity.x, velocity.z).length()
+	var moving := is_vaulting or flat_speed > 0.35
+	_visual.play_state("Walk" if moving else "Idle")
+
+
 func _ready() -> void:
+	_build_chase_visual()
 	_player = get_tree().get_first_node_in_group("player") as Node3D
 	# La velocidad la aplicamos nosotros en _physics_process.
 	nav_agent.velocity_computed.connect(_on_velocity_computed)
@@ -493,6 +545,7 @@ func _physics_process(delta: float) -> void:
 		_hold_left = maxf(_hold_left - delta, 0.0)
 		velocity = Vector3.ZERO
 		move_and_slide()
+		_drive_visual()
 		return
 	# Vault de ventana en curso (dictado 2026-12-21): el
 	# sistema conduce el cuerpo por el vano; el Banco no
@@ -500,6 +553,7 @@ func _physics_process(delta: float) -> void:
 	# compromiso total, como el vault del jugador.
 	if is_vaulting:
 		_advance_window_vault(delta)
+		_drive_visual()
 		return
 	_perception_tick(delta)
 
@@ -515,6 +569,7 @@ func _physics_process(delta: float) -> void:
 			_chase(delta)
 		State.CONTAINMENT:
 			_activate_security_protocols()
+	_drive_visual()
 
 
 ## Percepción visual: comprueba periódicamente si el jugador está dentro del
