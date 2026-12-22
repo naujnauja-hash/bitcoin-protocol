@@ -1578,6 +1578,215 @@ func _dress_zone_i(level: Node3D) -> void:
 	_dust(root, Vector3(42, 5.6, 42))
 
 
+func _dress_zone_j(level: Node3D) -> void:
+	# Vestido de la Zona J · EL ARCHIVO DE LA DEUDA (Etapa 5,
+	# estándar aprobado 2026-12-20, el de las Zonas H, A, B, C, D,
+	# E, F, G e I): la banda norte completa (x en [-52, 52], z en
+	# [-48, -28.5], 104 x 19,5 m, muros de 12 m), con sus 3 filas
+	# de estanterías del Archivo (z centradas en -34, -39 y -44),
+	# las dos transversales del callejón central, la sala del
+	# Ledger en la bahía central norte y el despacho del Banquero
+	# al fondo (x en [-4, 4], z en [-48, -42]).
+	# Materiales PBR reales: el acero del muelle y los dos
+	# materiales del kit AAA ya rebajados al registro frío del
+	# juego (concrete034_frio en el techo y el revestimiento,
+	# metal_plates013_frio en las tapas de estantería y las placas
+	# de paso).
+	# TODO el vestido es VISUAL y va pegado a los muros, a las
+	# estanterías, al despacho o al techo: los arcos B<->J y
+	# D<->J, la puerta sellable F<->J, los pasos J<->L y J<->K, la
+	# boca de conducto del cuarto técnico, los huecos entre filas,
+	# los armarios del archivo, las zonas oscuras, el Nodo J y la
+	# puerta de bóveda del despacho quedan libres; ni la
+	# geometría, ni las colisiones ni la navegación cambian —
+	# ningún cuerpo nuevo.
+	var root := Node3D.new()
+	root.name = "ZoneJDressing"
+	level.add_child(root)
+	var acero: Material = load("res://assets/materials/muelle/mat_acero_oscuro.tres")
+	var caja: Material = load("res://assets/materials/muelle/mat_caja_industrial.tres")
+	var kit_hormigon: Material = load("res://assets/kit-aaa/materiales/concrete034/concrete034_frio.tres")
+	var kit_metal: Material = load("res://assets/kit-aaa/materiales/metal_plates013/metal_plates013_frio.tres")
+	var dark := _mat(Color(0.05, 0.06, 0.07), Color(0, 0, 0), 0.0, 0.5)
+	var sign_panel := _mat(Color(0.05, 0.065, 0.08), Color(0.35, 0.48, 0.62), 0.5, 0.3)
+	var lamp_panel := _mat(Color(0.10, 0.11, 0.12), Color(0.8, 0.9, 1.0), 1.5)
+	var marking := _mat(Color(0.30, 0.32, 0.30))
+	var shaft_mat := StandardMaterial3D.new()
+	shaft_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	shaft_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	shaft_mat.albedo_color = Color(0.66, 0.80, 0.73, 0.045)
+	shaft_mat.depth_draw_mode = BaseMaterial3D.DEPTH_DRAW_DISABLED
+
+	# --- Techo: la banda deja de abrirse al vacío -------------------
+	# Dos losas de hormigón del kit AAA a la altura de los muros;
+	# la franja central (z en [-39.5, -36.5]) la cierra la viga ya
+	# construida del Archivo, que sobresale sobre ambas. Retícula
+	# de vigas de acero por debajo y difusores fríos fuera de los
+	# paneles de los tres focos existentes ((-24, -36.5),
+	# (24, -36.5) y (0, -41.5)).
+	_visual_box(root, Vector3(104.5, 0.4, 8.5), Vector3(0, 12.2, -43.75), kit_hormigon)
+	_visual_box(root, Vector3(104.5, 0.4, 8.0), Vector3(0, 12.2, -32.5), kit_hormigon)
+	for bx in [-44.0, -36.0, -28.0, -20.0, -12.0, -4.0, 4.0, 12.0, 20.0, 28.0, 36.0, 44.0]:
+		_visual_box(root, Vector3(0.8, 1.1, 8.0), Vector3(bx, 11.45, -44), acero)
+		_visual_box(root, Vector3(0.8, 1.1, 7.5), Vector3(bx, 11.45, -32.5), acero)
+	for bz in [-47.0, -41.0]:
+		_visual_box(root, Vector3(104.0, 1.1, 0.8), Vector3(0, 11.45, bz), acero)
+	for bz2 in [-35.0, -29.8]:
+		_visual_box(root, Vector3(104.0, 1.1, 0.8), Vector3(0, 11.45, bz2), acero)
+	for dx in [-48.0, -40.0, -32.0, -24.0, -16.0, -8.0, 0.0, 8.0, 16.0, 24.0, 32.0, 40.0, 48.0]:
+		for dz in [-46.0, -42.0]:
+			if dx == 0.0 and dz == -42.0:
+				continue  # el hueco del panel del foco del Ledger
+			_visual_box(root, Vector3(1.2, 0.1, 1.2), Vector3(dx, 11.9, dz), acero)
+		for dz3 in [-34.0, -30.0]:
+			_visual_box(root, Vector3(1.2, 0.1, 1.2), Vector3(dx, 11.9, dz3), acero)
+	_visual_box(root, Vector3(3.2, 0.12, 1.1), Vector3(-16, 11.96, -31), lamp_panel)
+	_visual_box(root, Vector3(3.2, 0.12, 1.1), Vector3(40, 11.96, -45), lamp_panel)
+	# Carreras de tubería del techo, a ambos lados de la viga.
+	_pipe(root, "x", Vector2(10.8, -40.6), -50.0, 50.0, 0.11, acero)
+	_pipe(root, "x", Vector2(10.8, -35.9), -50.0, 50.0, 0.11, acero)
+
+	# --- Las filas de estanterías, vestidas ---------------------------
+	# Tapa de placas metálicas del kit AAA, cenefas de acero en
+	# ambas caras, montantes periódicos y frentes de cajas de
+	# archivo (la deuda en papel: caja industrial y oscuro,
+	# alternando dos alturas de balda). Todo pegado al bloque ya
+	# construido de cada fila: su colisión no cambia y los huecos
+	# entre filas quedan libres.
+	var filas: Array = [
+		[-34.0, [[-46.0, -18.0], [-10.0, 22.0], [30.0, 46.0]]],
+		[-39.0, [[-46.0, -41.0], [-35.0, -18.0], [-10.0, 14.0], [22.0, 35.0], [41.0, 46.0]]],
+		[-44.0, [[-46.0, -41.0], [-32.0, -12.0], [12.0, 28.0], [41.0, 46.0]]],
+	]
+	var frente_idx := 0
+	for fila in filas:
+		var zc: float = fila[0]
+		for seg in fila[1]:
+			var x0: float = seg[0]
+			var x1: float = seg[1]
+			var largo := x1 - x0
+			var midx := (x0 + x1) * 0.5
+			_visual_box(root, Vector3(largo, 0.08, 1.34), Vector3(midx, 3.05, zc), kit_metal)
+			for cara in [-0.60, 0.60]:
+				_visual_box(root, Vector3(largo, 0.16, 0.07), Vector3(midx, 2.82, zc + cara), acero)
+				_visual_box(root, Vector3(largo, 0.14, 0.07), Vector3(midx, 0.12, zc + cara), dark)
+			var ux := x0 + 0.35
+			while ux < x1 - 0.2:
+				_visual_box(root, Vector3(0.14, 3.0, 1.3), Vector3(ux, 1.5, zc), acero)
+				ux += 5.5
+			var fx := x0 + 0.85
+			while fx < x1 - 0.45:
+				for cara2 in [-0.635, 0.635]:
+					var alto := 0.85 if frente_idx % 2 == 0 else 1.95
+					var fmat: Material = caja if frente_idx % 3 != 2 else dark
+					_visual_box(root, Vector3(1.05, 0.62, 0.06), Vector3(fx, alto, zc + cara2), fmat)
+					frente_idx += 1
+				fx += 1.9
+	# Las dos transversales del callejón central, con el mismo
+	# lenguaje (tapa del kit, cenefas y frentes en sus caras x).
+	for tx in [-15.0, 18.0]:
+		_visual_box(root, Vector3(1.34, 0.08, 3.94), Vector3(tx, 3.05, -36.5), kit_metal)
+		for cara3 in [-0.60, 0.60]:
+			_visual_box(root, Vector3(0.07, 0.16, 3.8), Vector3(tx + cara3, 2.82, -36.5), acero)
+			_visual_box(root, Vector3(0.07, 0.14, 3.8), Vector3(tx + cara3, 0.12, -36.5), dark)
+		for fz in [-37.9, -36.0]:
+			for cara4 in [-0.635, 0.635]:
+				_visual_box(root, Vector3(0.06, 0.62, 1.05), Vector3(tx + cara4, 1.4, fz), caja)
+
+	# --- Revestimiento bajo de los muros --------------------------------
+	# Paneles de hormigón del kit AAA con su cenefa de acero. El
+	# norte los lleva fuera del despacho; el sur solo sobre sus
+	# tramos macizos (los pasos J<->L y J<->K y la boca de
+	# conducto quedan libres); este y oeste, entre fila y fila.
+	for px in [-48.0, -42.0, -30.0, -24.0, -18.0, -12.0, 12.0, 18.0, 24.0, 30.0, 42.0, 48.0]:
+		_visual_box(root, Vector3(5.6, 3.1, 0.14), Vector3(px, 1.55, -47.9), kit_hormigon)
+		_visual_box(root, Vector3(5.6, 0.22, 0.1), Vector3(px, 3.2, -47.9), acero)
+	for par in [[-49.0, 4.6], [-44.6, 4.4], [-30.8, 4.4], [33.0, 5.6], [44.5, 4.6], [49.0, 4.6]]:
+		_visual_box(root, Vector3(par[1], 3.1, 0.14), Vector3(par[0], 1.55, -27.9), kit_hormigon)
+		_visual_box(root, Vector3(par[1], 0.22, 0.1), Vector3(par[0], 3.2, -27.9), acero)
+	for pz in [-45.0, -38.5, -32.0]:
+		_visual_box(root, Vector3(0.14, 3.1, 5.4), Vector3(51.9, 1.55, pz), kit_hormigon)
+		_visual_box(root, Vector3(0.1, 0.22, 5.4), Vector3(51.9, 3.2, pz), acero)
+		_visual_box(root, Vector3(0.14, 3.1, 5.4), Vector3(-51.9, 1.55, pz), kit_hormigon)
+		_visual_box(root, Vector3(0.1, 0.22, 5.4), Vector3(-51.9, 3.2, pz), acero)
+
+	# --- Redes de servicio ------------------------------------------------
+	# Carreras contra la cara de los muros norte y este, con
+	# bajantes valvulados. La del sur corre alta (y = 10,8), por
+	# encima de los dinteles de los pasos.
+	_pipe(root, "x", Vector2(10.8, -47.68), -50.0, 50.0, 0.14, acero)
+	_pipe(root, "x", Vector2(10.35, -47.7), -50.0, 50.0, 0.09, acero)
+	for dx2 in [-36.0, -20.0, 20.0, 36.0]:
+		_pipe(root, "y", Vector2(dx2, -47.68), 0.3, 3.4, 0.11, acero, false)
+		_elbow(root, 0.13, Vector3(dx2, 3.4, -47.68), acero)
+		_valve(root, Vector3(dx2, 1.4, -47.68), Vector3(0, 0, 1), acero)
+	_pipe(root, "x", Vector2(10.8, -27.85), -50.0, 50.0, 0.11, acero)
+	_pipe(root, "z", Vector2(51.68, 3.4), -46.0, -30.0, 0.14, acero)
+	for dz4 in [-44.0, -32.0]:
+		_pipe(root, "y", Vector2(51.68, dz4), 0.3, 3.4, 0.11, acero, false)
+		_elbow(root, 0.13, Vector3(51.68, 3.4, dz4), acero)
+		_valve(root, Vector3(51.68, 1.4, dz4), Vector3(-1, 0, 0), acero)
+
+	# --- Sala del Ledger y despacho del Banquero ---------------------------
+	# Dos paneles del Ledger contra el muro norte, a ambos lados
+	# del despacho: marco oscuro con rejilla de acero. El de
+	# poniente es la placa clave de la zona.
+	var placa := _visual_box(root, Vector3(3.4, 2.3, 0.3), Vector3(-8, 1.15, -47.8), dark)
+	placa.name = "PlacaLedgerJ"
+	_visual_box(root, Vector3(3.4, 2.3, 0.3), Vector3(8, 1.15, -47.8), dark)
+	for i in 5:
+		_visual_box(root, Vector3(2.9, 0.08, 0.06), Vector3(-8, 0.5 + i * 0.35, -47.62), acero)
+		_visual_box(root, Vector3(2.9, 0.08, 0.06), Vector3(8, 0.5 + i * 0.35, -47.62), acero)
+	_pipe(root, "z", Vector2(-11.5, 2.8), -47.0, -44.0, 0.11, acero)
+	_valve(root, Vector3(-11.5, 1.5, -45.0), Vector3(1, 0, 0), acero)
+	# Marco de acero de la puerta de bóveda, sobre la cara sur del
+	# despacho (z = -42): jambas y dintel fuera del vano, y la
+	# placa-umbral del kit en su base.
+	var marco := _visual_box(root, Vector3(0.3, 3.6, 0.24), Vector3(-1.68, 1.8, -41.88), acero)
+	marco.name = "MarcoBovedaJ"
+	_visual_box(root, Vector3(0.3, 3.6, 0.24), Vector3(1.68, 1.8, -41.88), acero)
+	_visual_box(root, Vector3(3.66, 0.3, 0.24), Vector3(0, 3.62, -41.88), acero)
+	_visual_box(root, Vector3(3.4, 0.012, 1.6), Vector3(0, 0.012, -41.2), kit_metal)
+
+	# --- Suelo: retícula y placas de paso del kit ---------------------------
+	for gz in [-31.0, -36.9, -41.5, -46.8]:
+		_visual_box(root, Vector3(100.0, 0.006, 0.14), Vector3(0, 0.014, gz), marking)
+	var gx := -48.0
+	while gx <= 48.0:
+		_visual_box(root, Vector3(0.06, 0.006, 18.5), Vector3(gx, 0.014, -38.25), marking)
+		gx += 4.0
+	# Placas de paso de metal del kit AAA: la ruta del callejón
+	# sur y la del callejón del Nodo J (saltando el propio nodo,
+	# x en [24, 32]): láminas planas que no frenan a nadie.
+	var px3 := -49.1
+	while px3 <= 49.1:
+		_visual_box(root, Vector3(4.0, 0.012, 2.2), Vector3(px3, 0.012, -31.0), kit_metal)
+		if px3 < 22.0 or px3 > 34.0:
+			_visual_box(root, Vector3(4.0, 0.012, 2.2), Vector3(px3, 0.012, -41.5), kit_metal)
+		px3 += 4.4
+
+	# --- Cenefas: la franja institucional del Archivo -----------------------
+	_visual_box(root, Vector3(96.0, 0.45, 0.1), Vector3(0, 6.0, -47.94), acero)
+	_visual_box(root, Vector3(96.0, 0.3, 0.1), Vector3(0, 9.0, -47.94), dark)
+	_visual_box(root, Vector3(40.0, 0.45, 0.1), Vector3(-31, 6.0, -27.94), acero)
+	_visual_box(root, Vector3(40.0, 0.45, 0.1), Vector3(31, 6.0, -27.94), acero)
+
+	# --- Señalética fría del Banco -------------------------------------------
+	_sign(root, "EL ARCHIVO DE LA DEUDA · J", Vector3(-30, 4.8, -47.9), 0.0, Vector2(5.6, 0.95), 96, sign_panel)
+	_sign(root, "SALA DEL LEDGER", Vector3(5.15, 3.6, -45), 90.0, Vector2(4.4, 0.85), 96, sign_panel)
+	_sign(root, "CBDC · ARCHIVO", Vector3(51.9, 4.8, -38), -90.0, Vector2(5.2, 0.9), 96, sign_panel)
+
+	# --- Atmósfera --------------------------------------------------------------
+	_caged_lamp(root, Vector3(-36, 8.3, -31), 11.9, lamp_panel, acero)
+	_caged_lamp(root, Vector3(36, 8.3, -31), 11.9, lamp_panel, acero)
+	_caged_lamp(root, Vector3(-20, 8.3, -46.5), 11.9, lamp_panel, acero)
+	_light_shaft(root, Vector3(-24, 5.8, -36.5), shaft_mat)
+	_light_shaft(root, Vector3(24, 5.8, -36.5), shaft_mat)
+	_light_shaft(root, Vector3(0, 5.8, -41.5), shaft_mat)
+	_dust(root, Vector3(-24, 5.6, -36.5))
+	_dust(root, Vector3(0, 5.6, -41.5))
+
+
 # --- Escena del jugador -------------------------------------------------------
 
 func _build_player() -> Node3D:
@@ -2851,6 +3060,20 @@ func _build_level() -> Node3D:
 	# cuarto de bombas y la zona oscura bajo la pasarela no se
 	# tocan.
 	_dress_zone_i(level)
+
+	# Vestido completo de la Zona J (Etapa 5: techo de hormigón
+	# del kit AAA en dos losas que dejan la viga del Archivo,
+	# filas de estanterías vestidas con tapas del kit y frentes
+	# de cajas de archivo, revestimiento bajo de los muros,
+	# redes de servicio, paneles del Ledger, marco de la puerta
+	# de bóveda del despacho, suelo con retícula y placas de
+	# paso del kit, cenefas, señalética y atmósfera — ver
+	# _dress_zone_j). Solo visual, pegado a muros, estanterías,
+	# despacho y techo: los arcos B<->J y D<->J, la puerta
+	# sellable F<->J, los pasos J<->L y J<->K, la boca de
+	# conducto, los huecos entre filas, los armarios, las zonas
+	# oscuras, el Nodo J y la puerta de bóveda no se tocan.
+	_dress_zone_j(level)
 
 	# HUD (nombres fijos: los lee level_01.gd)
 	var canvas := CanvasLayer.new()
