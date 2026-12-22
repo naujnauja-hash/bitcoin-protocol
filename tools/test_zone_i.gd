@@ -160,10 +160,13 @@ func _ready() -> void:
 	_assert.check(await _drive_to(Vector3(12, 0, 20), 200),
 		"zona I: el cuerpo llega al armario del cuarto de bombas")
 	var fin_sur := await _push(Vector3(28, 0.9, 44), Vector3(0, 0, 1), 150)
-	_assert.check(fin_sur.z >= 47.55 and fin_sur.z <= 47.85,
+	# Desde la auditoría de colisiones (2026-12-21) la cara que
+	# detiene es la del revestimiento con cuerpo (z = 47,83), no
+	# la del muro de detrás: la cota baja a 47,45.
+	_assert.check(fin_sur.z >= 47.45 and fin_sur.z <= 47.85,
 		"zona I: el muro sur detiene al cuerpo en su cara (z=%.2f)" % fin_sur.z)
 	var fin_este := await _push(Vector3(48, 0.9, 30), Vector3(1, 0, 0), 150)
-	_assert.check(fin_este.x >= 51.55 and fin_este.x <= 51.85,
+	_assert.check(fin_este.x >= 51.45 and fin_este.x <= 51.85,
 		"zona I: el muro este detiene al cuerpo en su cara (x=%.2f)" % fin_este.x)
 	var fin_norte := await _push(Vector3(30, 0.9, 20), Vector3(0, 0, -1), 150)
 	_assert.check(fin_norte.z >= 17.15 and fin_norte.z <= 17.45,

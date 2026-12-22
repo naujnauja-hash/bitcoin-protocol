@@ -10,7 +10,8 @@ extends Node
 ##   1. el nodo de vestido ZoneDDressing existe en el nivel;
 ##   2. trae una densidad de piezas acorde al estándar (>= 60
 ##      MeshInstance3D para 216 m² de sala);
-##   3. NINGÚN cuerpo físico nuevo: el vestido es solo visual, la
+##   3. Las piezas que sobresalen (paneles) llevan cuerpo — regla
+##      «nada traspasa nada» de Sr. Stone (2026-12-21 22:58).
 ##      disciplina de rutas del estándar §1.4;
 ##   4. la placa del pasillo de red PlacaPasilloRedD está ante los
 ##      racks del NodeD;
@@ -92,8 +93,11 @@ func _ready() -> void:
 	if dressing:
 		_assert.check(_count_class(dressing, "MeshInstance3D") >= 60,
 			"zona D: densidad de vestido >= 60 piezas visuales")
-		_assert.check_eq(_count_class(dressing, "StaticBody3D"), 0,
-			"zona D: el vestido no añade cuerpos físicos (solo visual)")
+		# Regla «nada traspasa nada» (Sr. Stone, 2026-12-21 22:58):
+		# sustituye la antigua «cero cuerpos» — los paneles de
+		# parcheo que sobresalen al espacio SÍ llevan cuerpo.
+		_assert.check(_count_class(dressing, "StaticBody3D") >= 2,
+			"zona D: los paneles de parcheo del vestido llevan cuerpo (nada traspasa nada)")
 		_assert.check(dressing.get_node_or_null("PlacaPasilloRedD") != null,
 			"zona D: la placa del pasillo de red está ante los racks")
 

@@ -551,7 +551,8 @@ else
 fi
 rm -f "$ZG_LOG"
 # Vestido de la Zona I (Etapa 5 del Bloque 001): nodo de vestido
-# presente con su densidad, cero cuerpos físicos nuevos, materiales
+# presente con su densidad, cuerpos en las piezas que sobresalen
+# (regla «nada traspasa nada», 2026-12-21), materiales
 # del kit AAA de verdad, placa del cuarto de bombas, cubierta de la
 # pasarela y señalética LA CISTERNA, zona de sonido intacta y el
 # vaso caminable (muelle->centro, perímetro sur, bajo la pasarela),
@@ -574,6 +575,29 @@ else
 	printf "%-16s %10s %7s %7ss %s\n" "test_zone_i_dress" "$ZID_PASSES" "0" "$((ZID_END - ZID_START))" "OK"
 fi
 rm -f "$ZID_LOG"
+# Auditoría de colisiones del Bloque 001 (regla «nada traspasa
+# nada» de Sr. Stone, 2026-12-21 22:58): ningún muro visible sin
+# colisión, cuerpos del jugador y del Banco con sus capas, cámara
+# con SpringArm3D, apoyo exacto en el suelo en tres zonas y
+# empujes físicos contra el revestimiento de la I, la CRAC de la
+# B y el rack R1 de pie, con su relevo al caer.
+CA_LOG="$(mktemp)"
+CA_START=$(date +%s)
+timeout 300 "$GODOT" --headless --path . "res://tools/test_collision_audit_001.tscn" > "$CA_LOG" 2>&1
+CA_CODE=$?
+CA_END=$(date +%s)
+CA_PASSES=$(grep -c "^PASS " "$CA_LOG" || true)
+CA_FAILS=$(grep -c "^FAIL " "$CA_LOG" || true)
+CA_SCRIPTERR=$(grep -c "SCRIPT ERROR" "$CA_LOG" || true)
+if [ "$CA_CODE" -ne 0 ] || [ "$CA_FAILS" -ne 0 ] || [ "$CA_SCRIPTERR" -ne 0 ]; then
+	printf "%-16s %10s %7s %7ss %s\n" "test_collision_audit" "$((CA_PASSES + CA_FAILS))" "$CA_FAILS" "$((CA_END - CA_START))" "FALLA (exit=$CA_CODE fail=$CA_FAILS script_error=$CA_SCRIPTERR)"
+	cp "$CA_LOG" "/tmp/run_tests-collision_audit.log"
+	echo "  registro de la falla: /tmp/run_tests-collision_audit.log"
+	TOTAL_FAIL=1
+else
+	printf "%-16s %10s %7s %7ss %s\n" "test_collision_audit" "$CA_PASSES" "0" "$((CA_END - CA_START))" "OK"
+fi
+rm -f "$CA_LOG"
 # Caminabilidad de la Zona I (Etapa 1 del Bloque 001): malla
 # estándar sin Cyclops, puertas H<->I, vano E<->I, cuarto de bombas,
 # muros que detienen en su cara y navmesh muelle->vaso.

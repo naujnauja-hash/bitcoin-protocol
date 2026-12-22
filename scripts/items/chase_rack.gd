@@ -78,6 +78,13 @@ var break_progress := 0.0
 
 var _barrier: StaticBody3D = null
 var _own_visual: MeshInstance3D = null
+## Cuerpo del rack de pie sin prop de escena (regla «nada
+## traspasa nada», 2026-12-21): el visual propio es una
+## estantería sólida de 2,6 × 2,6 × 0,5 y el jugador/Banco no
+## pueden atravesarla mientras está de pie. Al caer se apaga
+## (la barrera caída toma el relevo) y al romperse el paso
+## queda libre del todo, como manda la mecánica.
+var _standing_body: StaticBody3D = null
 
 signal dropped(rack: ChaseRack)
 signal made_noise(pos: Vector3, intensity: float)
@@ -128,6 +135,17 @@ func _ready() -> void:
 		own_mat.roughness = 0.4
 		_own_visual.material_override = own_mat
 		add_child(_own_visual)
+		_standing_body = StaticBody3D.new()
+		_standing_body.name = "StandingBody"
+		_standing_body.collision_layer = 1  # mundo_estatico
+		_standing_body.collision_mask = 0
+		var standing_cs := CollisionShape3D.new()
+		var standing_box := BoxShape3D.new()
+		standing_box.size = Vector3(2.6, 2.6, 0.5)
+		standing_cs.shape = standing_box
+		standing_cs.position.y = 1.3
+		_standing_body.add_child(standing_cs)
+		add_child(_standing_body)
 
 
 ## ¿Puede el jugador derribar este rack desde `player_pos`?
@@ -147,6 +165,10 @@ func try_drop(player_pos: Vector3, bank: Node3D) -> bool:
 		return false
 	state = RackState.FALLEN
 	break_progress = 0.0
+	if _standing_body != null:
+		var standing_cs := _standing_body.get_child(0) as CollisionShape3D
+		if standing_cs != null:
+			standing_cs.disabled = true
 	_barrier.visible = true
 	var shape := _barrier.get_child(0) as CollisionShape3D
 	shape.disabled = false

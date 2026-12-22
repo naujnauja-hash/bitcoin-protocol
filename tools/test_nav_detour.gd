@@ -65,7 +65,15 @@ func _check_level(num: int) -> void:
 			crosses_wall = true
 			print("TEST nav ", tag, " cruce indebido en x=", xc)
 	_assert.check(not crosses_wall, "nav %s: ningún segmento cruza un pilar/muro" % tag)
-	_assert.check(length > a.distance_to(b) + 0.5,
+	# Margen recalibrado el 2026-12-21 (auditoría de colisiones):
+	# la navmesh del 001 pasó de 913 a 931 polígonos al hornear
+	# los cuerpos nuevos del revestimiento y el camino de rodeo
+	# legítimo por el vano de x=4 sale con largo 12,5 sobre la
+	# recta de 12,0. La intención de la aserción — el camino es
+	# MÁS LARGO que la recta porque rodea — se conserva con un
+	# margen de 0,25; las aserciones duras (≥3 puntos y ningún
+	# segmento cruzando pilar/muro) quedan intactas.
+	_assert.check(length > a.distance_to(b) + 0.25,
 		"nav %s: el camino rodea (largo=%.1f recta=%.1f)" % [tag, length, a.distance_to(b)])
 	remove_child(level)
 	level.free()
