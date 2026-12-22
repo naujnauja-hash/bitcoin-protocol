@@ -1,0 +1,18 @@
+{
+  "etapa": "3 - Retopologia game ready",
+  "base": "Banker_Sculpt_Etapa2_v1.blend (Etapa 2, 74.325 vertices / 74.323 caras)",
+  "metodo": "Quadriflow (Blender 4.2), modo FACES, simetria X, normales suaves; objeto nuevo Banker_Retopo_GameReady, escultura original intacta y oculta en el mismo .blend",
+  "objetivo_caras": 22000,
+  "vertices_retopo": 19423,
+  "caras_retopo": 19421,
+  "cuadrilateros": 19421,
+  "triangulos_nativos": 0,
+  "ngons": 0,
+  "triangulos_equivalentes": 38842,
+  "aristas_no_multiples": 0,
+  "altura_m_medida": 1.8496,
+  "ancho_total_m": 0.839,
+  "circunferencia_abdominal_aprox_m": 1.97,
+  "presupuesto_ficha": "cuerpo 35-55k tris + rostro 15-25k tris (masa unica cuerpo+rostro en esta etapa)",
+  "nota": "Retopologia automatica como base game ready: flujo de cuadrilateros regular y conteo dentro de presupuesto. Los edge loops faciales dedicados (ojos/boca de la ficha, seccion 2) se refuerzan en la Etapa 9 (rig facial) si el conteo lo exige; UV es la Etapa 4 y el texturizado PBR la Etapa 5."
+}
