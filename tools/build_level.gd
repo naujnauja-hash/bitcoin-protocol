@@ -1791,6 +1791,215 @@ func _dress_zone_j(level: Node3D) -> void:
 	_dust(root, Vector3(0, 5.6, -41.5))
 
 
+func _dress_zone_k(level: Node3D) -> void:
+	# Vestido de la Zona K · LA TESORERÍA Y LA ESCLUSA (Etapa 5,
+	# estándar aprobado 2026-12-20, el de las Zonas H, A, B, C, D,
+	# E, F, G, I y J): la banda este completa (x en [28.5, 52],
+	# z en [-28.5, 16.5], 23,5 x 45 m, muros de 12 m), con sus
+	# tres salas del diseño: LA TESORERÍA al norte (z en
+	# [-28.5, -8.5]), LA ESCLUSA al centro (z en [-8.5, 7.5]) y
+	# LA ANTESALA DE SERVICIO al sur (z en [7.5, 16.5]).
+	# Materiales PBR reales: el acero del muelle, la caja
+	# industrial y los dos materiales del kit AAA ya rebajados
+	# al registro frío del juego (concrete034_frio en el techo
+	# y el revestimiento, metal_plates013_frio en las placas de
+	# paso y las tapas del rack R3 y de las coberturas).
+	# El vestido va pegado a los muros, a los tabiques, al rack
+	# R3, a las coberturas de la esclusa o al techo: el arco
+	# D<->K, la ventana E<->K, la puerta sellable E<->K, el
+	# portal del núcleo, la puerta de extracción, las puertas
+	# de 4 m de los dos tabiques (x en [38, 42]), los pasos
+	# J<->K y K<->I, el armario de la tesorería, la mesa-consola
+	# de la esclusa y el punto de patrulla quedan libres.
+	# Regla «nada traspasa nada» (Sr. Stone, 2026-12-21 22:58):
+	# las piezas que sobresalen al espacio jugable
+	# (revestimientos de los muros este, sur y oeste y de los
+	# dos tabiques, y la placa de la tesorería) van CON cuerpo
+	# exacto (_solid_visual_box), como en las Zonas I y J; el
+	# palé y los barriles llevan su cuerpo propio de los
+	# ayudantes de la casa; el resto, pegado a geometría ya
+	# sólida o fuera del alcance del cuerpo, sigue visual.
+	# Miss Bunny en la Esclusa NO entra en esta partida: es la
+	# partida siguiente de la cola estética.
+	var root := Node3D.new()
+	root.name = "ZoneKDressing"
+	level.add_child(root)
+	var acero: Material = load("res://assets/materials/muelle/mat_acero_oscuro.tres")
+	var caja: Material = load("res://assets/materials/muelle/mat_caja_industrial.tres")
+	var kit_hormigon: Material = load("res://assets/kit-aaa/materiales/concrete034/concrete034_frio.tres")
+	var kit_metal: Material = load("res://assets/kit-aaa/materiales/metal_plates013/metal_plates013_frio.tres")
+	var dark := _mat(Color(0.05, 0.06, 0.07), Color(0, 0, 0), 0.0, 0.5)
+	var sign_panel := _mat(Color(0.05, 0.065, 0.08), Color(0.35, 0.48, 0.62), 0.5, 0.3)
+	var lamp_panel := _mat(Color(0.10, 0.11, 0.12), Color(0.8, 0.9, 1.0), 1.5)
+	var marking := _mat(Color(0.30, 0.32, 0.30))
+	var shaft_mat := StandardMaterial3D.new()
+	shaft_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	shaft_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	shaft_mat.albedo_color = Color(0.66, 0.80, 0.73, 0.045)
+	shaft_mat.depth_draw_mode = BaseMaterial3D.DEPTH_DRAW_DISABLED
+
+	# --- Techo: la banda deja de abrirse al vacío -------------------
+	# Dos losas de hormigón del kit AAA a la altura de los muros;
+	# la franja central (x en [39, 42]) la cierra la viga ya
+	# construida de la banda, que sobresale sobre ambas. Retícula
+	# de vigas de acero por debajo y difusores fríos fuera de los
+	# paneles de los tres focos existentes ((40.5, -20),
+	# (40.5, 0) y (40.5, 12), colgados de la viga).
+	_visual_box(root, Vector3(10.5, 0.4, 45.5), Vector3(33.75, 12.2, -6), kit_hormigon)
+	_visual_box(root, Vector3(10.0, 0.4, 45.5), Vector3(47, 12.2, -6), kit_hormigon)
+	for bx in [32.0, 36.0, 44.0, 48.0]:
+		_visual_box(root, Vector3(0.8, 1.1, 44.0), Vector3(bx, 11.45, -6), acero)
+	for bz in [-24.0, -16.0, -8.0, 0.0, 8.0]:
+		_visual_box(root, Vector3(23.0, 1.1, 0.8), Vector3(40.25, 11.45, bz), acero)
+	for dx in [30.5, 34.5, 38.5, 43.5, 47.5, 50.5]:
+		for dz in [-26.0, -20.0, -14.0, -10.0, -4.0, 2.0, 6.0, 10.0, 14.0]:
+			_visual_box(root, Vector3(1.2, 0.1, 1.2), Vector3(dx, 11.9, dz), acero)
+	_visual_box(root, Vector3(3.2, 0.12, 1.1), Vector3(34, 11.96, -24), lamp_panel)
+	_visual_box(root, Vector3(3.2, 0.12, 1.1), Vector3(47, 11.96, 8), lamp_panel)
+	# Carreras de tubería del techo, a ambos lados de la banda.
+	_pipe(root, "z", Vector2(30.2, 10.8), -27.0, 15.0, 0.11, acero)
+	_pipe(root, "z", Vector2(50.8, 10.8), -27.0, 15.0, 0.11, acero)
+
+	# --- Revestimiento bajo de los muros y tabiques -------------------
+	# Paneles de hormigón del kit AAA con su cenefa de acero,
+	# TODOS con cuerpo exacto. El muro norte es el sur de la
+	# Zona J y su revestimiento ya entró con aquella partida;
+	# aquí van el este (saltando la puerta de extracción), el
+	# sur (saltando el paso K<->I), el oeste (saltando el arco
+	# D<->K, la ventana, el portal y la sellable) y las dos
+	# caras de los dos tabiques (saltando sus puertas de 4 m).
+	for pz in [-25.5, -19.6, -13.7, 4.5, 10.0]:
+		_solid_visual_box(root, Vector3(0.14, 3.1, 5.4), Vector3(51.9, 1.55, pz), kit_hormigon)
+		_visual_box(root, Vector3(0.1, 0.22, 5.4), Vector3(51.9, 3.2, pz), acero)
+	for px in [33.0, 46.0]:
+		_solid_visual_box(root, Vector3(5.6, 3.1, 0.1), Vector3(px, 1.55, 15.94), kit_hormigon)
+		_visual_box(root, Vector3(5.6, 0.22, 0.1), Vector3(px, 3.2, 15.94), acero)
+	for pz2 in [-14.0, 5.0]:
+		_solid_visual_box(root, Vector3(0.14, 3.1, 5.4), Vector3(29.1, 1.55, pz2), kit_hormigon)
+		_visual_box(root, Vector3(0.1, 0.22, 5.4), Vector3(29.1, 3.2, pz2), acero)
+	for par in [[35.5, 4.6], [47.0, 5.6]]:
+		_solid_visual_box(root, Vector3(par[1], 3.1, 0.14), Vector3(par[0], 1.55, -8.57), kit_hormigon)
+		_visual_box(root, Vector3(par[1], 0.22, 0.1), Vector3(par[0], 3.2, -8.57), acero)
+		_solid_visual_box(root, Vector3(par[1], 3.1, 0.14), Vector3(par[0], 1.55, -7.43), kit_hormigon)
+		_visual_box(root, Vector3(par[1], 0.22, 0.1), Vector3(par[0], 3.2, -7.43), acero)
+	for px3 in [33.0, 47.0]:
+		_solid_visual_box(root, Vector3(5.6, 3.1, 0.14), Vector3(px3, 1.55, 7.43), kit_hormigon)
+		_visual_box(root, Vector3(5.6, 0.22, 0.1), Vector3(px3, 3.2, 7.43), acero)
+		_solid_visual_box(root, Vector3(5.6, 3.1, 0.14), Vector3(px3, 1.55, 8.57), kit_hormigon)
+		_visual_box(root, Vector3(5.6, 0.22, 0.1), Vector3(px3, 3.2, 8.57), acero)
+
+	# --- Placa de la tesorería -----------------------------------------
+	# Panel de control de la cámara contra el muro este, entre
+	# la esclusa y el rack: marco oscuro con rejilla de acero,
+	# con cuerpo exacto. Es la placa clave de la zona.
+	var placa := _solid_visual_box(root, Vector3(0.3, 2.3, 3.4), Vector3(51.82, 1.15, -4), dark)
+	placa.name = "PlacaTesoreriaK"
+	for i in 5:
+		_visual_box(root, Vector3(0.06, 0.08, 2.9), Vector3(51.64, 0.5 + i * 0.35, -4), acero)
+	_pipe(root, "y", Vector2(51.68, -4.0), 2.3, 3.4, 0.11, acero, false)
+	_elbow(root, 0.13, Vector3(51.68, 3.4, -4), acero)
+
+	# --- Redes de servicio ------------------------------------------------
+	# Carreras contra la cara del muro este en dos tramos (la
+	# puerta de extracción queda libre), con bajantes valvulados,
+	# y la carrera del muro oeste en dos tramos (el portal queda
+	# libre). El conducto de ventilación alto corre por el este.
+	_pipe(root, "z", Vector2(51.68, 3.4), -26.0, -3.0, 0.14, acero)
+	_pipe(root, "z", Vector2(51.68, 3.4), 3.0, 14.0, 0.14, acero)
+	_pipe(root, "z", Vector2(51.7, 2.95), -26.0, -3.0, 0.09, acero)
+	_pipe(root, "z", Vector2(51.7, 2.95), 3.0, 14.0, 0.09, acero)
+	for dz2 in [-22.0, -16.0]:
+		_pipe(root, "y", Vector2(51.68, dz2), 0.3, 3.4, 0.11, acero, false)
+		_elbow(root, 0.13, Vector3(51.68, 3.4, dz2), acero)
+		_valve(root, Vector3(51.68, 1.4, dz2), Vector3(-1, 0, 0), acero)
+	_pipe(root, "z", Vector2(29.32, 3.4), -26.0, -3.0, 0.11, acero)
+	_pipe(root, "z", Vector2(29.32, 3.4), 3.0, 15.0, 0.11, acero)
+	_valve(root, Vector3(29.32, 1.4, -20.0), Vector3(1, 0, 0), acero)
+	_visual_box(root, Vector3(0.9, 0.8, 30.0), Vector3(51.5, 10.35, -10), acero)
+	for dz3 in [-22.0, -14.0, -6.0, 2.0]:
+		_visual_box(root, Vector3(0.95, 0.55, 1.4), Vector3(51.5, 9.75, dz3), acero)
+		_visual_cyl(root, 0.025, 1.3, Vector3(51.5, 11.35, dz3), acero)
+
+	# --- El rack R3 y las coberturas de la esclusa, vestidos --------------
+	# Tapa de placas metálicas del kit AAA, cenefas de acero y
+	# frentes de cajas sobre el cuerpo ya construido del rack;
+	# tapas del kit y placa base sobre las dos consolas de
+	# cobertura. Todo pegado a geometría ya sólida: su colisión
+	# no cambia.
+	_visual_box(root, Vector3(1.34, 0.08, 3.24), Vector3(40, 2.64, -12), kit_metal)
+	_visual_box(root, Vector3(0.07, 0.16, 3.0), Vector3(39.32, 2.4, -12), acero)
+	_visual_box(root, Vector3(0.07, 0.14, 3.0), Vector3(39.32, 0.12, -12), dark)
+	for fz in [-13.2, -12.0, -10.8]:
+		_visual_box(root, Vector3(0.06, 0.62, 1.05), Vector3(39.32, 1.4, fz), caja)
+	for cz in [-3.5, 3.5]:
+		_visual_box(root, Vector3(2.54, 0.08, 0.94), Vector3(45, 1.24, cz), kit_metal)
+		_visual_box(root, Vector3(2.6, 0.06, 1.0), Vector3(45, 0.03, cz), dark)
+
+	# --- Utilería de suelo con cuerpo propio -------------------------------
+	# Un palé con cajas de valores contra el muro norte de la
+	# tesorería (fuera de los paneles de la Zona J y del eje del
+	# paso J<->K) y dos barriles en las esquinas de la banda:
+	# piezas de suelo con su colisión de los ayudantes de la
+	# casa, como manda la regla.
+	_pallet_stack(root, Vector3(37, 0, -27.6), 0.0, 2, caja, [Vector3(1.0, 0.55, 1.0)])
+	_barrel(root, Vector3(30.0, 0, -27.0), acero, dark)
+	_barrel(root, Vector3(50.8, 0, 14.5), acero, dark)
+
+	# --- Suelo: retícula, placas de paso y umbral del kit -------------------
+	for gz in [-24.0, -16.0, -8.0, 0.0, 8.0]:
+		_visual_box(root, Vector3(22.0, 0.006, 0.14), Vector3(40.25, 0.014, gz), marking)
+	for gx in [32.0, 36.0, 44.0, 48.0]:
+		_visual_box(root, Vector3(0.06, 0.006, 42.0), Vector3(gx, 0.014, -6), marking)
+	# Placas de paso de metal del kit AAA: la ruta del eje de la
+	# banda (x = 40, la de las puertas de los tabiques) y la
+	# perimetral este: láminas planas que no frenan a nadie.
+	for pz3 in [-25.0, -20.5, -16.0, -6.0, -1.5, 3.0, 10.5, 14.0]:
+		_visual_box(root, Vector3(2.2, 0.012, 4.0), Vector3(40, 0.012, pz3), kit_metal)
+	for pz4 in [-20.0, -15.5, -11.0, -6.5, 5.5, 10.0, 14.5]:
+		_visual_box(root, Vector3(2.2, 0.012, 4.0), Vector3(49.6, 0.012, pz4), kit_metal)
+	# Placa-umbral del kit en la base de la puerta de extracción.
+	_visual_box(root, Vector3(1.6, 0.012, 3.4), Vector3(50.6, 0.012, 0), kit_metal)
+
+	# --- Cenefas: la franja institucional de la banda este -------------------
+	_visual_box(root, Vector3(0.1, 0.45, 40.0), Vector3(51.94, 6.0, -6), acero)
+	_visual_box(root, Vector3(0.1, 0.3, 40.0), Vector3(51.94, 9.0, -6), dark)
+	_visual_box(root, Vector3(0.1, 0.45, 40.0), Vector3(29.06, 6.0, -6), acero)
+	_visual_box(root, Vector3(7.0, 0.45, 0.1), Vector3(34.5, 6.0, 15.95), acero)
+	_visual_box(root, Vector3(6.0, 0.45, 0.1), Vector3(46, 6.0, 15.95), acero)
+
+	# --- Segunda pasada de densidad (estándar de la Zona G) ---------------
+	# Zócalos del revestimiento bajo, bandejas de cables colgantes
+	# y difusores secundarios del techo.
+	for pz5 in [-25.5, -19.6, -13.7, 4.5, 10.0]:
+		_visual_box(root, Vector3(0.1, 0.18, 5.4), Vector3(51.9, 0.25, pz5), acero)
+	for px4 in [33.0, 46.0]:
+		_visual_box(root, Vector3(5.6, 0.18, 0.1), Vector3(px4, 0.25, 15.94), acero)
+	for tx in [34.0, 46.0]:
+		var tz := -20.0 if tx < 40.0 else 4.0
+		_visual_box(root, Vector3(0.6, 0.15, 8.0), Vector3(tx, 11.2, tz), acero)
+		for rz in [-3.4, 3.4]:
+			_visual_cyl(root, 0.025, 0.75, Vector3(tx, 11.65, tz + rz), acero)
+			_visual_cyl(root, 0.025, 0.75, Vector3(tx + 0.2, 11.65, tz + rz), acero)
+	for dx2 in [30.5, 38.5, 43.5, 50.5]:
+		for dz4 in [-22.0, -12.0, -2.0, 8.0]:
+			_visual_box(root, Vector3(1.2, 0.1, 1.2), Vector3(dx2, 11.9, dz4), acero)
+
+	# --- Señalética fría del Banco -----------------------------------------
+	_sign(root, "LA TESORERÍA · K", Vector3(51.9, 4.8, -20), -90.0, Vector2(5.6, 0.95), 96, sign_panel)
+	_sign(root, "LA ESCLUSA · K", Vector3(29.1, 4.8, 0), 90.0, Vector2(5.2, 0.9), 96, sign_panel)
+	_sign(root, "ANTESALA DE SERVICIO", Vector3(40, 4.8, 15.93), 180.0, Vector2(5.6, 0.95), 96, sign_panel)
+
+	# --- Atmósfera -----------------------------------------------------------
+	_caged_lamp(root, Vector3(34, 8.3, -20), 11.9, lamp_panel, acero)
+	_caged_lamp(root, Vector3(46, 8.3, 0), 11.9, lamp_panel, acero)
+	_caged_lamp(root, Vector3(34, 8.3, 12), 11.9, lamp_panel, acero)
+	_light_shaft(root, Vector3(40.5, 5.8, -20), shaft_mat)
+	_light_shaft(root, Vector3(40.5, 5.8, 0), shaft_mat)
+	_light_shaft(root, Vector3(40.5, 5.8, 12), shaft_mat)
+	_dust(root, Vector3(40.5, 5.6, -20))
+	_dust(root, Vector3(40.5, 5.6, 0))
+
+
 # --- Escena del jugador -------------------------------------------------------
 
 func _build_player() -> Node3D:
@@ -3078,6 +3287,21 @@ func _build_level() -> Node3D:
 	# conducto, los huecos entre filas, los armarios, las zonas
 	# oscuras, el Nodo J y la puerta de bóveda no se tocan.
 	_dress_zone_j(level)
+
+	# Vestido completo de la Zona K (Etapa 5: techo de hormigón
+	# del kit AAA en dos losas que dejan la viga de la banda,
+	# revestimiento bajo con cuerpo exacto de los muros este,
+	# sur y oeste y de los dos tabiques, redes de servicio,
+	# placa de la tesorería, rack R3 y coberturas de la esclusa
+	# vestidos, utilería de suelo con cuerpo, suelo con
+	# retícula y placas de paso del kit, cenefas, señalética y
+	# atmósfera — ver _dress_zone_k). Pegado a muros, tabiques,
+	# rack, coberturas y techo: el arco D<->K, la ventana
+	# E<->K, la sellable E<->K, el portal, la extracción, las
+	# puertas de los tabiques, los pasos J<->K y K<->I, el
+	# armario y la mesa-consola no se tocan. Miss Bunny en la
+	# Esclusa queda para su propia partida posterior.
+	_dress_zone_k(level)
 
 	# HUD (nombres fijos: los lee level_01.gd)
 	var canvas := CanvasLayer.new()
