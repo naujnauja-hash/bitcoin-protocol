@@ -91,6 +91,26 @@ func _ready() -> void:
 		_assert.check(n_aros >= 8, "banker-cara: montura de gafas completa (aros por ojo)")
 		_assert.check(hay_papada, "banker-cara: la papada del retrato está modelada")
 		_assert.check(hay_sonrisa, "banker-cara: la sonrisa de suficiencia está modelada")
+		# CORPULENCIA (2026-12-22 12:24 AST, dictado de Sr.
+		# Stone: «mucho más gordo»): el volumen va en todo el
+		# cuerpo — cadera, torso, hombros, brazos, muslos —
+		# y la barriga se mide en el mundo, no se declara.
+		_assert.check(body.cuerpo_piezas() >= 14,
+			"banker-cuerpo: la corpulencia suma ≥14 piezas de volumen")
+		_assert.check(body.cuerpo_piezas_por("CuerpoTorso") == 2,
+			"banker-cuerpo: torso bajo y pecho anchos (2 piezas)")
+		_assert.check(body.cuerpo_piezas_por("CuerpoMuslo") >= 4,
+			"banker-cuerpo: muslos gruesos en dos tramos por pierna (fuera las piernas finas de fábrica)")
+		_assert.check(body.cuerpo_piezas_por("CuerpoBrazo") == 2,
+			"banker-cuerpo: dos brazos gruesos")
+		_assert.check(body.cuerpo_piezas_por("CuerpoHombro") == 2,
+			"banker-cuerpo: dos hombros anchos")
+		var ancho_barriga := _ancho_global(body, "CuerpoBarriga")
+		var ancho_cadera := _ancho_global(body, "CuerpoCadera")
+		_assert.check(ancho_barriga >= 0.80,
+			"banker-cuerpo: la barriga mide ≥0,80 m de ancho en el mundo (mide %.2f)" % ancho_barriga)
+		_assert.check(ancho_cadera >= 0.68,
+			"banker-cuerpo: la cadera mide ≥0,68 m de ancho en el mundo (mide %.2f)" % ancho_cadera)
 		var con_colision := false
 		for n in body.find_children("*", "CollisionObject3D", true, false):
 			con_colision = true
@@ -176,6 +196,17 @@ func _ready() -> void:
 		"banker: no se repite en la misma partida del bloque")
 
 	_assert.finish()
+
+
+## Ancho mundial (eje X) de la pieza nombrada del cuerpo:
+## la AABB local transformada por la transformada global.
+func _ancho_global(body: BankerVisual, nombre: String) -> float:
+	for n in body.find_children("*", "MeshInstance3D", true, false):
+		var mi := n as MeshInstance3D
+		if mi.name == nombre:
+			var ga := mi.global_transform * mi.get_aabb()
+			return ga.size.x
+	return 0.0
 
 
 ## El frente anatómico del cuerpo en el mundo: la dirección
