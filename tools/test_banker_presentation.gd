@@ -67,6 +67,30 @@ func _ready() -> void:
 			"banker: esqueleto base de 53 huesos")
 		_assert.check(not body.is_in_group("electronic_enemies"),
 			"banker: el cuerpo NO es un enemigo electrónico (ningún arma lo apunta)")
+		# CARA FINAL (2026-12-22): el rostro del retrato
+		# oficial está modelado pieza a pieza — nada de cara
+		# en blanco: pelo en mechones, ojos, papada, sonrisa
+		# y montura completa de gafas.
+		_assert.check(body.cara_piezas() >= 40,
+			"banker-cara: el detalle modelado suma ≥40 piezas (cara, pelo, gafas, camisa)")
+		var n_mechones := 0
+		var n_ojos := 0
+		var n_aros := 0
+		var hay_papada := false
+		var hay_sonrisa := false
+		# OJO: Godot renumera a nombres internos los nodos
+		# repetidos bajo el mismo padre, así que el conteo va
+		# por el registro de piezas del propio cuerpo.
+		n_mechones = body.cara_piezas_por("PeloMechon")
+		n_ojos = body.cara_piezas_por("CaraOjo")
+		n_aros = body.cara_piezas_por("GafasAro")
+		hay_papada = body.cara_piezas_por("CaraPapada") >= 1
+		hay_sonrisa = body.cara_piezas_por("CaraSonrisa") >= 9
+		_assert.check(n_mechones >= 10, "banker-cara: el pelo va en ≥10 mechones ondulados (no bloque plástico)")
+		_assert.check(n_ojos == 2, "banker-cara: dos ojos modelados tras los cristales")
+		_assert.check(n_aros >= 8, "banker-cara: montura de gafas completa (aros por ojo)")
+		_assert.check(hay_papada, "banker-cara: la papada del retrato está modelada")
+		_assert.check(hay_sonrisa, "banker-cara: la sonrisa de suficiencia está modelada")
 		var con_colision := false
 		for n in body.find_children("*", "CollisionObject3D", true, false):
 			con_colision = true
